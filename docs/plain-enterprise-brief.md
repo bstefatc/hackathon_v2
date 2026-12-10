@@ -45,7 +45,7 @@ Full row-by-row evidence (**139 rows**, stripped of holiday theming, tagged by `
 - **70% repeat interruptions & broken safety feedback loop:** ~25 recurring questions drive ~70% of ~1,100 seasonal interruptions (`HAL-03`) — split across card-answerable lookups (locations, legible revisions), human-only craft cues (feel/sound), and untrained off-bench MES reject entry (`HAL-23`, `HAL-25`, `BRA-15`). Meanwhile HR's safety incident log has no language field, zero post-season review, never reaches Plant Ops, and **no near-miss reporting form exists** (`SAG-24`, `BRA-15`, `HAL-24`).
 
 ### Problem 2: Retirement Cliff & Undocumented Tacit Knowledge *(High Urgency, Tightest Privacy Rules)*
-- **14% of permanent staff (~1,900 people)** are retirement-eligible over 3 seasons (`SAG-10`), including **9 of 14 Electronics setup technicians** with zero named successors (`HAL-13`, `BRA-12`), the **Senior Electronics Setup Tech retiring after this season** (`HAL-27`), and **1 of 2 Core Legacy Registry engineers retiring in March** (`PIP-06`).
+- **14% of permanent staff (~1,900 people)** are retirement-eligible over 3 seasons (`SAG-10`), including **9 of 14 Electronics setup technicians** with zero named successors (`HAL-13`, `BRA-12`), and **1 of 2 Core Legacy Registry engineers retiring in March** (`PIP-06`).
 - **Real operational fallout:** Whenever a setup tech leaves, another veteran doubles up on two stations, causing slower output and elevated rejects for weeks (`BRA-14`). Subtle diagnostic cues (hearing/feeling station drift before gauges trigger) are undocumented (`HAL-07`, `HAL-22`).
 - **Crucial Session 03 validation constraint:** Both Works Council (`EIR-15`) and the Setup Tech (`HAL-28`) **flatly reject recording any veteran sign-off or individual readiness score on a worker** (even small-hall qualified headcounts!). Meanwhile the CEO stresses veterans must be **"asked, not mined"** (`SAN-07`). The **Feb–Aug off-season** is quieter and viable for capture/handover only if protected as covered work (`HAL-27`, `BRA-17`).
 
@@ -111,7 +111,7 @@ Use this table whenever translating back to official hackathon names for Gate 1 
 | Head of Inventory & Procurement | Greta Nordberg (Central Depot & 7 hubs) |
 | HR Director / HR Dept | Saga Mistel / Elf People |
 | VP of Manufacturing / Plant Ops | Bram Tinselwood / Workshops |
-| Senior Electronics Setup Tech (34 yrs, retiring this season) | Halvard Pine (Electronics hall) |
+| Senior Electronics Setup Tech (34 yrs) | Halvard Pine (Electronics hall) |
 | 4th-Season Assembly Operator | Mira Tallow (Woodcraft → Assembly & Wrapping) |
 | Head of IT | Pip Kettleby |
 | Works Council Chair / Works Council | Eira Lund / Elf Works Council |

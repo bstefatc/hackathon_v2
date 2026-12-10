@@ -2,6 +2,8 @@
 
 **Checkpoint on 10 December 2026.** Through the team roundtable’s last answer at **15:55 Kyiv**, the history contained **12 sessions, 143 answered turns and 286 messages**. Seven dedicated interviews account for 66 turns, four earlier or logistical sessions for 17, and the roundtable for 60. Greetings, referrals and repeated questions are included in the turn total. [Signed-in team history](https://stakeholder-chat.vercel.app/chat) · [Findings by speaker and answer](../../evidence/findings.csv)
 
+**Later checkpoint, 10 December 2026, 19:48 Kyiv.** The team sidebar showed **18 sessions, 244 answered turns and 488 messages**. Nothing else had been added since Session 03 ended at 17:14. The two later roundtables are transcribed in [Session 02](../../findings/session-02.md) and [Session 03](../../findings/session-03.md), and the four newest conversations are listed under [Follow-up checks](#follow-up-checks).
+
 Use the opening words to find the session, then count answered team questions from 1. **Through turn** is the last answer reviewed in Git. The linked notes preserve the findings and their limits. The signed-in history holds the exact wording. [Open evidence questions](../stakeholder-map.md#what-would-most-improve-the-evidence) · [How to resume the review](../interview-workflow.md#resume-from-git)
 
 ## Dedicated interviews
@@ -40,3 +42,16 @@ Find the conversation beginning **“Santa, we are the Candy Cane Crew analysts.
 | Mira Tallow | 19–22, 39, 47, 53, 59 | Mira described the classroom-to-hall handoff, informal translation and the questions that matter in a new hall. She could not put a duration on independence or translation. |
 | Pip Kettleby | 23–26, 33, 42, 48, 52 | Accounts come from contracts around classroom week. Pip could not establish floor or home access, hall editing permissions or who configures ElfHR’s assignment rule. |
 | Eira Lund | 27–30, 49, 54 | Asking for a voluntary placement preference and using it to change scheduling have different consultation implications. Even hall-level teaching hours depend on how they are collected. |
+
+## Follow-up checks
+
+Four short conversations on 10 December 2026, 19:36–19:48 Kyiv, one speaker each. Each opens with **“Could we speak with … we’re the Candy Cane Crew analysts”**, which distinguishes it in the sidebar from the earlier dedicated interview with the same person. They re-asked questions without quoting earlier answers, to see which details a speaker repeats when asked alone.
+
+| Session | Through turn | Where to find a particular answer |
+| --- | ---: | --- |
+| **Halvard Pine** · “Halvard, we’re…” · `HAL-2` | 4 | **1** the tally total again, and his three kinds of common question. **2** the stations he would worry about most. **3** what he tells every newcomer in the first hour. **4** time away from the bench and the lead’s word at the start of a shift. |
+| **Saga Mistel** · “Saga, we’re…” · `SAG-2` | 4 | **1** what elves write under what helped and what was missing. **2** the splits nobody has made. **3** rostering after the classroom week, and what elves take away. **4** how the roster reaches the hall, and that she could not say how each elf is told. |
+| **Mira Tallow** · “Mira, we’re…” · `MIR-2` | 2 | **1** her day away from the station and where her phone is. **2** what a same-hall returner still asks, and how the roster reaches her. |
+| **Bram Tinselwood** · “Bram, we’re…” · `BRA-2` | 1 | **1** what a hall lead does with the roster PDF before the first shift. |
+
+Asked alone, Halvard repeated the tally figures and named the soldering stations. He did not mention Glowbot boards, which appear only in the Session 03 roundtable. [Findings `HAL-30` to `HAL-33`, `SAG-29` to `SAG-32`, `MIR-16`, `MIR-17` and `BRA-19`](../../evidence/findings.csv)
