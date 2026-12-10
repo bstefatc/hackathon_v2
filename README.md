@@ -6,6 +6,8 @@ Our Winter AI Hackathon assignment is **Challenge F — Elf onboarding and knowl
 
 ## Interview evidence for team review
 
+To pick up discovery in a fresh chat, use the [session index](docs/interviews/session-index.md) for what has been heard, the [open questions](docs/stakeholder-map.md#what-would-most-improve-the-evidence) for what is missing, and the [resume instructions](docs/interview-workflow.md#resume-from-git) to check for newer team answers.
+
 The [team discussion worksheet](docs/gate-1.md#decision-for-the-team-discussion) compares two possible demos, identifies the evidence that could change the choice and suggests a split for four teammates.
 
 All six elves and Santa have spoken. Saga’s 2025 review put about 45% of returning seasonals in their previous hall or team. Bram says the receiving lead gets a PDF with names, halls and shifts. Mira described learning a new Wrapping task from the veteran beside her after three seasons in Woodcraft. [Stakeholder evidence map](docs/stakeholder-map.md)

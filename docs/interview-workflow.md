@@ -2,9 +2,16 @@
 
 Sign in with the team code if prompted, then check the header for **Candy Cane Crew** and **Challenge F**. Everyone using this pod’s code can see the same conversation history. [Open the team chat](https://stakeholder-chat.vercel.app/chat)
 
+## Resume from Git
+
+1. Open the session index for the last reviewed turn in every conversation. Read the open questions in the stakeholder map to see which decision each missing fact affects. [Session index](interviews/session-index.md) · [Open questions, owners and next evidence](stakeholder-map.md#what-would-most-improve-the-evidence)
+2. Compare the **whole** team sidebar with the index. For a new session, start at turn 1. For a longer session, start with the first answer after the saved turn. Verify the opening question and the speaker as well as the turn counter. Different sessions can have the same title or count.
+3. For a new material answer, record the speaker, session, turn, observation and limitation in the linked notes. Update the corresponding open question when an answer resolves it, contradicts it or identifies its next source. An unanswered question can still establish who lacks the information.
+4. Reconcile the last reviewed turns with the displayed message counts, date the checkpoint and commit the notes locally. If someone else is active, record the last answer actually read. The next reviewer can then pick up anything that arrived later.
+
 ## Read what the team already asked
 
-1. Open **Chat** and look under **Your team's conversations**. Each entry shows a title, time and message count. Several sessions can have the same title. On 10 December, the 20-message entry titled “Who can we talk to?” contained exchanges with both Mira and Bram.
+1. Open **Chat** and look under **Your team's conversations**. Each entry shows a title, time and message count. Several sessions can have the same title. In the mixed “Who can we talk to?” thread, the second team question names Mira and turn 5 switches to Bram.
 2. Select the entry to see the team’s original messages and the replies in order. Team messages are labelled **Candy Cane Crew**. Read the speaker’s name in the reply to see who actually answered. A session can switch stakeholders partway through.
 3. Look for the last relevant answer and the specific detail still missing. A roster reply tells us who is available. An in-character reply is the evidence to record in the [stakeholder map](stakeholder-map.md).
 
