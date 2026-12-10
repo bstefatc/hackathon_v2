@@ -1,6 +1,6 @@
 # Interview session index
 
-**Checkpoint on 10 December 2026.** At the check showing the latest team activity at **15:24 Kyiv**, the team history contained **11 sessions, 83 answered turns and 166 messages**. We reopened each session and matched its question-and-answer pairs to the sidebar count. The seven dedicated stakeholder sessions account for 66 turns. Four earlier, mixed or logistical sessions account for the other 17. [Signed-in team history](https://stakeholder-chat.vercel.app/chat)
+**Checkpoint on 10 December 2026.** Through the team roundtable’s last answer at **15:55 Kyiv**, the history contained **12 sessions, 143 answered turns and 286 messages**. Seven dedicated interviews account for 66 turns, four earlier or logistical sessions for 17, and the roundtable for 60. Greetings, referrals and repeated questions are included in the turn total. [Signed-in team history](https://stakeholder-chat.vercel.app/chat) · [Findings by speaker and answer](../../evidence/findings.csv)
 
 Use the opening words to find the session, then count answered team questions from 1. **Through turn** is the last answer reviewed in Git. The linked notes preserve the findings and their limits. The signed-in history holds the exact wording. [Open evidence questions](../stakeholder-map.md#what-would-most-improve-the-evidence) · [How to resume the review](../interview-workflow.md#resume-from-git)
 
@@ -26,3 +26,17 @@ Three sessions have the same opening. The second question distinguishes them eve
 | **“Who can we talk to?”** · second question asks to talk to Santa | 2 | **1** roster. **2** Santa greets the team and restates the learning and succession problem. The dedicated sponsor session contains his substantive success criteria. |
 | **“Who can we talk to?”** · roster only | 1 | **1** available people. |
 | **“For Challenge F, Bram referred us to Quality…”** | 2 | **1** the host confirmed that neither a receiving night-shift lead nor the Head of Quality is available for Challenge F. **2** it confirmed that the organizers supply the files outside the chat. The materials give no delivery location or request button. [Remaining source requests](../stakeholder-map.md#what-would-most-improve-the-evidence) |
+
+## Team roundtable
+
+Find the conversation beginning **“Santa, we are the Candy Cane Crew analysts. Of everything…”**. Its key in the matrix is `ROUND-1`. The speaker changes within the same 60-turn session. The table lists *every answer number* so the next reviewer can locate follow-ups without rereading the whole conversation.
+
+| Speaker | Answer numbers | What this adds or clarifies |
+| --- | --- | --- |
+| Santa | 1–3, 43, 58 | Spending approvals have thresholds. The team must defend which group to help first. Santa recalled the January review discussing surveys, incidents and overtime separately. |
+| Saga Mistel | 4–9, 31–32, 37–38, 40, 46, 50, 55, 60 | Elf People checks assignment exceptions. About 900 late signers received one classroom day. There is no comparison with the main cohort and no formal route for callback findings to reach the course or halls. |
+| Bram Tinselwood | 10–14, 34–36, 44, 56 | Hall headcount requests follow the September plan. FORGE counts a new worker at full capacity on day one. Bram placed card ownership and succession decisions within the hall but could show no removal deadline or planned handover. |
+| Halvard Pine | 15–18, 41, 45, 51, 57 | He recalled a row stopped for a morning while boards were checked. He could describe his outgoing verbal handover but could not confirm what nights received. The same questions recur across seasons. |
+| Mira Tallow | 19–22, 39, 47, 53, 59 | Mira described the classroom-to-hall handoff, informal translation and the questions that matter in a new hall. She could not put a duration on independence or translation. |
+| Pip Kettleby | 23–26, 33, 42, 48, 52 | Accounts come from contracts around classroom week. Pip could not establish floor or home access, hall editing permissions or who configures ElfHR’s assignment rule. |
+| Eira Lund | 27–30, 49, 54 | Asking for a voluntary placement preference and using it to change scheduling have different consultation implications. Even hall-level teaching hours depend on how they are collected. |
