@@ -7,6 +7,21 @@
 | **Business statement** | Who has the problem, why it matters, our hypothesis, and how we will measure success. |
 | **Technical solution overview** | What we will build, the architecture, and how the team will use AI to deliver it. |
 
+## Decision for the team discussion
+
+> **Updated for our 4-developer team call:** See **[Solution options for the team call](solution-options.md)** for four concrete, full-software product options — including Revision-Locked Station Cards + Verified-Card RAG ("MerryChristmasGPT"), Retiring Veteran Capture & Blind-Handover Verification, Smart Returner Placement, and a combined 4-dev platform. The table below preserves the earlier tabletop baselines from initial discovery.
+
+**Which outcome should the team demonstrate?** Electronics has the clearest test of how software handles conflicting guidance. Wrapping has two observed handoffs, from a veteran to Mira and from Mira to a newer worker, with a concrete error and correction. Either can be reviewed before the source pack arrives.
+
+| Candidate | Evidence | What four teammates could show live |
+| --- | --- | --- |
+| **Recommended software demo · Find a trustworthy answer at an unfamiliar Electronics bench.** | Three benches asked about a board revision in one morning. An old card stayed pinned up. Halvard says a first-timer may match a readable stamp to a current reference, while uncertain identification and equipment setup go to the shift setup lead. A tray-location question may need only a label. [Halvard, turns 1–5 and 17–23](interviews/electronics.md) | With fictional references, AI drafts a paper card for the lead to check. At the mock bench, a worker matches a legible stamp to the right entry. Test an unreadable stamp, conflicting sources and a request for supervised work. Check the actual handoff in each case. |
+| **Hands-on transfer demo · Pass a skill to someone the original expert never taught.** | A veteran taught Mira, who then taught another worker in their shared language. The first fold slipped and the corrected fold held. Mira saw no later shift or inspection result. Bram could not confirm a formal fold standard. [Mira, turns 6–7, Bram, turn 8, and Santa, turn 4](interviews/workshops-and-sponsor.md) | An expert checks an AI-drafted practice card for the missing sequence and tension cue. Using a box and ribbon, one teammate coaches another, who then teaches someone who missed the original lesson. Check whether the fold holds and whether the third teammate can repeat it without coaching. State the team’s practice criterion in advance. |
+
+**What could change the choice?** Seek the tally and classify the frequent entries with a station expert. If they are mostly fixed-location questions, compare a simple label. If they mostly need observed practice, give the transfer demo more weight. A mix of routine revision lookups and necessary referrals favours Electronics. Halvard could confirm the concentration but could not read out per-question counts. [Open evidence and organizer request](stakeholder-map.md#what-would-most-improve-the-evidence)
+
+**What could we claim at the demo?** For Electronics, report correct routine answers, required referrals made and unsafe answers issued, with the number of cases tested in each category. For Wrapping, report whether the learner completed the task unaided under the agreed practice criterion and what correction was needed. A later attempt would test retention over the interval actually observed. Effects on a hall’s readiness, product quality and December coaching time still require field evidence. [Field measures](#a-proposed-measure) · [Work split for four teammates](#a-practical-split-for-four-teammates)
+
 ## Preparing the business statement
 
 | Gate 1 question | What to bring |
@@ -18,7 +33,7 @@
 
 ### A starting hypothesis to test
 
-**Possible explanation.** A returning worker can remember the job and still spend their first shift finding out which local procedure applies after a change of station. If that is common, making the current, hall-approved procedure easy to find could reduce avoidable waits.
+**Possible explanation.** Someone new to an Electronics bench can spend part of the shift finding out which instruction applies to a routine task. A current, hall-verified reference that the worker can find and understand could reduce that wait. Returners assigned to unfamiliar stations are one group to test.
 
 Mira and Bram described changing halls and relying on experienced workers. In Electronics, Halvard described several benches asking the same revision question, a lag between whiteboard and card updates, and a separate setup task that requires supervision. Check how often stale guidance accounts for a delay and whether the same pattern holds for returners or other halls. [Electronics evidence](interviews/electronics.md) · [Open questions](stakeholder-map.md)
 
@@ -32,7 +47,9 @@ Choose one task with a hall lead and agree what someone must demonstrate to do i
 | Are returners ready on day one? | Share of returning starters in the cohort who meet the same criterion by the end of their first shift. Check whether a change of station affects the interpretation. |
 | What did the improvement cost? | Total December coaching time at hall level, with cohort size recorded for context. Ask the hall lead which safety checks must hold in any trial. |
 
-The 38% exit-survey figure measures perceived preparedness. It cannot serve as the baseline for time to independent work. The next-October targets are business outcomes. A short hackathon demonstration can test one part of the workflow. [Target outcome](https://stakeholder-chat.vercel.app/brief#9-target-outcome) · [Works Council agreement](https://stakeholder-chat.vercel.app/company#6-policies-and-constraints-that-apply-everywhere)
+Eira identified a problem with publishing successive cohort counts. If only one worker leaves or receives help between shifts, the difference can identify them. The measures above are proposals for review. The team still needs a reporting interval, group sizes and an audience that protect workers, including early leavers. [Council review of this proposal](interviews/people-wiki-council.md#eira-lund)
+
+The 38% exit-survey figure measures perceived preparedness among responding season finishers. Time to independent work still needs a baseline. The next-October targets are business outcomes. A short hackathon demonstration can test one part of the workflow. [Elf People’s survey account](interviews/people-wiki-council.md#saga-mistel) · [Target outcome](https://stakeholder-chat.vercel.app/brief#9-target-outcome)
 
 ## Preparing the technical solution overview
 
@@ -42,14 +59,14 @@ Describe how the **team** will use AI during delivery. For example, an assistant
 
 ## A practical split for four teammates
 
-An assistant can run stakeholder interviews, synthesize the evidence, recommend a focus, draft both documents, build and test the prototype, and prepare the live demo. A short team review is worthwhile when choosing which problem and success measure everyone is prepared to defend. Someone with company GitLab and VPN access must verify the Monday hand-in, and whoever presents should rehearse the main journey and an AI failure case.
+The team can choose a candidate together, then do these four jobs in parallel. Each produces something the authors of Monday’s two documents can use.
 
-If four teammates want distinct roles, these responsibilities can be shared.
-
-- **Interviews.** Reconstruct one specific shift from stakeholder accounts. Check new evidence sources and record disagreements between the floor and the training team.
-- **Business statement.** Turn the evidence into a narrow problem and hypothesis. Check the baseline, denominator and group-level measure.
-- **Technical overview.** Sketch one end-to-end journey, its data and architecture, and where the team will use AI.
-- **Tests and submission.** Identify the likeliest consequential AI failure, draft a test for it and coordinate the company GitLab handoff.
+| Owner | First piece of work |
+| --- | --- |
+| **Source materials** | Locate the organizers’ tally transcription. For the Electronics candidate, seek a sample station card and its revision record. Record which materials are available and which examples the team would need to make for the demo. |
+| **Business statement** | Write the affected worker, task and consequence in one paragraph. Attribute the figures and define what would make the team reject the hypothesis. |
+| **Technical overview** | Sketch the worker’s first action, where AI assists, who checks the output, and what reaches the bench. Mark the steps that require a person. |
+| **Testing and hand-in** | Write the expected result and failure condition for each demo case. Distinguish demo results from proposed hall measures. Confirm who can verify the Monday push in company GitLab over the VPN. |
 
 ## Before the deadline
 

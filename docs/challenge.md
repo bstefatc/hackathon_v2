@@ -9,7 +9,7 @@ Elf People hires seasonal workers from May to September. In October, each intake
 | What the business reports | What we still need to learn |
 | --- | --- |
 | About 9,500 seasonal elves worked in 2025. Roughly 40% were new and 60% were returning. About 5,900 worked in the six production halls. | What changes for someone returning to the same station, a different station or a different hall? |
-| 98% attended all three classroom days. In the exit survey, 38% of respondents said onboarding prepared them well. | Who answered the survey? What does “prepared” look like on a particular shift? |
+| 98% attended all three classroom days. In the exit survey, 38% of respondents said onboarding prepared them well. | Saga confirmed only finishers receive the survey. We still need a task-based definition of readiness and evidence about early leavers. [Survey coverage](interviews/people-wiki-council.md#saga-mistel) |
 | Elf People owns the classroom materials. IT runs The Hollow, a wiki with about 9,000 pages. Halls also keep local material. | In a real incident, which source or person did the worker trust, and why? |
 | The halls recorded about 190 workplace incidents last season. ElfHR recorded 410,000 overtime hours in the halls from 1–15 December. | How much, if any, can be attributed to onboarding? These totals alone cannot establish a cause. |
 
