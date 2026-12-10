@@ -20,7 +20,7 @@
 
 **Possible explanation.** A returning worker can remember the job and still spend their first shift finding out which local procedure applies after a change of station. If that is common, making the current, hall-approved procedure easy to find could reduce avoidable waits.
 
-Mira and Bram have described changing halls and relying on experienced workers. Their accounts leave open what happened on one specific task. If the worker found the right instructions quickly and still needed supervised practice, that would point us toward a different explanation. [Interview evidence and open questions](stakeholder-map.md)
+Mira and Bram described changing halls and relying on experienced workers. In Electronics, Halvard described several benches asking the same revision question, a lag between whiteboard and card updates, and a separate setup task that requires supervision. Check how often stale guidance accounts for a delay and whether the same pattern holds for returners or other halls. [Electronics evidence](interviews/electronics.md) · [Open questions](stakeholder-map.md)
 
 ### A proposed measure
 
@@ -42,18 +42,18 @@ Describe how the **team** will use AI during delivery. For example, an assistant
 
 ## A practical split for four teammates
 
-An assistant can conduct approved interviews, synthesize the evidence, recommend a focus, draft both documents, build and test the prototype, and prepare the live demo. A single teammate can coordinate question approvals. A short team review is worthwhile when choosing which problem and success measure everyone is prepared to defend. Someone with company GitLab and VPN access must verify the Monday hand-in, and whoever presents should rehearse the main journey and an AI failure case.
+An assistant can run stakeholder interviews, synthesize the evidence, recommend a focus, draft both documents, build and test the prototype, and prepare the live demo. A short team review is worthwhile when choosing which problem and success measure everyone is prepared to defend. Someone with company GitLab and VPN access must verify the Monday hand-in, and whoever presents should rehearse the main journey and an AI failure case.
 
 If four teammates want distinct roles, these responsibilities can be shared.
 
-- **Interviews.** Coordinate approval of the exact questions, reconstruct one specific shift from stakeholder accounts and record disagreements between the floor and the training team.
+- **Interviews.** Reconstruct one specific shift from stakeholder accounts. Check new evidence sources and record disagreements between the floor and the training team.
 - **Business statement.** Turn the evidence into a narrow problem and hypothesis. Check the baseline, denominator and group-level measure.
 - **Technical overview.** Sketch one end-to-end journey, its data and architecture, and where the team will use AI.
 - **Tests and submission.** Identify the likeliest consequential AI failure, draft a test for it and coordinate the company GitLab handoff.
 
 ## Before the deadline
 
-- [ ] Agree on one problem using the [approved interview process](interviews.md) and record what still rests on an assumption.
+- [ ] Agree on one problem using the [interview evidence](stakeholder-map.md) and record what still rests on an assumption.
 - [ ] Finalize both documents. Check that the proposed solution addresses the same user, problem and success measure as the business statement.
 - [ ] Confirm who has access to the pod’s assigned GitLab project and company VPN.
 - [ ] Push both final documents and open the commit in the **company GitLab project** to verify both files are present before 18:00 Kyiv time.

@@ -31,6 +31,8 @@ These are **promised synthetic samples**. The figures below describe the planned
 | Exit survey, about 2,500 responses | What respondents found helpful or missing | Response coverage and free-text quality need checking. |
 | Incident log, about 190 rows | Which tasks or equipment merit follow-up about safety | Descriptions are free text and some rows lack weeks since starting. |
 
+The Electronics interview surfaced an additional source. Halvard said the organizers can supply a transcription of his anonymous paper tally of questions. His account covers his own shifts, mostly days. The transcription is an outstanding evidence request. [Tally details and scope](interviews/electronics.md#what-the-paper-tally-measures)
+
 ## Constraints that affect our choices
 
 - The Works Council agreement permits team- and hall-level measures and prohibits individual productivity tracking or ranking. Consult the council on changes to measurement or scheduling. Uses of employee data that could identify or assess a worker also need Elf People and the council.

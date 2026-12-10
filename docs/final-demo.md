@@ -13,15 +13,15 @@ The team’s product decision is which onboarding problem to solve and what to b
 
 A team cannot win if its main user journey fails, its project creates an obvious security, privacy or responsible-AI risk, or it cannot explain or test important AI failure scenarios.
 
-One example of AI use is already documented here. An assistant read the written challenge, prepared the knowledge base and drafted stakeholder questions for review. As the project progresses, keep a brief record of the design choices, code and tests where AI contributed and what a teammate verified.
+The assistant conducted a 16-turn stakeholder interview and followed a reference to a previously unidentified paper tally. The account of a floor without terminals changed the proposed demo below. Next, a teammate can check the tally and confirm with a hall lead who could keep guidance current. [Interview evidence](interviews/electronics.md)
 
 ## A possible Challenge F demo
 
-Suppose interviews establish that a returning worker at a different station loses time finding which local instruction is current. A small station guide could demonstrate the following journey.
+If checking current instructions is the problem the team selects, the Electronics example needs an output a worker can actually use at the bench. The workflow and owner below are proposals to check with a hall lead.
 
-1. The worker selects their hall and station and asks a routine onboarding question.
-2. The guide retrieves an instruction approved for that station. The worker sees the answer, the source and who reviewed it, and can open the underlying instruction.
-3. Run a second example in which two sources conflict. Show that the guide identifies the uncertainty and directs the worker to the hall lead. Show the test that catches a confident answer based on the wrong source.
+1. At an off-floor workstation, a lead selects a station and a routine question that workers have repeatedly asked.
+2. The lead checks the proposed answer against the current source and issues a dated, revision-specific paper card. At a mock bench, demonstrate whether the worker can find the answer and who to ask if the revision differs.
+3. Run a second example with conflicting sources or a task requiring supervision. Show the handoff to a qualified person and the test that prevents the system from issuing unverified guidance.
 4. Report what happened on the example cases, such as how often the correct source or handoff was returned. For a later hall pilot, propose measuring shifts to safe independent work and veteran coaching time using group-level figures.
 
 This is a candidate to test through interviews. A hands-on skill gap could call for a different product. The sponsor’s next-October target gives the team a business outcome to pursue after the demo. [Challenge outcome](https://stakeholder-chat.vercel.app/brief#9-target-outcome)
