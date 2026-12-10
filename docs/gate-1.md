@@ -20,7 +20,7 @@
 
 **Possible explanation.** A returning worker can remember the job and still spend their first shift finding out which local procedure applies after a change of station. If that is common, making the current, hall-approved procedure easy to find could reduce avoidable waits.
 
-Ask a returner and a hall lead to reconstruct one actual shift. If the worker found the right instructions quickly and still needed supervised practice, that points us toward a different explanation. Both explanations await interview evidence.
+Mira and Bram have described changing halls and relying on experienced workers. Their accounts leave open what happened on one specific task. If the worker found the right instructions quickly and still needed supervised practice, that would point us toward a different explanation. [Interview evidence and open questions](stakeholder-map.md)
 
 ### A proposed measure
 

@@ -6,7 +6,7 @@ Our Winter AI Hackathon assignment is **Challenge F — Elf onboarding and knowl
 
 ## First team review
 
-Read the openings for Mira and Halvard and the possible follow-ups beside them. We want the story of one shift from the returning worker’s side and one example from the person helping on the floor. Pick the questions you would actually ask. After each answer, we choose the next question that would change our understanding. [First-round interview questions](docs/interviews.md#first-round-for-team-review)
+The team has already heard from Mira, Bram and Santa. Start the next new interview with Halvard and ask for one occasion when a learner called him to a station. His answer can tell us whether to explore hands-on practice, a safety requirement or knowledge held by one veteran. [Draft opening and follow-ups](docs/interviews.md#halvard-pine-senior-setup-technician-in-electronics)
 
 ## What we deliver
 
@@ -18,8 +18,10 @@ Read the openings for Mira and Halvard and the possible follow-ups beside them. 
 | File | What it helps us decide |
 | --- | --- |
 | [Challenge facts and sources](docs/challenge.md) | What the business already knows about onboarding, what evidence it offers and which constraints apply. |
-| [Interview plan](docs/interviews.md) | Which messages to approve and how to follow up across sessions of up to 60 iterations each. |
+| [Stakeholder information map](docs/stakeholder-map.md) | Who has spoken, what each person can contribute and which gaps to pursue across all six elves and the sponsor. |
+| [Team chat workflow](docs/interview-workflow.md) | How to reopen earlier questions and replies, continue an interview, or start a fresh session. |
+| [Interview questions](docs/interviews.md) | Which exact messages to approve and how to choose a follow-up from the answer. |
 | [Gate 1 worksheet](docs/gate-1.md) | Who has the problem, what might cause it, how to measure improvement and what to propose building. |
 | [Final demo plan](docs/final-demo.md) | What a working demonstration could look like and which failure cases to test. |
 
-One idea to investigate is a returning worker’s difficulty finding the current instruction for a station. A worker who has the right instruction and still needs hands-on practice would point us toward a different solution. The first interviews should help us choose.
+One idea to investigate is a returning worker’s difficulty finding the current instruction for a station. A worker who has the right instruction and still needs hands-on practice would point us toward a different solution. A specific example from the floor would help us choose.
