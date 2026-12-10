@@ -1,2 +1,2 @@
 # hackathon_v2
-Winter Hackathon 
+CANDY CANE CREW in action
