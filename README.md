@@ -31,6 +31,7 @@ In Electronics, 25 recurring questions made up about 70% of Halvard’s roughly 
 | [Stakeholder information map](docs/stakeholder-map.md) | Who has spoken, what each person can contribute and which gaps to pursue across all six elves and the sponsor. |
 | [Team chat workflow](docs/interview-workflow.md) | How to reopen earlier questions and replies, continue an interview, or start a fresh session. |
 | [Interview questions](docs/interviews.md) | How the first questions changed after hearing an answer or comparing accounts. |
+| [Plain enterprise brief (de-Christmassified)](docs/plain-enterprise-brief.md) | Same company, systems, problems, and constraints translated into plain industrial/IT terms, with a 1-to-1 glossary back to Challenge F names and [normalized findings CSV](evidence/findings-normalized.csv). |
 | [Solution options for team call](docs/solution-options.md) | Four concrete, full-software product options (including verified-card RAG) scaled for our 4-developer team to choose from before Gate 1. |
 | [Gate 1 worksheet](docs/gate-1.md) | Who has the problem, what might cause it, how to measure improvement and what to propose building. |
 | [Final demo plan](docs/final-demo.md) | What a working demonstration could look like and which failure cases to test. |
