@@ -6,6 +6,10 @@ Our Winter AI Hackathon assignment is **Challenge F — Elf onboarding and knowl
 
 ## Interview evidence for team review
 
+Start with the [stakeholder workbook](evidence/stakeholder-evidence.xlsx) or [browse the findings on GitHub](evidence/findings.csv). The workbook opens with what each elf and Santa can substantiate. Its Evidence sheet gives each finding a stable ID, speaker, topic, basis, limitation, session and answer number. The [review questions](evidence/review-questions.csv) connect accounts that touch the same decision.
+
+For example, `HAL-03` records that about 25 questions made up roughly 70% of Halvard’s tally. In `HAL-05` he explains that the tally mixed routine questions with tasks requiring supervision. Read them together before estimating how much work a reference could save. [How to trace or update a finding](evidence/README.md)
+
 To pick up discovery in a fresh chat, use the [session index](docs/interviews/session-index.md) for what has been heard, the [open questions](docs/stakeholder-map.md#what-would-most-improve-the-evidence) for what is missing, and the [resume instructions](docs/interview-workflow.md#resume-from-git) to check for newer team answers.
 
 The [team discussion worksheet](docs/gate-1.md#decision-for-the-team-discussion) compares two possible demos, identifies the evidence that could change the choice and suggests a split for four teammates.

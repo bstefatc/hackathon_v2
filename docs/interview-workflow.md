@@ -6,7 +6,7 @@ Sign in with the team code if prompted, then check the header for **Candy Cane C
 
 1. Open the session index for the last reviewed turn in every conversation. Read the open questions in the stakeholder map to see which decision each missing fact affects. [Session index](interviews/session-index.md) · [Open questions, owners and next evidence](stakeholder-map.md#what-would-most-improve-the-evidence)
 2. Compare the **whole** team sidebar with the index. For a new session, start at turn 1. For a longer session, start with the first answer after the saved turn. Verify the opening question and the speaker as well as the turn counter. Different sessions can have the same title or count.
-3. For a new material answer, record the speaker, session, turn, observation and limitation in the linked notes. Update the corresponding open question when an answer resolves it, contradicts it or identifies its next source. An unanswered question can still establish who lacks the information.
+3. For a new material answer, record the speaker, session, turn, finding and limitation in the [reviewer matrix](../evidence/README.md) and link it from the relevant notes. Update the corresponding review question when an answer resolves it, contradicts it or identifies its next source.
 4. Reconcile the last reviewed turns with the displayed message counts, date the checkpoint and commit the notes locally. If someone else is active, record the last answer actually read. The next reviewer can then pick up anything that arrived later.
 
 ## Read what the team already asked

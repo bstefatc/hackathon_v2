@@ -4,6 +4,8 @@
 
 ## Who said what
 
+Use the [filterable workbook](../evidence/stakeholder-evidence.xlsx) to review findings by stakeholder or topic. Each [evidence row](../evidence/findings.csv) gives its interview session and answer numbers. The [cross-role questions](../evidence/review-questions.csv) identify where accounts agree and where another source is needed.
+
 The source notes identify the speaker and turn for each claim. The session index includes the earlier shared conversations, the host’s answers and the last reviewed turn in every thread. [Session index](interviews/session-index.md)
 
 | Stakeholder | Evidence they contributed | Where their evidence ends |
