@@ -18,7 +18,7 @@ Read the openings for Mira and Halvard and the possible follow-ups beside them. 
 | File | What it helps us decide |
 | --- | --- |
 | [Challenge facts and sources](docs/challenge.md) | What the business already knows about onboarding, what evidence it offers and which constraints apply. |
-| [Interview plan](docs/interviews.md) | Which exact messages to approve, when to ask each one and how to track our question budget. |
+| [Interview plan](docs/interviews.md) | Which messages to approve and how to follow up across sessions of up to 60 iterations each. |
 | [Gate 1 worksheet](docs/gate-1.md) | Who has the problem, what might cause it, how to measure improvement and what to propose building. |
 | [Final demo plan](docs/final-demo.md) | What a working demonstration could look like and which failure cases to test. |
 

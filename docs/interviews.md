@@ -1,6 +1,6 @@
 # Stakeholder interviews
 
-**All questions below are drafts for review.** The brief gives us a reason to speak to Mira and Halvard. Their answers will tell us which follow-ups are worth spending a turn on.
+**All questions below are drafts for review.** The brief gives us a reason to speak to Mira and Halvard. Their answers will guide the next question.
 
 ## First round for team review
 
@@ -46,8 +46,8 @@ Ask for his own example before sharing Mira’s account. The two people may have
 
 The site’s AI plays each stakeholder by name or role. Each conversation starts fresh. Bring relevant context when checking a previous account. Organizers read the exchanges, so keep personal details out. [Interview instructions](https://stakeholder-chat.vercel.app/welcome) · [Stakeholder directory](https://stakeholder-chat.vercel.app/brief#4-who-is-involved)
 
-## Question budget and notes
+## Session length and interview notes
 
-The team reports **60 question turns per AI agent**. The written materials leave open whether the named stakeholders share a counter. Plan within 60 combined until that is confirmed. Six to eight sent messages across Mira and Halvard is a suggested first pass. Stop sooner if we have enough evidence to choose the next person.
+Each interview session allows **up to 60 iterations**. The team can open as many sessions as needed, including with the same stakeholder. If a session ends mid-topic, draft a new opening with the stakeholder’s name, a short recap and the next question. Get that message approved in the project chat before posting it.
 
-**Assistant-sent questions recorded in this project as of 10 December 2026 — 0.** Account for teammates’ turns when reconciling with the site’s balance. After each send, record the date, stakeholder, exact question, and both the stakeholder and combined totals. For the shared notes, summarize what the answer supports and what still needs checking.
+**Assistant-sent questions recorded in this project as of 10 December 2026 — 0.** For each exchange, record the date, stakeholder and exact question. Summarize what the answer supports and what still needs checking so the team can pick up the thread in a later session.
