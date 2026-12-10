@@ -12,7 +12,7 @@ For example, `HAL-03` records that about 25 questions made up roughly 70% of Hal
 
 To pick up discovery in a fresh chat, use the [session index](docs/interviews/session-index.md) for what has been heard, the [open questions](docs/stakeholder-map.md#what-would-most-improve-the-evidence) for what is missing, and the [resume instructions](docs/interview-workflow.md#resume-from-git) to check for newer team answers.
 
-The [team discussion worksheet](docs/gate-1.md#decision-for-the-team-discussion) compares two possible demos, identifies the evidence that could change the choice and suggests a split for four teammates.
+The [solution options brief](docs/solution-options.md) summarizes the discovery constraints in one page and compares four buildable software options (including verified-card RAG / "MerryChristmasGPT") for our 4-person team call. The earlier [Gate 1 worksheet](docs/gate-1.md#decision-for-the-team-discussion) preserves the initial tabletop demo baselines and submission checklist.
 
 All six elves and Santa have spoken. Saga’s 2025 review put about 45% of returning seasonals in their previous hall or team. Bram says the receiving lead gets a PDF with names, halls and shifts. Mira described learning a new Wrapping task from the veteran beside her after three seasons in Woodcraft. [Stakeholder evidence map](docs/stakeholder-map.md)
 
@@ -31,6 +31,7 @@ In Electronics, 25 recurring questions made up about 70% of Halvard’s roughly 
 | [Stakeholder information map](docs/stakeholder-map.md) | Who has spoken, what each person can contribute and which gaps to pursue across all six elves and the sponsor. |
 | [Team chat workflow](docs/interview-workflow.md) | How to reopen earlier questions and replies, continue an interview, or start a fresh session. |
 | [Interview questions](docs/interviews.md) | How the first questions changed after hearing an answer or comparing accounts. |
+| [Solution options for team call](docs/solution-options.md) | Four concrete, full-software product options (including verified-card RAG) scaled for our 4-developer team to choose from before Gate 1. |
 | [Gate 1 worksheet](docs/gate-1.md) | Who has the problem, what might cause it, how to measure improvement and what to propose building. |
 | [Final demo plan](docs/final-demo.md) | What a working demonstration could look like and which failure cases to test. |
 

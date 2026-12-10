@@ -9,6 +9,8 @@
 
 ## Decision for the team discussion
 
+> **Updated for our 4-developer team call:** See **[Solution options for the team call](solution-options.md)** for four concrete, full-software product options — including Revision-Locked Station Cards + Verified-Card RAG ("MerryChristmasGPT"), Retiring Veteran Capture & Blind-Handover Verification, Smart Returner Placement, and a combined 4-dev platform. The table below preserves the earlier tabletop baselines from initial discovery.
+
 **Which outcome should the team demonstrate?** Electronics has the clearest test of how software handles conflicting guidance. Wrapping has two observed handoffs, from a veteran to Mira and from Mira to a newer worker, with a concrete error and correction. Either can be reviewed before the source pack arrives.
 
 | Candidate | Evidence | What four teammates could show live |
