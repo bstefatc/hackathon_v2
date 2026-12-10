@@ -6,6 +6,8 @@ Our Winter AI Hackathon assignment is **Challenge F — Elf onboarding and knowl
 
 ## Interview evidence for team review
 
+The [team discussion worksheet](docs/gate-1.md#decision-for-the-team-discussion) compares two possible demos, identifies the evidence that could change the choice and suggests a split for four teammates.
+
 All six elves and Santa have spoken. Saga’s 2025 review put about 45% of returning seasonals in their previous hall or team. Bram says the receiving lead gets a PDF with names, halls and shifts. Mira described learning a new Wrapping task from the veteran beside her after three seasons in Woodcraft. [Stakeholder evidence map](docs/stakeholder-map.md)
 
 In Electronics, 25 recurring questions made up about 70% of Halvard’s roughly 1,100 tally marks. When we returned to him, he confirmed that the tally never distinguished routine questions from work requiring supervision. The team needs the transcription and a hall expert’s assessment before estimating the time a current reference might save. [Electronics interviews](docs/interviews/electronics.md)

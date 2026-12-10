@@ -7,6 +7,19 @@
 | **Business statement** | Who has the problem, why it matters, our hypothesis, and how we will measure success. |
 | **Technical solution overview** | What we will build, the architecture, and how the team will use AI to deliver it. |
 
+## Decision for the team discussion
+
+**Which outcome should the team demonstrate?** Both options come from an observed shift. The first has the clearest example of conflicting information and a way to test how the system handles it.
+
+| Candidate | Evidence | What four teammates could show live |
+| --- | --- | --- |
+| **Recommended for discussion · Find a trustworthy answer at an unfamiliar Electronics bench.** | Three benches asked about a board revision in one morning. During a change, the obsolete card stayed up. The tally covers questions from anyone who asked Halvard. Mira’s cross-hall example comes from Wrapping, so the share of Electronics questions from returners is unknown. [Halvard, turns 1–5 and 17–20](interviews/electronics.md) | Use a mock bench and team-authored source material. A lead verifies a dated reference off the floor. A worker finds the answer to a routine question. Conflicting references and a setup task each lead to a qualified person. |
+| **Alternative · Pass a hands-on skill to someone the original expert never taught.** | Mira learned a Wrapping fold when a veteran demonstrated it and corrected her attempt. Santa wants a successor who can do the work without calling the old hand. [Mira and Santa](interviews/workshops-and-sponsor.md) | Use a box and ribbon. One teammate teaches a second, who coaches a third. The original teacher checks the result against an agreed criterion. A fourth teammate observes where the instruction lost a step. |
+
+**What could change the choice?** Ask for Halvard’s tally transcription and have a station expert classify the frequent entries as routine, supervised or uncertain. If the highest-volume entries mostly need observed practice, the Wrapping demonstration makes a stronger case for the second approach. Halvard could confirm the overall concentration but could not read out a single per-question count from paper in the chat. [Tally follow-up](interviews/electronics.md#what-the-team-could-verify-before-the-meeting)
+
+**What could we claim at the demo?** For Electronics, set the expected result for three cases before running them. A current routine reference should give a usable answer. A revision conflict should trigger referral. Setup should bring a qualified person even when the card is current. Report routine cases answered correctly, required referrals made, and unsafe answers issued, with the case counts. This catches a system that refers every question. Hours saved, faster independence and December coaching time still need a field baseline. [Field measures](#a-proposed-measure) · [Work split for four teammates](#a-practical-split-for-four-teammates)
+
 ## Preparing the business statement
 
 | Gate 1 question | What to bring |
@@ -18,7 +31,7 @@
 
 ### A starting hypothesis to test
 
-**Possible explanation.** A returning worker can remember the job and still spend their first shift finding out which local procedure applies after a change of station. If that is common, making the current, hall-approved procedure easy to find could reduce avoidable waits.
+**Possible explanation.** Someone new to an Electronics bench can spend part of the shift finding out which instruction applies to a routine task. A current, hall-verified reference that the worker can find and understand could reduce that wait. Returners assigned to unfamiliar stations are one group to test.
 
 Mira and Bram described changing halls and relying on experienced workers. In Electronics, Halvard described several benches asking the same revision question, a lag between whiteboard and card updates, and a separate setup task that requires supervision. Check how often stale guidance accounts for a delay and whether the same pattern holds for returners or other halls. [Electronics evidence](interviews/electronics.md) · [Open questions](stakeholder-map.md)
 
@@ -44,14 +57,14 @@ Describe how the **team** will use AI during delivery. For example, an assistant
 
 ## A practical split for four teammates
 
-An assistant can run stakeholder interviews, synthesize the evidence, recommend a focus, draft both documents, build and test the prototype, and prepare the live demo. A short team review is worthwhile when choosing which problem and success measure everyone is prepared to defend. Someone with company GitLab and VPN access must verify the Monday hand-in, and whoever presents should rehearse the main journey and an AI failure case.
+The team can choose a candidate together, then do these four jobs in parallel. Each produces something the authors of Monday’s two documents can use.
 
-If four teammates want distinct roles, these responsibilities can be shared.
-
-- **Interviews.** Reconstruct one specific shift from stakeholder accounts. Check new evidence sources and record disagreements between the floor and the training team.
-- **Business statement.** Turn the evidence into a narrow problem and hypothesis. Check the baseline, denominator and group-level measure.
-- **Technical overview.** Sketch one end-to-end journey, its data and architecture, and where the team will use AI.
-- **Tests and submission.** Identify the likeliest consequential AI failure, draft a test for it and coordinate the company GitLab handoff.
+| Owner | First piece of work |
+| --- | --- |
+| **Source materials** | Locate the organizers’ tally transcription. For the Electronics candidate, seek a sample station card and its revision record. Record which materials are available and which examples the team would need to make for the demo. |
+| **Business statement** | Write the affected worker, task and consequence in one paragraph. Attribute the figures and define what would make the team reject the hypothesis. |
+| **Technical overview** | Sketch the worker’s first action, where AI assists, who checks the output, and what reaches the bench. Mark the steps that require a person. |
+| **Testing and hand-in** | Write the expected result and failure condition for each demo case. Distinguish demo results from proposed hall measures. Confirm who can verify the Monday push in company GitLab over the VPN. |
 
 ## Before the deadline
 

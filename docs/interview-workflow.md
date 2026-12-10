@@ -8,6 +8,8 @@ Sign in with the team code if prompted, then check the header for **Candy Cane C
 2. Select the entry to see the team’s original messages and the replies in order. Team messages are labelled **Candy Cane Crew**. Read the speaker’s name in the reply to see who actually answered. A session can switch stakeholders partway through.
 3. Look for the last relevant answer and the specific detail still missing. A roster reply tells us who is available. An in-character reply is the evidence to record in the [stakeholder map](stakeholder-map.md).
 
+The sidebar shortens long opening messages. For browser automation, match a distinctive phrase visible in the title and check the session’s turn count before sending. This recovered Santa’s original session when a longer title lookup timed out.
+
 ## Conduct an interview
 
 1. Reopen a session to continue its conversation, or choose **New conversation** for a fresh one. Name the stakeholder in the opening. In a fresh session, include a short recap if the question depends on earlier evidence.
@@ -23,5 +25,7 @@ Open **How this chat works** for the current rules. On 10 December 2026 the guid
 - At **60 answered turns**, the site suggests starting a fresh conversation. At **80**, the current conversation closes. A new session can return to the same stakeholder.
 - Each message can contain up to **2,000 characters**. One question at a time can await an answer within a conversation.
 - The pod shares a rate limit of a few messages per minute and a daily allowance. The guide says to wait a minute after the rate limit, or until the following day if the daily allowance is exhausted.
+
+Teammates can work on independent evidence or drafts while one person follows an answer in the chat. If two people need different stakeholders, use separate conversations and coordinate turns against the shared allowance. Following a referral in sequence lets the second stakeholder respond to what the first actually said.
 
 This workflow was verified on 10 December 2026. Halvard’s first 16 replies spanned 3 minutes 39 seconds. Reopening his conversation after the other interviews preserved that context and added turns 17–20 to the same transcript. [Interview timing and follow-ups](interviews/electronics.md#what-the-interview-cost) · [Chat and field guide](https://stakeholder-chat.vercel.app/chat)

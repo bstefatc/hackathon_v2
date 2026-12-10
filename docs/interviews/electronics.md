@@ -32,7 +32,7 @@ For comparison, the initial exchanges with Saga, Pip and Eira took **7, 6 and 6 
 
 ## What changed after the other interviews
 
-We reopened the same conversation later on 10 December. Mira’s finished-bow card, Bram’s description of shift handover, Pip’s audit and Eira’s measurement conditions gave us four follow-ups to ask. The session now holds **20 answered turns**.
+We reopened the same conversation later on 10 December. Mira’s finished-bow card, Bram’s description of shift handover, Pip’s audit and Eira’s measurement conditions gave us four follow-ups to ask in turns 17–20.
 
 | Question we could now ask | What Halvard added |
 | --- | --- |
@@ -42,3 +42,9 @@ We reopened the same conversation later on 10 December. Mira’s finished-bow ca
 | Could a correct card settle the question by itself? · turn 20 | Placement, English-only text and unfamiliar equipment can each get in the way. An obsolete card can look current. He has never observed a learner testing a card without him nearby, and he cannot count people who stayed silent. A night-shift account would test how far his experience travels. |
 
 These answers qualify the earlier 70% figure. It describes repetition on his shifts. To estimate what a reference could handle, the team would need the transcription, a station expert’s assessment of the categories and a check that workers can use a current reference at the bench.
+
+## What the team could verify before the meeting
+
+Halvard had no paper row in front of him and could not give a count for trays or rejects. He directed the team to the organizers for the transcription with counts per question. The challenge brief lists five other datasets with fields and sample sizes. The brief and welcome page offered no sample files to download during the 10 December check. The team checkout and the shared GitHub repository’s main branch also contained no samples. The location of any separately distributed packet remains open. **Turn 21.** [Challenge data inventory](https://stakeholder-chat.vercel.app/brief#6-data-that-exists)
+
+Halvard distinguished **explaining how a reject is logged** from **deciding whether a board is a reject**. He wanted a qualified person to inspect the board with the worker. There is no terminal at the bench, and he could not identify who enters the record or where. Bram confirmed FORGE is a desktop client and said the actual entry process is local to the hall. The team has no verified end-to-end reject workflow to demonstrate. **Halvard turn 21 and Bram turn 7.** [Workshops follow-up](workshops-and-sponsor.md#bram-tinselwood)
