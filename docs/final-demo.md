@@ -13,7 +13,7 @@ The team’s product decision is which onboarding problem to solve and what to b
 
 A team cannot win if its main user journey fails, its project creates an obvious security, privacy or responsible-AI risk, or it cannot explain or test important AI failure scenarios.
 
-The assistant conducted a 16-turn stakeholder interview and followed a reference to a previously unidentified paper tally. The account of a floor without terminals changed the proposed demo below. Next, a teammate can check the tally and confirm with a hall lead who could keep guidance current. [Interview evidence](interviews/electronics.md)
+The assistant followed Halvard’s account of repeated questions to his paper tally. His description of a floor without terminals changed the proposed demo below. After comparing other interviews, the team learned that his tally has no safety classification and that an obsolete card stayed pinned up through a revision change. These give the demo two concrete cases to test. [Interview evidence](interviews/electronics.md#what-changed-after-the-other-interviews)
 
 ## A possible Challenge F demo
 
@@ -24,7 +24,7 @@ If checking current instructions is the problem the team selects, the Electronic
 3. Run a second example with conflicting sources or a task requiring supervision. Show the handoff to a qualified person and the test that prevents the system from issuing unverified guidance.
 4. Report what happened on the example cases, such as how often the correct source or handoff was returned. For a later hall pilot, propose measuring shifts to safe independent work and veteran coaching time using group-level figures.
 
-This is a candidate to test through interviews. A hands-on skill gap could call for a different product. The sponsor’s next-October target gives the team a business outcome to pursue after the demo. [Challenge outcome](https://stakeholder-chat.vercel.app/brief#9-target-outcome)
+This is a candidate for team review. The next check is whether a hall expert can classify the recurring questions and validate a current reference. Mira’s Wrapping example also shows when supervised demonstration helps. [Outstanding evidence](stakeholder-map.md#what-would-most-improve-the-evidence) · [Challenge outcome](https://stakeholder-chat.vercel.app/brief#9-target-outcome)
 
 ## Presentation logistics
 

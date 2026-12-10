@@ -32,7 +32,9 @@ Choose one task with a hall lead and agree what someone must demonstrate to do i
 | Are returners ready on day one? | Share of returning starters in the cohort who meet the same criterion by the end of their first shift. Check whether a change of station affects the interpretation. |
 | What did the improvement cost? | Total December coaching time at hall level, with cohort size recorded for context. Ask the hall lead which safety checks must hold in any trial. |
 
-The 38% exit-survey figure measures perceived preparedness. It cannot serve as the baseline for time to independent work. The next-October targets are business outcomes. A short hackathon demonstration can test one part of the workflow. [Target outcome](https://stakeholder-chat.vercel.app/brief#9-target-outcome) · [Works Council agreement](https://stakeholder-chat.vercel.app/company#6-policies-and-constraints-that-apply-everywhere)
+Eira identified a problem with publishing successive cohort counts. If only one worker leaves or receives help between shifts, the difference can identify them. The measures above are proposals for review. The team still needs a reporting interval, group sizes and an audience that protect workers, including early leavers. [Council review of this proposal](interviews/people-wiki-council.md#eira-lund)
+
+The 38% exit-survey figure measures perceived preparedness among responding season finishers. Time to independent work still needs a baseline. The next-October targets are business outcomes. A short hackathon demonstration can test one part of the workflow. [Elf People’s survey account](interviews/people-wiki-council.md#saga-mistel) · [Target outcome](https://stakeholder-chat.vercel.app/brief#9-target-outcome)
 
 ## Preparing the technical solution overview
 

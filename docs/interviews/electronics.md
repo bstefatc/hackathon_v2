@@ -12,7 +12,7 @@ The floor has no terminals and workers leave phones in lockers. Cards are in Eng
 
 Halvard has marked questions on paper since 2022. He reported about **1,100 questions last season**, with **25 recurring questions accounting for about 70%**, or roughly 770 marks. Examples included identifying board revisions, finding spare battery trays and logging a reject in FORGE. He remembered six learners at his elbow last October and described setup work slipping until after they went home. **Turns 4–5.**
 
-A mark represents a question put to him. He counts the same question from a different bench, and counts a same-person repeat within the same minute once. He records the question without the worker’s name. Coverage is his own benches and shifts, mostly days. The tally measures question frequency. Coaching minutes, time to independence and the effect of an intervention would each need separate evidence. He knew of no previous trial with a before-and-after comparison. **Turns 5, 10, 15–16.**
+A mark represents a question put to him. He counts the same question from a different bench, and counts a same-person repeat within the same minute once. He records the question without the worker’s name. Coverage is his own benches and shifts, mostly days. The tally measures question frequency. Coaching minutes, time to independence and the effect of an intervention would each need separate evidence. He knew of no previous trial at his benches with a before-and-after comparison. **Turns 5, 10, 15–16.**
 
 **Ask the organizers for the transcription.** Halvard said they can supply it. The team has his reported figures and has yet to inspect the rows. Other checks are to compare a current bench card with its whiteboard and the hall spreadsheet, and to ask a night-shift lead what differs. **Turns 4–5 and 15.**
 
@@ -26,6 +26,19 @@ Teaching at a live station in October would work, in his view, if it counted as 
 
 ## What the interview cost
 
-The saved messages span **3 minutes 39 seconds** from the first team message to the final reply, across **16 answered turns**. This excludes preparation and writing up the findings. The tally surfaced at turn 4, its concentration and limits were clear by turn 5 (57 seconds), and the supervision boundary was clear by turn 6 (72 seconds). The later turns established how readiness is judged, what a lower tally might hide and which records to check.
+The first team message and the reply to turn 16 were **3 minutes 39 seconds** apart. This excludes preparation and writing up the findings. The tally surfaced at turn 4, its concentration and coverage were clear by turn 5 (57 seconds), and the supervision boundary was clear by turn 6 (72 seconds). The later turns established how readiness is judged, what a lower tally might hide and which records to check.
 
-For the next three new interviews, budget **5–8 opening and follow-up turns per person** as a first pass, then follow consequential evidence as far as needed. Actual time will depend on answers and shared pod limits. [Coverage and next sources](../stakeholder-map.md)
+For comparison, the initial exchanges with Saga, Pip and Eira took **7, 6 and 6 answered turns**, respectively. Their saved first-to-last message spans were **78, 73 and 63 seconds**. Several new lines of inquiry came from comparing their accounts with the floor. [Coverage and next sources](../stakeholder-map.md)
+
+## What changed after the other interviews
+
+We reopened the same conversation later on 10 December. Mira’s finished-bow card, Bram’s description of shift handover, Pip’s audit and Eira’s measurement conditions gave us four follow-ups to ask. The session now holds **20 answered turns**.
+
+| Question we could now ask | What Halvard added |
+| --- | --- |
+| Which of the 1,100 questions could a worker safely answer alone? · turn 17 | Locating spare trays is a reference question. Identifying a board from its stamp is usually another. Setting up for a new revision requires a qualified person present. His tally never recorded this distinction. He could review categories, but he could give no defensible percentage of avoidable questions. |
+| What happened on the last revision change? · turn 18 | Halvard checked the board himself. Nobody signed off after him or had an assigned duty to withdraw the old card. It stayed pinned up. He told the next setup lead in person and could not verify what nights received. A whiteboard can be erased, a card can lack a date and the hall spreadsheet needs checking against the bench. |
+| What survives a demonstration? · turn 19 | He has demonstrated station drift to individual workers but has never documented its sound or feel. He wanted teaching hours counted and fewer than six learners round the station at once. A lead could watch the successor do the work safely and check the result. Halvard favoured keeping that judgment off named scorecards. |
+| Could a correct card settle the question by itself? · turn 20 | Placement, English-only text and unfamiliar equipment can each get in the way. An obsolete card can look current. He has never observed a learner testing a card without him nearby, and he cannot count people who stayed silent. A night-shift account would test how far his experience travels. |
+
+These answers qualify the earlier 70% figure. It describes repetition on his shifts. To estimate what a reference could handle, the team would need the transcription, a station expert’s assessment of the categories and a check that workers can use a current reference at the bench.
