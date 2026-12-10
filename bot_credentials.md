@@ -3,5 +3,5 @@
 Access key for the team bot:
 
 ```
-multitask-dexterous-disburse-37
+fame-grape-submerge-18
 ```
