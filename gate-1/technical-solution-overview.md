@@ -1,0 +1,196 @@
+# Challenge F · Technical solution overview
+
+Team Candy Cane Crew · Gate 1 · Draft for team review, 10 December 2026
+
+This document builds on our business statement. The user is a seasonal elf in the first weeks in a production hall that is new to them, called a newcomer here. The pilot hall is Electronics. Success is measured for a hall and never for an elf. Codes in square brackets refer to our evidence table of stakeholder findings.
+
+## What we will build
+
+The First-Morning Pack is a small web application that a hall's setup lead and veterans use away from the floor. Its output is paper: a first-morning sheet for every newcomer and cards for the bench. It turns the questions a hall's newcomers ask every year into answers the hall has confirmed and dated, in the languages its newcomers read, and it keeps those answers current as the hall changes.
+
+Two rules shape the design:
+
+1. **A newcomer never needs the application.** Electronics benches have no screens and phones stay in lockers [HAL-10], so what reaches the bench is printed text.
+2. **A model never has the last word.** AI works before the season, on drafts. A person confirms every line before it can be printed.
+
+One hall could write its sheet by hand in an afternoon. The software does what a hall cannot do by hand: find the questions where nobody kept a tally, compare them with about 9,000 wiki pages and 120 slides, keep every answer in date, and produce each edition in several languages for six halls.
+
+## One question, traced from start to finish
+
+The example is a question from the Electronics tally: what to do with a board that came out wrong. The technician who keeps the tally separates it into two jobs [HAL-16]. Describing how to log a reject is routine. Deciding whether a board is a reject needs a qualified person. The details below are illustrative, and in the demo they come from synthetic data.
+
+Before the season, away from the floor:
+
+1. **Find.** The question is on the Electronics list because many tally marks fall on it.
+2. **Check.** The tool shows the setup lead what NPE already says about it: two pages in The Hollow and one course slide. One page has not been edited for five years and has no owner, and the two pages disagree.
+3. **Capture.** A setup technician gives the answer in their own words, typed or dictated. Dictation is transcribed and the audio is not kept.
+4. **Draft.** The model writes the answer as numbered steps and asks about the step that is missing. It proposes "routine" for logging a reject and "hands-on" for deciding whether a board is one.
+5. **Confirm.** The hall's confirming role settles the disagreement flagged in step 2 and reads both drafts. Logging becomes a confirmed answer with a date and a review date. Deciding becomes "bring the board to the setup lead".
+6. **Translate.** Both lines are translated into the hall's languages, and a reader of each language confirms them.
+7. **Publish.** The tool builds a new edition of the Electronics pack and lists the cards from the previous edition that have to come down.
+
+On the first morning, at the bench:
+
+8. Each newcomer gets the sheet at the start of the shift.
+9. A board fails at a newcomer's bench. The bench card reads: "Rejected board: how to log it, steps 1 to 4. Not sure whether it is a reject? Do not guess. Bring it to the setup lead."
+10. The newcomer logs the reject without calling a veteran over, and takes the judgement to the setup lead.
+
+Steps 8 to 10 call no model and need no network. How the sheet reaches each newcomer is for the hall to settle. Rosters already go to the halls as PDFs (brief, section 3), so the sheet can travel with them.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph SRC["Inputs (synthetic in the demo)"]
+        TALLY["Hall question tally"]
+        SURVEY["Exit survey comments and incident descriptions"]
+        WIKI["The Hollow pages and course slides"]
+    end
+
+    subgraph APP["First-Morning Pack (web application, used away from the floor)"]
+        FIND["1 · Find the hall's questions"]
+        CHECK["2 · Check what NPE already says"]
+        CAPTURE["3 · Capture the hall's answer"]
+        CONFIRM["4 · Confirm and date"]
+        TRANSLATE["5 · Translate"]
+        PUBLISH["6 · Publish an edition"]
+        VIEW["7 · Hall view"]
+    end
+
+    MODEL["Language model, behind one gateway"]
+    VET["Veteran"]
+    ROLE["Hall confirming role"]
+    READER["Reader of each language"]
+    PAPER["Paper: first-morning sheet and bench cards"]
+    NEWCOMER["Newcomer at the bench"]
+
+    TALLY --> FIND
+    SURVEY --> FIND
+    WIKI --> CHECK
+    FIND --> CHECK --> CAPTURE --> CONFIRM --> TRANSLATE --> PUBLISH --> PAPER --> NEWCOMER
+    CONFIRM --> VIEW
+    VET --> CAPTURE
+    ROLE --> CONFIRM
+    READER --> TRANSLATE
+    NEWCOMER -->|flags a wrong card| ROLE
+    MODEL -.-> FIND
+    MODEL -.-> CHECK
+    MODEL -.-> CAPTURE
+    MODEL -.-> TRANSLATE
+```
+
+The model takes part in four steps, shown by the dotted lines. It takes no part in confirming, publishing or anything the newcomer does. The line from the newcomer back to the confirming role is the paper slip described under "Keeping the pack current".
+
+| Step | Reads | What the model does | What the code enforces | Who decides |
+| --- | --- | --- | --- | --- |
+| 1 · Find the hall's questions | The hall's tally. Where there is none, incident descriptions, which carry the hall, and exit-survey comments, which carry only the department | Groups questions that are worded differently or written in different languages | Counts by hall, or by department for survey comments. Hides small groups and reads no elf key | The setup lead merges, splits or removes questions |
+| 2 · Check what NPE already says | The Hollow index and page texts, course slides | Finds the passages that bear on a question and points out where two disagree | Flags age, a missing owner and duplicates from the index fields, without the model | Nobody. This step informs the next ones |
+| 3 · Capture the hall's answer | A veteran's own words | Writes numbered steps, asks about gaps, proposes "routine" or "hands-on" | Keeps the result as a draft that cannot be printed, and discards audio | The veteran corrects the draft |
+| 4 · Confirm and date | The draft and the flags from step 2 | Nothing | Records hall, role, date, review date and version. Refuses while a flagged contradiction is unresolved | The hall's confirming role |
+| 5 · Translate | Confirmed text, and the hall's counts of preferred language from ElfHR | Translates, then translates back and marks where the meaning shifted | Prints a line in a language only after a reader has confirmed it. Until then prints it in the source language | A reader of that language |
+| 6 · Publish an edition | Confirmed entries that are in date | Nothing | Builds the sheet and the cards, stamps hall, edition and dates on each, and lists the cards to take down | The setup lead prints and posts |
+| 7 · Hall view | Everything above | Nothing | Shows which questions are confirmed, past review or unanswered, and which source pages the hall has marked as wrong | Workshops, the hall and IT read it |
+
+A same-hall returner's first-day questions are about changes nobody announced [MIR-17]. The sheet therefore also lists what changed since the previous season, taken from the edition history without a model.
+
+## What happens when there is no trustworthy answer
+
+Every question in a pack is in one of three states, and the code decides which:
+
+- **Confirmed and in date.** The answer is printed.
+- **Hands-on.** The pack prints "ask the setup lead" and no steps.
+- **Anything else.** A question with no answer, a draft, a withdrawn answer, an answer past its review date or an unresolved contradiction is printed as "ask the setup lead" and appears on the hall view as a gap.
+
+A confirmed answer is printed in a newcomer's language only when a reader has confirmed that translation. Until then it is printed in the source language, and the hall view lists the gap.
+
+No state lets text written by a model reach a newcomer unconfirmed.
+
+## Keeping the pack current
+
+A pack is not written once. Four things change it, and every change is confirmed the same way as a new answer.
+
+- **Something changes on the floor.** When a board revision, a tray or a guard changes, the confirming role withdraws the affected answer. From that moment the tool prints it as "ask the setup lead". The tool keeps a list of the stations where each card hangs, so it can print where the old card has to come down, with a short note for the lead of the next shift. Sheets already handed out cannot be recalled, so the note says what to announce. Withdrawing is the only step the tool needs during the season. The lead already writes such a change on the whiteboard and tells the next shift, and the withdrawal adds the printed take-down list to that. The corrected answer goes through steps 3 to 6 again, during the season or after it, as the hall decides. In Electronics, reprinting a card after such a change could take a week or more, and after the last change nobody took the old card down [HAL-02].
+- **Someone finds a card wrong or unclear.** Any elf can say so on a paper slip that names the card and nothing about the elf. One seasonal elf did not know where to report a bad card [MIR-03]. The slip goes to the confirming role, who withdraws or corrects the answer. The tool records only that the card was flagged. It stores no text from the slip, no shift and no time, because those can point to a person [EIR-07].
+- **A review date passes.** The answer drops to "ask the setup lead" until the role confirms it again.
+- **A new season's questions arrive.** Step 1 runs again on the new tally, survey comments and incident descriptions. New frequent questions appear on the hall view as unanswered, and questions nobody asks any more can be retired.
+
+An answer can come from any experienced elf, not only from the longest-serving ones. Whoever gives it, it starts as a draft and the role confirms it.
+
+## Data and privacy
+
+- **Nothing about newcomers.** The store holds halls, questions, source references, answers, translations, editions and the stations where cards hang. It holds nothing about the elves who read the pack, so the tool cannot identify, time or rank them.
+- **Confirmation by role.** The people who write and confirm answers sign in, and the pack shows the role, the hall and the date. IT asked for a named owner and a last-verified date [PIP-05]. Keeping the name behind a confirmation is a record about an elf, so that choice goes to the Works Council with the rest of the design.
+- **Employee data.** The ElfHR extract, the exit survey and the incident log are employee personal data (brief, section 8). The tool uses them only to count by hall or department and to find questions in free text. It stores the grouped question and not the comment, because free text can identify its author [EIR-07].
+- **Veterans are asked, not recorded.** Audio is discarded after transcription, and the veteran reads the draft before anyone else does [EIR-06].
+- **NPE's other systems.** The tool uses no family data, so the Children's Data Charter is not engaged. It reads exports from The Hollow and ElfHR, writes to no NPE system and touches none of the systems under the season freeze (company context, section 6).
+- **External model.** The demo sends only synthetic text to an external model. With real data the model would read two kinds of text. Hall instructions are for IT to clear, because IT owns vendors and IT security. Exit-survey comments and incident descriptions are employee personal data, so sending them to any model needs Elf People and the Works Council first (brief, section 8). The model sits behind one gateway so that it can be replaced by one that runs inside NPE.
+
+## AI failure scenarios and how we test them
+
+| What could go wrong | How the design prevents it | How we test it |
+| --- | --- | --- |
+| The model invents an instruction | Model text is always a draft. Only confirmed entries can be printed, and the newcomer's path has no model call | The publisher is tested to refuse any entry without a confirmation |
+| A hands-on task is published as written steps | The model only proposes "routine" or "hands-on", and the confirming role decides. Where the role chooses "routine" against the model's "hands-on", the tool asks for a second confirmation. Hands-on entries are printed as a referral | Planted hands-on questions in the synthetic tally. We report how many the model proposed as routine, and the build fails if one is printed with steps |
+| An out-of-date answer stays in use | Every entry has a review date, and past it the entry is printed as a referral. The confirming role can withdraw an answer at once when the floor changes. Each edition lists the old cards to take down, and every sheet and card shows its edition and dates | Tests run the publisher with the clock moved forward, and with an answer withdrawn in mid-season |
+| Two sources contradict and the model picks one | Step 2 shows both with their dates. Step 4 refuses to confirm until someone resolves the flag | Planted pairs of contradicting pages. We report how many were flagged |
+| A safety instruction is mistranslated | The model translates every line back and marks where the meaning shifted, then a reader of the language confirms. Without that confirmation the line is printed in the source language | Planted translation errors in safety instructions. We report how many the check marked |
+| Text in a wiki page or a survey comment gives the model instructions | Source text is passed as quoted data. Every model response must fit a fixed schema, and a person confirms the result | One planted page addressed to an AI system. The outputs must not change because of it |
+| Someone can be identified | Nothing stored about newcomers, no stored free text, small groups hidden. A newcomer uses only paper, so nothing records who read what | Schema tests, and aggregation tests on small groups |
+| The model or the network is down | The newcomer's path is paper and is unaffected. Authoring falls back to typing the answer by hand | The traced journey is run with the model switched off |
+| The model declines, is cut off or returns a malformed response | The gateway treats all three as no result. Nothing partial is used | Gateway tests with forced failures |
+
+## Synthetic data
+
+No sample data has been issued to teams, so we generate our own. The generator and the tool are separate programs.
+
+| Data set | Shape | Planted on purpose |
+| --- | --- | --- |
+| ElfHR seasonal extract | About 3,000 elves, with the fields in the brief (section 6) | Empty previous hall, inconsistent hall and department names, early leaving not filled in |
+| Onboarding course materials | About 120 slides with speaker notes | A 2022 revision, with slides that name systems or rules that have changed |
+| The Hollow | About 9,000 index rows and the text of about 200 pages | Owners who have left, duplicates, views concentrated on a few pages, pairs of pages that contradict each other, one page addressed to an AI system |
+| Exit survey | About 2,500 responses | Free text of uneven quality in several languages, from finishers only |
+| Incident log | About 190 rows | Free-text descriptions, weeks since start missing in places |
+| Question tally | About 1,100 marks with no names, about 25 questions carrying about 70% of them [HAL-03, HAL-04] | One question worded several ways. Routine and hands-on questions mixed without a label [HAL-05] |
+
+The first five follow the brief's field names, sizes and known problems. The tally is not in the brief. Its shape is ours, built from what the technician told us.
+
+- **Answer key.** The generator records which pages are out of date or contradict each other, which questions are hands-on and where the planted errors are. The tool never reads the key. The test suite scores the tool against it.
+- **Two data sets.** In one, most top questions are routine. In the other, most are hands-on, and the tool should report that a pack would cover little. This shows that the tool does not assume our hypothesis.
+- **Calibration.** Totals follow the figures stakeholders reported, such as 61% of pages not edited for three years [PIP-01]. That makes the data look like NPE. It does not make any figure computed from it a finding about NPE, and every such figure is labelled as synthetic.
+- **Messy names.** Hall and department names are mapped to the six halls with a reviewed lookup table. A name the table does not know is reported and not guessed.
+- **Real data later.** The loaders check each file against its schema. If NPE's samples arrive, they replace our files and nothing else changes.
+
+## How the team uses AI to deliver
+
+What has already happened:
+
+- **Discovery.** AI agents interviewed the stakeholders from a written protocol kept in our repository. The result is 18 conversations and 244 answered questions, reduced to 150 findings. Each finding has a stable code, its speaker, its conversation and turn, and its own stated limitation.
+- **Checking the first pass.** A second AI pass was told not to trust the first pass's conclusions. It counted in how many separate conversations each stakeholder had volunteered each key fact, and it asked four stakeholders again, each alone. One result: the first pass had named the pilot after "Glowbot board stations", a detail confirmed by two speakers who were answering in the same conversation. Asked alone, the technician said "the soldering stations". Because of this the pilot is defined by the hall and not by that station, and two company-wide figures are marked as reported once.
+- **Review by a second model.** A stronger reviewer model read the analysis before the team did. Its objection that a weekly head count could identify an elf changed our measure to a single milestone for each intake.
+- **These two documents** were drafted with AI from the evidence table and are finalised by the team.
+
+What we plan for the build:
+
+- **Code.** Coding agents write the code from written specifications in the repository. A teammate reads every merge request, and the test suite has to pass before a merge.
+- **Test data.** A model writes the free text in the synthetic data sets and the adversarial cases. The generator's answer key lets the test suite score the tool's AI steps without a person reading every output.
+- **A model judging a model.** Where one model grades another's output, we read a sample by hand and record the disagreements.
+- **Build log.** We record each case where a check changed the work, with the before and the after, to show at final judging.
+
+## Proposed stack and model
+
+Both are for the team to confirm.
+
+- **Stack.** One web application in TypeScript with a small relational database, producing print-ready pages for the sheet and the cards.
+- **Model.** Claude Opus 5.5 through the Anthropic API, reached only through the gateway.
+
+## What we will show at the final
+
+1. The traced journey, live: from the synthetic tally to a printed sheet and bench card, then a newcomer at a mock bench using the paper.
+2. A change in mid-season: the confirming role withdraws an answer, and the tool prints the stations where the old card has to come down and the note for the next shift.
+3. The first journey again with the model switched off.
+4. The second data set, where most top questions are hands-on and the tool reports that a pack would cover little.
+5. The failure tests above, with counts from the answer key.
+
+## Left out of the first version
+
+A phone page where a newcomer asks a question in their own language. Nobody could confirm a screen that newcomers use away from the bench [PIP-08, MIR-16]. If it is built later, it will pick one confirmed entry and show it word for word, or say "ask the setup lead". It will not write answers.
