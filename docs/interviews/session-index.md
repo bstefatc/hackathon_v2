@@ -8,6 +8,8 @@
 
 **Checkpoint on 11 December 2026, 09:40 Kyiv.** After three more solo conversations the sidebar showed **25 sessions, 257 answered turns and 514 messages**. [Solo re-asks](#solo-re-asks)
 
+**Checkpoint on 11 December 2026, 10:18 Kyiv.** Before the design-review round the sidebar showed nothing newer than 09:37. After nine more conversations it showed **34 sessions, 277 answered turns and 554 messages**. [Design-review round](#design-review-round)
+
 Use the opening words to find the session, then count answered team questions from 1. **Through turn** is the last answer reviewed in Git. The linked notes preserve the findings and their limits. The signed-in history holds the exact wording. [Open evidence questions](../stakeholder-map.md#what-would-most-improve-the-evidence) · [How to resume the review](../interview-workflow.md#resume-from-git)
 
 ## Dedicated interviews
@@ -84,3 +86,21 @@ Three short conversations on 11 December 2026, 09:36–09:38 Kyiv, one speaker e
 | **Eira Lund** · “Eira, we're the C…” (09:37) · `EIR-3` | 2 | **1** what concerns the Council about a milestone for an intake that a lead judges. **2** what would have to change for her to take it to the Council. |
 
 Asked alone, neither Halvard nor Bram gave blame as a reason for the cards having no owner, which both had done in the Session 03 roundtable. Halvard again recalled no notice of a board revision. Bram confirmed with an open question that FORGE counts a first-week elf as a head like any other. Eira did not accept the intake milestone as described. [Findings `HAL-34`, `HAL-35`, `BRA-20`, `BRA-21`, `EIR-19` and `EIR-20`](../../evidence/findings.csv)
+
+## Design-review round
+
+Nine conversations on 11 December 2026, 10:09–10:18 Kyiv, one speaker each. Each person was shown the same one-paragraph description of the proposal and asked what is wrong with it. The answers are reactions to that description, not facts about NPE. [The description and the questions](design-review-round.md) · [Claim ledger](../../evidence/claim-ledger.csv)
+
+| Session | Through turn | Where to find a particular answer |
+| --- | ---: | --- |
+| **Halvard Pine** · “Halvard, we're…” (10:10) · `HAL-4` | 3 | **1** where the proposal would have gone wrong on his row. **2** what he would never put on a card. **3** which cards he has seen newcomers read. |
+| **Bram Tinselwood** · “Bram, we're…” (10:11) · `BRA-4` | 3 | **1** what would make him stop it, and what a second hall needs. **2** what the confirming role must be given. **3** where shadowing hours come from, and which months. |
+| **Mira Tallow** · “Mira, we're the…” (10:13) · `MIR-4` | 3 | **1** what a first-morning sheet must hold, and what would make her ignore it. **2** what she would not trust from a sheet. **3** the last thing she translated. |
+| **Saga Mistel** · “Saga, we're the…” (10:14) · `SAG-4` | 3 | **1** Elf People's worries and what it needs from the halls. **2** conditions for a translated instruction. **3** late starters. |
+| **Eira Lund** · “Eira, we're the C…” (10:15) · `EIR-4` | 2 | **1** the question tally and the mock bench. **2** an unnamed veteran answer going to the model, and what the Council needs in writing. |
+| **Santa** · “Santa, we're the Cand…” (10:15) · `SAN-2` | 2 | **1** what he could not accept. **2** how to treat what cannot be measured yet. |
+| **Pip Kettleby** · “Pip, we're the…” (10:17) · `PIP-3` | 2 | **1** what would stop a hall-office web app that calls an outside model. **2** running a model inside the data centre, and hosting. |
+| **Helga Vinter** · “Helga, we're t…” (10:17) · `HELGA-1` | 1 | **1** whether an outside model is hers to decide, and what she would need to see. |
+| **Interview host** · “Mrs. Claus, we'r…” (10:18) · `HOST-2` | 1 | **1** Mrs. Claus cannot be interviewed. The host listed seven people who can. |
+
+Nobody rejected the proposal and nobody approved it. Halvard would never put the board revision on a card, which is the example the technical overview traces. Eira accepted a hall-level tally and listed what the Council needs in writing. Pip and Helga both named the outside model provider as the open question. The host's list of seven contradicts its earlier guidance (`HST-03`, `HST-04`). [Findings `HAL-36` to `HAL-38`, `BRA-22` to `BRA-24`, `MIR-19` to `MIR-21`, `SAG-35` to `SAG-37`, `EIR-21`, `EIR-22`, `SAN-09`, `SAN-10`, `PIP-17`, `PIP-18`, `HEL-02` and `HST-04`](../../evidence/findings.csv)

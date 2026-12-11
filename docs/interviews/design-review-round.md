@@ -1,6 +1,8 @@
-# Design-review round (draft, not sent)
+# Design-review round
 
-Status: draft for the team to check. Nothing here has been sent to the stakeholder chat.
+Status: sent on 11 December 2026, 10:09–10:18 Kyiv, with the description below word for word. [What each person answered](session-index.md#design-review-round)
+
+Three things differ from the plan below. Several people got a third question that followed from their answer. Helga Vinter was asked the data question, because Eira and Pip both pointed to her. Mrs. Claus was asked and the host said she cannot be interviewed (`HST-04`). Pip's and Helga's messages added two sentences on what the model would receive.
 
 The earlier rounds asked stakeholders for facts. This round shows them the proposal and asks what is wrong with it. The first two interviews of this kind, with Pip and Eira on 11 December, each returned concrete conditions (`PIP-15`, `PIP-16`, `EIR-17` to `EIR-20`). [Phone-channel checks](session-index.md#phone-channel-checks) · [Solo re-asks](session-index.md#solo-re-asks) · [Claim ledger](../../evidence/claim-ledger.csv)
 
@@ -8,7 +10,7 @@ The discovery protocol says never to propose solutions to stakeholders. That rul
 
 ## The description every person gets
 
-Change this paragraph to match what the team decides to build before anything is sent. Every person gets the same words.
+Every person got the same words.
 
 > Here is what we are thinking of proposing. Each hall keeps a short list of the questions its newcomers ask every October. Each question gets either an answer that someone in the hall has confirmed and dated, or the line "ask the setup lead". Every newcomer gets those answers as a paper sheet on their first morning, in a language they read, and the same answers hang as cards at the bench. Veterans give the answers outside the season, as counted work. An AI model drafts the wording and the translations, and a person confirms every line before it is printed. When something changes on the floor, the hall withdraws the answer and gets a list of the cards to take down. Nothing is recorded about any elf.
 
