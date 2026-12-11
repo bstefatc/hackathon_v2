@@ -1,0 +1,29 @@
+# Sources
+
+Verbatim captures. Nothing in this folder is edited after capture. If a transcript is wrong, capture it again and say so in the commit message. Everything the team concludes from these files goes in [`../knowledge/`](../knowledge/README.md).
+
+| File | What it is | Captured |
+| --- | --- | --- |
+| [`organisers/welcome.md`](organisers/welcome.md) | The welcome page and the chat's "How this chat works" guide. | 10 December 2026 |
+| [`organisers/company.md`](organisers/company.md) | North Pole Enterprises company context, shared by every challenge. Cite as `company §6`. | 10 December 2026 |
+| [`organisers/brief.md`](organisers/brief.md) | The Challenge F brief. Cite as `brief §7`. | 10 December 2026 |
+| [`transcripts/before-round-1.md`](transcripts/before-round-1.md) | Eleven early conversations by teammates. Sections 1 to 11 are sessions `ROSTER-1`, `HELLO-1`, `SAN-1`, `MIX-1`, `SAG-1`, `PIP-1`, `EIR-1`, `HAL-1`, `MIR-1`, `BRA-1`, `HOST-1`. | 10 December 2026 |
+| [`transcripts/round-1.md`](transcripts/round-1.md) | Session `ROUND-1`: 60 answers from the six elves and Santa in one conversation. | 10 December 2026 |
+| [`transcripts/round-2.md`](transcripts/round-2.md) | Session `ROUND-2`: 60 answers, including four department heads heard for the first time. | 10 December 2026 |
+| [`transcripts/round-3.md`](transcripts/round-3.md) | Session `ROUND-3`: 30 answers, including Edwin Ledgerwood and Mrs. Claus. | 10 December 2026 |
+| [`transcripts/11-december-afternoon.md`](transcripts/11-december-afternoon.md) | Four conversations a teammate ran on 11 December between 12:36 and 13:34: sessions `EIR-5`, `MIX-3`, `HOST-3`, `MIX-2`. | 11 December 2026 |
+| [`transcripts/11-december-open-questions.md`](transcripts/11-december-open-questions.md) | Seven conversations of 11 December, 15:49 to 16:05, each asking one person alone the questions from `knowledge/open-questions.md`: sessions `EIR-6`, `HOST-4`, `BRA-5`, `SAG-5`, `SAN-3`, `HAL-5`, `PIP-4`. | 11 December 2026 |
+| [`transcripts/11-december-open-questions-2.md`](transcripts/11-december-open-questions-2.md) | Six conversations of 11 December, 16:50 to 16:57, each asking one person alone: sessions `MIR-5`, `EIR-7`, `HAL-6`, `PIP-5`, `SAN-4`, `SAG-6`. | 11 December 2026 |
+| [`transcripts/11-december-card-ownership-split.md`](transcripts/11-december-card-ownership-split.md) | Four solo conversations of 11 December, 19:38 to 19:42, testing a three-way card-ownership split (`PIP-6`, `BRA-6`, `HAL-7`), board revisions (`BRA-6` T02), and two-role overrides / hall-only figures (`EIR-8`). | 11 December 2026 |
+| [`transcripts/card-ownership-split-description.md`](transcripts/card-ownership-split-description.md) | Exact shared wording shown to Pip, Bram and Halvard and the two checks shown to Eira on 11 December (19:38–19:42). | 11 December 2026 |
+| [`transcripts/design-review-description.md`](transcripts/design-review-description.md) | The description of an earlier proposal that eight people were shown on 11 December, word for word, with a note on what else was shown and what is not in Git. The answers themselves have no transcript here. | compiled 11 December 2026 from the round's plan |
+
+A finding cites a session key and answer turns. `T07` is the seventh answer in that conversation. In the three round files and the three 11 December files it is the reply to `Q7`.
+
+The three 11 December files were made from the page text by script, and each conversation's text was checked against a length and checksum computed in the page, so nothing in them was retyped.
+
+## What is missing
+
+- Twenty short sessions of 10 December (evening) and the morning of 11 December have no transcript here. Their exact wording is in the signed-in team history at <https://stakeholder-chat.vercel.app/chat>. Until someone captures them into `transcripts/`, the rows in `knowledge/findings.csv` are the only record in Git.
+- The organisers' slides with the Gate 1 deadline, submission route and judging weights are not in the repo. `process/deliverables.md` marks every fact that rests on them.
+- The five synthetic datasets and the transcription of Halvard Pine's question tally, promised in `brief §6`, have not been received (`HST-02`).
