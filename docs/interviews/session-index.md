@@ -10,6 +10,8 @@
 
 **Checkpoint on 11 December 2026, 10:18 Kyiv.** Before the design-review round the sidebar showed nothing newer than 09:37. After nine more conversations it showed **34 sessions, 277 answered turns and 554 messages**. [Design-review round](#design-review-round)
 
+**Checkpoint on 11 December 2026, 12:37 Kyiv.** Nothing had been added since 10:18. After one more conversation the sidebar showed **35 sessions, 279 answered turns and 558 messages**. [Coverage count check](#coverage-count-check)
+
 Use the opening words to find the session, then count answered team questions from 1. **Through turn** is the last answer reviewed in Git. The linked notes preserve the findings and their limits. The signed-in history holds the exact wording. [Open evidence questions](../stakeholder-map.md#what-would-most-improve-the-evidence) · [How to resume the review](../interview-workflow.md#resume-from-git)
 
 ## Dedicated interviews
@@ -104,3 +106,13 @@ Nine conversations on 11 December 2026, 10:09–10:18 Kyiv, one speaker each. Ea
 | **Interview host** · “Mrs. Claus, we'r…” (10:18) · `HOST-2` | 1 | **1** Mrs. Claus cannot be interviewed. The host listed seven people who can. |
 
 Nobody rejected the proposal and nobody approved it. Halvard would never put the board revision on a card, which is the example the technical overview traces. Eira accepted a hall-level tally and listed what the Council needs in writing. Pip and Helga both named the outside model provider as the open question. The host's list of seven contradicts its earlier guidance (`HST-03`, `HST-04`). Which is right is unresolved. Follow-up questions inside one conversation add detail and are not a second, independent answer. [Findings `HAL-36` to `HAL-38`, `BRA-22` to `BRA-24`, `MIR-19` to `MIR-21`, `SAG-35` to `SAG-37`, `EIR-21`, `EIR-22`, `SAN-09`, `SAN-10`, `PIP-17`, `PIP-18`, `HEL-02` and `HST-04`](../../evidence/findings.csv)
+
+## Coverage count check
+
+One conversation on 11 December 2026, 12:36 Kyiv. It puts to the Works Council chair, alone, the coverage count from a teammate's [Station Coverage Hub](../station-coverage-hub.md), as that document describes it. The earlier group answer on a coverage count (`EIR-15`) was about a different design.
+
+| Session | Through turn | Where to find a particular answer |
+| --- | ---: | --- |
+| **Eira Lund** · “Eira, we're the C…” (12:36) · `EIR-5` | 2 | **1** a count made from a stored station history for each elf. **2** a variant that stores nothing for any elf. |
+
+Her first answer was no, because a station history for each elf is an individual record. The variant removed her main objection and left written conditions. The second answer follows the first in one conversation, so it is not an independent one. [Findings `EIR-23` and `EIR-24`](../../evidence/findings.csv)
