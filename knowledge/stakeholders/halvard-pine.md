@@ -8,7 +8,7 @@ Senior setup technician in the Electronics hall, 34 seasons (brief §4). His par
 | --- | --- |
 | Owns or decides | The setup of his own stations, and when a newcomer there is ready, judged by watching (`HAL-06`, `HAL-07`). He writes some cards at his stations; he said nobody ever gave anybody that job (`HAL-34`, `HAL-39`). He has kept a paper tally of questions since 2022 (`HAL-03`). No budget or formal role in any row; asked about money he said he has "a notebook and a soldering iron", and he would not administer a system (`HAL-45`, group). |
 | Reports to | Not given in company §4. Electronics is one of Bram Tinselwood's six halls (company §4). |
-| Heard in | Six sessions alone (`HAL-1`, `HAL-5` and `HAL-6` with transcripts; `HAL-2` to `HAL-4`, rows only), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). He corrected the team's word "row": "we work at stations" (`HAL-46`). See [sessions.csv](../sessions.csv). |
+| Heard in | Seven sessions alone (`HAL-1`, `HAL-5`, `HAL-6` and `HAL-7` with transcripts; `HAL-2` to `HAL-4`, rows only), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). He corrected the team's word "row": "we work at stations" (`HAL-46`). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`). The only floor veteran heard. |
 | Part in approving a proposal | None stated. |
 
@@ -54,6 +54,7 @@ His own positions, not written rules. He has given no approval.
 
 - Earlier, two pieces: a tabletop exercise with a fictional board (`HAL-1` T23; the stamp rule above, `HAL-15`) and sharing the tally with "whoever writes the new-elf course" (`ROUND-2` T44; yes, on the terms above, `HAL-26`, group).
 - `HAL-4`, the [11 December description](../../sources/transcripts/design-review-description.md). Four ways it would fail on his row: a confirmer who never stood at the station confirms a wrong answer; a card left up after a change is worse than none; quiet-month hours are dropped in September unless they have a name on them; six newcomers will not read a sheet, so it "might cut the third time I'm asked, not the first" (`HAL-36`). Never on a card: "which board revision is this", or any "is this right?" (`HAL-37`). Cards that get read hang at the exact spot with an answer that does not change (`HAL-38`). Reactions, not approval.
+- `HAL-7`, the [11 December 19:38 three-way card-ownership split](../../sources/transcripts/card-ownership-split-description.md): "fine, I won't fight over who holds the pen", but named three floor failure modes: (1) between him flagging at the bench and the card owner walking over, a wrong card stays up on a soldering station when someone can get hurt; (2) he hears a board revision first from the station's sound, which an off-bench owner misses; (3) pulling a card with nothing in its place leaves a newcomer staring at an empty hook and asking him anyway (`HAL-51`). Reaction, not approval.
 
 ## What a proposal would need from him
 

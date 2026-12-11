@@ -4,7 +4,7 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 
 ## Where we are
 
-- **Evidence: merged.** 51 chat sessions with 13 people are in one table of findings, each with its source and its limit. The rows from the two late group rounds were re-checked against the transcripts on 11 December. [Knowledge base](knowledge/README.md)
+- **Evidence: merged.** 55 chat sessions with 13 people are in one table of findings, each with its source and its limit. The rows from the two late group rounds were re-checked against the transcripts on 11 December. [Knowledge base](knowledge/README.md)
 - **Problems: formulated.** Fifteen problems, `P-01` to `P-15`, each with how strong its evidence is. [Problems](knowledge/problems.md)
 - **Stakeholders: profiled.** One profile per person, and a list of the people nobody has heard. [Profiles](knowledge/stakeholders/README.md)
 - **Proposal: not chosen.** There are drafts for three budget bands and one per stakeholder. The team has reviewed none of them. [Proposals](proposals/README.md)

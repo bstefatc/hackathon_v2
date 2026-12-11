@@ -8,7 +8,7 @@ Head of IT (brief §4). He runs The Hollow, owns IT security and co-signs the se
 | --- | --- |
 | Owns or decides | "All systems below, vendors, IT security" (company §4), though the systems table names IT as owner only of LISTA and The Hollow; ElfHR is Elf People's and FORGE the Workshops' (company §5). Runs The Hollow (brief §3; `PIP-05`). From 1 December no change goes live in LISTA, FORGE, StockKeeper or Compass without his and Mrs. Claus's sign-off (company §6; `PIP-10`, `PIP-20`). Whether a page may be reached from outside the network is his decision (`PIP-15`). ElfHR is a licensed product that Elf People runs (`PIP-19`). |
 | Reports to | Santa (company §4). |
-| Heard in | Ten sessions: five alone (`PIP-1` to `PIP-5`) and five with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`, `MIX-3`). `PIP-2` and `PIP-3` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
+| Heard in | Eleven sessions: six alone (`PIP-1` to `PIP-6`) and five with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`, `MIX-3`). `PIP-2` and `PIP-3` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
 | Standing as a source | One of the seven named interviewees (`HST-04`, `HST-05`). |
 | Part in approving a proposal | Hosting, logins, outside reachability and the freeze sign-off for the four core systems (`PIP-15`, `PIP-20`). He points elf records to Saga and the Works Council, family data to Helga Vinter, and spending over €50,000 to Edwin Ledgerwood (`PIP-11`, `PIP-20`). He gave conditions and no approval for anything he was shown (`PIP-16`, `PIP-17`). |
 
@@ -63,7 +63,7 @@ Helga described her remit as family data: elf records sit with Elf People and th
 
 ## Reactions to what they were shown
 
-Three designs, each answered under Conditions above: a read-only page beside ElfHR (`ROUND-3` T15; `PIP-14`); a hall page reachable from an elf's own phone (`PIP-2`; `PIP-15`, `PIP-16`); the 11 December First-Morning Pack with an outside model ([what was shown](../../sources/transcripts/design-review-description.md); `PIP-3`; `PIP-17`, `PIP-18`). These are reactions to descriptions, not approvals.
+Three earlier designs, each answered under Conditions above: a read-only page beside ElfHR (`ROUND-3` T15; `PIP-14`); a hall page reachable from an elf's own phone (`PIP-2`; `PIP-15`, `PIP-16`); the 11 December First-Morning Pack with an outside model ([what was shown](../../sources/transcripts/design-review-description.md); `PIP-3`; `PIP-17`, `PIP-18`). Later on 11 December (`PIP-6`), shown a [three-way card-ownership split](../../sources/transcripts/card-ownership-split-description.md): IT running the tool while a hall role owns floor accuracy is "fine by me" if written down so IT is not quietly blamed for wrong content, alongside IT capacity/timing, funding and who IT calls at 3 a.m. on a December shift (`PIP-29`). For The Hollow, a hall role plus last-verified date is attractive because it outlives departed authors, **but** he still wants a named person behind the role at any given time so a vacant role does not create another orphan page (`PIP-30`). These are reactions to descriptions, not approvals.
 
 ## What a proposal would need from them
 

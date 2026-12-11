@@ -8,7 +8,7 @@ Chief Elf of the Workshops: the six production halls, shift planning and make-vs
 | --- | --- |
 | Owns or decides | The six halls and shift planning (company §4). FORGE, the production planning system, belongs to Workshops (company §5), and his headcount requests come out of the FORGE plan in September (`BRA-09`, group). He puts naming setup successors with the hall and himself (`BRA-12`, group). The roster is not his: it is ElfHR's and Elf People's (`BRA-01`, `BRA-29`). |
 | Reports to | Mrs. Claus (company §4). |
-| Heard in | Five sessions alone (`BRA-1` and `BRA-5` with transcripts; `BRA-2` to `BRA-4`, rows only), `MIX-1` (a shared conversation; he answered after Mira), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
+| Heard in | Six sessions alone (`BRA-1`, `BRA-5` and `BRA-6` with transcripts; `BRA-2` to `BRA-4`, rows only), `MIX-1` (a shared conversation; he answered after Mira), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`). The only manager of the halls heard. |
 | Part in approving a proposal | His budget is "overtime and production, not training", with no pot for this (`BRA-30`, group). Alone he could not say who pays or signs for a hall purchase under €50,000 and named Edwin or Greta Nordberg (`BRA-31`); Santa, asked alone, could not say either (`SAN-12`), and the host does not put Edwin on alone (`HST-07`). Taking a veteran's off-season hours for other work is "my call as Chief Elf, with the hall leads" (`BRA-32`). He would not administer a system (`BRA-30`, group). He said what would make him stop a pilot in his halls (`BRA-22`). Changing shifts needs the Works Council (`BRA-10`, group; brief §7). |
 
@@ -55,6 +55,7 @@ He declined to name a card owner (`BRA-16`, group; `BRA-20`) and to rank three s
 
 - Pieces put to him: Santa's brief (`MIX-1`, `BRA-28`); rostered October teaching time (`ROUND-1` T44, `BRA-10`, group); a hall tally kept by leads, "light as jobs go" but not his to promise (`ROUND-3` T11, `BRA-17`, group); returners arriving a day early (`ROUND-3` T26, `BRA-18`, group).
 - `BRA-4`, the [11 December description](../../sources/transcripts/design-review-description.md): the stop conditions, second-hall test, confirming role and months set out in this file (`BRA-22`, `BRA-23`, `BRA-24`). Reactions, not approval.
+- `BRA-6`, the [11 December 19:38 three-way card-ownership split](../../sources/transcripts/card-ownership-split-description.md): Jan–Aug hours exist but aren't free — Electronics runs evergreen production, board revisions and station maintenance with the same setup technicians, so maintenance or evergreen slips (`BRA-35`). The split breaks in October because a role covered only Jan–Aug is empty when cards go wrong and newcomers arrive, and someone off the bench most days may not hear what the station sounds like (`BRA-35`). Asked alone (`OQ-43`), he confirmed he cannot name who signs off board revisions (Quality or Merchandising are guesses he will not make); bench technicians hear first (`BRA-36`). Reactions, not approval.
 
 ## What a proposal would need from him
 

@@ -8,7 +8,7 @@ Chair of the Elf Works Council (brief §4). The Council must be consulted on any
 | --- | --- |
 | Owns or decides | She chairs the Council. The Council, not she, decides; she said she signs nothing on a description (`EIR-19`) and that a minimum group size is "a decision for the Council as a body" (`EIR-05`). |
 | Reports to | The Council is an elected employee body (company §4); no reporting line is given. She is its elected chair, with 20 seasons in the Textiles hall (`EIR-28`). |
-| Heard in | Eleven sessions: seven alone (`EIR-1` to `EIR-7`; `EIR-5` T03 and T04 were a teammate's short follow-ups) and four with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`). `EIR-2` to `EIR-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
+| Heard in | Twelve sessions: eight alone (`EIR-1` to `EIR-8`; `EIR-5` T03 and T04 were a teammate's short follow-ups) and four with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`). `EIR-2` to `EIR-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
 | Standing as a source | One of the seven named interviewees (`HST-04`, `HST-05`). |
 | Part in approving a proposal | Consultation before anything changes how elves are measured, rostered or scheduled (company §6; brief §7). Any use that could identify or assess an individual elf needs the Council and Elf People (brief §8). She has approved nothing the team showed her. |
 
@@ -109,7 +109,7 @@ The last answer was a follow-up in the same conversation, about the team's own v
 
 ## Reactions to what they were shown
 
-Every design she saw is listed in [sessions](../sessions.csv) under `EIR-1`, `ROUND-1` to `ROUND-3` and `EIR-2` to `EIR-5`; her answers are sorted by design above. On 11 December she was shown the First-Morning Pack with a question tally and a mock bench ([what was shown](../../sources/transcripts/design-review-description.md)). She had "no quarrel" with the sheet and cards and set conditions on both checks (`EIR-21`, `EIR-22`). She was told the model receives a veteran's unnamed answer and pages from The Hollow; the path that reads exit-survey comments and incident descriptions was not shown to her (`EIR-22`).
+Every design she saw is listed in [sessions](../sessions.csv) under `EIR-1`, `ROUND-1` to `ROUND-3` and `EIR-2` to `EIR-8`; her answers are sorted by design above. On 11 December she was shown the First-Morning Pack with a question tally and a mock bench ([what was shown](../../sources/transcripts/design-review-description.md)). She had "no quarrel" with the sheet and cards and set conditions on both checks (`EIR-21`, `EIR-22`). She was told the model receives a veteran's unnamed answer and pages from The Hollow; the path that reads exit-survey comments and incident descriptions was not shown to her (`EIR-22`). Later on 11 December (`EIR-8`), shown [two one-sentence checks](../../sources/transcripts/card-ownership-split-description.md), she pushed back on "what would still concern us" framing ("The Council doesn't pre-approve ideas in a corridor"), warned that a role name still identifies an elf when one person holds that role on a shift (`EIR-33`), and for hall-only figures stated what the Council needs in writing: who sees them, what they are used for, and that they are never broken down to a person or small team (`EIR-34`). Her positions, not Council decisions.
 
 ## What a proposal would need from them
 
