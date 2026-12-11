@@ -104,7 +104,7 @@ The veterans who teach every October and hold the station know-how are retiring,
 
 **Evidence**
 
-- 9 of 14 Electronics setup technicians can retire, and ~1,900 permanent elves can retire within 3 seasons (Saga). Nobody has been named to stand next to Halvard, and this is his last season.
+- 9 of 14 Electronics setup technicians can retire, and ~1,900 permanent elves can retire within 3 seasons (Saga). Nobody has been named to take over their stations.
 - When a setup technician leaves, a veteran takes on a second station, and "for a few weeks it runs slower and gets more rejects" (Bram).
 - The key skill is tacit: a drifting station "sounds different before anything shows on a gauge" (Halvard).
 - FORGE plans a new elf as a full pair of hands from day one. Shadowing takes about 2 weeks, and Bram estimates veterans lose ~30% of their output in October.
