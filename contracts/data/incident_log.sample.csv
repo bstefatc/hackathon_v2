@@ -1,0 +1,4 @@
+incident_id,date,hall,equipment,seasons_worked,weeks_since_start,severity,description
+I-0001,2025-10-09,Electronics,soldering station,1,1,minor,"Touched the iron tip while reaching for a tray"
+I-0002,2025-10-21,Electronics,battery tray,2,,minor,"Cells placed in the wrong tray, caught before sealing"
+I-0003,2025-11-03,Woodcraft,lathe,5,4,moderate,"Guard not seated"

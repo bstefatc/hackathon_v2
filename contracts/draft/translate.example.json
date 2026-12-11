@@ -1,0 +1,36 @@
+{
+  "contract": "draft",
+  "version": 1,
+  "synthetic": true,
+  "step": "translate",
+  "produced_by": "model",
+  "result": "ok",
+  "hall": "Electronics",
+  "payload": {
+    "question_id": "Q-ELEC-001",
+    "from": "en",
+    "to": "uk",
+    "lines": [
+      "Знайдіть позначку деталі у списку, рядки 1–4.",
+      "Лоток 1: елементи з позначкою K2.",
+      "Лоток 2: елементи з позначкою K3.",
+      "Лоток 3: блоки з позначкою P1.",
+      "Лоток 4: повернення.",
+      "Немає у списку або пошкоджено? Не вгадуйте. Зверніться до керівника зміни."
+    ],
+    "back_translation": [
+      "Match the label on the part to the list, rows 1 to 4.",
+      "Tray 1: cells marked K2.",
+      "Tray 2: cells marked K3.",
+      "Tray 3: packs marked P1.",
+      "Tray 4: returns.",
+      "Not on the list, or damaged? Do not guess. Ask the shift lead."
+    ],
+    "shifts": [
+      {
+        "line": 6,
+        "note": "\"setup lead\" came back as \"shift lead\""
+      }
+    ]
+  }
+}

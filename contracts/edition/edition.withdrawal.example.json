@@ -1,0 +1,127 @@
+{
+  "contract": "edition",
+  "version": 1,
+  "synthetic": true,
+  "hall": "Electronics",
+  "edition": 4,
+  "issued": "2027-11-03",
+  "supersedes": 3,
+  "setup_lead": {
+    "day": "Desk at the end of row B",
+    "night": "Desk at the end of row B"
+  },
+  "sheets": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "entry_id": "E-ELEC-001",
+          "question_id": "Q-ELEC-001",
+          "question": "What goes in which battery tray?",
+          "print_state": "referral_gap",
+          "lines": [],
+          "confirmed_by_role": null,
+          "confirmed_on": null,
+          "withdrawn_on": "2027-11-03",
+          "withdrawn_reason": "board revision R8 changed the tray layout"
+        },
+        {
+          "entry_id": "E-ELEC-005",
+          "question_id": "Q-ELEC-005",
+          "question": "Where are the spare battery trays?",
+          "print_state": "answer",
+          "lines": [
+            "On the shelf under bench B-04."
+          ],
+          "line_language": "en",
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18",
+          "review_by": "2028-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-004",
+          "question_id": "Q-ELEC-004",
+          "question": "Is this solder joint good?",
+          "print_state": "referral_hands_on",
+          "lines": [],
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-002",
+          "question_id": "Q-ELEC-002",
+          "question": "How do I log a rejected board?",
+          "print_state": "referral_gap",
+          "lines": [],
+          "confirmed_by_role": null,
+          "confirmed_on": null
+        }
+      ]
+    },
+    {
+      "language": "uk",
+      "entries": [
+        {
+          "entry_id": "E-ELEC-001",
+          "question_id": "Q-ELEC-001",
+          "question": "У який лоток що класти?",
+          "print_state": "referral_gap",
+          "lines": [],
+          "confirmed_by_role": null,
+          "confirmed_on": null,
+          "withdrawn_on": "2027-11-03",
+          "withdrawn_reason": "board revision R8 changed the tray layout"
+        },
+        {
+          "entry_id": "E-ELEC-005",
+          "question_id": "Q-ELEC-005",
+          "question": "Where are the spare battery trays?",
+          "print_state": "answer",
+          "lines": [
+            "On the shelf under bench B-04."
+          ],
+          "line_language": "en",
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18",
+          "review_by": "2028-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-004",
+          "question_id": "Q-ELEC-004",
+          "question": "Чи добре зроблена ця пайка?",
+          "print_state": "referral_hands_on",
+          "lines": [],
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-002",
+          "question_id": "Q-ELEC-002",
+          "question": "Як зареєструвати забраковану плату?",
+          "print_state": "referral_gap",
+          "lines": [],
+          "confirmed_by_role": null,
+          "confirmed_on": null
+        }
+      ]
+    }
+  ],
+  "cards": [],
+  "take_down": [
+    {
+      "card_id": "C-ELEC-001",
+      "version": 3,
+      "station": "ELEC-B-04",
+      "place": "beside the battery trays",
+      "reason": "withdrawn"
+    },
+    {
+      "card_id": "C-ELEC-001",
+      "version": 3,
+      "station": "ELEC-B-05",
+      "place": "beside the battery trays",
+      "reason": "withdrawn"
+    }
+  ],
+  "note_for_next_shift": "The battery tray card is withdrawn after board revision R8. Take it down at the two stations listed. Tell newcomers to ask the setup lead about trays until the new card is up."
+}

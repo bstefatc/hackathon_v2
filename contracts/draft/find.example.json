@@ -1,0 +1,44 @@
+{
+  "contract": "draft",
+  "version": 1,
+  "synthetic": true,
+  "step": "find",
+  "produced_by": "model",
+  "result": "ok",
+  "hall": "Electronics",
+  "payload": {
+    "season": 2025,
+    "groups": [
+      {
+        "text": "What goes in which battery tray?",
+        "wordings": [
+          "Which tray does this go in?",
+          "what goes in tray 2",
+          "Wohin kommt das?"
+        ],
+        "marks": 93
+      },
+      {
+        "text": "Where are the spare battery trays?",
+        "wordings": [
+          "Where are the spare trays?"
+        ],
+        "marks": 52
+      },
+      {
+        "text": "How do I log a rejected board?",
+        "wordings": [
+          "How do I log a reject?"
+        ],
+        "marks": 48
+      },
+      {
+        "text": "Is this solder joint good?",
+        "wordings": [
+          "Is this joint ok?"
+        ],
+        "marks": 37
+      }
+    ]
+  }
+}

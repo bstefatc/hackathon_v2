@@ -1,0 +1,40 @@
+{
+  "contract": "draft",
+  "version": 1,
+  "synthetic": true,
+  "step": "check",
+  "produced_by": "model",
+  "result": "ok",
+  "hall": "Electronics",
+  "payload": {
+    "question_id": "Q-ELEC-001",
+    "sources": [
+      {
+        "source": "hollow_page",
+        "id": "H-00412",
+        "passage": "Tray 1 takes cells marked K2. Tray 2 takes cells marked K3.",
+        "last_edited": "2020-09-14",
+        "flags": [
+          "stale",
+          "no_owner"
+        ]
+      },
+      {
+        "source": "hollow_page",
+        "id": "H-07730",
+        "passage": "Tray 1 takes cells marked K3. Tray 2 takes cells marked K2.",
+        "last_edited": "2024-09-02",
+        "flags": []
+      }
+    ],
+    "contradictions": [
+      {
+        "between": [
+          "H-00412",
+          "H-07730"
+        ],
+        "about": "which cells go in tray 1 and tray 2"
+      }
+    ]
+  }
+}

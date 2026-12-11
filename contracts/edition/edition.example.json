@@ -1,0 +1,173 @@
+{
+  "contract": "edition",
+  "version": 1,
+  "synthetic": true,
+  "hall": "Electronics",
+  "edition": 3,
+  "issued": "2027-09-27",
+  "supersedes": 2,
+  "setup_lead": {
+    "day": "Desk at the end of row B",
+    "night": "Desk at the end of row B"
+  },
+  "sheets": [
+    {
+      "language": "en",
+      "entries": [
+        {
+          "entry_id": "E-ELEC-001",
+          "question_id": "Q-ELEC-001",
+          "question": "What goes in which battery tray?",
+          "print_state": "answer",
+          "lines": [
+            "Match the label on the part to the list, rows 1 to 4.",
+            "Tray 1: cells marked K2.",
+            "Tray 2: cells marked K3.",
+            "Tray 3: packs marked P1.",
+            "Tray 4: returns.",
+            "Not on the list, or damaged? Do not guess. Ask the setup lead."
+          ],
+          "line_language": "en",
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18",
+          "review_by": "2028-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-005",
+          "question_id": "Q-ELEC-005",
+          "question": "Where are the spare battery trays?",
+          "print_state": "answer",
+          "lines": [
+            "On the shelf under bench B-04."
+          ],
+          "line_language": "en",
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18",
+          "review_by": "2028-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-004",
+          "question_id": "Q-ELEC-004",
+          "question": "Is this solder joint good?",
+          "print_state": "referral_hands_on",
+          "lines": [],
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-002",
+          "question_id": "Q-ELEC-002",
+          "question": "How do I log a rejected board?",
+          "print_state": "referral_gap",
+          "lines": [],
+          "confirmed_by_role": null,
+          "confirmed_on": null
+        }
+      ]
+    },
+    {
+      "language": "uk",
+      "entries": [
+        {
+          "entry_id": "E-ELEC-001",
+          "question_id": "Q-ELEC-001",
+          "question": "У який лоток що класти?",
+          "print_state": "answer",
+          "lines": [
+            "Знайдіть позначку деталі у списку, рядки 1–4.",
+            "Лоток 1: елементи з позначкою K2.",
+            "Лоток 2: елементи з позначкою K3.",
+            "Лоток 3: блоки з позначкою P1.",
+            "Лоток 4: повернення.",
+            "Немає у списку або пошкоджено? Не вгадуйте. Зверніться до старшого з налагодження."
+          ],
+          "line_language": "uk",
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18",
+          "review_by": "2028-08-18",
+          "translation_confirmed_on": "2027-09-10"
+        },
+        {
+          "entry_id": "E-ELEC-005",
+          "question_id": "Q-ELEC-005",
+          "question": "Where are the spare battery trays?",
+          "print_state": "answer",
+          "lines": [
+            "On the shelf under bench B-04."
+          ],
+          "line_language": "en",
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18",
+          "review_by": "2028-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-004",
+          "question_id": "Q-ELEC-004",
+          "question": "Чи добре зроблена ця пайка?",
+          "print_state": "referral_hands_on",
+          "lines": [],
+          "confirmed_by_role": "Electronics setup owner",
+          "confirmed_on": "2027-08-18"
+        },
+        {
+          "entry_id": "E-ELEC-002",
+          "question_id": "Q-ELEC-002",
+          "question": "Як зареєструвати забраковану плату?",
+          "print_state": "referral_gap",
+          "lines": [],
+          "confirmed_by_role": null,
+          "confirmed_on": null
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "C-ELEC-001",
+      "entry_id": "E-ELEC-001",
+      "version": 3,
+      "station_type": "battery assembly",
+      "board_revision": "R7",
+      "language": "en",
+      "print_state": "answer",
+      "lines": [
+        "Match the label on the part to the list, rows 1 to 4.",
+        "Tray 1: cells marked K2.",
+        "Tray 2: cells marked K3.",
+        "Tray 3: packs marked P1.",
+        "Tray 4: returns.",
+        "Not on the list, or damaged? Do not guess. Ask the setup lead."
+      ],
+      "confirmed_by_role": "Electronics setup owner",
+      "confirmed_on": "2027-08-18",
+      "review_by": "2028-08-18",
+      "places": [
+        {
+          "station": "ELEC-B-04",
+          "place": "beside the battery trays"
+        },
+        {
+          "station": "ELEC-B-05",
+          "place": "beside the battery trays"
+        }
+      ]
+    }
+  ],
+  "take_down": [
+    {
+      "card_id": "C-ELEC-001",
+      "version": 2,
+      "station": "ELEC-B-04",
+      "place": "beside the battery trays",
+      "reason": "superseded"
+    },
+    {
+      "card_id": "C-ELEC-001",
+      "version": 2,
+      "station": "ELEC-B-05",
+      "place": "beside the battery trays",
+      "reason": "superseded"
+    }
+  ],
+  "note_for_next_shift": null
+}

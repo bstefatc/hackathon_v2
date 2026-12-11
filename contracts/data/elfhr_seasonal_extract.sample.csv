@@ -1,0 +1,6 @@
+elf_key,department,hall_or_team,role,seasons_worked,previous_hall_or_team,contract_start,contract_end,left_early,onboarding_completed,preferred_language
+S25-000101,Workshops,Electronics,seasonal assembler,1,,2025-10-06,2025-12-23,no,yes,en
+S25-000102,Workshops,Electronics Hall,seasonal assembler,3,Woodcraft,2025-10-06,2025-12-23,,yes,pl
+S25-000103,workshops,ELEC,seasonal assembler,2,,2025-10-13,2025-10-29,yes,yes,de
+S25-000104,Workshops,Assembly & Wrapping,seasonal packer,4,Woodcraft,2025-10-06,2025-12-23,no,yes,uk
+S25-000105,Depot,Hub North,seasonal loader,1,,2025-10-06,2025-12-23,no,yes,en

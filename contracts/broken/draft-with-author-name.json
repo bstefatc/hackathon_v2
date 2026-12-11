@@ -1,0 +1,33 @@
+{
+  "contract": "draft",
+  "version": 1,
+  "synthetic": true,
+  "step": "draft",
+  "produced_by": "model",
+  "result": "ok",
+  "hall": "Electronics",
+  "payload": {
+    "question_id": "Q-ELEC-001",
+    "source_language": "en",
+    "author_name": "(a veteran's name would be here)",
+    "parts": [
+      {
+        "text": "What goes in which battery tray?",
+        "proposed_kind": "routine",
+        "lines": [
+          "Match the label on the part to the list, rows 1 to 4.",
+          "Tray 1: cells marked K2.",
+          "Tray 2: cells marked K3.",
+          "Tray 3: packs marked P1.",
+          "Tray 4: returns."
+        ]
+      },
+      {
+        "text": "The part is damaged or not on the list",
+        "proposed_kind": "hands-on",
+        "lines": []
+      }
+    ],
+    "open_questions": []
+  }
+}
