@@ -1,6 +1,6 @@
 # Challenge F · Technical solution overview
 
-Team Candy Cane Crew · Gate 1 · Draft for team review, 10 December 2026
+Team Candy Cane Crew · Gate 1 · Draft for team review, 10 December 2026, revised 11 December
 
 This document builds on our business statement. The user is a seasonal elf in the first weeks in a production hall that is new to them, called a newcomer here. The pilot hall is Electronics. Success is measured for a hall and never for an elf. Codes in square brackets refer to our evidence table of stakeholder findings.
 
@@ -24,31 +24,33 @@ A veteran could write the same answers as wiki pages. Four things would still be
 - **Which pages to write.** Only one technician kept a record of what newcomers ask, and no hall outside Electronics writes the questions down [HAL-03, BRA-14]. Elsewhere a veteran has to guess.
 - **Language.** A veteran writes in one language, and about 30% of new seasonal elves have a first language other than English or German [SAG-07].
 
-One obstacle applies to a wiki page and to our pack alike. The senior technician and the head of Workshops both declined to name an owner for station cards, because an owner carries the blame [HAL-29, BRA-16]. The technician said what an owner would need: experience at the station, notice of a revision before it arrives, and protected time outside October [HAL-29]. Our confirming role depends on NPE granting those.
+One obstacle applies to a wiki page and to our pack alike: nobody has been given the job of keeping station cards current. A wrong card falls to the technician who notices it. The head of Workshops could not say who owns the cards and said that naming an owner is not his call [HAL-34, BRA-20]. In a group conversation the technician said what an owner would need: experience at the station, notice of a revision before it arrives, and protected time outside October [HAL-29]. Our confirming role depends on NPE naming someone and granting those.
 
 Most of the difference is therefore process: a confirming role, a review date, counted time and paper at the bench. The tool enforces that process. It cannot print an answer that is unconfirmed or past its review date, and it lists the cards to take down. Where a hall marks a Hollow page as wrong, the hall view shows that to IT. Today such a report has no formal route, and it waits if the page has no owner [PIP-12].
 
 ## One question, traced from start to finish
 
-The example is a question from the Electronics tally: what to do with a board that came out wrong. The technician who keeps the tally separates it into two jobs [HAL-16]. Describing how to log a reject is routine. Deciding whether a board is a reject needs a qualified person. The details below are illustrative, and in the demo they come from synthetic data.
+The example is a question from the Electronics tally: which revision is this board. It comes back every season [HAL-19, HAL-30]. The technician who keeps the tally separates it into two jobs [HAL-15]. Matching a readable stamp on the board to the current reference is routine. A stamp that cannot be read, or a board that matches nothing, goes to the setup lead. The details below are illustrative, and in the demo they come from synthetic data.
 
 Before the season, away from the floor:
 
 1. **Find.** The question is on the Electronics list because many tally marks fall on it.
-2. **Check.** The tool shows the setup lead what NPE already says about it: two pages in The Hollow and one course slide. One page has not been edited for five years and has no owner, and the two pages disagree.
+2. **Check.** The tool shows the setup lead what NPE already says about it: two pages in The Hollow and one course slide. One page has not been edited for five years and has no owner, and the two pages name different current revisions.
 3. **Capture.** A setup technician gives the answer in their own words, typed or dictated. Dictation is transcribed and the audio is not kept.
-4. **Draft.** The model writes the answer as numbered steps and asks about the step that is missing. It proposes "routine" for logging a reject and "hands-on" for deciding whether a board is one.
-5. **Confirm.** The hall's confirming role settles the disagreement flagged in step 2 and reads both drafts. Logging becomes a confirmed answer with a date and a review date. Deciding becomes "bring the board to the setup lead".
+4. **Draft.** The model writes the answer as numbered steps and asks about the step that is missing. It proposes "routine" for matching a readable stamp and "hands-on" for deciding what to do with a board that matches nothing.
+5. **Confirm.** The hall's confirming role settles the disagreement flagged in step 2 and reads both drafts. Matching becomes a confirmed answer with a date and a review date. The board that matches nothing becomes "bring the board to the setup lead".
 6. **Translate.** Both lines are translated into the hall's languages, and a reader of each language confirms them.
 7. **Publish.** The tool builds a new edition of the Electronics pack and lists the cards from the previous edition that have to come down.
 
 On the first morning, at the bench:
 
 8. Each newcomer gets the sheet at the start of the shift.
-9. A board fails at a newcomer's bench. The bench card reads: "Rejected board: how to log it, steps 1 to 4. Not sure whether it is a reject? Do not guess. Bring it to the setup lead."
-10. The newcomer logs the reject without calling a veteran over, and takes the judgement to the setup lead.
+9. A newcomer picks up a board and is unsure of its revision. The bench card reads: "Which revision is this board? Find the stamp and match it to the list, steps 1 to 3. Stamp unreadable, or not on the list? Do not guess. Bring the board to the setup lead."
+10. The newcomer matches the stamp without calling a veteran over, and takes a board with an unreadable stamp to the setup lead.
 
 Steps 8 to 10 call no model and need no network. How the sheet reaches each newcomer is for the hall to settle. Rosters already go to the halls as PDFs (brief, section 3), so the sheet can travel with them.
+
+On the morning three benches asked this question, a card was already at the bench and was hard for a newcomer to find [HAL-01]. So the mock bench also tests where the card hangs and whether it can be read at arm's length.
 
 ## Architecture
 
@@ -118,11 +120,13 @@ A confirmed answer is printed in a newcomer's language only when a reader has co
 
 No state lets text written by a model reach a newcomer unconfirmed.
 
+The third state has a real example. Newcomers ask every October how to log a rejected board. Neither the technician nor the head of Workshops could say who enters a reject or where [HAL-16, BRA-07]. Until the hall confirms that route, the question prints as "ask the setup lead" and shows on the hall view as a gap.
+
 ## Keeping the pack current
 
 A pack is not written once. Four things change it, and every change is confirmed the same way as a new answer.
 
-- **Something changes on the floor.** When a board revision, a tray or a guard changes, the confirming role withdraws the affected answer. From that moment the tool prints it as "ask the setup lead". The tool keeps a list of the stations where each card hangs, so it can print where the old card has to come down, with a short note for the lead of the next shift. Sheets already handed out cannot be recalled, so the note says what to announce. Withdrawing is the only step the tool needs during the season. The lead already writes such a change on the whiteboard and tells the next shift, and the withdrawal adds the printed take-down list to that. The corrected answer goes through steps 3 to 6 again, during the season or after it, as the hall decides. In Electronics, reprinting a card after such a change could take a week or more, and after the last change nobody took the old card down [HAL-02].
+- **Something changes on the floor.** When a board revision, a tray or a guard changes, the confirming role withdraws the affected answer. From that moment the tool prints it as "ask the setup lead". The tool keeps a list of the stations where each card hangs, so it can print where the old card has to come down, with a short note for the lead of the next shift. Sheets already handed out cannot be recalled, so the note says what to announce. Withdrawing is the only step the tool needs during the season. The lead already writes such a change on the whiteboard and tells the next shift, and the withdrawal adds the printed take-down list to that. The corrected answer goes through steps 3 to 6 again, during the season or after it, as the hall decides. The technician gave two accounts of the last card change in Electronics. In one the card waited a week or more for a reprint and the old one stayed up. In the other he wrote the new card himself and binned the old one. In both, nobody checked the card after him and nothing was signed [HAL-02, HAL-34]. The tool acts when someone tells it about a change. Today no notice of a board revision reaches the hall before the board does: the technician recalls nobody telling him, and he spotted the last change when the new boards arrived at the station [HAL-17, HAL-35]. A withdrawal therefore follows a change and cannot come before it.
 - **Someone finds a card wrong or unclear.** Any elf can say so on a paper slip that names the card and nothing about the elf. One seasonal elf did not know where to report a bad card [MIR-03]. The slip goes to the confirming role, who withdraws or corrects the answer. The tool records only that the card was flagged. It stores no text from the slip, no shift and no time, because those can point to a person [EIR-07].
 - **A review date passes.** The answer drops to "ask the setup lead" until the role confirms it again.
 - **A new season's questions arrive.** Step 1 runs again on the new tally, survey comments and incident descriptions. New frequent questions appear on the hall view as unanswered, and questions nobody asks any more can be retired.
@@ -177,9 +181,10 @@ The first five follow the brief's field names, sizes and known problems. The tal
 
 What has already happened:
 
-- **Discovery.** AI agents interviewed the stakeholders from a written protocol kept in our repository. The result is 18 conversations and 244 answered questions, reduced to 150 findings. Each finding has a stable code, its speaker, its conversation and turn, and its own stated limitation.
+- **Discovery.** AI agents interviewed the stakeholders from a written protocol kept in our repository. The result is 25 conversations and 257 answered questions, reduced to 163 findings. Each finding has a stable code, its speaker, its conversation and turn, and its own stated limitation.
 - **Checking the first pass.** A second AI pass was told not to trust the first pass's conclusions. It counted in how many separate conversations each stakeholder had volunteered each key fact, and it asked four stakeholders again, each alone. One result: the first pass had named the pilot after "Glowbot board stations", a detail confirmed by two speakers who were answering in the same conversation. Asked alone, the technician said "the soldering stations". Because of this the pilot is defined by the hall and not by that station, and two company-wide figures are marked as reported once.
 - **Review by a second model.** A stronger reviewer model read the analysis before the team did. Its objection that a weekly head count could identify an elf changed our measure to a single milestone for each intake.
+- **A ledger of claims.** We listed the 28 claims these two documents rely on and graded each by where it was said and how the question was asked. We then asked the weakest ones again, one person at a time, with open questions that offered no answers. Three held. One did not: two speakers had said, in one conversation and in the same words, that nobody would own the station cards because the owner carries the blame. Asked alone, neither mentioned blame. The Works Council chair also did not accept our main outcome measure as described, which changed section 4 of the business statement. A single repeat is not proof either way, and the ledger records that.
 - **These two documents** were drafted with AI from the evidence table and are finalised by the team.
 
 What we plan for the build:
@@ -206,4 +211,4 @@ Both are for the team to confirm.
 
 ## Left out of the first version
 
-A phone page where a newcomer asks a question in their own language. Nobody could confirm a screen that newcomers use away from the bench [PIP-08, MIR-16]. If it is built later, it will pick one confirmed entry and show it word for word, or say "ask the setup lead". It will not write answers.
+A phone page where a newcomer asks a question in their own language. Nobody could confirm a screen that newcomers use away from the bench [PIP-08, MIR-16], and nobody could say how each elf is told their hall, so a page has no confirmed route to an elf's own phone [SAG-33, SAG-34, MIR-18]. IT and the Works Council chair did not refuse such a page, and each named conditions [PIP-16, EIR-17, EIR-18]. If it is built later, it will pick one confirmed entry and show it word for word, or say "ask the setup lead". It will not write answers.

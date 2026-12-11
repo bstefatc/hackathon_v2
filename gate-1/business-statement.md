@@ -1,12 +1,12 @@
 # Challenge F · Business statement
 
-Team Candy Cane Crew · Gate 1 · Draft for team review, 10 December 2026
+Team Candy Cane Crew · Gate 1 · Draft for team review, 10 December 2026, revised 11 December
 
 ## Summary
 
-About three in four seasonal elves start October in a hall or team they have never worked in. They learn the job there one question at a time, from the veteran beside them, during the busiest weeks of the year. We propose that each production hall keeps confirmed, dated answers to the questions its newcomers ask every year, and that every newcomer gets them on paper on the first morning, in a language they read. The pilot hall is Electronics.
+About three in four seasonal elves start October in their first season, or in a different hall or team from the season before. They learn the job there one question at a time, from the veteran beside them, during the busiest weeks of the year. We propose that each production hall keeps confirmed, dated answers to the questions its newcomers ask every year, and that every newcomer gets them on paper on the first morning, in a language they read. The pilot hall is Electronics.
 
-Codes in square brackets, such as [SAG-02], refer to our evidence table. It holds 150 findings from 18 stakeholder conversations and records the speaker, conversation and turn for each.
+Codes in square brackets, such as [SAG-02], refer to our evidence table. It holds 163 findings from 25 conversations and records the speaker, conversation and turn for each. A separate ledger grades the 28 claims that this statement and the technical overview rely on, by where each was said and how the question was asked.
 
 ## 1. Who has the problem
 
@@ -15,7 +15,7 @@ A seasonal elf in the first weeks in a production hall that is new to them. We c
 - **First-season elves.** They are about 40% of the roughly 9,500 seasonal elves (brief, section 5).
 - **Returning elves rostered to a different hall.** In Season 2025 about 45% of returners went back to the same hall or team, by Elf People's review [SAG-02]. ElfHR treats a returner as a new hire and does not use the previous hall when it assigns one [SAG-01, SAG-14]. In a new hall a returner asks where everything is, as a first-timer does [MIR-09, MIR-17].
 
-Together that is roughly 7,000 of the 9,500 seasonal elves. The figure is our arithmetic from the two shares above (40% + 60% × 55% ≈ 73%). The 45% has an uncertain base, because the previous-hall field is often empty. Workshops' own estimate agrees with it: about half of its returners arrive in someone else's hall [BRA-02]. About 5,900 seasonal elves work in the six production halls (brief, section 3), and we do not know how the split differs between halls.
+Together that is roughly 7,000 of the 9,500 seasonal elves. The figure is our arithmetic from the two shares above (40% + 60% × 55% ≈ 73%). The 45% has an uncertain base, because the previous-hall field is often empty. It compares each returner with the previous hall on record, so some of them may have worked in the new hall in an earlier season. Workshops' own estimate agrees with it: about half of its returners arrive in someone else's hall [BRA-02]. About 5,900 seasonal elves work in the six production halls (brief, section 3), and we do not know how the split differs between halls.
 
 The problem lasts from the newcomer's first morning until they do the routine work of their station without someone beside them. By the recollection of Workshops and of a senior setup technician, that takes about two weeks. Nobody measures it [HAL-09, BRA-10].
 
@@ -37,14 +37,14 @@ We start in the Electronics hall for three reasons:
 
 **For the veterans and the hall**
 
-- A veteran who teaches makes about 30% less in October, by Workshops' estimate. FORGE plans a newcomer as full capacity from the first day and has no allowance for teaching [BRA-03, BRA-10].
+- A veteran who teaches makes about 30% less in October, by Workshops' estimate. FORGE counts an elf in their first week as a full head and has no allowance for teaching [BRA-03, BRA-21].
 - One setup technician recalls six learners at his elbow at once, and finishing his own setup after they had gone [HAL-08].
 - The Electronics tally held about 1,100 questions in Season 2025. About 25 questions made up roughly 70% of the marks, and they are the same every year [HAL-03, HAL-30].
 - Santa heard the same question on the floor twice, a week apart, and nobody he asked could tell him where the answer lived [SAN-02].
 
 **For safety**
 
-- Elf People reports that about 58% of the roughly 190 reported hall incidents involved someone in their first three weeks in that hall [SAG-08]. The figure is disputed, as the table below shows.
+- Elf People reports that about 58% of the roughly 190 reported hall incidents involved someone in their first three weeks in that hall [SAG-08]. Neither Workshops nor Quality has checked the figure, as the table below shows.
 - In Electronics a wrong setup traced to an out-of-date card was caught before anyone was hurt. It was never logged [HAL-11].
 
 **Why today's onboarding cannot fix it**
@@ -63,13 +63,13 @@ We give no euro figure. Nobody has costed the October teaching time or linked it
 | 98% onboarding completion | It counts attendance on all three days. Elf People has no measure of readiness for a station, and the Head of Elf People says people hear the figure and "assume the course works" [SAG-03]. |
 | 38% prepared "well" | Early leavers never get the survey, and the response rate among finishers is unknown [SAG-04]. Nobody has split the answers by first-season and returning elves [SAG-30]. |
 | About 60% returning | Fewer than half of returners go back to the hall they know [SAG-02, BRA-02]. |
-| About 190 incidents, 58% in the first three weeks | Reported incidents only, with no near misses and no hours worked to compare against [SAG-08, HAL-11]. "Weeks since start" is sometimes empty, and Elf People has not checked how it is defined for returners [SAG-09]. Workshops has not seen the figure [BRA-13]. |
+| About 190 incidents | Elf People adds that 58% of them involved someone in their first three weeks in that hall. That share is not in the brief. Reported incidents only, with no near misses and no hours worked to compare against [SAG-08, HAL-11]. "Weeks since start" is sometimes empty, and Elf People has not checked how it is defined for returners [SAG-09]. Neither Workshops nor Quality has checked the 58% [BRA-13, TOV-01]. |
 | 410,000 overtime hours | The hours cover every cause. Nobody has linked them to teaching [BRA-03, BRA-10]. |
 | About 9,000 pages in The Hollow, where "nobody looks" | Most pages are old and many have no owner [PIP-01]. The floor cannot open the wiki, which changed how IT reads its low view counts [PIP-04]. |
 
 ## 3. Our hypothesis
 
-**Cause.** Most of what a newcomer asks in the first weeks is a short list of routine questions that repeats every year: where things are, which thing is which, and how to do something in the system [HAL-30]. The answers exist, in a veteran's head, on a whiteboard or on a card in English. They are not where a newcomer can find, read and trust them. The rest of what a newcomer needs is hands-on: setting up a station and judging the work, which a person has to show [HAL-06, HAL-16].
+**Cause.** Most of what a newcomer asks in the first weeks is a short list of questions that repeats every year [HAL-03, HAL-30]. The technician who keeps the tally sorts the common ones into three kinds: where things are, which thing is which, and how to do something in the system. We read those as routine. He gave no counts and did not say that none is hands-on. The answers exist, in a veteran's head, on a whiteboard or on a card in English. They are not where a newcomer can find, read and trust them. The rest of what a newcomer needs is hands-on: setting up a station and judging the work, which a person has to show [HAL-06, HAL-16].
 
 **Change.** Each hall keeps a short list of its newcomers' top questions. Each question has either an answer the hall has confirmed and dated, or the instruction to ask the setup lead. Every newcomer gets the list on paper on the first morning, in a language they read, and the same answers hang at the bench.
 
@@ -92,16 +92,16 @@ Every measure describes a hall or a row of benches. None is recorded for an elf.
 | Measure | Today | Proposed target | How it is collected |
 | --- | --- | --- | --- |
 | Marks on the hall's routine top questions | About 770 of 1,100 marks fell on about 25 questions in Season 2025, on one technician's benches, mostly on day shift [HAL-03]. How many of those marks are routine is unknown until the tally is sorted [HAL-05] | Half as many marks on the questions sorted as routine, on the same benches | A paper tally kept by the hall: one mark for each question, no names [HAL-04] |
-| Weeks until at least half of the hall's intake does the agreed routine tasks without someone beside them | About two weeks, recalled and never measured [HAL-09, BRA-10] | Half the time, which is Santa's target in the brief (section 9) | One milestone for each hall and intake, judged by the setup lead for the group as a whole |
+| Weeks until at least half of the hall's intake does the agreed routine tasks without someone beside them | About two weeks, recalled and never measured. That time includes setup and calibration beside a veteran [HAL-06, HAL-09, BRA-10] | Half the time on the agreed routine tasks, against a baseline the hall has yet to set. Half the time is Santa's target in the brief (section 9) | Not settled. The Works Council chair did not accept a figure that a setup lead reaches by judging who works alone [EIR-19]. See below |
 | Share of the hall's new seasonal elves who leave in the first three weeks | About 14% across NPE in one review, unknown for a single hall [SAG-05] | Below the hall's own share for the season before | ElfHR by hall, once the early-leaving field is filled in |
-| Reported incidents in the hall in a newcomer's first three weeks | About 190 a season across all halls, unknown for a single hall [SAG-08] | No increase | Incident log by hall |
+| Reported incidents in the hall in a newcomer's first three weeks | About 110 a season across all halls, which is 58% of about 190, and unknown for a single hall [SAG-08] | No increase | Incident log by hall |
 | Newcomers still ask when they are unsure | Not measured | Newcomers and the setup lead both say so | A short anonymous check-in for the hall [EIR-10] |
 
 The last two rows are safeguards. A fall in questions counts as success only if both hold.
 
 Returners who are new to the hall are part of its intake and count toward the milestone. Returners who come back to their own hall are outside this target. The brief wants them working alone from the first day (section 9), and for them the sheet only lists what changed since the previous season.
 
-None of this can be collected before the Works Council has reviewed the design. The agreement allows team-level and hall-level measures and forbids tracking or ranking an elf (company context, section 6). The Council has no fixed minimum group size and would set one for a concrete design [EIR-05], so every figure above is shown only for groups above that size. Its chair warned that successive counts from one small group can show who left or who needed help [EIR-07]. That is why the second measure is a single milestone for each intake and not a weekly count. Consultation cannot happen during the season [EIR-04], so the design goes to the Council in January.
+None of this can be collected before the Works Council has reviewed the design. The agreement allows team-level and hall-level measures and forbids tracking or ranking an elf (company context, section 6). The Council has no fixed minimum group size and would set one for a concrete design [EIR-05], so every figure above is shown only for groups above that size. Its chair warned that successive counts from one small group can show who left or who needed help [EIR-07]. That is why we drafted the second measure as a single milestone for each intake and not a weekly count. We then put that milestone to her. She said the hall and intake level is right. Her concern is that a lead who decides, elf by elf, who is working alone is assessing individuals, even when nothing is written down. She asked that this judgment be removed from how the figure is reached, that the figure never mark one hall or lead against another, and that the Council see the design before it starts [EIR-19, EIR-20]. How to show time to independence within those conditions is not settled. Until it is, our claim rests on the first measure and on a mock-bench check of whether newcomers can find and use the sheet. Neither needs a judgment about an elf, and neither has been put to the Council yet. Consultation cannot happen during the season [EIR-04], so the design goes to the Council in January.
 
 The tally has limits. It counts questions put to one technician, not the minutes they took and not the elves who stayed silent [HAL-04, HAL-12]. Workshops asked that a tally should not become a number held against a hall [BRA-17], so the sheet stays in the hall and only season totals leave it.
 
@@ -120,7 +120,7 @@ These results show that the tool behaves correctly. They are not findings about 
 
 Four things are NPE's to decide. We name them and do not assume the answers.
 
-- **A confirming role in each hall.** The hall owns its cards in practice [BRA-11]. When a card last changed in Electronics, nobody signed after the technician or took the old card down [HAL-02]. The proposal needs a role that confirms an answer, dates it and removes the old one.
+- **A confirming role in each hall.** The hall owns its cards in practice, and nobody has been given the job. In Electronics a wrong card falls to the technician who notices it, and the head of Workshops could not say who owns the cards [HAL-34, BRA-20]. Nobody checks a card after its author and nothing is signed [HAL-02, HAL-34]. The head of Workshops said that naming an owner is not his call [BRA-20]. In our interviews a gap between Workshops and Quality was referred to Mrs. Claus, who decides after the January retrospective [MRS-01]. The proposal needs a role that confirms an answer, dates it and removes the old one. Until NPE names one, every line in a pack prints "ask the setup lead".
 - **Counted time for veterans.** Answers are collected outside the season, in the evergreen-production months of March to August (company context, section 3), as part of the job. One technician told us he would teach if it counted as work [HAL-08].
 - **Works Council review.** The Council reviews the measures above, the group size, and how a veteran is asked for an answer [EIR-05, EIR-06].
 - **A reader for each language.** Each translated answer needs someone who reads that language to confirm it, and a mistranslated safety instruction is the worst case. The Council chair could not point to a rule for approving machine translation [EIR-03].
