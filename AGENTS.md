@@ -10,7 +10,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | --- | --- | --- |
 | [`sources/`](sources/README.md) | The organisers' documents and the interview transcripts, verbatim. | No. Add new captures; never change one. |
 | [`knowledge/`](knowledge/README.md) | What the team knows: the findings table, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. | Yes, by the rules in its README. |
-| [`proposals/`](proposals/README.md) | What the team might propose: budget tiers, one proposal per stakeholder, a digest of earlier ideas. All unreviewed. | Yes. |
+| [`proposals/`](proposals/README.md) | What the team might propose: budget tiers, one proposal per stakeholder, a teammate's Station Coverage Hub proposal, a digest of earlier ideas. None adopted by the team. | Yes. |
 | `gate-1/` | Not there yet. The two documents due Monday 14 December 2026, 18:00 Kyiv, go here once the team has chosen a proposal. | Create it from `proposals/` when the team decides. |
 | [`process/`](process/interviewing.md) | How the team works: how to run a chat interview and record it, how agents post approved questions, what must be delivered and when. Also the two scripts: `check.py` checks every cited ID and every link, and `chat_to_transcript.py` turns raw chat captures into a transcript file. | Yes. |
 
@@ -52,7 +52,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 
 IDs are never reused. A finding merged into another keeps its old ID in the kept row's `Absorbed IDs` cell; cite the kept ID.
 
-Older IDs are retired: challenges `C1` to `C17`, review questions `Q-01` to `Q-12`, ledger claims `C-01` to `C-29`. They survive only where they help someone find an old file in Git history: the "Formerly" lines and mapping tables in `problems.md`, and the "Where it came from" lines in `proposals/earlier-options.md`. Do not use them in new text.
+Older IDs are retired: challenges `C1` to `C17`, review questions `Q-01` to `Q-12`, ledger claims `C-01` to `C-29`. They survive only where they help someone find an old file in Git history: the "Formerly" lines and mapping tables in `problems.md`, the "Where it came from" lines in `proposals/earlier-options.md`, and `proposals/station-coverage-hub.md`, a teammate's document kept as written. Do not use them in new text.
 
 ## Before talking to the stakeholder chat
 
@@ -60,4 +60,4 @@ The chat is shared by the team and read by the organisers, and each conversation
 
 ## History
 
-The layout before 11 December 2026 (`findings/`, `evidence/`, `docs/`) is in Git at commit `1c5ad16`. `git show 1c5ad16:docs/solution-options.md` prints an old file. The two Gate 1 drafts written for an earlier idea, the First-Morning Pack, were removed on 11 December 2026 because the team had not adopted them; they are at the same commit as `gate-1/business-statement.md` and `gate-1/technical-solution-overview.md`, and [`proposals/earlier-options.md`](proposals/earlier-options.md) digests what they proposed.
+The layout before 11 December 2026 (`findings/`, `evidence/`, `docs/`) is in Git at commit `1c5ad16`. `git show 1c5ad16:docs/solution-options.md` prints an old file. One old document is kept in the tree because it is a teammate's own proposal: [`proposals/station-coverage-hub.md`](proposals/station-coverage-hub.md). The two Gate 1 drafts written for an earlier idea, the First-Morning Pack, were removed on 11 December 2026 because the team had not adopted them; they are at the same commit as `gate-1/business-statement.md` and `gate-1/technical-solution-overview.md`, and [`proposals/earlier-options.md`](proposals/earlier-options.md) digests what they proposed.

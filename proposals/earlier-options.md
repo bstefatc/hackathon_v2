@@ -242,7 +242,7 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 
 ## 9. Combined platforms: Station Coverage Hub and Option 4
 
-**Where it came from.** docs/station-coverage-hub.md, a teammate's project, which the Gate 1 drafts adopted as a roadmap ("proposed merge, not yet agreed"); docs/solution-options.md Option 4, which that paper recommended for four developers.
+**Where it came from.** docs/station-coverage-hub.md, a teammate's project, now kept in full as [`station-coverage-hub.md`](station-coverage-hub.md), which the Gate 1 drafts adopted as a roadmap ("proposed merge, not yet agreed"); docs/solution-options.md Option 4, which that paper recommended for four developers.
 
 **What it is.** The Hub is one web app beside ElfHR, FORGE and LISTA, aiming that "every station has current knowledge, enough people who can run it, and the right elves arriving at it". It phases the build: station cards, then placement, then transfer sessions; the Gate 1 drafts redefine phase 1 as idea 1. Option 4 joins ideas 2, 3 and 4: a wiki scanner and capture studio feed revision-locked cards, which feed print, a swap checklist, a near-miss queue and the kiosk.
 

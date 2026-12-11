@@ -23,7 +23,7 @@ Details, rules and the checklist are in [process/deliverables.md](process/delive
 | --- | --- |
 | [`sources/`](sources/README.md) | The organisers' documents and the interview transcripts, verbatim. |
 | [`knowledge/`](knowledge/README.md) | Findings, problems, open questions, constraints, numbers, glossary, stakeholder profiles. |
-| [`proposals/`](proposals/README.md) | Budget tiers, a proposal per stakeholder, a digest of earlier ideas. All unreviewed drafts. |
+| [`proposals/`](proposals/README.md) | Budget tiers, a proposal per stakeholder, a teammate's Station Coverage Hub proposal, a digest of earlier ideas. None adopted by the team. |
 | [`process/`](process/interviewing.md) | How to interview and record; what is due and when. |
 
 How to navigate and edit the repo, for people and for agents: [AGENTS.md](AGENTS.md).
