@@ -2,7 +2,7 @@
 
 Team Candy Cane Crew · Gate 1 · Draft for team review, 10 December 2026, revised 11 December
 
-> **Proposed merge, not yet agreed by the team.** This draft presents the First-Morning Pack as the first phase of the [Station Coverage Hub](../docs/station-coverage-hub.md), a wider concept drawn up by a teammate. The passages that the merge adds are the sections "Data model" and "Roadmap: the Station Coverage Hub".
+> **Proposed merge, not yet agreed by the team.** This draft presents the First-Morning Pack as the first phase of the [Station Coverage Hub](../docs/station-coverage-hub.md), a wider concept drawn up by a teammate. The passages that the merge adds are the first sentence of "What we will build", the list of what the store holds under "Data and privacy", and the sections "Data model" and "Roadmap: the Station Coverage Hub".
 
 This document builds on our business statement. The user is a seasonal elf in the first weeks in a production hall that is new to them, called a newcomer here. The pilot hall is Electronics. Success is measured for a hall and never for an elf. Codes in square brackets refer to our evidence table of stakeholder findings.
 
@@ -126,7 +126,7 @@ We take the Hub's objects for a station, a card, a board revision, a recurring q
 | **Revision** | Station type, from and to version, deciding role, effective date, stations affected, date the notice was sent, date the correct card reached each station | Nothing | Nothing. No notice reaches the hall today [HAL-17, HAL-35], so the record starts when the hall learns of a change, and the notice date is often empty |
 | **Recurring question** | Station or hall, question text, times asked this season as a tally for the hall, answer, linked card. The asker is never recorded | Nothing | The grouped wordings of one question. The kind the model proposed and the kind the owner role confirmed |
 | **Owner role** | Name, stations owned, time allocated, whether the holder has stood at the station | Nothing | The say to withdraw a card the same day [BRA-23]. This is the confirming role of the rest of this document |
-| **Council policy** | Minimum group size, retention periods, views allowed for each role | Opt-out rules for records about an elf, which phase 1 does not hold | Nothing |
+| **Council policy** | Minimum group size, retention periods, views allowed for each role, and the right to say no to the tally and the mock bench [EIR-22] | Opt-out rules for records about an elf, which phase 1 does not hold | Nothing |
 
 Three things the pack needs are not in the Hub's model: the first-morning sheet, the edition that ties a sheet and its cards to one date, and a translation with its own confirmation by a reader.
 
@@ -241,13 +241,13 @@ Both are for the team to confirm.
 
 ## Roadmap: the Station Coverage Hub
 
-The Hub phases its own build so that the first phase stays small: station cards, then placement, then transfer sessions. Its author notes that one combined application is more likely to need the CFO's approval. We have priced nothing. This document specifies phase 1. The later phases are listed with what each needs first. Most of their claims are outside our claim ledger, and several rest on one group conversation, marked "group" below.
+The Hub phases its own build so that the first phase stays small: station cards, then placement, then transfer sessions. Its author notes that one combined application is more likely to need the CFO's approval. We have priced nothing. This document specifies phase 1, and the final demo shows phase 1 only. The later phases are listed with what each needs first. Most of their claims are outside our claim ledger, and several rest on one group conversation, marked "group" below.
 
 | Phase | Hub objects | What it adds | What it needs first |
 | --- | --- | --- | --- |
 | **1 · Station cards (this document)** | Station, Card, Revision, Recurring question, Owner role, without the coverage fields | Confirmed, dated answers on a first-morning sheet and on bench cards, in the newcomers' languages, withdrawn when the floor changes | A named owner role with rostered hours, a reader for each language, Works Council review of the measures, and clearance for an outside model (business statement, section 5) |
 | **2 · Placement** | Elf (pseudonymous), Return preference, Placement, Station history, Course track | A returner is asked for a preferred hall and placed where their experience fits. The lead knows a returner is arriving. Returners skip course parts they know | Consultation with the Works Council, because it changes rostering (brief, section 7) and puts a record about one elf in front of a lead [EIR-09, EIR-11, EIR-13, group]. A filled previous-hall field [SAG-02]. Halls ready to receive returners who leave the classroom early [BRA-18, group] |
-| **3 · Transfer sessions and coverage** | Transfer session, Knowledge item, and the coverage fields of Station | Veterans' teaching is planned with cover, and a hall sees which critical stations are short of people who can run them | A minimum group size from the Council, which has set none [EIR-05; EIR-16, group]. Agreement that a count of who can run a station is not an assessment of individuals, which the chair disputed [EIR-15, group]. Veterans' hours on the roster from January to August [BRA-24] |
+| **3 · Transfer sessions and coverage** | Transfer session, Knowledge item, and the coverage fields of Station | Veterans' teaching is planned with cover, and a hall sees which critical stations are short of people who can run them | A minimum group size from the Council, which has set none [EIR-05; EIR-16, group]. The Council's view of a count taken from roster history. The chair asked who decides when a person is counted, and the Hub's answer, the roster, has not been put to her [EIR-15, group]. Council approval of the station history, as the Hub itself notes. Veterans' hours on the roster from January to August [BRA-24] |
 
 Where each of the Hub's 16 issues sits:
 
