@@ -8,7 +8,7 @@ Head of IT (brief §4). He runs The Hollow, owns IT security and co-signs the se
 | --- | --- |
 | Owns or decides | "All systems below, vendors, IT security" (company §4), though the systems table names IT as owner only of LISTA and The Hollow; ElfHR is Elf People's and FORGE the Workshops' (company §5). Runs The Hollow (brief §3; `PIP-05`). From 1 December no change goes live in LISTA, FORGE, StockKeeper or Compass without his and Mrs. Claus's sign-off (company §6; `PIP-10`, `PIP-20`). Whether a page may be reached from outside the network is his decision (`PIP-15`). ElfHR is a licensed product that Elf People runs (`PIP-19`). |
 | Reports to | Santa (company §4). |
-| Heard in | Six sessions: three alone (`PIP-1` to `PIP-3`) and three group rounds (`ROUND-1` to `ROUND-3`). `PIP-2` and `PIP-3` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
+| Heard in | Nine sessions: four alone (`PIP-1` to `PIP-4`) and five with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`, `MIX-3`). `PIP-2` and `PIP-3` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
 | Standing as a source | One of the seven named interviewees (`HST-04`, `HST-05`). |
 | Part in approving a proposal | Hosting, logins, outside reachability and the freeze sign-off for the four core systems (`PIP-15`, `PIP-20`). He points elf records to Saga and the Works Council, family data to Helga Vinter, and spending over €50,000 to Edwin Ledgerwood (`PIP-11`, `PIP-20`). He gave conditions and no approval for anything he was shown (`PIP-16`, `PIP-17`). |
 
@@ -47,6 +47,7 @@ All of these are his statements, not written rules, except where the company con
 - An outside model provider is "the real question" (`PIP-17`). He cannot promise Hollow pages hold nothing sensitive, because nobody knows which of about 9,000 are current (`PIP-17`). He was told the model receives a veteran's unnamed answer and Hollow pages; the path reading survey comments and incident descriptions was not shown (`PIP-17`).
 - A model inside the data centre. He knows of nothing there set up to run one, would not put one on the core systems' servers, and would not size or cost it without someone doing the sizing (`PIP-18`).
 - Elf data. Pulling an ElfHR export is "not the hard part"; the sign-off is, with Saga as data owner and the Council for anything that could identify or assess an elf (`PIP-11`). He would not promise exports or guess at permissions beyond the index and page text (`PIP-24`).
+- Administration. Asked whether he would want to administer a new system, he said "I already am, more or less", since every system is his; he did not say whether IT would take on a new one (`PIP-25`, group).
 - Timing. He refused to quote weeks or months without a design and data flows (`PIP-14`), and has no latest date in the year (`PIP-20`).
 
 ### His account of Helga Vinter's role against hers
@@ -68,7 +69,7 @@ Three designs, each answered under Conditions above: a read-only page beside Elf
 
 - In writing before he says yes: the owner and the support arrangement (`PIP-18`), plus the hosting points under Conditions (`PIP-14`, `PIP-16`).
 - People: IT is 38 staff, 4 seasonal (company §2; `PIP-14`). January to September is quieter for IT (`PIP-18`). For a page reachable from elves' phones, the freeze and his headcount were his most likely reasons to refuse (`PIP-16`).
-- Money: new hardware or licences above €50,000 go to the CFO (`PIP-18`), and anything over €50,000 also needs Edwin (`PIP-20`). He said nothing about an IT budget below that or what IT would give up. Edwin, in a group round, assumed the owner of the budget decides below €50,000 (`EDW-01`). See [constraints](../constraints.md).
+- Money: new hardware or licences above €50,000 go to the CFO (`PIP-18`), and anything over €50,000 also needs Edwin (`PIP-20`). IT's budget is "spoken for" and he would promise nothing beyond it; "Edwin would know the real numbers" (`PIP-25`, group). He has no rule for who pays in a second season: Finance decides in February, and he named Edwin for the mechanics. He knows what it costs IT to keep things alive but gave no figure (`PIP-26`). He did not say what IT would give up. Edwin, in a group round, assumed the owner of the budget decides below €50,000 (`EDW-01`). See [constraints](../constraints.md).
 
 ## Where their account is weak or conflicts
 
@@ -86,5 +87,5 @@ Only two people fully understand LISTA, built in 1998. One, Henrik Dahl, retires
 - He answers well on rules, systems and what IT has verified, and separates that from what it has not (`PIP-01`, `PIP-24`).
 - He will not quote time or cost without a design (`PIP-14`, `PIP-18`, `PIP-20`). Bring the data flows and hosting picture.
 - He refers the floor to Bram and the hall leads (`PIP-13`), ElfHR to Saga's team (`PIP-14`, `PIP-19`), logins and mailboxes to Elf People (`PIP-15`), and family data to Helga (`PIP-24`).
-- He will not invent a case; asked for the last wrong-page report, he gave none and said nobody logs them (`PIP-12`; `ROUND-2` T22).
+- He will not invent a case; asked for the last wrong-page report, he gave none: "Nobody logs those reports, so I'd be making one up, and I won't" (`PIP-12`).
 - Ask the freeze question with the specific design named, since his answers differ by design (`PIP-16`, `PIP-17`).

@@ -33,6 +33,7 @@ ElfHR assigns returners using previous hall and stated preference. The classroom
 | --- | --- | --- |
 | Agree to an export of headcounts and start dates | B, C | Pip (group): pulling it is not the hard part; the sign-off is Saga's, and the Council's for anything that could identify an elf (`PIP-11`) |
 | An aggregate language count, small groups combined | B | Fits the approved use in her view; she would check and show the Council first (`SAG-28`) |
+| Hall-level figures from her extract | B | "Within what was agreed" if small groups are combined; she wants the exact questions and cuts first, and named nobody to produce them and no date (`SAG-44`) |
 | The wording and contact route for an off-season question | B | She does not know what contact details ElfHR keeps after 23 December; she wants the Council to see the wording (`SAG-26`, `SAG-34`) |
 | A hall-level incident count | B | Aggregate only, small cells suppressed, Council sees the request (`SAG-42`) |
 | Her team's time | B, C | Depends on "who has time" in the season (`SAG-27`, `SAG-28`) |
@@ -59,7 +60,7 @@ By the team's reading of the calendar, no band produces a floor result before th
 
 ## Their part in approving it
 
-Elf People owns the HR extract, the exit survey, the incident log and the course materials (`SAG-11`), and IT would not release a new ElfHR extract without her agreement (`PIP-11`). She did not say what spending she can sign; she named the €50,000 threshold and the February budget decision (`SAG-12`). Capacity: band B asks Elf People's time for the export, the off-season message and checking translations, and band C for rostering and classroom changes. Nobody has been asked to estimate that share ([estimates](../budget-tiers.md#how-the-estimates-were-made)), and she said she would have to see who has time in the season (`SAG-27`). Whether any of it falls within an Elf People budget is unknown.
+Elf People owns the HR extract, the exit survey, the incident log and the course materials (`SAG-11`), and IT would not release a new ElfHR extract without her agreement (`PIP-11`). She did not say what spending she can sign, and knows of no budget set aside for this (`SAG-43`, group); she named the €50,000 threshold and the February budget decision (`SAG-12`). Capacity: band B asks Elf People's time for the export, the off-season message and checking translations, and band C for rostering and classroom changes. Nobody has estimated that share ([estimates](../budget-tiers.md#how-the-estimates-were-made)); told how many cuts are needed, she could give "a better sense of the effort", and her team is fully taken up until the 24th (`SAG-44`). Whether any of it falls within an Elf People budget is unknown.
 
 ## How we would put it to them
 
@@ -67,10 +68,10 @@ One version we are discussing leaves the classroom week as it is. Each hall keep
 
 ## Before we could put this to them
 
-- What the extract's approval text covers, and whether a headcount export falls inside it.
+- What the approval's wording says, which she does not have to hand, and whether it covers people outside Elf People (`SAG-44`).
 - Whether ElfHR keeps any contact route for seasonal elves after 23 December.
 - Which languages the 30% read, and in what numbers.
-- How much of her team's time each band B item needs, and in which months.
+- How a written design reaches the Council and how long it takes: neither she nor Eira could say (`SAG-46`, `EIR-29`).
 - Who can change the ElfHR assignment rule.
 
 See [open questions for Saga Mistel](../../knowledge/open-questions.md#saga-mistel).

@@ -41,9 +41,9 @@ FORGE's plan carries teaching time, which addresses his condition that teaching 
 
 ## Where it meets his conditions, and where it does not
 
-- When. Every band rosters veterans' answers from January to August, which is when Bram can give hours; Bram says October to December is no (`BRA-24`). Halvard said October is when he would teach, at the station (`HAL-42`). The bands put the answer-giving in the quiet months and leave October teaching where it is. Ask him whether that split works for him, and who agrees that the time counts and pays for it, which no band settles (`SAG-35`).
+- When. Every band rosters veterans' answers from January to August, which is when Bram can give hours; Bram says October to December is no (`BRA-24`). Halvard said October is when he would teach, at the station (`HAL-42`). The bands put the answer-giving in the quiet months and leave October teaching where it is. He said such time would have to be "a line on someone's roster": "Don't ask me to write it all down and then take October away from me as well" (`HAL-48`). The split fits that only if October stays his to teach in. Who agrees that the time counts and pays for it, no band settles (`SAG-35`).
 - Not writing it all down (`HAL-42`). Every band takes answers at the station. If a model drafts wording from his answers, that is writing on his behalf. Ask him first. Helga's and Eira's conditions would then apply even in band A (`HEL-02`, `EIR-22`).
-- No revision meanings or "is this right?" (`HAL-37`). This is the rule in every band. He once allowed a card to answer the revision lookup "if kept honest" (`HAL-15`; `HAL-23`, group). Ask whether a card that says only where to look is acceptable.
+- No revision meanings or "is this right?" (`HAL-37`). This is the rule in every band. In three other accounts he allowed the lookup, most recently "which revision is which, by the markings on the board", and he could not say where the line on paper sits (`HAL-15`; `HAL-23`, group; `HAL-47`).
 - He wants a qualified person beside an elf setting up a station and before a board is called a reject (`HAL-06`, `HAL-16`). Paper carries the logging steps, not the decision.
 - He would keep his judgment of a learner off named scorecards (`HAL-07`; `HAL-28`, group). No band stores readiness.
 - Fewer than six at once (`HAL-08`). No band lowers how many newcomers one veteran teaches. Say so.
@@ -64,13 +64,14 @@ None stated. His hours are Bram's to roster (`BRA-24`), and card ownership waits
 
 ## How we would put it to them
 
-We are weighing several versions of one idea, and nothing is chosen. In the smallest, one hall lists the questions its newcomers ask every October. Someone who has stood at the station checks and dates each answer. Paper carries only answers that cannot change or hurt anyone, such as where the trays are; everything else names who to ask. Veterans give answers at the station between January and August, in rostered hours. When something changes, the hall gets a list of cards to take down. Larger versions add notice of board revisions and covered time for learners beside a veteran. Nothing is recorded about any elf. What on your row would this leave as it is today?
+We are weighing several versions of one idea, and nothing is chosen. In the smallest, one hall lists the questions its newcomers ask every October. Someone who has stood at the station checks and dates each answer. Paper carries only answers that cannot change or hurt anyone, such as where the trays are; everything else names who to ask. Veterans give answers at the station between January and August, in rostered hours. When something changes, the hall gets a list of cards to take down. Larger versions add notice of board revisions and covered time for learners beside a veteran. Nothing is recorded about any elf. What at your stations would this leave as it is today?
 
 ## Before we could put this to him
 
 - Which hall goes first.
 - Whether the tally transcription exists to read with him (`HAL-03`).
-- Whether a card that says only where to look reconciles `HAL-15` and `HAL-37`.
+- Where the line on paper sits between a revision lookup and what it means; he could not draw it (`HAL-47`).
+- How long settling the answers would take; he has never timed it (`HAL-48`).
 - Who sends revision notices (`HAL-35`, `TOV-02`, `MRS-02`, group).
 - Whether January to August works for someone who named October as his teaching month (`HAL-42`, `BRA-24`).
 

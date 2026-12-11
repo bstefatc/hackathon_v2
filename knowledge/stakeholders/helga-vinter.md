@@ -7,7 +7,7 @@ Data Protection Officer (company §4). In Challenge F she decides whether family
 | Owns or decides | "The Children's Data Charter, approvals for any new use of family data" (company §4). Any new use of family data, including sending it to an external service, needs her written approval. Data stays in the North Pole data centre unless she approves otherwise (company §6, `HEL-03`) |
 | Reports to | Santa: Data Protection reports to him (company §4) |
 | Heard in | 2 answers. One in the group round `ROUND-2` (T42) and one alone in `HELGA-1` (11 December, no transcript in Git). See [sessions.csv](../sessions.csv) |
-| Standing as a source | `HST-03` named her as someone who can be asked. Minutes after her solo answer the host said only seven people can be interviewed, and she is not among them (`HST-04`). Treat even her solo answer as weaker than one from the seven |
+| Standing as a source | `HST-03` named her as someone who can be asked. Minutes after her solo answer the host said only seven people can be interviewed, and she is not among them (`HST-04`). The host listed the same seven again on 11 December afternoon (`HST-06`). Treat even her solo answer as weaker than one from the seven |
 | Part in approving a proposal | Written approval for any new use of family data (company §6). Company §6 does not say whether her approval for data leaving the data centre covers only family data. She would decide that once she has seen what goes out. She has given conditions and no approval (`HEL-02`) |
 
 ## What she knows first-hand, and where it stops

@@ -1,6 +1,6 @@
 # Proposal for Helga Vinter
 
-Draft by an AI agent, 11 December 2026. Not reviewed by the team and not put to Helga Vinter. Profile: [Helga Vinter](../../knowledge/stakeholders/helga-vinter.md). She was heard once in a group round and once alone; the host's statements conflict on whether she can be interviewed (`HST-03`, `HST-04`), so everything here rests on little.
+Draft by an AI agent, 11 December 2026. Not reviewed by the team and not put to Helga Vinter. Profile: [Helga Vinter](../../knowledge/stakeholders/helga-vinter.md). She was heard once in a group round and once alone; the host's statements conflict on whether she can be interviewed (`HST-03`, `HST-04`, `HST-06`), so everything here rests on little.
 
 ## What Helga Vinter has at stake
 

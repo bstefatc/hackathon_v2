@@ -7,9 +7,9 @@ The host's answers about who can be asked conflict:
 - On 10 December the host listed seven people: Santa, Saga Mistel, Bram Tinselwood, Halvard Pine, Mira Tallow, Pip Kettleby and Eira Lund (`HST-05`).
 - In `HOST-1` the host said neither the Head of Quality nor a night-shift lead who receives a handover can be interviewed (`HST-01`).
 - In `ROUND-2` the host said night-shift hall leads are not on offer. In the same answer it said "other named NPE heads from the company context" can be asked (`HST-03`).
-- On 11 December the host said again that only the seven can be interviewed (`HST-04`).
+- On 11 December the host said again that only the seven can be interviewed (`HST-04`). That afternoon it listed the same seven at the start of three conversations and refused Mrs. Claus twice more (`HST-06`). Asked for Edwin Ledgerwood alone, it refused him too (`HST-07`).
 
-Two rules follow. No host answer gives a route to anyone outside the seven and outside the heads listed in company §4. The heads in company §4 can be asked under `HST-03` but not under `HST-04` or `HST-05`. The team tried twice on 11 December: Helga Vinter answered (`HEL-02`) and the host answered for Mrs. Claus (`HST-04`). Nobody has asked for the heads of the Letters Office, Family Relations or Sleigh Operations.
+Two rules follow. No host answer gives a route to anyone outside the seven and outside the heads listed in company §4. The heads in company §4 can be asked under `HST-03` but not under `HST-04` or `HST-05`. On 11 December the team tried three people outside the seven. Helga Vinter answered once (`HEL-02`). Mrs. Claus was refused three times (`HST-04`, `HST-06`). Edwin Ledgerwood was refused once (`HST-07`). Every answer since `HST-03` has gone against it. Nobody has asked for the heads of the Letters Office, Family Relations or Sleigh Operations.
 
 | Who | Problems | Can the chat reach them? | Who has spoken for them |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Two rules follow. No host answer gives a route to anyone outside the seven and o
 | Depot-floor and hub leads | P-13 | No route named | Greta, who could not say |
 | First-season elves and early leavers | P-02, P-04, P-08, P-09 | No (`HST-04`, `HST-05`) | Mira, and Saga's callbacks |
 | The Works Council as a body | P-03, P-07, P-09, P-10, P-11 | Only through its chair | Eira |
-| The budget owner for spending under €50,000 | Any proposal in the lowest band | Unknown, because nobody is named | Nobody |
+| The budget owner for spending under €50,000 | Any proposal in the lowest band | Unknown, because nobody is named | Santa and Bram, asked alone, could not say (`SAN-12`, `BRA-31`) |
 
 ## Night-shift leads
 
@@ -32,7 +32,7 @@ Halvard hands over to nights by word, walking the row (`HAL-21`, `HAL-33`). He c
 
 ## Hall leads
 
-Bram describes a hall lead who receives the roster PDF, posts it by the hall door and matches names to stations mostly from memory (`BRA-01`, `BRA-19`; he does not do this himself and gave no detail per hall). In a group round he put the cards with the lead and setup staff (`BRA-11`, group); alone he could not say who owns them (`BRA-20`). The lead hears its incidents (`BRA-15`) and decides what happens on the job (brief §3). The six halls are Woodcraft, Textiles, Electronics, Books & Games, Assembly & Wrapping, and Repair & Refurbish (company §9). No lead is named in any document. Every account from the five halls other than Electronics comes from Bram, at hall level, or from Mira in Woodcraft and Assembly & Wrapping. Bram has no numbers for other halls and does not know whether any of them writes repeat questions down (`BRA-14`). He would not promise hall leads' time without asking them (`BRA-17`). Tove and Pip both point to hall leads for what happens on the floor (`TOV-03`, `PIP-13`).
+Bram describes a hall lead who receives the roster PDF, posts it by the hall door and matches names to stations mostly from memory (`BRA-01`, `BRA-19`; he does not do this himself and gave no detail per hall). In a group round he put the cards with the lead and setup staff (`BRA-11`, group); alone he could not say who owns them (`BRA-20`). The lead hears its incidents (`BRA-15`) and decides what happens on the job (brief §3). The six halls are Woodcraft, Textiles, Electronics, Books & Games, Assembly & Wrapping, and Repair & Refurbish (company §9). No lead is named in any document. Every account from the five halls other than Electronics comes from Bram, at hall level, or from Mira in Woodcraft and Assembly & Wrapping. Bram has no numbers for other halls and does not know whether any of them writes repeat questions down (`BRA-14`). He would not promise hall leads' time without asking them (`BRA-17`). Asked alone, he named the hall leads twice more. Matching names to stations lives on "the lead's own spreadsheet or whiteboard", as far as he knows (`BRA-33`). The leads are the ones who would know what their own hall spreadsheets hold (`BRA-34`). Nobody on the team has seen one. Tove and Pip both point to hall leads for what happens on the floor (`TOV-03`, `PIP-13`).
 
 ## The other Electronics setup technicians
 
@@ -78,6 +78,6 @@ The Council must be consulted on anything that changes how elves' work is measur
 
 ## The budget owner for spending under €50,000
 
-Edwin has no rule on who signs below €50,000. He assumes the owner of the budget the money comes from decides, but could not say who that is (`EDW-01`). No document names a budget owner for a tool used in the halls. Apart from Edwin, nobody has been asked.
+Edwin has no rule on who signs below €50,000. He assumes the owner of the budget the money comes from decides, but could not say who that is (`EDW-01`). No document names a budget owner for a tool used in the halls. Asked alone on 11 December, Santa and Bram each could not say. Santa named Edwin or Mrs. Claus, and Bram named Edwin or Greta Nordberg (`SAN-12`, `BRA-31`). The host puts none of the three on alone (`HST-04`, `HST-06`, `HST-07`). Bram's budget is overtime and production, with "no pot" for training (`BRA-30`, group).
 
 The profiles of the people who were heard are listed in the [index](README.md).

@@ -6,9 +6,9 @@ Senior setup technician in the Electronics hall, 34 seasons (brief §4). His par
 
 | | |
 | --- | --- |
-| Owns or decides | The setup of his own stations, and when a newcomer there is ready, judged by watching (`HAL-06`, `HAL-07`). He writes some cards on his row; he said nobody ever gave anybody that job (`HAL-34`, `HAL-39`). He has kept a paper tally of questions since 2022 (`HAL-03`). No budget or formal role in any row. |
+| Owns or decides | The setup of his own stations, and when a newcomer there is ready, judged by watching (`HAL-06`, `HAL-07`). He writes some cards at his stations; he said nobody ever gave anybody that job (`HAL-34`, `HAL-39`). He has kept a paper tally of questions since 2022 (`HAL-03`). No budget or formal role in any row; asked about money he said he has "a notebook and a soldering iron", and he would not administer a system (`HAL-45`, group). |
 | Reports to | Not given in company §4. Electronics is one of Bram Tinselwood's six halls (company §4). |
-| Heard in | Four sessions alone (`HAL-1`, 23 answers, transcript; `HAL-2` to `HAL-4`, rows only) and three group rounds (`ROUND-1` to `ROUND-3`). See [sessions.csv](../sessions.csv). |
+| Heard in | Five sessions alone (`HAL-1` and `HAL-5` with transcripts; `HAL-2` to `HAL-4`, rows only), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). He corrected the team's word "row": "we work at stations" (`HAL-46`). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`). The only floor veteran heard. |
 | Part in approving a proposal | None stated. |
 
@@ -28,9 +28,10 @@ Part of what he said in `HAL-1` is not for write-ups (`HAL-43`; `AGENTS.md` rule
 
 - The tally covers his own benches and shifts, mostly days: one mark per question asked (two benches asking count twice), a repeat within a minute counted once, no names, minutes or silent elves (`HAL-03`, `HAL-04`), and no flag for questions safe to answer alone (`HAL-05`). The team has not seen the transcription, and his three kinds of question are a sort from memory (`HAL-03`).
 - Recalled, not recorded: about two weeks close to a first-timer, a few days for a returner to his bench, close to a first-timer for a returner from another hall. He knows of no trial or timing baseline (`HAL-09`).
+- He is usually the first to notice a newcomer working alone, from their hands and the station's sound, and steps back "a pace" at a time. He gave no number of days, and "nobody writes it down" (`HAL-46`).
 - His first-hour walk covers what is hot or live, where trays, guards and glasses are, and how to tell a good joint. He said nothing written covers it (`HAL-32`).
 - Seen but not counted: an elf naming a revision and still needing help (`HAL-15`), card use ("I count questions, not cards", `HAL-38`), an elf finding the trays alone later (`HAL-14`).
-- Cannot say: who covers nights or how often elves there wait or guess, though he knows nights are thinner (`HAL-10`, `HAL-21`, group); how many revisions or stations change (`HAL-17`, group), how late starters differ (`HAL-20`, group), who keys a reject (`HAL-16`) or why FORGE is hard (`HAL-25`, group).
+- Cannot say: who covers nights or how often elves there wait or guess, though he knows nights are thinner (`HAL-10`, `HAL-21`, group); how many revisions or stations change (`HAL-17`, group), how late starters differ (`HAL-20`, group), who keys a reject (`HAL-16`), why FORGE is hard (`HAL-25`, group), or how long settling an answer to each recurring question would take: "I've never timed it" (`HAL-48`).
 - Records to check: cards, bench whiteboards and the hall spreadsheet. Cards are not always dated, and nobody has compared them (`HAL-44`).
 
 ## What he wants
@@ -45,6 +46,7 @@ His own positions, not written rules. He has given no approval.
 
 - He will not "write it all down" or be "the owner of a pile of pages", though he would say when something changed. An owner must be there the morning a revision changes and findable a year later (`HAL-42`).
 - He stays beside an elf setting up or calibrating a station (`HAL-06`) and wants qualified review before a board is called a reject (`HAL-16`). With an unreadable stamp or conflicting guidance, the elf stops and calls the shift's setup lead (`HAL-15`).
+- Time to settle answers would have to be "a line on someone's roster", counted as that job and not squeezed around the soldering: "Don't ask me to write it all down and then take October away from me as well" (`HAL-48`).
 - He would keep his judgment of a learner off named scorecards (`HAL-07`). He is not comfortable declaring someone ready where the hall reads it (`HAL-28`, group).
 
 ## Reactions to what he was shown
@@ -55,7 +57,7 @@ His own positions, not written rules. He has given no approval.
 ## What a proposal would need from him
 
 - The tally transcription, which Halvard said the organisers can supply; the host pointed outside the chat, and nothing has been received (`HAL-03`, `HST-02`), and his walk-through of it (`HAL-26`, group).
-- Time. February to August is quieter, and he would teach or work on cards then if it is his job and his work is covered. He gave no hours, and the months came from the question (`HAL-27`, group). Alone, he said October is when he would teach, "with the board in front of us" (`HAL-42`). He expects hours with no name on them to be dropped in September (`HAL-36`).
+- Time. February to August is quieter, and he would teach or work on cards then if it is his job and his work is covered. He gave no hours, and the months came from the question (`HAL-27`, group). Alone, he said October is when he would teach, "with the board in front of us" (`HAL-42`). He expects hours with no name on them to be dropped in September (`HAL-36`). Who looks after his equipment meanwhile is "Bram's call", and how roster time is set up is for Bram and Saga (`HAL-48`).
 - Station knowledge, given at the stations, not in a room (`HAL-42`).
 
 ## Where his account is weak or conflicts
@@ -63,7 +65,7 @@ His own positions, not written rules. He has given no approval.
 His accounts differ on four points.
 
 - The last card change, both alone. On 10 December: whiteboard updated, next lead told, reprint "a week or more", old card left up (`HAL-02`). On 11 December: he made the battery-tray card himself, binned the old one, up in less than weeks (`HAL-34`, `HAL-35`). Shared: he checked it himself, nobody signed after him, and in his account nobody was given the job. Possibly different changes; he keeps no dates.
-- Revisions on a card. Alone: a newcomer can match a legible stamp to a current reference (`HAL-15`). Group: a card can answer the lookup "if somebody keeps the card honest" (`HAL-23`, group). Alone, reacting to the description: never, because a card saying what a revision means is wrong when a new batch arrives (`HAL-37`). Shared: the setup decision stays with a qualified person. Not asked: a card that only says where to look.
+- Revisions on a card, four accounts. Alone: a newcomer can match a legible stamp to a current reference (`HAL-15`). Group: a card can answer the lookup "if somebody keeps the card honest" (`HAL-23`, group). Alone, reacting to the description: never, because a card saying what a revision means is wrong when a new batch arrives (`HAL-37`). Alone again, to an open question: a card can say "which revision is which, by the markings on the board", and he could not say where the line on paper sits (`HAL-47`). Three accounts allow the lookup; `HAL-37` does not. All four keep what a revision means for setup off the card.
 - Which stations worry him most. Group, after Bram named them: Glowbot boards first (`HAL-27`, group; `BRA-16`). Alone: the soldering stations, no Glowbot (`HAL-31`); next day, unprompted, Glowbot boards as the ones whose change he spotted (`HAL-35`). Shared: setup by sound. Only the Glowbot ranking is unrepeated alone.
 - Why he names no card owner. Group, after Bram said the same: "who carries the blame" (`HAL-29`, group). Alone, no blame: a wrong card falls to him because he sees it, and nobody ever gave it to anybody (`HAL-34`). Shared: in both, he knows of nobody who was given the job.
 
@@ -74,5 +76,5 @@ Also: in `ROUND-2` he did not remember the `ROUND-1` story of stopping a row and
 - Ask about a concrete day; asked for counts, he offered a day instead (`ROUND-1` T16, T17). He declined to give counts, seasons or hours from memory (`HAL-1` T21, `HAL-17`, `HAL-22`, `HAL-27`).
 - Ask alone, with open questions (see the group-round echoes above).
 - Do not quote another conversation back to him. In `ROUND-2` he did not remember a story from `ROUND-1` and would not pick it up (`ROUND-2` T50, `HAL-24`).
-- He refers questions on: who keys a reject to Bram or the hall (`HAL-16`), the Works Council to the Council (`HAL-1` T19), and nights to a night lead, who is not on offer (`HST-01`).
+- He refers questions on: who keys a reject to Bram or the hall (`HAL-16`), cover for his equipment and roster time to Bram and Saga (`HAL-48`), the Works Council to the Council (`HAL-1` T19), and nights to a night lead, who is not on offer (`HST-01`).
 - Respect `HAL-43`: share only what he cleared.

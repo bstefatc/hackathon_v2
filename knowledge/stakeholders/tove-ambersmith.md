@@ -7,7 +7,7 @@ Head of Quality (company §4). In Challenge F, others name Quality as a possible
 | Owns or decides | "Product safety, inspections, recalls" (company §4). No gift leaves the Depot without a Quality release for its batch, and recalls override every other priority (company §6, `TOV-01`) |
 | Reports to | Mrs. Claus, since departments report to her (company §4) |
 | Heard in | 4 answers, all in group rounds: `ROUND-2` (T39, T40) and `ROUND-3` (T06, T07). None alone. See [sessions.csv](../sessions.csv) |
-| Standing as a source | Heard only in group rounds. The host said she is not on the Challenge F roster (`HST-01`, `HST-05`). It then named her as someone who can be asked (`HST-03`), then listed seven people without her (`HST-04`). The brief does not list her (brief §4) |
+| Standing as a source | Heard only in group rounds. The host said she is not on the Challenge F roster (`HST-01`, `HST-05`). It then named her as someone who can be asked (`HST-03`), then listed seven people without her (`HST-04`, `HST-06`). The brief does not list her (brief §4) |
 | Part in approving a proposal | Batch release (company §6). She would not take on checking cards in a meeting (`TOV-02`) |
 
 ## What she sees going wrong
@@ -36,4 +36,5 @@ She would not say who should own the check on cards: "Which department carries i
 
 - She answers what Quality owns and refuses to guess beyond it (`TOV-01`, `TOV-02`).
 - For the floor she points to hall leads and the Workshops (`TOV-03`).
+- Santa, asked alone, named Bram and Tove, "on the Quality side", as the people whose accounts a decision on cards would need (`SAN-13`). The host does not put her on alone (`HST-04`, `HST-06`).
 - A question asking her to assign a job to a department drew a refusal (`TOV-02`). Mrs. Claus wants Quality's account of cards before deciding who owns them (`MRS-02`).

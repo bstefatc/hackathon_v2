@@ -1,6 +1,6 @@
 # Proposal for Edwin Ledgerwood
 
-Draft by an AI agent, 11 December 2026. Not reviewed by the team and not put to Edwin Ledgerwood. Profile: [Edwin Ledgerwood](../../knowledge/stakeholders/edwin-ledgerwood.md). He was heard only in one group round, in two answers; the host's statements conflict on whether he can be interviewed (`HST-03`, `HST-04`), so everything here rests on little.
+Draft by an AI agent, 11 December 2026. Not reviewed by the team and not put to Edwin Ledgerwood. Profile: [Edwin Ledgerwood](../../knowledge/stakeholders/edwin-ledgerwood.md). He was heard only in one group round, in two answers; asked for alone on 11 December, the host refused him (`HST-07`; against `HST-03`), so everything here rests on little and cannot be taken further in the chat.
 
 ## What Edwin Ledgerwood has at stake
 
@@ -32,7 +32,7 @@ Santa approves this band. No document or row says whether Edwin also signs above
 | --- | --- | --- |
 | Approval of the money | B | Conditions stated, no approval. "I can't tell you what would make it a yes before I've seen the numbers" (`EDW-01`) |
 | A rate for overtime hours | B | He offered one if given the mix of who worked them (`EDW-02`) |
-| Whether internal hours count as new spending | A, B | Never asked |
+| Whether internal hours count as new spending | A, B | Not answered. The host refused him. It said nothing written settles it (`HST-07`). Santa could not say and referred it to Edwin (`SAN-12`) |
 | Who owns the budget below €50,000 | A | He could not name anyone (`EDW-01`) |
 
 ## Band B under his three headings

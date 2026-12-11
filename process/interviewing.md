@@ -4,7 +4,7 @@ How to ask North Pole Enterprises (NPE) a question and record the answer. Writte
 
 ## 1. What the chat is
 
-The chat is at <https://stakeholder-chat.vercel.app/chat>. Sign in with the pod code if asked, then check that the header shows Candy Cane Crew and Challenge F. An agent that needs the code asks the user for it each time and never stores it.
+The chat is at <https://stakeholder-chat.vercel.app/chat>. Sign in with the pod code if asked, then check that the header shows Candy Cane Crew and Challenge F. If the page asks for the code, a person on the team types it; an agent never types or stores it. The browser pane in the Claude desktop app keeps the sign-in between visits. The mechanics of having agents post approved questions are in [`posting-with-an-agent.md`](posting-with-an-agent.md).
 
 AI personas play NPE people. The organisers' rules are on the welcome page and in the chat's "How this chat works" guide, both kept verbatim in [`../sources/organisers/welcome.md`](../sources/organisers/welcome.md). In short:
 
@@ -21,13 +21,14 @@ The team's own observation, not an organisers' statement: personas hold stable p
 
 ## 2. Who can be asked
 
-The host has answered this three times one way and once the other. Two host findings say only seven people can be interviewed (`HST-05`, `HST-04`); one says other department heads can be asked too (`HST-03`). Yet the team holds answers from six people outside the seven.
+The host has answered this many times one way and once the other. Four host findings say only seven people can be interviewed (`HST-05`, `HST-04`, `HST-06`, `HST-07`); one says other department heads can be asked too (`HST-03`). Yet the team holds answers from six people outside the seven, all but one of them given inside group rounds.
 
 - The brief and welcome page list six people plus Santa as sponsor: Saga Mistel, Bram Tinselwood, Halvard Pine, Mira Tallow, Pip Kettleby and Eira Lund (welcome, brief §4).
 - On 10 December, before the group rounds, the host listed exactly those seven, in `ROSTER-1` and again in `HOST-1` (`HST-05`). In `HOST-1` it also said the Head of Quality and a receiving night-shift lead are unavailable (`HST-01`).
 - Later that day, inside a group round, the host said night-shift hall leads are not on offer but other named heads from the company context can be asked for, giving Juno Brightwater, Tove Ambersmith and Helga Vinter as examples (`HST-03`). That contradicts `HST-01` on Quality. Greta Nordberg, Edwin Ledgerwood and Mrs. Claus were not named, though they later answered.
 - Group rounds then produced answers from Tove Ambersmith (`TOV-01` to `TOV-03`), Mrs. Claus (`MRS-01`, `MRS-02`), Edwin Ledgerwood (`EDW-01` to `EDW-03`), Helga Vinter (`HEL-01`, `HEL-03`), Juno Brightwater (`JUN-01`, `JUN-02`) and Greta Nordberg (`GRE-01`, `GRE-02`).
 - On 11 December Helga answered a request made to her alone (`HEL-02`). Minutes later, asked for Mrs. Claus, the host answered out of character that she cannot be interviewed and named the same seven (`HST-04`).
+- On the afternoon of 11 December the host refused Mrs. Claus twice more (`HST-06`) and refused Edwin Ledgerwood, asked for alone with a question attached (`HST-07`). That afternoon Santa, Bram, Saga and Pip each referred questions about budgets and approvals to Edwin or Mrs. Claus (`SAN-12`, `BRA-31`, `SAG-45`, `PIP-26`), so those questions cannot be taken further in the chat.
 - Night-shift leads were unavailable in every host answer that mentions them (`HST-01`, `HST-03`). Nobody has asked for Henrik Dahl, the LISTA expert who retires in March (brief §2). The old operating prompt listed him as off the roster without a source.
 
 The weight of host statements is on "seven only", but the chat did let others answer, and why is unknown. In practice:
@@ -75,7 +76,7 @@ The rules for every column, the allowed values, the strength grades, and how to 
 2. Add one row to [`../knowledge/findings.csv`](../knowledge/findings.csv) per shareable claim, filling Finding ID, Stakeholder, Topic (a value from [`../knowledge/topics.csv`](../knowledge/topics.csv)), Signal, Finding, Evidence basis, Scope or limitation, Session, Answer turns, Also said in and Absorbed IDs as the README describes. Section 4 above lists what most often belongs in the limitation.
 3. If the answer settles, changes or narrows an open question, update [`../knowledge/open-questions.md`](../knowledge/open-questions.md), and change any other knowledge file it affects in the same commit.
 4. Run `python tools/check.py` before committing.
-5. When a verbatim transcript is captured, save it under [`../sources/transcripts/`](../sources/transcripts/) and never edit it afterwards. The 21 short sessions of 10 and 11 December have no transcript in Git ([`../sources/README.md`](../sources/README.md)); their exact wording lives only in the signed-in team history, and the findings rows are the only record in Git.
+5. When a verbatim transcript is captured, save it under [`../sources/transcripts/`](../sources/transcripts/) and never edit it afterwards. Twenty short sessions of 10 and 11 December have no transcript in Git ([`../sources/README.md`](../sources/README.md)); their exact wording lives only in the signed-in team history, and the findings rows are the only record in Git.
 6. Do not copy personal details out of the chat. Record findings, not people (rule 15).
 
 ## 6. Browser mechanics for an agent

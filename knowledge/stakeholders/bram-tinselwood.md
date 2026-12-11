@@ -8,9 +8,9 @@ Chief Elf of the Workshops: the six production halls, shift planning and make-vs
 | --- | --- |
 | Owns or decides | The six halls and shift planning (company §4). FORGE, the production planning system, belongs to Workshops (company §5), and his headcount requests come out of the FORGE plan in September (`BRA-09`, group). He puts naming setup successors with the hall and himself (`BRA-12`, group). The roster is not his: it is ElfHR's and Elf People's (`BRA-01`, `BRA-29`). |
 | Reports to | Mrs. Claus (company §4). |
-| Heard in | Four sessions alone (`BRA-1`, transcript; `BRA-2` to `BRA-4`, rows only), `MIX-1` (a shared conversation; he answered after Mira) and three group rounds (`ROUND-1` to `ROUND-3`). See [sessions.csv](../sessions.csv). |
+| Heard in | Five sessions alone (`BRA-1` and `BRA-5` with transcripts; `BRA-2` to `BRA-4`, rows only), `MIX-1` (a shared conversation; he answered after Mira), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`). The only manager of the halls heard. |
-| Part in approving a proposal | No row says he approves spending or holds a budget. He said what would make him stop a pilot in his halls (`BRA-22`). Changing shifts needs the Works Council (`BRA-10`, group; brief §7). |
+| Part in approving a proposal | His budget is "overtime and production, not training", with no pot for this (`BRA-30`, group). Alone he could not say who pays or signs for a hall purchase under €50,000 and named Edwin or Greta Nordberg (`BRA-31`); Santa, asked alone, could not say either (`SAN-12`), and the host does not put Edwin on alone (`HST-07`). Taking a veteran's off-season hours for other work is "my call as Chief Elf, with the hall leads" (`BRA-32`). He would not administer a system (`BRA-30`, group). He said what would make him stop a pilot in his halls (`BRA-22`). Changing shifts needs the Works Council (`BRA-10`, group; brief §7). |
 
 ## What he sees going wrong
 
@@ -27,17 +27,17 @@ Chief Elf of the Workshops: the six production halls, shift planning and make-vs
 
 ## What he knows first-hand, and where it stops
 
-- He tracks overtime hours and items produced against plan, hall by hall. Neither has a line for teaching (`BRA-27`, `BRA-14`, group).
+- Each week: output against plan from FORGE, each hall's own spreadsheet beside it, and overtime hours from ElfHR, watched at hall level. "Nothing in it shows who was teaching" (`BRA-34`, `BRA-27`). He could not say how finely the figures break down and named the hall leads, Juno's team and Saga as the people who would know (`BRA-34`).
 - He links October teaching to December overtime but cannot show it: "I know it's connected, but I can't show you a record that proves it." He said nothing splits the 410,000 overtime hours of 1 to 15 December by cause (`BRA-27`; brief §5). He would not promise that rostered teaching cuts overtime, saying nobody has measured what teaching costs (`BRA-10`, group), and Finance has not checked the link (`EDW-02`, group).
 - The 30% is a guess from walking the floor. He said nobody writes shadowing hours down, and they are in neither FORGE nor any roster (`BRA-24`).
 - He could not say who enters an Electronics reject (`BRA-07`), where FORGE terminals are (`BRA-15`, group), what hall spreadsheets hold or who prints cards (`BRA-11`, group), whether other halls write questions down (`BRA-14`, group), whether all cards are English (`BRA-25`, group), whether the 58% holds (`BRA-13`, group), the roster's lead time (`BRA-09`, group), or whether batch release checks a fold (`BRA-08`). He knows of no trial and no uniform handover procedure (`BRA-04`).
-- Language: leads demonstrate, and an elf sharing the language helps, unassigned (`BRA-25`, group). He does not handle the roster PDF himself (`BRA-19`).
+- Language: leads demonstrate, and an elf sharing the language helps, unassigned (`BRA-25`, group). He does not handle the roster PDF himself (`BRA-19`). Alone he said it shows the elf, hall or team and shift; station matching is the lead's job and, "as far as I know", lives on the lead's spreadsheet or whiteboard, perhaps not written down in every hall (`BRA-33`).
 
 ## What he wants
 
 - A hall-level result. For a second hall: veterans interrupted less in October, shadowing time down in hours rather than sheets handed out, and output and overtime in the first hall no worse (`BRA-22`).
 - As proof of a handover, a worker's safe performance observed by a lead (`BRA-05`).
-- Rostered teaching time costed "on paper" before he says yes (`BRA-10`, group).
+- Rostered teaching time costed "on paper" before he says yes (`BRA-10`, group). Alone: "Show me the output I lose and what I get back", meaning how many elves come out able to run a station, and how fast; "I won't put hours in my plan on a promise" (`BRA-32`).
 - Returners who know his halls, though he calls that ElfHR's call and has not asked (`BRA-29`).
 
 ## Conditions and refusals
@@ -68,9 +68,9 @@ Veterans' hours, on his terms:
 | January to August | Could be rostered; evergreen production from March | `BRA-24` |
 | February to August, months offered in a group question | Quieter, but no hours or month promised, and cover needed | `BRA-17`, group |
 
-He would ask his hall leads (`BRA-17`, `BRA-18`, group) and talk to his setup technicians (`BRA-23`) first, and changing shifts would need consultation (`BRA-10`, group). He said shadowing is not in his FORGE capacity plan, and a job outside the plan is the first to go (`BRA-23`, `BRA-10`).
+He would ask his hall leads (`BRA-17`, `BRA-18`, group) and talk to his setup technicians (`BRA-23`) first. He named Saga, who owns the rosters, the Works Council first for any change to shift scheduling, and Edwin if money over the limit is attached; beyond that he could not say who signs (`BRA-32`). Nobody plans October teaching hours: "They just come out of the veterans' output" (`BRA-32`). He said shadowing is not in his FORGE capacity plan, and a job outside the plan is the first to go (`BRA-23`, `BRA-10`).
 
-On money the evidence says only this. FORGE and the halls are his (company §4, company §5). He wants teaching time costed (`BRA-10`, group). No row names who approves spending under €50,000 (`EDW-01`, group).
+On money the evidence says only this. FORGE and the halls are his (company §4, company §5), and his budget is overtime and production (`BRA-30`, group). He could not say how veterans' hours are booked to a budget ("Finance would know", `BRA-32`) or who signs under €50,000 (`BRA-31`). Santa, asked alone, could not say either (`SAN-12`), and Edwin, in a group round, had no rule below the threshold (`EDW-01`, group).
 
 ## Where his account is weak or conflicts
 
@@ -79,7 +79,8 @@ On money the evidence says only this. FORGE and the halls are his (company §4, 
 - "Half" is his own rough figure, close to Saga's 45% and not from a record (`BRA-02`, `BRA-29`; `SAG-02`). In `ROUND-3` T26 he said "Half of mine, I'm told", which suggests he heard it.
 - The FORGE first-week answer was offered by the `ROUND-1` question; alone he confirmed it "as far as I know" (`BRA-10`).
 - Questions carried the answer in `BRA-14` (Halvard's tally), `BRA-15` (a claim about Quality that Tove had not made), `BRA-26` (Mira's account) and `BRA-27` (a presumed link to overtime).
-- Whether the PDF names a station or only a hall is unsettled (`BRA-01`, `BRA-26`).
+- What the roster PDF names. In a group round he said a station or team (`BRA-26`, group); alone, twice, hall or team and shift, with no station (`BRA-01`, `BRA-33`).
+- Asked about hours outside the season, he answered with October teaching hours, a month he has said is not available (`BRA-32`, `BRA-24`). His test counts elves able to run a station, which Eira treats as an assessment of individuals in a small hall (`EIR-15`, group); the two were not put side by side.
 
 ## How to ask him
 

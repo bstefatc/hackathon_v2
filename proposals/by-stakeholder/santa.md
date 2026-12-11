@@ -70,7 +70,7 @@ What no band can show by next October: that an elf works alone in half the time 
 
 He is the approver for band C and sponsors all three; he has approved nothing. For band C he said he needs to see three things: it truly helps the elves, it respects the Works Council, and it does not cost the Night. He also wants to hear that the team talked to the people who do the job (`SAN-04`). Band C costs more than 900 person-days by the team's estimate, plus vendor work, hardware and new permanent roles ([budget-tiers](../budget-tiers.md#band-c-change-how-npe-places-teaches-and-counts)).
 
-What he has not said: anything about running cost, savings, or who pays in later years. What the February budget round needs from a proposal (brief §2) is also unknown. By the team's reading of the calendar, a band A hall can first be observed in October 2027, after the February 2027 budget decision ([budget-tiers](../budget-tiers.md#timing-against-the-february-budget)). A band C proposal in February 2027 would therefore have no measured result from any hall, and he would be approving on a description.
+On money he set no number and no bar for evidence. He said cost and savings are for Edwin and Mrs. Claus to test, and that a result not yet measured he would have to take on trust, wanting to know who vouches for it (`SAN-04`, `SAN-14`). He could not say what the February round needs, and referred it to Edwin and Mrs. Claus (`SAN-12`). By the team's reading of the calendar, a band A hall can first be observed in October 2027, after the February 2027 budget decision ([budget-tiers](../budget-tiers.md#timing-against-the-february-budget)). A band C proposal in February 2027 would therefore have no measured result from any hall, and he would be approving on a description.
 
 ## How we would put it to them
 
@@ -78,8 +78,7 @@ We are weighing several versions of a proposal, at different sizes. The smallest
 
 ## Before we could put this to them
 
-- What the February budget round needs from a proposal, and by when (brief §2).
-- Who owns the budget below €50,000, if band A goes first (`EDW-01`).
+- What the February budget round needs, and who owns the budget below €50,000. Santa referred both to Edwin or Mrs. Claus (`SAN-12`), and the host puts neither on alone (`HST-06`, `HST-07`).
 - Whether Mrs. Claus will name an owner for cards and revisions after the retrospective (`MRS-02`).
 - Which hall would go first. The team has not chosen.
 

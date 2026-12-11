@@ -23,7 +23,7 @@ Budget does not move her. What matters is which items she would take to the Coun
 
 ### Band B, €50,000 to €500,000
 
-- To the Council under conditions: the ElfHR headcount export, a new use of data the Council has not seen (`EIR-26`); hall-level incident review with suppression (`EIR-12`); anonymous near-miss notes that cannot point at someone by shift and station (`EIR-14`); the voluntary off-season question, with the wording and protection for those who decline (`EIR-09`); a security log, if it holds nothing pointing to an elf (`EIR-18`).
+- To the Council under conditions: the ElfHR headcount export, a new use she wants written down and shown to the Council first (`EIR-26`, `EIR-27`); hall-level incident review with suppression (`EIR-12`); anonymous near-miss notes that cannot point at someone by shift and station (`EIR-14`); the voluntary off-season question, with the wording and protection for those who decline (`EIR-09`); a security log, if it holds nothing pointing to an elf (`EIR-18`).
 - One page per hall, which each hall sees for itself. She warned that a hall figure set beside another becomes a target, and asked that nothing mark one hall or lead against another (`EIR-19`, `EIR-20`). Whether leadership may see halls side by side would go to the Council.
 - Paid readers answer part of her fairness concern, which was about unplanned translation on top of own work (`EIR-11`).
 - No band tells a lead that an elf is a returner; she called even a bare returner flag an individual record (`EIR-13`).
@@ -42,7 +42,7 @@ This is the hard part. Each item touches rostering, scheduling or how work is me
 
 | What we would ask | Band | What she has said |
 | --- | --- | --- |
-| Take a written design to the Council | A, B, C | Before it starts, not mid-season; she knows no fixed form or notice period (`EIR-04`) |
+| Take a written design to the Council | A, B, C | Before it starts, not mid-season; she could give no form, route or turnaround and named Saga, who named her (`EIR-04`, `EIR-29`, `SAG-46`) |
 | A minimum group size | A, B, C | The Council would set it when it reads a design (`EIR-05`) |
 | A view on how elves are told | A, B | She wants the design to say it (`EIR-22`) |
 | Consultation on rostering and classroom changes | C | Not mid-season; Elf People and hall leads involved (`EIR-04`) |
@@ -61,7 +61,7 @@ No row records an outcome test from her. Her stated expectation is that the Coun
 
 ## Their part in approving it
 
-The Council must be consulted on anything changing how work is measured or scheduled (company §4, §6). She signs nothing on a description (`EIR-19`). Missing: a minimum group size, a date by which the Council needs the design, and the agreement's text, which the team has not seen (`EIR-05`). By the team's reading, the written designs are among the few things that could exist before the February 2027 budget ([timing](../budget-tiers.md#timing-against-the-february-budget)). She named no cost or budget.
+The Council must be consulted on anything changing how work is measured or scheduled (company §4, §6). She signs nothing on a description (`EIR-19`). Missing: a minimum group size, the route and time for a design to be read (`EIR-29`, `SAG-46`), and the agreement's text, which the team has not seen (`EIR-05`). By the team's reading, the written designs are among the few things that could exist before the February 2027 budget ([timing](../budget-tiers.md#timing-against-the-february-budget)). The Council holds no budget for this work (`EIR-28`, group).
 
 ## How we would put it to them
 
@@ -69,7 +69,7 @@ One version we are discussing would go to all six halls. Each hall prints confir
 
 ## Before we could put this to them
 
-- When the Council would need a written design to finish before next October.
+- When the Council would need a written design to finish before next October; neither she nor Saga could say.
 - Whether the Council could set a minimum group size before reading a design.
 - Whether leadership may see hall pages side by side.
 - Whether a model may read exit-survey comments and incident descriptions.

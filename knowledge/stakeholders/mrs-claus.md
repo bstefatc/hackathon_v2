@@ -7,7 +7,7 @@ Chief Operating Officer (company §4). In Challenge F a question about whose job
 | Owns or decides | "Day-to-day operations across all departments; the season plan" (company §4). All departments report to her except Finance, IT and Data Protection (company §4, `MRS-01`). Co-signs with Pip any change going live in LISTA, FORGE, StockKeeper or Compass from 1 December (company §6, `PIP-20`) |
 | Reports to | Not stated in the organisers' documents |
 | Heard in | 2 answers, both in the group round `ROUND-3` (T27, T28). None alone. On 11 December the team asked for her and the host answered instead (`HOST-2`, `HST-04`). See [sessions.csv](../sessions.csv) |
-| Standing as a source | Heard only in a group round. The host's statements conflict. `HST-03` said other named heads can be asked, but did not name her. `HST-04` said she cannot be interviewed. `HST-05` gave the same seven names without her |
+| Standing as a source | Heard only in a group round. The host's statements conflict. `HST-03` said other named heads can be asked, but did not name her. `HST-04` said she cannot be interviewed, and the host refused her twice more on 11 December (`HST-06`). `HST-05` gave the same seven names without her. Nothing she alone can answer can be taken further in the chat |
 | Part in approving a proposal | Co-signs the season freeze (company §6). Pip said a page reachable from outside the network would also need her sign-off (`PIP-16`), and wanted her view on rosters going to the halls as PDFs (`PIP-10`, group). She would look at cross-department ownership after the Night and the retrospective, and promised no date or decision (`MRS-02`) |
 
 ## What she knows first-hand, and where it stops
@@ -41,4 +41,4 @@ She wants the account from the halls and from Quality, "not only from one side" 
 
 - Ask what she would need brought to her, not who should own something. The ownership question drew "I won't invent one" (`MRS-01`). The follow-up about what to bring drew a concrete list (`MRS-02`).
 - Timing questions get "after the Night". She gave no month (`MRS-02`).
-- She may not be reachable (`HST-04`). Pip is the other freeze signer (company §6).
+- The host does not put her on (`HST-04`, `HST-06`). Pip is the other freeze signer (company §6). On 11 December Santa, asked alone, referred four questions to her or Edwin: the February round, small purchases, whether rostered hours count, and what evidence would do. He called a first hall "his call and Mrs. Claus's", meaning Bram's (`SAN-12`, `SAN-13`, `SAN-14`).

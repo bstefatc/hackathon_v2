@@ -7,7 +7,7 @@ Head of Inventory and Procurement (company §4). In Challenge F she is the only 
 | Owns or decides | "The Central Depot, suppliers, stock levels" (company §4, `GRE-02`). Inventory owns StockKeeper, the Depot's stock system (company §5). The seven regional hubs belong to Sleigh Operations, and they keep stock in spreadsheets (company §4, company §5, `GRE-01`) |
 | Reports to | Mrs. Claus, as a department (company §4) |
 | Heard in | 2 answers, both in the group round `ROUND-2` (T47, T48). None alone. The team asked for "whoever heads the Depot", not for her by name. See [sessions.csv](../sessions.csv) |
-| Standing as a source | Heard only in a group round. She was not among the heads `HST-03` named as askable. `HST-04` and `HST-05` list seven people without her |
+| Standing as a source | Heard only in a group round. She was not among the heads `HST-03` named as askable. `HST-04` to `HST-06` list seven people without her. Nothing she alone can answer can be taken further in the chat |
 | Part in approving a proposal | None stated. StockKeeper is under the season freeze from 1 December (company §6) |
 
 The Central Depot and the hubs together took about 1,400 seasonal elves in Season 2025. The brief does not split that figure between them (brief §3).
@@ -26,4 +26,5 @@ The Central Depot and the hubs together took about 1,400 seasonal elves in Seaso
 ## How to ask her
 
 - She declines to describe what she has not seen (`GRE-01`, `GRE-02`).
+- Bram, asked alone, named Edwin or Greta, "in Procurement", as the people who would know how small purchases get approved (`BRA-31`).
 - She pointed to people on the Depot floor or at a hub as closer to it than she is (`GRE-02`). See [not-yet-heard.md](not-yet-heard.md).

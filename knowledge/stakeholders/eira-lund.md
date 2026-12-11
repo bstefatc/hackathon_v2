@@ -7,8 +7,8 @@ Chair of the Elf Works Council (brief §4). The Council must be consulted on any
 | | |
 | --- | --- |
 | Owns or decides | She chairs the Council. The Council, not she, decides; she said she signs nothing on a description (`EIR-19`) and that a minimum group size is "a decision for the Council as a body" (`EIR-05`). |
-| Reports to | The Council is an elected employee body (company §4); no reporting line is given. |
-| Heard in | Eight sessions: five alone (`EIR-1` to `EIR-5`) and three group rounds (`ROUND-1` to `ROUND-3`). `EIR-2` to `EIR-5` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
+| Reports to | The Council is an elected employee body (company §4); no reporting line is given. She is its elected chair, with 20 seasons in the Textiles hall (`EIR-28`). |
+| Heard in | Ten sessions: six alone (`EIR-1` to `EIR-6`; `EIR-5` T03 and T04 were a teammate's short follow-ups) and four with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`). `EIR-2` to `EIR-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
 | Standing as a source | One of the seven named interviewees (`HST-04`, `HST-05`). |
 | Part in approving a proposal | Consultation before anything changes how elves are measured, rostered or scheduled (company §6; brief §7). Any use that could identify or assess an individual elf needs the Council and Elf People (brief §8). She has approved nothing the team showed her. |
 
@@ -27,6 +27,8 @@ She speaks for what elves bring to the Council: safety and being measured, not t
 - No formal complaint on station learning, teaching load, translation or the classroom (`EIR-01`, `EIR-08`, `EIR-11`, `EIR-25`). She cannot rank issues or count first-week elves who reach her (`EIR-08`).
 - What she does not know: which datasets carry which approval, which sit with Elf People (`EIR-26`); any minimum group size in the agreement (`EIR-05`); any rule on machine translation (`EIR-03`); a fixed form or notice period for consultation (`EIR-04`); any clause on reading guidance at home (`EIR-17`, `EIR-18`). The Council has not discussed logs (`EIR-18`). Station instructions and translation she refers to hall experts, Quality and Elf People (`EIR-03`).
 - The agreement's text has not been inspected. What she says it allows is her account (`EIR-05`).
+- How a written design reaches the Council and how long an answer takes: "I can't give you a process or a turnaround time from memory." She named Saga (`EIR-29`). Saga, asked alone, described only her understanding ("in writing, onto the agenda"), could back up no formal procedure and named Eira (`SAG-46`). Neither could say.
+- Later on 11 December she said the anonymised extract is one "that Elf People and the Council have approved for team-level analysis" (`EIR-27`), more than she could say earlier about which datasets carry which approval (`EIR-26`). The team has not seen the approval text.
 
 ## What they want
 
@@ -45,6 +47,7 @@ Conditions she attaches to almost every design: the Council sees it in writing b
 ### Store something about an individual elf
 
 - Refused: named scores, linkable skill records, query histories, individual timing (`EIR-02`); joining HR rows to incidents at the level of a person, "where I open with no" (`EIR-26`).
+- Not disputed: Saga seeing individual ElfHR records in her HR work. "Anything new needs to be written down and shown to the Council first", and nothing used to rank or assess individual elves. She did not say what counts as a new use or who decides (`EIR-27`).
 - Not approved by default: putting an elf's prior seasons or previous hall in front of a lead, because leads turn facts into judgments (`EIR-11`). Even a bare "returning elf, asked for this hall" flag is an individual record needing strict rules on use, retention and no penalty for opting out (`EIR-13`). Holding records to decide something about an elf needs the design first (`EIR-25`).
 - Recording a veteran teaching needs prior agreement on consent, audience, use and retention (`EIR-06`).
 - In writing: what a lead can do with any flag, that it never reaches rehiring, contracts or pay, that elves are told plainly that answering or not changes nothing, and what happens to the answers afterwards (`EIR-13`).
@@ -107,9 +110,9 @@ Every design she saw is listed in [sessions](../sessions.csv) under `EIR-1`, `RO
 
 ## What a proposal would need from them
 
-- A written design taken to the Council before the season starts; she said the Council does not consult midseason, and she described no fixed form or notice period (`EIR-04`).
+- A written design taken to the Council before the season starts; she said the Council does not consult midseason, and she described no fixed form, notice period, route or turnaround time (`EIR-04`, `EIR-29`).
 - A minimum group size, set by the Council when it reads the design, with Elf People in the room and Helga Vinter's view (`EIR-05`).
-- Nothing on money. She named no budget or cost.
+- Nothing on money. The Council holds no budget for this work: "Our concern is how any money is used on the elves, not how much there is" (`EIR-28`, group).
 
 ## Where their account is weak or conflicts
 
@@ -124,5 +127,5 @@ Every design she saw is listed in [sessions](../sessions.csv) under `EIR-1`, `RO
 - Bring a concrete design. She will not rule in the abstract, and the Council reviews written designs rather than waiving defaults in meetings (`EIR-11`, `EIR-26`).
 - Do not put words in her mouth. She corrected a question that said so: the Council seeing a design first is "a condition, not a courtesy" (`EIR-13`).
 - Ask what the Council would need in writing. She answers that in lists (`EIR-07`, `EIR-22`).
-- She will not invent numbers: no group size, no count of complaints (`EIR-05`, `EIR-08`).
+- She will not invent numbers: no group size, no count of complaints, no turnaround time (`EIR-05`, `EIR-08`, `EIR-29`). Process questions she refers to Saga, who refers them back (`EIR-29`, `SAG-46`).
 - She answers what concerns the Council, not whether an idea is good (`EIR-21`). Safety content goes to Quality, hall leads, Elf People or Halvard Pine (`EIR-03`).

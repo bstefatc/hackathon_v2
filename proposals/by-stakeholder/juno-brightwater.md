@@ -48,6 +48,6 @@ One version of a proposal we are weighing would produce a page for each hall, se
 ## Before we could put this to them
 
 - How hall names match across systems.
-- Whether she can be asked at all (`HST-04`).
+- Whether she can be asked at all (`HST-04`, `HST-06`). Bram named her team for what FORGE and the weekly report hold (`BRA-34`).
 
 See [open questions for Juno Brightwater](../../knowledge/open-questions.md#juno-brightwater).

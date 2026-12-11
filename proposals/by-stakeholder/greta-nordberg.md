@@ -42,7 +42,7 @@ The largest version of a proposal we are weighing would extend help for new seas
 
 ## Before we could put this to them
 
-- Whether she can be asked at all (`HST-03`, `HST-04`).
+- Whether she can be asked at all (`HST-03`, `HST-04`, `HST-06`). Bram named her, with Edwin, for how small purchases are approved (`BRA-31`).
 - Who on the Depot floor sees new elves.
 
 See [open questions for Greta Nordberg](../../knowledge/open-questions.md#greta-nordberg).

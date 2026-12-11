@@ -47,7 +47,7 @@ One version of a proposal we are weighing would have each hall send a notice whe
 
 ## Before we could put this to them
 
-- Whether she can be asked at all (`HST-01`, `HST-03`, `HST-04`).
+- Whether she can be asked at all (`HST-01`, `HST-03`, `HST-04`, `HST-06`). Santa named her for Quality's account of cards (`SAN-13`).
 - Who decides revisions.
 
 See [open questions for Tove Ambersmith](../../knowledge/open-questions.md#tove-ambersmith).

@@ -57,7 +57,7 @@ We are weighing several versions of a proposal about how new seasonal elves lear
 
 ## Before we could put this to them
 
-- Whether the host will let her be asked (`HST-04`).
+- How to reach her at all. The host refused her again twice on 11 December (`HST-04`, `HST-06`), and Santa referred budget and first-hall questions to her (`SAN-12`, `SAN-13`).
 - Quality's and the other halls' accounts.
 - Whether her decision can come before February.
 

@@ -30,7 +30,7 @@ FORGE carries teaching time and counts a first-week elf at less than full capaci
 
 | What we would ask | Band | What he has said |
 | --- | --- | --- |
-| Veteran hours, January to August | A, B, C | Could be rostered then. Not promised for September; October to December is no (`BRA-24`). He would not promise without asking his leads (`BRA-17`, group) |
+| Veteran hours, January to August | A, B, C | Could be rostered then. Not promised for September; October to December is no (`BRA-24`). Off-season hours are "my call as Chief Elf, with the hall leads"; Saga, the Council and, over the limit, Edwin must also agree (`BRA-32`) |
 | A hall to go first | A | Never asked. He deferred station ranking to technicians (`BRA-16`, group) and would consult hall leads before promising their time (`BRA-17`, group) |
 | A confirming role per hall | A, B, C | He said it needs roster hours outside October, years at the stations, a place in the plan and same-day say. He could not say which veteran and would talk to his technicians first (`BRA-23`) |
 | Decide who owns cards | A, B | He said it is not his call (`BRA-20`). Mrs. Claus would look at it after the retrospective (`MRS-02`, group) |
@@ -41,6 +41,7 @@ FORGE carries teaching time and counts a first-week elf at less than full capaci
 
 - Nothing before the Night (`BRA-06`). All bands start after the season.
 - Hours only in weeks he can spare (`BRA-22`, `BRA-24`). Every band asks for January to August. Halvard, his own setup technician, said October is when he would teach, at the station (`HAL-42`). A design has to say which work happens in which window. October shadowing continues in bands A and B: his condition is not broken, but his load is not relieved either.
+- "Show me the output I lose and what I get back": how many elves come out able to run a station, and how fast (`BRA-32`). Band A counts the hours given, not the output lost, and no band measures what comes back; a per-station count is what Eira treats as individual assessment in a small hall (`EIR-15`, group).
 - No wrong card at a bench (`BRA-22`). This depends on the role and the take-down list working in the rush, which Halvard doubts (`HAL-36`). By his own condition, one stale card could be reason to stop band A.
 - The role needs a place in the plan (`BRA-23`). That place is formal only in band C. Before then the job sits outside the plan, and he said such jobs are the first to go.
 - Counts by hall or station, never by elf (`BRA-24`). Every band keeps to this.
@@ -59,11 +60,9 @@ No row gives him a money gate. He holds the halls, the hours and the power to st
 
 | Band | What he gives | What is unknown |
 | --- | --- | --- |
-| A, 35 to 50 person-days | One hall, its role, hours from January to August, a hall count of October shadowing | Who approves under €50,000 (`EDW-01`, group). Whether internal hours count as new spending, and who agrees they count and pays them (`SAG-35`) |
+| A, 35 to 50 person-days | One hall, its role, hours from January to August, a hall count of October shadowing | Who pays or signs under €50,000: Bram and Santa, asked alone, could not say (`BRA-31`, `SAN-12`). Whether internal hours count as new spending, and who agrees they count and pays them (`SAG-35`) |
 | B, 250 to 450 person-days | Six halls, six roles, six hall counts | Edwin will ask what it saves. The only saving on offer is Bram's unproven belief (`BRA-27`, `BRA-24`) |
 | C, over 900 person-days plus vendor work | A changed FORGE plan and permanent roles | Who pays the roles. Who changes FORGE, and how long it takes. What the Council requires on shifts |
-
-The saving he would be told to expect is his own claim, and he has said he cannot prove it. A proposal should say so before Edwin does.
 
 ## How we would put it to them
 
@@ -71,7 +70,7 @@ We are weighing several versions of one idea, and nothing is chosen. In the smal
 
 ## Before we could put this to him
 
-- Who pays veterans' hours, and whether they count as new spending (`SAG-35`; `EDW-01`, group).
+- Who pays veterans' hours, and whether they count as new spending. Bram, Santa and the host could not say (`BRA-31`, `SAN-12`, `HST-07`), and Edwin is not put on alone, so the chat cannot answer it.
 - Whether his leads and technicians would agree, and which hall would go first (`BRA-17`, group; `BRA-23`).
 - Who would write down the October shadowing hours, and how, without logging anyone (`BRA-24`; `EIR-10`, group).
 - Whether January to August suits technicians who teach in October (`HAL-42`, `BRA-24`).

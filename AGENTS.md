@@ -13,7 +13,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | [`proposals/`](proposals/README.md) | What the team might propose: budget tiers, one proposal per stakeholder, a digest of earlier ideas. All unreviewed. | Yes. |
 | [`gate-1/`](gate-1/business-statement.md) | The two documents due Monday 14 December 2026, 18:00 Kyiv, as last drafted for an earlier idea. | Rewrite from `proposals/` once the team decides. |
 | [`process/`](process/interviewing.md) | How to run a chat interview and record it; what must be delivered and when. | Yes. |
-| `tools/check.py` | Checks every cited ID and every link. | Yes. |
+| `tools/` | `check.py` checks every cited ID and every link. `chat_to_transcript.py` turns raw chat captures into a transcript file. | Yes. |
 
 ## Read this first, by task
 

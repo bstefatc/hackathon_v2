@@ -7,7 +7,7 @@ Data and Reporting Lead (company §4). In Challenge F her team is the one that b
 | Owns or decides | "The reporting team (3 people), nightly exports, the weekly season report" (company §4) |
 | Reports to | Not stated in the organisers' documents |
 | Heard in | 2 answers, both in the group round `ROUND-2` (T37, T38). None alone. See [sessions.csv](../sessions.csv) |
-| Standing as a source | Heard only in a group round. `HST-03` named her as someone who can be asked. `HST-04` and `HST-05` list seven people without her |
+| Standing as a source | Heard only in a group round. `HST-03` named her as someone who can be asked. `HST-04` to `HST-06` list seven people without her |
 | Part in approving a proposal | None stated |
 
 ## What she knows first-hand, and where it stops
@@ -30,4 +30,5 @@ Her team has no spare capacity in the season (`JUN-01`). She was not asked about
 ## How to ask her
 
 - She states what her report contains and declines to invent cases (`JUN-01`, `JUN-02`).
+- Bram, asked alone, named her team as the one that would know what FORGE and the weekly season report hold (`BRA-34`).
 - Ask what an export would take, and when outside the season. Do not ask whether something was ever done. Both "ever" questions drew "I can't say" (`JUN-01`, `JUN-02`).

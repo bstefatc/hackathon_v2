@@ -8,9 +8,9 @@ Head of Elf People (brief §4). Her department hires, onboards and rosters the s
 | --- | --- |
 | Owns or decides | Hiring, seasonal onboarding, rosters and the Works Council relationship (company §4). ElfHR (company §5). The course slides, the anonymised ElfHR extract, the exit survey and the incident log (brief §6; `SAG-11`, `SAG-18`). The content of the classroom course is "mine to look at" (`SAG-26`). She could not say who can change the ElfHR rostering rule (`SAG-16`). |
 | Reports to | Mrs. Claus (company §4). |
-| Heard in | Seven sessions: four alone (`SAG-1` to `SAG-4`) and three group rounds (`ROUND-1` to `ROUND-3`). `SAG-2` to `SAG-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
+| Heard in | Ten sessions: five alone (`SAG-1` to `SAG-5`) and five with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`, `MIX-3`). `SAG-2` to `SAG-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
 | Standing as a source | One of the seven named interviewees (`HST-04`, `HST-05`). |
-| Part in approving a proposal | Data owner for elf records: IT would not release a new ElfHR extract without her agreement (`PIP-11`), and by his account anything touching elf records needs her and the Works Council (`PIP-20`). She called the course content hers "to look at" but was careful with "within my power", and expects the Council to see changes that move where elves spend working days (`SAG-26`). She did not say what she can sign. She named the €50,000 threshold and the February budget decision (`SAG-12`); below €50,000, Edwin assumes the owner of the budget decides (`EDW-01`, group). |
+| Part in approving a proposal | Data owner for elf records: IT would not release a new ElfHR extract without her agreement (`PIP-11`), and by his account anything touching elf records needs her and the Works Council (`PIP-20`). She called the course content hers "to look at" but was careful with "within my power", and expects the Council to see changes that move where elves spend working days (`SAG-26`). She did not say what she can sign, knows of no budget set aside for this work, and would not administer a system: "that's Pip Kettleby's team" (`SAG-43`, group). She named the €50,000 threshold and the February budget decision (`SAG-12`); below €50,000, Edwin assumes the owner of the budget decides (`EDW-01`, group). |
 
 ## What they see going wrong
 
@@ -44,7 +44,7 @@ Her figures, what each counts, and what she said she cannot show. "Alone" means 
 
 She read the exit-survey comments without counting them: the colleague next to them is what helped most, and not knowing what to do in the first days is what was missing (`SAG-29`). Her impression that the second theme comes more from the halls is not a number (`SAG-30`).
 
-Her visibility ends at the classroom and the roster; she does not see the floor (`SAG-41`; `SAG-1` T05). She could not say what the roster PDF holds beyond assignment and shift, how or when an elf is told their hall, what contact details ElfHR holds, who fills the previous-hall field, or who can change the rostering rule (`SAG-01`, `SAG-16`, `SAG-23`, `SAG-26`, `SAG-32`, `SAG-34`). She knows of no case of Elf People asking returners which hall they want (`SAG-38`) and has never seen HR, survey and FORGE data together for one hall (`SAG-24`). She did not say what the four thousand in "three days is rushed for four thousand people" counts, and was not asked (`SAG-13`).
+Her visibility ends at the classroom and the roster; she does not see the floor (`SAG-41`; `SAG-1` T05). She could not say what the roster PDF holds beyond assignment and shift, how or when an elf is told their hall, what contact details ElfHR holds, who fills the previous-hall field, or who can change the rostering rule (`SAG-01`, `SAG-16`, `SAG-23`, `SAG-26`, `SAG-32`, `SAG-34`). She knows of no case of Elf People asking returners which hall they want (`SAG-38`) and has never seen HR, survey and FORGE data together for one hall (`SAG-24`). ElfHR knows who has returned, but a "veteran" on the floor is not an HR category: "The halls know who their veterans are far better than my records do" (`SAG-01`, group). The extract carries an elf_key; she could not say how it lines up with ids in other systems and called it a question for IT (`SAG-40`, group). She has no hourly cost for a veteran's or a seasonal elf's work and named Finance; she has not seen the December overtime split by permanent and seasonal elves or by hall, and would treat it as a new request for the Council (`SAG-45`). She did not say what the four thousand in "three days is rushed for four thousand people" counts, and was not asked (`SAG-13`).
 
 ## What they want
 
@@ -62,7 +62,8 @@ These are her own statements. None of them is a written rule, except where she r
 - What she said about the team using her data differs by setting:
   - Alone, she said the extract "is approved for team-level analysis by Elf People and the Works Council", the team can work with its early-leaving field and dates at team level, survey comments are approved in anonymised form, and call notes need checking first (`SAG-40`).
   - In a group round she could not say whether the team can work from it, wanted it kept at team level with the Council seeing the plan, and tied timing to her team's time in the season (`SAG-27`). An aggregate language count fits the approval in her view, to be checked and shown to the Council first (`SAG-28`).
-  - The solo answer is the more permissive. The team has seen neither the approval text nor the extract (`SAG-40`), and Eira could not say which datasets carry which approval (`EIR-26`).
+  - Alone again on 11 December, she said hall-level figures with small groups combined "are within what was agreed". Before releasing any she wants the exact questions and cuts, and the team's word that nothing is shown for any one elf. She does not have the approval's wording ("I won't quote it"), could not say whether it covers people outside Elf People, named no one to produce the figures, gave no date, gave no group size, and could describe no earlier outside request (`SAG-44`).
+  - The solo answers are the more permissive. The team has seen neither the approval text nor the extract (`SAG-40`, `SAG-44`). Eira first could not say which datasets carry which approval (`EIR-26`), then later gave the same account as Saga of the extract's approval (`EIR-27`).
 - Changing returners' classroom days changes where they spend working days, so she expects the Council to want to see it and wants the halls ready (`SAG-26`). She said rostering changes go to the Council first (`SAG-12`, `SAG-16`).
 - A summer message to last season's elves: the Council sees its wording, answering is optional with no effect on rehiring, and she checks how long ElfHR keeps contract data (`SAG-26`).
 - A translated instruction: read by someone who reads the language and knows the station, the language named on the sheet, the hall's dated original kept beside it (`SAG-36`).
@@ -77,9 +78,10 @@ In `ROUND-3` the questions described a shorter classroom for returners (T13), a 
 
 - Data, on the conditions above: the extract, a count of blank previous-hall values (her team could do it at team level), a language breakdown, a fresh returner-incident count. Each depends on her team's time in the season (`SAG-27`, `SAG-28`).
 - A decision on course content and on releasing returners from classroom days, with the Council's view (`SAG-26`).
+- A route to the Council: "As I understand it, we send the design in writing and ask for it to go on the Council's agenda." She could back up no formal procedure, has kept no record of turnaround and named Eira (`SAG-46`). Eira, asked alone, could give no process or time and named Saga (`EIR-29`). Neither could say.
 - Answers only the people who run ElfHR day to day have (`SAG-16`, `SAG-32`, `SAG-34`).
 - Calendar: the 2027 budget is decided in February, recruitment starts in May, summer planning precedes the October intake (`SAG-12`; brief §2).
-- Money: she said spending over €50,000 needs Edwin's approval (`SAG-12`; `SAG-1` T09). She did not say what budget Elf People holds or what it would pay for. She raised who pays for veterans' time as an open question for the halls (`SAG-35`). See [constraints](../constraints.md).
+- Money: she said spending over €50,000 needs Edwin's approval (`SAG-12`; `SAG-1` T09). She knows of no budget set aside and did not say whose budget pays under €50,000 (`SAG-43`, group). She raised who pays for veterans' time as an open question for the halls (`SAG-35`). See [constraints](../constraints.md).
 
 ## Where their account is weak or conflicts
 
@@ -96,4 +98,4 @@ In `ROUND-3` the questions described a shorter classroom for returners (T13), a 
 - Do not ask her about the floor. She refers it to the halls (`SAG-41`, `SAG-17`), and refers ElfHR detail to the people who run it day to day; the chat offered no separate rostering contact (`SAG-32`, `SAG-34`).
 - Ask about data use alone, not in a group round, and name the exact use. Her group answer was narrower than her solo one (`SAG-27`, `SAG-40`).
 - Leave figures and other people's answers out of the question. When a question carried Greta's answer, Saga's answer matched it (`SAG-25`).
-- Expect any request for work from her team in December to be held to "who has time" (`SAG-27`, `SAG-28`).
+- Expect any request for work from her team in December to be held to "who has time"; her team is fully taken up until the 24th (`SAG-27`, `SAG-28`, `SAG-44`). Tell her how many cuts are needed and she can give "a better sense of the effort" (`SAG-44`).

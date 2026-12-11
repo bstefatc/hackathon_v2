@@ -8,13 +8,13 @@ Seasonal elf, fourth season (brief §4): three seasons in Woodcraft, then moved 
 | --- | --- |
 | Owns or decides | Nothing at NPE. She speaks for her own four seasons in two halls, not for other returners or first-timers, and says so (`MIR-01`, `MIR-26`). |
 | Reports to | Not given in company §4. On the floor, what happens to a seasonal elf "is up to the hall or team lead" (brief §3). |
-| Heard in | Four sessions alone (`MIR-1`, transcript; `MIR-2` to `MIR-4`, rows only), `MIX-1` (a shared conversation; she answered before Bram joined) and three group rounds (`ROUND-1` to `ROUND-3`). See [sessions.csv](../sessions.csv). |
+| Heard in | Four sessions alone (`MIR-1`, transcript; `MIR-2` to `MIR-4`, rows only), `MIX-1` (a shared conversation; she answered before Bram joined), three group rounds (`ROUND-1` to `ROUND-3`) and `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`), and the only seasonal elf among them. |
 | Part in approving a proposal | None stated. |
 
 ## What she sees going wrong
 
-- She was moved to a new hall, remembers nobody asking her, and learned it from the roster PDF after the classroom week. She recalls no chance to state a preference and no contact from NPE between 23 December and the next contract (`MIR-01`, `MIR-25`, group). → P-03
+- She was moved to a new hall, remembers nobody asking her, and learned it from the roster PDF after the classroom week. She recalls no chance to state a preference and no contact from NPE between 23 December and the next contract (`MIR-01`, `MIR-25`, group). In `MIX-3` she said again, unasked, that ElfHR "still put me in a different hall" (`MIR-01`). → P-03
 - As she saw it, the new hall knew only that someone was coming, and she got the first-timer welcome (`MIR-22`, group; `MIR-14`, group). In her account nothing before the first shift told her about the hall, "the machines, or who to ask" (`MIR-25`, group). She arrives early because the PDF does not say where to stand (`MIR-16`). → P-04
 - She has sat the classroom days four times. Only the safety video was worth hearing again, and nothing told her where things are kept in her hall (`MIR-05`, `MIR-13`, group). "The first time my hands met the work was the first shift" (`MIR-27`). → P-02
 - She had no screen or phone on the floor, so she waited for a colleague. The card showed the finished bow, not the steps. When card and answer disagree "the veteran wins", and she would not know where to report a wrong card (`MIR-02`, `MIR-03`). → P-05, P-06

@@ -55,7 +55,7 @@ What he said IT would need before trusting a page is a named owner who is still 
 
 ## Their part in approving it
 
-Outside reachability is his decision as owner of IT security (`PIP-15`, company §4); he calls hosting Helga's call as much as his (`PIP-20`, group); and he co-signs the freeze with Mrs. Claus (company §6). Capacity case: band A asks hosting and an owner; band B adds support and security review for six halls; band C adds hardware and a model. The team's estimates of build effort (35 to 50, 250 to 450 and more than 900 person-days) leave out IT's share, which nobody has been asked to estimate, and which budget pays is unknown (`EDW-01`; [estimates](../budget-tiers.md#how-the-estimates-were-made)). He would quote no time without a design (`PIP-14`). By the team's reading, a build could happen in his quieter months before the February 2027 budget, but nothing would be observed on a floor until October 2027 ([timing](../budget-tiers.md#timing-against-the-february-budget)).
+Outside reachability is his decision as owner of IT security (`PIP-15`, company §4); he calls hosting Helga's call as much as his (`PIP-20`, group); and he co-signs the freeze with Mrs. Claus (company §6). Capacity case: band A asks hosting and an owner; band B adds support and security review for six halls; band C adds hardware and a model. The team's estimates of build effort (35 to 50, 250 to 450 and more than 900 person-days) leave out IT's share, which nobody has been asked to estimate, and which budget pays is unknown: IT's budget is "spoken for" (`PIP-25`, group), and he has no rule for who pays in a second season and named Edwin (`PIP-26`; `EDW-01`; [estimates](../budget-tiers.md#how-the-estimates-were-made)). He would quote no time without a design (`PIP-14`). By the team's reading, a build could happen in his quieter months before the February 2027 budget, but nothing would be observed on a floor until October 2027 ([timing](../budget-tiers.md#timing-against-the-february-budget)).
 
 ## How we would put it to them
 
@@ -63,7 +63,7 @@ One version we are discussing is a small web application used in one hall's offi
 
 ## Before we could put this to them
 
-- What hosting and supporting a small app would cost IT, and from which budget.
+- What hosting and supporting a small app would cost IT, in its first and second season, and from which budget (`PIP-26`).
 - Whether a freeze sign-off is needed, design by design.
 - What a security log would hold by default.
 - Who in IT could own it after January.

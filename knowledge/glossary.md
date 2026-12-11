@@ -19,11 +19,12 @@ The source column says where the term comes from. Terms marked "findings" are no
 | Hall | One of six production halls: Woodcraft, Textiles, Electronics, Books & Games, Assembly & Wrapping, Repair & Refurbish. Run by the Workshops | company §9 |
 | Hall lead, team lead | The person who runs a hall or team. What happens to an elf after rostering is up to them | brief §3, `BRA-19` |
 | Setup technician, setup lead | A senior elf who sets up and calibrates stations. Halvard Pine is one, in Electronics | brief §4, `HAL-15` |
-| Station, bench | A workplace in a hall. ElfHR assigns a hall or team and a shift, not a station | findings: `BRA-01`, `HAL-01`; brief §3 |
-| Station card | A laminated card at a station with settings and a few warnings. Halvard's are in English. Bram could not say who owns them, and Halvard said nobody ever gave the job to anybody | findings: `HAL-02`, `HAL-10`, `HAL-32`, `BRA-20`, `HAL-34` |
+| Station, bench | A workplace in a hall. ElfHR assigns a hall or team and a shift, not a station. Halvard corrected the team's word "row": "we work at stations" | findings: `BRA-01`, `BRA-33`, `HAL-01`, `HAL-46`; brief §3 |
+| Station card | A laminated card at a station with settings and a few warnings. Halvard's are in English. Bram could not say who owns them, Halvard said nobody ever gave the job to anybody, and Santa alone does not know who holds it | findings: `HAL-02`, `HAL-10`, `HAL-32`, `BRA-20`, `HAL-34`, `SAN-13` |
 | Board revision | A new version of a circuit board, which can change how a station must be set up. Tove could not name who decides one, and Bram could point to no step by which a hall is told | findings: `HAL-01`, `HAL-35`, `TOV-02` (group), `BRA-15` (group) |
 | Glowbot | Last season's most-wished toy. Halvard and Bram named its board stations as a worry in a group round; asked alone, Halvard named the soldering stations and did not rank Glowbot boards first | company §8, `HAL-27` (group), `BRA-16` (group), `HAL-31`, `HAL-35` |
 | Shadowing | A new elf working beside a veteran, about two weeks by Bram's account. Bram said it is not in FORGE's capacity plan | findings: `BRA-10` (group) |
+| elf_key | The anonymised key for each elf in the ElfHR extract. Saga said it carries no names and could not say how it lines up with other systems' ids | brief §6, `SAG-40`, `PIP-11` (group) |
 | Tally | Halvard's paper count of questions put to him, one mark per question, no names | findings: `HAL-03`, `HAL-04` |
 | Near miss | A mistake caught before harm. Halvard did not log his; nobody has handed him a form, and Bram has not seen one in his halls | findings: `HAL-11`, `HAL-24` (group), `BRA-15` (group) |
 | Roster PDF | ElfHR's export of each hall's elves and shifts, sent to the halls | brief §3, company §5 |
