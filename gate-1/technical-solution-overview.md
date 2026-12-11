@@ -15,6 +15,19 @@ Two rules shape the design:
 
 One hall could write its sheet by hand in an afternoon. The software does what a hall cannot do by hand: find the questions where nobody kept a tally, compare them with about 9,000 wiki pages and 120 slides, keep every answer in date, and produce each edition in several languages for six halls.
 
+### Why not ask veterans to write pages in The Hollow
+
+A veteran could write the same answers as wiki pages. Four things would still be missing.
+
+- **Reach.** Electronics benches have no screens and phones stay in lockers [HAL-10]. One fourth-season elf last used The Hollow on the classroom tour [MIR-08]. A page helps a newcomer only after someone prints it, posts it and takes the old copy down.
+- **Upkeep.** A page has no field for station, revision or language [PIP-07]. A report of a wrong page goes to IT and waits if the page has no owner, and pages are not reassigned when their owner leaves [PIP-12]. Whether a hall lead can edit a page directly is unconfirmed [PIP-09]. In the 2025 audit 61% of pages had not been edited for three years [PIP-01]. The audit measured age and ownership, and did not test whether a page is still right.
+- **Which pages to write.** Only one technician kept a record of what newcomers ask, and no hall outside Electronics writes the questions down [HAL-03, BRA-14]. Elsewhere a veteran has to guess.
+- **Language.** A veteran writes in one language, and about 30% of new seasonal elves have a first language other than English or German [SAG-07].
+
+One obstacle applies to a wiki page and to our pack alike. The senior technician and the head of Workshops both declined to name an owner for station cards, because an owner carries the blame [HAL-29, BRA-16]. The technician said what an owner would need: experience at the station, notice of a revision before it arrives, and protected time outside October [HAL-29]. Our confirming role depends on NPE granting those.
+
+Most of the difference is therefore process: a confirming role, a review date, counted time and paper at the bench. The tool enforces that process. It cannot print an answer that is unconfirmed or past its review date, and it lists the cards to take down. Where a hall marks a Hollow page as wrong, the hall view shows that to IT. Today such a report has no formal route, and it waits if the page has no owner [PIP-12].
+
 ## One question, traced from start to finish
 
 The example is a question from the Electronics tally: what to do with a board that came out wrong. The technician who keeps the tally separates it into two jobs [HAL-16]. Describing how to log a reject is routine. Deciding whether a board is a reject needs a qualified person. The details below are illustrative, and in the demo they come from synthetic data.
