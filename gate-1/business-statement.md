@@ -2,7 +2,9 @@
 
 Team Candy Cane Crew · Gate 1 · Draft for team review, 10 December 2026, revised 11 December
 
-> **Proposed merge, not yet agreed by the team.** This draft presents the First-Morning Pack as the first phase of the [Station Coverage Hub](../docs/station-coverage-hub.md), a wider concept drawn up by a teammate. The passages that the merge adds are the last sentence of the summary, the words "which is a later phase" in section 4, and section 6.
+> **Superseded draft.** Written for one earlier idea, the First-Morning Pack, before the findings table was audited and merged on 11 December 2026. The team has not reviewed or adopted it. Finding codes still resolve, but 75 of the rows they point to were corrected afterwards, so check a row in [`knowledge/findings.csv`](../knowledge/findings.csv) before reusing a sentence. Rewrite this document from [`proposals/`](../proposals/README.md) once the team settles a proposal.
+
+> **Proposed merge, not yet agreed by the team.** This draft presents the First-Morning Pack as the first phase of the [Station Coverage Hub](../proposals/earlier-options.md#9-combined-platforms-station-coverage-hub-and-option-4), a wider concept drawn up by a teammate. The passages that the merge adds are the last sentence of the summary, the words "which is a later phase" in section 4, and section 6.
 
 ## Summary
 
@@ -39,9 +41,9 @@ We start in the Electronics hall for three reasons:
 
 **For the veterans and the hall**
 
-- A veteran who teaches makes about 30% less in October, by Workshops' estimate. FORGE counts an elf in their first week as a full head and has no allowance for teaching [BRA-03, BRA-21].
+- A veteran who teaches makes about 30% less in October, by Workshops' estimate. FORGE counts an elf in their first week as a full head and has no allowance for teaching [BRA-03, BRA-10].
 - One setup technician recalls six learners at his elbow at once, and finishing his own setup after they had gone [HAL-08].
-- The Electronics tally held about 1,100 questions in Season 2025. About 25 questions made up roughly 70% of the marks, and they are the same every year [HAL-03, HAL-30].
+- The Electronics tally held about 1,100 questions in Season 2025. About 25 questions made up roughly 70% of the marks, and they are the same every year [HAL-03, HAL-03].
 - Santa heard the same question on the floor twice, a week apart, and nobody he asked could tell him where the answer lived [SAN-02].
 
 **For safety**
@@ -71,7 +73,7 @@ We give no euro figure. Nobody has costed the October teaching time or linked it
 
 ## 3. Our hypothesis
 
-**Cause.** Most of what a newcomer asks in the first weeks is a short list of questions that repeats every year [HAL-03, HAL-30]. The technician who keeps the tally sorts the common ones into three kinds: where things are, which thing is which, and how to do something in the system. He gave no counts and did not say that none is hands-on. Shown the proposal, he and a seasonal elf each said what paper can carry: where things are, and answers that do not change. He would not put on a card what a board revision means, or any question of the kind "is this right?" [HAL-37, HAL-38, MIR-20]. We call the questions that pass that test routine. The answers exist, in a veteran's head, on a whiteboard or on a card in English. They are not where a newcomer can find, read and trust them. The rest of what a newcomer needs is hands-on: setting up a station and judging the work, which a person has to show [HAL-06, HAL-16].
+**Cause.** Most of what a newcomer asks in the first weeks is a short list of questions that repeats every year [HAL-03, HAL-03]. The technician who keeps the tally sorts the common ones into three kinds: where things are, which thing is which, and how to do something in the system. He gave no counts and did not say that none is hands-on. Shown the proposal, he and a seasonal elf each said what paper can carry: where things are, and answers that do not change. He would not put on a card what a board revision means, or any question of the kind "is this right?" [HAL-37, HAL-38, MIR-20]. We call the questions that pass that test routine. The answers exist, in a veteran's head, on a whiteboard or on a card in English. They are not where a newcomer can find, read and trust them. The rest of what a newcomer needs is hands-on: setting up a station and judging the work, which a person has to show [HAL-06, HAL-16].
 
 **Change.** Each hall keeps a short list of its newcomers' top questions. Each question has either an answer the hall has confirmed and dated, or the instruction to ask the setup lead. Every newcomer gets the list on paper on the first morning, in a language they read, and the same answers hang at the bench.
 
