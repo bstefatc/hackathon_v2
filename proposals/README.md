@@ -4,6 +4,7 @@ Drafts of what the team might propose to North Pole Enterprises. **Nothing in th
 
 | File | What it is |
 | --- | --- |
+| [`gate-1-decision-proposal.md`](gate-1-decision-proposal.md) | Full team review and decision proposal comparing the main Gate 1 strategic options against the evidence, judging rubric, and constraints, and detailing the recommended Phase 1 design (Phased Station Coverage Hub — Station Knowledge & Change Control in Electronics Hall) with AI architecture, failure-mode tests, Council-safe measurement, and live demo plan. |
 | [`budget-tiers.md`](budget-tiers.md) | What a proposal could contain under €50,000, between €50,000 and €500,000 (Edwin Ledgerwood approves) and above €500,000 (Santa approves), which problems each band reaches and who else must agree. |
 | [`by-stakeholder/`](by-stakeholder/README.md) | One proposal per stakeholder: what we heard from them, what each band would change for them, what it asks of them, and what we still need to ask. |
 | [`station-coverage-hub.md`](station-coverage-hub.md) | Bohdamyr Stefaniuk's proposal of 10 December for one combined web app: station knowledge, coverage counts and returner placement, with 16 domain objects and a phased build. A teammate's own document, kept as written; it predates the merged evidence and uses the old IDs. |
