@@ -7,7 +7,6 @@ Drafts of what the team might propose to North Pole Enterprises. **Nothing in th
 | [`budget-tiers.md`](budget-tiers.md) | What a proposal could contain under €50,000, between €50,000 and €500,000 (Edwin Ledgerwood approves) and above €500,000 (Santa approves), which problems each band reaches and who else must agree. |
 | [`by-stakeholder/`](by-stakeholder/README.md) | One proposal per stakeholder: what we heard from them, what each band would change for them, what it asks of them, and what we still need to ask. |
 | [`earlier-options.md`](earlier-options.md) | A digest of the nine solution ideas drafted before 11 December, with what stakeholders said when shown them and the parts worth reusing. |
-| [`../gate-1/`](../gate-1/business-statement.md) | The two documents due on Monday 14 December, as last drafted for one earlier idea, the First-Morning Pack. They predate the audit of the findings table and are to be rewritten from this folder. |
 
 ## Where this stands
 

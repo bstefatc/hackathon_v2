@@ -75,7 +75,7 @@ The rules for every column, the allowed values, the strength grades, and how to 
 1. Add one row to [`../knowledge/sessions.csv`](../knowledge/sessions.csv) per new conversation, filling Session, Date, Time (Kyiv), Speakers, Format, Answers, Opening words, What it covered, Shown a proposal and Transcript. Session keys are the speaker's prefix and a running number (`HAL-5`). Session and finding prefixes are not always the same: Helga's session is `HELGA-1` but her findings are `HEL-`, and the host's sessions are `HOST-` but its findings are `HST-`.
 2. Add one row to [`../knowledge/findings.csv`](../knowledge/findings.csv) per shareable claim, filling Finding ID, Stakeholder, Topic (a value from [`../knowledge/topics.csv`](../knowledge/topics.csv)), Signal, Finding, Evidence basis, Scope or limitation, Session, Answer turns, Also said in and Absorbed IDs as the README describes. Section 4 above lists what most often belongs in the limitation.
 3. If the answer settles, changes or narrows an open question, update [`../knowledge/open-questions.md`](../knowledge/open-questions.md), and change any other knowledge file it affects in the same commit.
-4. Run `python tools/check.py` before committing.
+4. Run `python process/check.py` before committing.
 5. When a verbatim transcript is captured, save it under [`../sources/transcripts/`](../sources/transcripts/) and never edit it afterwards. Twenty short sessions of 10 and 11 December have no transcript in Git ([`../sources/README.md`](../sources/README.md)); their exact wording lives only in the signed-in team history, and the findings rows are the only record in Git.
 6. Do not copy personal details out of the chat. Record findings, not people (rule 15).
 

@@ -12,7 +12,7 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 
 ## What we deliver
 
-- **Gate 1, Monday 14 December 2026, 18:00 Kyiv:** a business statement and a technical solution overview. The current drafts in [`gate-1/`](gate-1/business-statement.md) describe one earlier idea and are to be rewritten.
+- **Gate 1, Monday 14 December 2026, 18:00 Kyiv:** a business statement and a technical solution overview. Neither is written yet. They will go in `gate-1/` once the team has chosen a proposal; the drafts made for an earlier idea were removed and are in Git at commit `1c5ad16`.
 - **Final:** a live end-to-end demonstration.
 
 Details, rules and the checklist are in [process/deliverables.md](process/deliverables.md).
@@ -24,7 +24,6 @@ Details, rules and the checklist are in [process/deliverables.md](process/delive
 | [`sources/`](sources/README.md) | The organisers' documents and the interview transcripts, verbatim. |
 | [`knowledge/`](knowledge/README.md) | Findings, problems, open questions, constraints, numbers, glossary, stakeholder profiles. |
 | [`proposals/`](proposals/README.md) | Budget tiers, a proposal per stakeholder, a digest of earlier ideas. All unreviewed drafts. |
-| [`gate-1/`](gate-1/business-statement.md) | The two Gate 1 documents as last drafted. |
 | [`process/`](process/interviewing.md) | How to interview and record; what is due and when. |
 
 How to navigate and edit the repo, for people and for agents: [AGENTS.md](AGENTS.md).

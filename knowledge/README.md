@@ -97,4 +97,4 @@ Merge two findings only when the same speaker repeats the same fact and the late
 
 Correct a finding by editing its row. Do not delete a row because a later answer contradicts it: add the later row and say so in both limitation cells.
 
-Run `python tools/check.py` before committing. It fails on a cited ID that does not exist or was absorbed, on a broken link, and on a findings or sessions row that breaks these rules. It does not check that a row says what the citing sentence claims, that a session key or a turn number in prose is right, or that a `brief §` reference exists.
+Run `python process/check.py` before committing. It fails on a cited ID that does not exist or was absorbed, on a broken link, and on a findings or sessions row that breaks these rules. It does not check that a row says what the citing sentence claims, that a session key or a turn number in prose is right, or that a `brief §` reference exists.

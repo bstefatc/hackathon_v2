@@ -1,6 +1,6 @@
 # Earlier solution ideas (unreviewed)
 
-AI agents drafted these ideas between 9 and 11 December 2026. The team never reviewed or adopted any of them. Where a draft ranked or recommended something, the entry names the draft. Full texts: `git show 1c5ad16:<old path>`, with the old paths given in each entry. The two current Gate 1 drafts stay in the repo: the [business statement](../gate-1/business-statement.md) and the [technical solution overview](../gate-1/technical-solution-overview.md).
+AI agents drafted these ideas between 9 and 11 December 2026. The team never reviewed or adopted any of them. Where a draft ranked or recommended something, the entry names the draft. Full texts: `git show 1c5ad16:<old path>`, with the old paths given in each entry. The two Gate 1 drafts written for idea 1 were removed from the repo on 11 December 2026 and are at the same commit: `gate-1/business-statement.md` and `gate-1/technical-solution-overview.md`.
 
 Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); read their limits. Problems are in [knowledge/problems.md](../knowledge/problems.md). "(group)" marks a `ROUND-1` to `ROUND-3` finding, said with several people in one conversation. Rows from Tove, Edwin, Mrs. Claus, Helga, Juno and Greta are weaker again (`HST-04`). A reaction to a described design is not an approval, and Eira's are not Council decisions. Quoted grades ("Withdrawn", "Conflicting", "Not accepted", "Group only") are from the old claim ledger. Old numbers `C1` to `C17` only help find an idea in the old files.
 
@@ -95,7 +95,7 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 
 ## 3. Off-floor lookup of confirmed cards
 
-**Where it came from.** Kiosk ("MerryChristmasGPT"): docs/solution-options.md section 2 and Options 1 and 4. Phone page: the [technical overview](../gate-1/technical-solution-overview.md#left-out-of-the-first-version), tested in four conversations on 11 December.
+**Where it came from.** Kiosk ("MerryChristmasGPT"): docs/solution-options.md section 2 and Options 1 and 4. Phone page: the old technical overview (`gate-1/technical-solution-overview.md`, "Left out of the first version"), tested in four conversations on 11 December.
 
 **What it is.** The kiosk is a shared no-login terminal in a break room or at a planning desk. A deterministic filter passes only `ACTIVE` cards matching hall, station and revision to a retrieval model; code returns "STOP — call the duty Setup Lead" for supervised steps, unreadable stamps or conflicts, and adds to an anonymous hall question count. The phone page is a voluntary hall page on an elf's own phone, with no sign-in or logging, showing one confirmed entry word for word or the referral.
 
@@ -252,7 +252,7 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 
 **Assumptions the evidence does not support.** Those of ideas 1 to 6, plus Option 4's on-premises model (`PIP-18`).
 
-**Reusable parts.** The Hub's 16 objects: Hall and Station (with hall-level counts and coverage fields), Season, Council policy, plus those listed under ideas 1, 2, 4, 5 and 6. The overview's [roadmap](../gate-1/technical-solution-overview.md#roadmap-the-station-coverage-hub) places each Hub issue in a phase. Option 4's split for four developers: conflict radar, capture, card publisher, kiosk.
+**Reusable parts.** The Hub's 16 objects: Hall and Station (with hall-level counts and coverage fields), Season, Council policy, plus those listed under ideas 1, 2, 4, 5 and 6. The old technical overview's roadmap (`gate-1/technical-solution-overview.md`, "Roadmap: the Station Coverage Hub") places each Hub issue in a phase. Option 4's split for four developers: conflict radar, capture, card publisher, kiosk.
 
 **Cost or effort mentioned.** The Hub's author guessed one combined app "is more likely to cross the €50,000 threshold" and phased it. The options paper said "under €50k" without costing. Edwin (weaker) wants total cost beyond the first build, what it replaces and who pays next year (`EDW-01`).
 

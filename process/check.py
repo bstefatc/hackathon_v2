@@ -1,4 +1,4 @@
-"""Check that the knowledge base is consistent. Run from anywhere: python tools/check.py
+"""Check that the knowledge base is consistent. Run from anywhere: python process/check.py
 
 Fails (exit 1) when
 - a markdown file, or a cell of the findings table, cites a finding ID that is not in

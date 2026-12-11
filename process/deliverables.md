@@ -15,7 +15,7 @@ Only one rule here is in an organisers' document kept in Git: what Gate 1 must c
 
 The brief's target outcome and constraints bound what either document can promise: by next October a new seasonal elf works without a veteran at their elbow in half today's time, and a returner from their first day, without taking more of the veterans' December; and nothing may track or rank individual elves (brief §7, §9). Today nobody measures time to work alone, and deciding how to measure it within the Works Council agreement is part of the job (brief §9).
 
-The current drafts, [`gate-1/business-statement.md`](../gate-1/business-statement.md) and [`gate-1/technical-solution-overview.md`](../gate-1/technical-solution-overview.md), were written by AI agents and have not been reviewed by the team. They will be rewritten from [`../proposals/`](../proposals/README.md) once the team settles a proposal. Do not submit them as they stand.
+Neither document is written yet. They will be written in `gate-1/` from [`../proposals/`](../proposals/README.md) once the team settles a proposal. Two drafts that AI agents wrote for an earlier idea, the First-Morning Pack, were never reviewed by the team and were removed on 11 December 2026; they are in Git (`git show 1c5ad16:gate-1/business-statement.md`, `git show 1c5ad16:gate-1/technical-solution-overview.md`), and [`../proposals/earlier-options.md`](../proposals/earlier-options.md) digests them.
 
 ## Final demonstration and judging
 

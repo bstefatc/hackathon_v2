@@ -8,7 +8,7 @@ How the run was set up:
 - The browser pane of the Claude desktop app was already signed in to the chat. No agent typed the pod code.
 - One agent ran one short conversation as a pilot before the others started.
 - Three agents then ran at once, each in its own browser tab, one person per conversation, at least 60 seconds between sends.
-- Each agent saved the raw page text to a scratch file and checked it against a length and checksum computed in the page. `python tools/chat_to_transcript.py manifest.json out.md` turned the raw files into the transcript under `sources/transcripts/`. The main session, not the agents, wrote the findings and session rows.
+- Each agent saved the raw page text to a scratch file and checked it against a length and checksum computed in the page. `python process/chat_to_transcript.py manifest.json out.md` turned the raw files into the transcript under `sources/transcripts/`. The main session, not the agents, wrote the findings and session rows.
 
 The brief follows. "Your task" means the numbered messages handed to one agent.
 

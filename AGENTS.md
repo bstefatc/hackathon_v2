@@ -2,7 +2,7 @@
 
 Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North Pole Enterprises (NPE). The team interviews simulated stakeholders in a web chat, then submits a business statement and a technical solution overview, then demos a working solution. This file tells an agent or a teammate where things are and how to change them.
 
-**No solution has been chosen.** The team has merged its evidence, formulated the problems and profiled the stakeholders. Everything under `proposals/` and `gate-1/` is an unreviewed draft.
+**No solution has been chosen.** The team has merged its evidence, formulated the problems and profiled the stakeholders. Everything under `proposals/` is an unreviewed draft, and the two Gate 1 documents have not been written yet.
 
 ## Where things are
 
@@ -11,9 +11,8 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | [`sources/`](sources/README.md) | The organisers' documents and the interview transcripts, verbatim. | No. Add new captures; never change one. |
 | [`knowledge/`](knowledge/README.md) | What the team knows: the findings table, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. | Yes, by the rules in its README. |
 | [`proposals/`](proposals/README.md) | What the team might propose: budget tiers, one proposal per stakeholder, a digest of earlier ideas. All unreviewed. | Yes. |
-| [`gate-1/`](gate-1/business-statement.md) | The two documents due Monday 14 December 2026, 18:00 Kyiv, as last drafted for an earlier idea. | Rewrite from `proposals/` once the team decides. |
-| [`process/`](process/interviewing.md) | How to run a chat interview and record it; what must be delivered and when. | Yes. |
-| `tools/` | `check.py` checks every cited ID and every link. `chat_to_transcript.py` turns raw chat captures into a transcript file. | Yes. |
+| `gate-1/` | Not there yet. The two documents due Monday 14 December 2026, 18:00 Kyiv, go here once the team has chosen a proposal. | Create it from `proposals/` when the team decides. |
+| [`process/`](process/interviewing.md) | How the team works: how to run a chat interview and record it, how agents post approved questions, what must be delivered and when. Also the two scripts: `check.py` checks every cited ID and every link, and `chat_to_transcript.py` turns raw chat captures into a transcript file. | Yes. |
 
 ## Read this first, by task
 
@@ -38,7 +37,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 6. **Confidences stay out.** Halvard Pine told the team something about himself in confidence and asked that it stay out of write-ups (`HAL-43`). It is in a verbatim transcript and must not be repeated, summarised or hinted at anywhere else. Use only the hall-level facts he stated openly. Treat any similar request the same way.
 7. **Team decisions are recorded where they apply.** When the team decides something about the proposal, write the decision and its date in `proposals/README.md`. Until a decision is written there, it has not been made.
 8. **Say who wrote it.** A new proposal file starts with a status line: author, date, reviewed by the team or not.
-9. **Run the checker.** `python tools/check.py` must pass before a commit. It fails on a finding ID that does not exist or was merged into another row (in markdown and inside the table's own cells), on a `P-nn` or `OQ-nn` with no heading, on a broken link or anchor, and on a findings or sessions row that breaks the table's rules. It cannot tell whether a row supports the sentence that cites it. That check is yours.
+9. **Run the checker.** `python process/check.py` must pass before a commit. It fails on a finding ID that does not exist or was merged into another row (in markdown and inside the table's own cells), on a `P-nn` or `OQ-nn` with no heading, on a broken link or anchor, and on a findings or sessions row that breaks the table's rules. It cannot tell whether a row supports the sentence that cites it. That check is yours.
 
 ## IDs
 
@@ -61,4 +60,4 @@ The chat is shared by the team and read by the organisers, and each conversation
 
 ## History
 
-The layout before 11 December 2026 (`findings/`, `evidence/`, `docs/`) is in Git at commit `1c5ad16`. `git show 1c5ad16:docs/solution-options.md` prints an old file.
+The layout before 11 December 2026 (`findings/`, `evidence/`, `docs/`) is in Git at commit `1c5ad16`. `git show 1c5ad16:docs/solution-options.md` prints an old file. The two Gate 1 drafts written for an earlier idea, the First-Morning Pack, were removed on 11 December 2026 because the team had not adopted them; they are at the same commit as `gate-1/business-statement.md` and `gate-1/technical-solution-overview.md`, and [`proposals/earlier-options.md`](proposals/earlier-options.md) digests what they proposed.
