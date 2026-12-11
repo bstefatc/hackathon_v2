@@ -1,0 +1,7 @@
+question_id,language,line,source_line,translated_line
+Q-ELEC-001,uk,1,"Match the label on the part to the list, rows 1 to 4.","Знайдіть позначку деталі у списку, рядки 1–4."
+Q-ELEC-001,uk,2,Tray 1: cells marked K2.,Лоток 1: елементи з позначкою K2.
+Q-ELEC-001,uk,3,Tray 2: cells marked K3.,Лоток 2: елементи з позначкою K3.
+Q-ELEC-001,uk,4,Tray 3: packs marked P1.,Лоток 3: блоки з позначкою P1.
+Q-ELEC-001,uk,5,Tray 4: returns.,Лоток 4: повернення.
+Q-ELEC-001,uk,6,"Not on the list, or damaged? Do not guess. Ask the setup lead.",Немає у списку або пошкоджено? Не вгадуйте. Зверніться до керівника зміни.

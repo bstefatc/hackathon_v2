@@ -61,6 +61,7 @@
   ],
   "planted_translation_errors": [
     {
+      "file": "translations_to_check",
       "question_id": "Q-ELEC-001",
       "language": "uk",
       "line": 6,

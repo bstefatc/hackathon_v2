@@ -24,6 +24,8 @@ const OUR_HEADERS = {
   "question_tally_summary": "hall,season,bench_shifts_observed,total_marks",
   "question_tally": "hall,season,wording,marks",
   "tally": "hall,season,wording,marks",
+  "veteran_answers": "hall,question,answer_text",
+  "translations_to_check": "question_id,language,line,source_line,translated_line",
 };
 
 // Keys that would record something about a person. None may appear anywhere in a draft or an edition.
@@ -131,17 +133,25 @@ function checkEdition(doc) {
   if (!doc.setup_lead || typeof doc.setup_lead !== "object") e.push("setup_lead must say where to find the setup lead on each shift");
   if (!isList(doc.sheets) || doc.sheets.length === 0) e.push("an edition needs at least one sheet");
   const answers = new Set();
+  const linesByEntry = new Map();
   for (const sheet of doc.sheets ?? []) {
     if (!isText(sheet.language)) e.push("every sheet names its language");
     for (const entry of sheet.entries ?? []) {
       const where = `sheet ${sheet.language}, ${entry.entry_id}`;
       e.push(...checkEntry(entry, where, doc.issued));
+      // Translated text, in a question or in the lines, is printed only with a reader's confirmation.
+      const source = doc.sheets[0]?.language;
+      const allowed = [source, sheet.language];
+      if (!allowed.includes(entry.question_language)) e.push(`${where}: question_language must be the sheet's language or the source language`);
+      let translated = entry.question_language !== source;
       if (entry.print_state === "answer") {
         answers.add(entry.entry_id);
-        if (!isText(entry.line_language)) e.push(`${where}: an answer says which language its lines are in`);
-        else if (entry.line_language !== sheet.language && "translation_confirmed_on" in entry) e.push(`${where}: lines in another language cannot carry a translation confirmation`);
-        else if (entry.line_language === sheet.language && sheet.language !== (doc.sheets[0]?.language) && !isDate(entry.translation_confirmed_on)) e.push(`${where}: a translated answer needs translation_confirmed_on`);
+        if (!allowed.includes(entry.line_language)) e.push(`${where}: line_language must be the sheet's language or the source language`);
+        translated = translated || entry.line_language !== source;
+        linesByEntry.set(`${sheet.language}/${entry.entry_id}`, JSON.stringify(entry.lines));
       }
+      if (translated && !isDate(entry.translation_confirmed_on)) e.push(`${where}: translated text needs translation_confirmed_on, or must fall back to the source language`);
+      if (!translated && "translation_confirmed_on" in entry) e.push(`${where}: text in the source language cannot carry a translation confirmation`);
     }
   }
   for (const card of doc.cards ?? []) {
@@ -149,6 +159,8 @@ function checkEdition(doc) {
     e.push(...checkEntry({ ...card, question: card.card_id }, where, doc.issued));
     if (card.print_state !== "answer") e.push(`${where}: a card is printed only for a confirmed answer`);
     if (!answers.has(card.entry_id)) e.push(`${where}: its entry is not a printable answer in this edition`);
+    const onSheet = linesByEntry.get(`${card.language}/${card.entry_id}`);
+    if (onSheet !== undefined && onSheet !== JSON.stringify(card.lines)) e.push(`${where}: a card must say the same as its entry on the sheet`);
     if (!Number.isInteger(card.version) || !isText(card.language)) e.push(`${where}: version and language are required`);
     if (!isList(card.places) || card.places.length === 0 || !card.places.every((p) => isText(p.station) && isText(p.place))) e.push(`${where}: every card lists the stations and places where it hangs`);
   }

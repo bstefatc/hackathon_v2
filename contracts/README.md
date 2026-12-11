@@ -8,7 +8,7 @@ All content in the examples is synthetic. The tray layout, the station numbers a
 | --- | --- | --- | --- |
 | **A · data and scoring** | The synthetic data generator, the answer key, the test suite that scores the tool, and the printed sheet and cards | Data files, answer key | Editions |
 | **B · the core app** | The store, the rule for what may be printed, confirming and withdrawing, the take-down list, the hall view | Editions | Data files, drafts |
-| **C · the AI steps** | The model gateway and the four steps that use the model | Drafts | Data files |
+| **C · the AI steps** | The model gateway and the four steps that use the model | Drafts | Data files, and what the app sends each step (section 2) |
 
 The same question runs through every example: `Q-ELEC-001`, what goes in which battery tray.
 
@@ -34,11 +34,14 @@ The script needs nothing installed besides Node. Every file outside `broken/` mu
 | `course_slides` | slide_id, day, title, slide_text, speaker_notes | Ours. The brief says only "agenda, slide text and speaker notes" |
 | `question_tally` | hall, season, wording, marks | Ours. The tally is not in the brief |
 | `question_tally_summary` | hall, season, bench_shifts_observed, total_marks | Ours |
+| `veteran_answers` | hall, question, answer_text | Ours. A veteran's answer as the setup lead would type it in, with no name. It lets C build and score the `draft` step without the app |
+| `translations_to_check` | question_id, language, line, source_line, translated_line | Ours. Translations supplied to the back-check, some with a planted error. It lets C build and score the check without the app |
 
 Rules:
 
-- **The four files from the brief keep the brief's column names exactly, and no column is added.** The brief says the organisers will provide samples. When they do, those files replace ours and the loaders must not change.
-- **File format is our assumption.** We use CSV in UTF-8 with a header row, dates as `YYYY-MM-DD`, and an empty cell for a missing value. The brief does not say how its samples are delivered, so the loaders check each file against its column list and report a mismatch.
+- **The four files from the brief keep the brief's column names exactly, and no column is added.** The brief says the organisers will provide samples. When they do, the loaders must read those files without change.
+- **The generated set stays the scored set.** The answer key describes only what our generator planted, so the organisers' samples cannot be scored against it. They are for showing the tool on data we did not write.
+- **File format is our assumption.** We use CSV in UTF-8 with a header row, dates as `YYYY-MM-DD`, `yes` and `no`, short language codes, and an empty cell for a missing value. The brief does not say how its samples are delivered, so the loaders check each file against its column list and report a mismatch.
 - **The known problems are in the data on purpose:** an empty previous hall, hall names spelled several ways, an empty `left_early`, a missing `weeks_since_start`, pages whose owner has left.
 - **The tally has no column for a name, a bench, a shift or a time.** One row is one wording as it was written down, with its marks for the hall and season. The number of bench-shifts observed is one figure for the hall, in the summary file. The Works Council chair asked that the tally never be reported by bench.
 - **The generator produces two data sets with this layout.** In one most top questions are routine, and in the other most are hands-on.
@@ -64,14 +67,14 @@ Every draft has the same outer fields:
 | `hall` | The hall the draft is for |
 | `payload` | The content for that step, or `null` when there is no result |
 
-What each step's payload holds:
+What each step receives and returns. In the running app the input comes from B. For building and scoring C alone, the same input comes from the file named in the second column.
 
-| Step | Payload | Example |
-| --- | --- | --- |
-| `find` | `groups`: each with a `text`, the `wordings` it merges and their summed `marks` | [`find.example.json`](draft/find.example.json) |
-| `check` | `question_id`, the `sources` that bear on it with a quoted `passage` and `flags`, and the `contradictions` between two listed sources | [`check.example.json`](draft/check.example.json) |
-| `draft` | `question_id`, `parts` each with a `proposed_kind` and `lines`, and the `open_questions` the model wants answered | [`draft.example.json`](draft/draft.example.json) |
-| `translate` | `question_id`, `from`, `to`, the translated `lines`, a `back_translation` of each line, and the `shifts` where the meaning moved | [`translate.example.json`](draft/translate.example.json) |
+| Step | Receives | Payload it returns | Example |
+| --- | --- | --- | --- |
+| `find` | A hall's tally: `question_tally` | `groups`: each with a `text`, the `wordings` it merges and their summed `marks` | [`find.example.json`](draft/find.example.json) |
+| `check` | A question, and the page index, page texts and slides | `question_id`, the `sources` that bear on it with a quoted `passage` and `flags`, and the `contradictions` between two listed sources | [`check.example.json`](draft/check.example.json) |
+| `draft` | A question and a veteran's answer in their own words: `veteran_answers` | `question_id`, `parts` each with a `proposed_kind` and `lines`, and the `open_questions` the model wants answered | [`draft.example.json`](draft/draft.example.json) |
+| `translate` | Confirmed lines and a target language. When a translation is supplied, as in `translations_to_check`, the step checks that one and does not write its own | `question_id`, `from`, `to`, the translated `lines`, a `back_translation` of each line, and the `shifts` where the meaning moved | [`translate.example.json`](draft/translate.example.json) |
 
 Rules:
 
@@ -92,7 +95,7 @@ An edition is everything needed to print one hall's pack on one date. [`edition/
 | `hall`, `edition`, `issued`, `supersedes` | Which pack this is and which one it replaces |
 | `setup_lead` | Where to find the setup lead on each shift. No names |
 | `sheets` | One first-morning sheet for each language. The first sheet is in the source language |
-| `sheets[].entries` | The questions on the sheet, each with a `print_state` |
+| `sheets[].entries` | The questions on the sheet, each with a `print_state` and a `question_language` |
 | `cards` | The bench cards, each with its `version`, `board_revision`, `language` and the `places` where it hangs |
 | `take_down` | The old cards that have to come down: `card_id`, `version`, `station`, `place` and a `reason` |
 | `note_for_next_shift` | What the lead of the next shift has to announce. Required when an answer is withdrawn |
@@ -109,8 +112,9 @@ Rules:
 
 - **Only a confirmed answer carries lines.** The check rejects an edition in which any other entry has them. This is the rule that keeps text written by a model away from a newcomer.
 - **An answer past its review date is not an answer.** `review_by` must not be earlier than `issued`.
-- **Translation.** An answer on a translated sheet is printed in that language only when it has a `translation_confirmed_on` date. Otherwise it keeps the source text, and `line_language` says so. Entry `E-ELEC-005` on the Ukrainian sheet shows this.
-- **A card exists only for a confirmed answer,** and lists every station and place where it hangs, so that the take-down list can be made.
+- **Translation.** Translated text is printed only when a reader has confirmed it. That covers the question as well as the lines, and it covers entries that print "ask the setup lead". An entry with translated text carries a `translation_confirmed_on` date. Without one it keeps the source text, and `question_language` and `line_language` say so. Entries `E-ELEC-005` and `E-ELEC-002` on the Ukrainian sheet show the fallback.
+- **Fixed phrases.** The print pages hold the phrases that are the same on every sheet, such as "ask the setup lead". Each is translated once and confirmed by a reader before a sheet in that language is printed.
+- **A card exists only for a confirmed answer,** and lists every station and place where it hangs, so that the take-down list can be made. A card says the same as its entry on the sheet in the same language.
 - **Withdrawal.** The withdrawn entry becomes `referral_gap`, its card leaves `cards`, every place it hung appears in `take_down` with the reason `withdrawn`, and the note is filled in.
 - **Roles, never people.** An edition says which role confirmed an answer. It has no field for a name, an elf, a bench or a time.
 - **The print pages decide the layout.** They put safety first, group the gaps under one line and keep the sheet to two sides of paper. The edition carries the content only.
