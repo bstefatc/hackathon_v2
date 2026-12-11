@@ -43,7 +43,7 @@ Every figure the team might quote, with who gave it, what it counts and what it 
 | Wiki pages not edited in three years | 61% | Pip alone (`PIP-01`) | Pages in his 2025 audit of ~9,000 | Accuracy or currency at a station | Once, alone |
 | Wiki pages without an owner | About 1,400 | Pip alone (`PIP-01`) | Pages in the same audit | Whether the content is wrong | Once, alone. Pip knows of no offboarding step that reassigns pages (`PIP-12`, group) |
 | Full page texts in the wiki sample | About 200 | Pip alone (`PIP-03`); organisers (brief §6) | Texts offered with the index | Representativeness. Pip could not say how they were chosen | Organisers' document. Pip said the same alone (`PIP-03`) |
-| Late starters | About 900 | Saga in `ROUND-1`, volunteered, and repeated alone in `SAG-4` (`SAG-15`) | New seasonal elves who signed after 1 October last season, started mid-month and got a one-day course | Their readiness or early leaving against on-time starters. A hall breakdown | Repeated by Saga; whether the `SAG-4` question carried the figure is not recorded |
+| Late starters | About 900 | Saga in `ROUND-1`, volunteered, and repeated alone in `SAG-4` (`SAG-15`) and again alone in `SAG-6` (`SAG-47`) | New seasonal elves who signed after 1 October last season, started mid-month and got a one-day course covering the same basics: history, the Charter, the safety video, ElfHR and payroll (`SAG-47`) | Their readiness or early leaving against on-time starters. A hall breakdown. What the one day drops: Saga could not list it and named the trainers (`SAG-47`) | Repeated by Saga |
 | Seasonal elves outside the production halls | About 3,600 | Our arithmetic from brief §3 (9,500 less 5,900). The figure was in a `ROUND-2` question to Saga, who did not say it herself (`SAG-25`, group) | Depot and hubs, Letters Office, Family Relations and other departments | Their onboarding after the classroom, which Saga knows no named owner for (`SAG-25`, group; `GRE-01`, group) | Not a stakeholder's figure |
 | Classroom safety video | 45 minutes | Saga alone (`SAG-06`) | Part of the three-day course | | Once, alone |
 | Days Saga wants for the classroom | Five | Saga alone (`SAG-13`); again in `ROUND-1` (`SAG-41`, group); brief §3 quote | Her request | Whether a longer course helps. Saga had no trial, and she does not see the floor once elves are on it (`SAG-41`, group) | Repeated, matching the brief's quote |
@@ -84,7 +84,11 @@ Things the team wanted that nobody asked could supply. Each entry says who was a
 - How long a station takes to recover after its setup technician leaves. Bram said nothing he knows of tracks it (`BRA-14`, group).
 - Rejects or failed batch releases by month or against start dates. Tove has no breakdown and could not say whether anyone has compared them (`TOV-01`, group).
 - How many days pass between rostering and the first shift. Saga could give no figure, twice (`SAG-32`).
-- What contact details ElfHR keeps after 23 December, and for how long. Saga does not know (`SAG-26`, group).
+- What contact details ElfHR keeps after 23 December, and for how long. Saga does not know (`SAG-26`, group). Mira alone thinks she gives address, phone and email, and nobody has contacted her between seasons (`MIR-30`).
+- What IT's security log records by default and how long it is kept. Pip alone could not say (`PIP-28`).
+- A list of station cards, and how long a card change takes. Halvard alone said nobody keeps a list and he has never timed a change (`HAL-49`).
+- What the one-day course for late starters drops from the three days. Saga alone could not list it (`SAG-47`).
+- How many wiki pages are correct. Pip alone said nobody he can point to has checked (`PIP-27`).
 - An inventory of floor or break-room terminals and label printers. Pip knew of none and said IT keeps no physical map; Bram could not map terminals across the halls (`PIP-08`, group; `PIP-13`, group; `BRA-15`, group).
 - A minimum group size for any aggregate. Eira could point to none (`EIR-05`).
 - IT's lead time or cost for hosting a new app or a language model. Pip would not estimate either without a design (`PIP-14`, group; `PIP-18`).

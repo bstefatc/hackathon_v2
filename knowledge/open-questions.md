@@ -4,6 +4,8 @@ This is the single list of what the team still does not know about NPE and Chall
 
 Each entry has four parts. **Ask** is the question as it could be typed into the chat after asking for the person by name; where something must be shown first, it says what. **Why** says what the answer would settle. **Known so far** lists what is already on record, including who already said they could not say. **Asked before** says how often and where, with session keys from [sessions.csv](sessions.csv). The chat closes on 20 December at 23:59 Kyiv (welcome).
 
+On 11 December the team chose not to ask OQ-03, OQ-04, OQ-05, OQ-07, OQ-08, OQ-51, OQ-21 and OQ-52, judging that each would likely get "I don't know"; they stay open by that choice.
+
 If you are editing this file, say so to the team first: it is the file most likely to be changed by two people at once.
 
 ## What blocks what
@@ -15,9 +17,9 @@ The questions below hold up a decision the team has to take soon and can still b
 | [OQ-02](#oq-02-what-elf-people-needs-before-sharing-figures-from-its-2025-review) | What Elf People needs before sharing figures from its 2025 review | Saga Mistel | a claim the Gate 1 text would rely on |
 | [OQ-03](#oq-03-what-elf-peoples-records-show-about-where-returners-were-placed) | What Elf People's records show about where returners were placed | Saga Mistel, after OQ-02 | a claim the Gate 1 text would rely on |
 | [OQ-15](#oq-15-which-tally-questions-a-written-answer-can-carry) | Which tally questions a written answer can carry | Halvard Pine, after OQ-37 | choosing what to propose |
-| [OQ-18](#oq-18-who-could-note-veterans-teaching-time-for-the-hall) | Who could note veterans' teaching time for the hall | Halvard Pine | a measure of success |
-| [OQ-20](#oq-20-how-a-card-change-happens-on-the-row) | How a card change happens on the row | Halvard Pine | sizing or costing a budget version |
 | [OQ-21](#oq-21-what-the-cards-whiteboard-and-hall-spreadsheet-show-side-by-side) | What the cards, whiteboard and hall spreadsheet show side by side | Halvard Pine | a claim the Gate 1 text would rely on |
+| [OQ-22](#oq-22-how-returners-hear-about-the-new-season-before-it-starts) | How returners hear about the new season before it starts | Saga Mistel | choosing what to propose |
+| [OQ-55](#oq-55-what-santa-wants-to-be-told-about-cost-for-a-proposal-he-approves-himself) | What Santa wants to be told about cost for a proposal he approves himself | Santa | an approval or sign-off |
 | [OQ-24](#oq-24-what-hosting-and-supporting-a-small-app-would-cost-it) | What hosting and supporting a small app would cost IT | Pip Kettleby, after a written design | sizing or costing a budget version |
 | [OQ-26](#oq-26-free-text-from-the-exit-survey-and-incident-log-read-by-a-model) | Free text from the exit survey and incident log read by a model | Eira Lund | choosing what to propose |
 | [OQ-35](#oq-35-whether-sending-hall-text-to-an-outside-model-is-helgas-to-approve) | Whether sending hall text to an outside model is Helga's to approve | Helga Vinter, or Pip, after the outgoing text exists | an approval or sign-off |
@@ -27,7 +29,7 @@ The questions below hold up a decision the team has to take soon and can still b
 | [OQ-38](#oq-38-the-slides-with-the-gate-1-rules-and-the-judging-weights) | The slides with the Gate 1 rules and the judging weights | The organisers | a claim the Gate 1 text would rely on |
 | [OQ-39](#oq-39-whether-people-outside-the-seven-can-be-interviewed) | Whether people outside the seven can be interviewed | The organisers | an approval or sign-off |
 
-On 11 December the money and approval questions were asked alone and nobody in the chat could answer them; they now sit under [Cannot be answered in the chat](#cannot-be-answered-in-the-chat). They still hold up every budget version, approval and sign-off, but as assumptions the team must state, not as questions to ask: OQ-01 (the February round), OQ-11 (who pays below €50,000), OQ-29 (whether rostered hours count as spending), OQ-30 (an hour's cost), OQ-06 (who worked the overtime), OQ-31 (what counts as replaced or saved), OQ-54 (who pays in a second season), OQ-19 (the hours to settle the answers), OQ-28 (the Council's route and time) and OQ-32 (who owns the cards).
+On 11 December the money and approval questions were asked alone and nobody in the chat could answer them; they now sit under [Cannot be answered in the chat](#cannot-be-answered-in-the-chat). They still hold up every budget version, approval and sign-off, but as assumptions the team must state, not as questions to ask: OQ-01 (the February round), OQ-11 (who pays below €50,000), OQ-29 (whether rostered hours count as spending), OQ-30 (an hour's cost), OQ-06 (who worked the overtime), OQ-31 (what counts as replaced or saved), OQ-54 (who pays in a second season), OQ-19 (the hours to settle the answers), OQ-28 (the Council's route and time), OQ-32 (who owns the cards) and, since the 16:50 round, OQ-20 (how long a card change takes) and OQ-53 (what a log keeps).
 
 ## Santa
 
@@ -35,11 +37,10 @@ Profile: [stakeholders/santa.md](stakeholders/santa.md).
 
 ### OQ-55 What Santa wants to be told about cost for a proposal he approves himself
 
-- **Ask:** "Santa, for a proposal large enough that you approve it yourself, what would you want it to tell you about what it costs, and about who carries that cost after the first season?"
-- **Why:** The version over €500,000 needs Santa's approval (company §6, `SAN-04`, `EDW-03`). What he has said would persuade him concerns elves, the Council and the Night, not cost or funding.
-- **Known so far:** Asked his budget, he said "For this challenge I haven't set a number" and wants worker input, respect for the Council and the Night protected (`SAN-04`). He could not accept an elf hurt or a veteran mined (`SAN-09`). He gives short answers and sends detail questions to his heads (brief §4), so expect a referral to Edwin, whose conditions are in `EDW-01`. Asked alone on 11 December, he referred the budget round and the evidence questions to Edwin and Mrs. Claus (`SAN-12`, `SAN-14`; OQ-01, OQ-31).
-- **Asked before:** never.
-
+- **Ask:** "Santa, when something you approve keeps running after its first season, whose budget would you expect to carry it?"
+- **Why:** The version over €500,000 needs Santa's approval (company §6, `SAN-04`, `EDW-03`). Who pays after the first season is one of Edwin's conditions too (`EDW-01`), and nobody in the chat could say (OQ-54).
+- **Known so far:** Alone, Santa said he wants the cost "in plain numbers" and whose time it takes, and asked "does the person who pays for it ever see the benefit?"; asked who carries the cost after the first season, he did not answer (`SAN-15`). He has set no number (`SAN-04`) and referred the budget round and the evidence questions to Edwin and Mrs. Claus (`SAN-12`, `SAN-14`).
+- **Asked before:** once alone (`SAN-4` T01), the after-the-first-season part unanswered. Expect a referral to Edwin; if so, move this to "Cannot be answered in the chat" beside OQ-54.
 ## Saga Mistel
 
 Profile: [stakeholders/saga-mistel.md](stakeholders/saga-mistel.md).
@@ -85,20 +86,6 @@ Profile: [stakeholders/saga-mistel.md](stakeholders/saga-mistel.md).
 - **Known so far:** 98% completion, elves who attended all three days (brief §5); Saga said it measures attendance (`SAG-03`). About 900 late signers got a one-day course (`SAG-15`).
 - **Asked before:** never.
 
-### OQ-09 What the one-day course covers
-
-- **Ask:** "Saga, what does the short course for elves who sign after the start of October cover, and what of the full course does it leave out?"
-- **Why:** About 900 elves start mid-October with it (`P-01`), and Saga asked that any proposal have an answer for late starters (`SAG-35`).
-- **Known so far:** Saga could not list the omitted content (`SAG-15`). Halvard cannot tell late starters apart at the bench (`HAL-20`). The course materials sample (OQ-37) may show the agenda.
-- **Asked before:** once in a group (`ROUND-1` T31, T38). `SAG-4` T03 was a follow-up on late starters whose wording is not in Git; the row records only the repeated figure. Ask alone.
-
-### OQ-10 Who can change the ElfHR assignment rule
-
-- **Ask:** "Saga, ElfHR places each returning elf in a hall by start date and availability. Who in Elf People sets that rule up in ElfHR, and who would have to agree before it changed?"
-- **Why:** Any change to where returners are placed starts here (`P-03`), and it needs prior Council consultation (brief §7, `EIR-04`, `EIR-09`).
-- **Known so far:** ElfHR assigns by start date and availability (`SAG-01`). In a group round Saga could not name who can change the rostering configuration; the vendor, IT and Elf People were all possible (`SAG-16`). Pip could not name who controls it (`PIP-10`) and later said ElfHR is a licensed product that Elf People runs, so it is a question for Saga's team or whoever configures it (`PIP-19`).
-- **Asked before:** Saga once in a group (`ROUND-1` T32, T37); Pip twice in groups (`ROUND-1` T33, `ROUND-3` T17). Ask Saga alone. If she cannot say, ask her in a second message to check with whoever runs ElfHR day to day and report back; if that fails too, the question belongs with OQ-42.
-
 ### OQ-51 What Elf People's part of a proposal would cost it
 
 - **Ask:** "Saga, if a proposal needed Elf People to produce a hall-level export once a season and to arrange checks of translated instructions, how much of your team's time would that take, and whose budget would carry it?"
@@ -110,7 +97,7 @@ Profile: [stakeholders/saga-mistel.md](stakeholders/saga-mistel.md).
 
 Profile: [stakeholders/bram-tinselwood.md](stakeholders/bram-tinselwood.md).
 
-No question is open for Bram alone. OQ-12, OQ-13 and OQ-14 were answered on 11 December (see Closed); OQ-11 moved to "Cannot be answered in the chat". He is the last try under OQ-43, and his answers feed OQ-18 and OQ-21.
+No question is open for Bram alone. OQ-12, OQ-13 and OQ-14 were answered on 11 December (see Closed); OQ-11 moved to "Cannot be answered in the chat". He is the last try under OQ-43, and his answers feed OQ-21.
 
 ## Halvard Pine
 
@@ -123,59 +110,23 @@ Profile: [stakeholders/halvard-pine.md](stakeholders/halvard-pine.md). Respect `
 - **Known so far:** About 1,100 marks, about 25 questions carrying roughly 70%; from memory he made three piles and gave no count per pile (`HAL-03`). The tally has no category separating routine questions from supervised tasks (`HAL-05`) and no names or minutes (`HAL-04`). In a group round he said he would share it if he can walk someone through it, with no October typing (`HAL-26`). What he would never put on a card (`HAL-37`) and which cards get read (`HAL-38`); Mira's view from another hall (`MIR-20`). Describing how to log a reject differs from deciding a board is a reject (`HAL-16`). The team has not seen the transcription (`HST-02`).
 - **Asked before:** sorted from memory once alone (`HAL-2` T01); never against the list.
 
-### OQ-18 Who could note veterans' teaching time for the hall
-
-- **Ask:** "Halvard, in October, who at your stations could note how much of a veteran's shift goes on showing newcomers, without names, and what would keeping that note cost them?"
-- **Why:** Bram's own test for a second hall is shadowing hours going down, and he says nobody writes them down (`BRA-22`, `BRA-24`). Without a baseline the cost of teaching in `P-07` stays a guess, and OQ-31 has nothing to stand on.
-- **Known so far:** Bram said shadowing hours are in neither FORGE nor any roster, he does not know who would write them down, and any count must be by hall or station (`BRA-24`). The 30% is Bram's estimate (`BRA-03`). Halvard wants no October typing (`HAL-26`) and counts questions, not minutes (`HAL-04`). Eira would discuss hall-level teaching hours if individuals are protected (`EIR-10`) and said veterans' counted work may be hall hours, never a ranking of veterans (`EIR-21`). On 11 December, alone: Bram said nobody plans the teaching hours in October and nothing in a hall's weekly records shows who was teaching (`BRA-32`, `BRA-34`); Halvard said nothing on his roster PDF says "teach", and last October six elves at his station were listed as working, the same as him (`HAL-48`).
-- **Asked before:** Bram twice alone (`BRA-4` T03, wording not in Git; `BRA-5` T05, about weekly records); Halvard never on who could note it.
-
-### OQ-20 How a card change happens on the row
-
-- **Ask:** "Halvard, think of a time a card at your stations had to change, other than the most recent one. What changed, who made the new card and where, how long did it take, and what happened to the old card?"
-- **Why:** His two accounts of the last change do not agree (graded Conflicting in `problems.md`, `P-06`), so the time and steps to replace a card are unknown (`P-06`). Printing and laminating are also a cost in any version that produces cards.
-- **Known so far:** First account: a reprint could take a week or more and the old card stayed up (`HAL-02`). Second, alone: he wrote and laminated the new card himself, binned the old one, and it was up in less than weeks (`HAL-34`, `HAL-35`). The two may describe different changes. Bram did not know who prints a card (`BRA-11`).
-- **Asked before:** twice alone about the last change (`HAL-1` T03, T18; `HAL-3` T01). Ask about a different change, not the same one a third time: a third answer about the last change would be one more account to set against two.
-
 ### OQ-21 What the cards, whiteboard and hall spreadsheet show side by side
 
 - **Ask:** "Halvard, if someone walked your stations after the season and set each card beside the whiteboard and the hall's spreadsheet, what would they find, and which of the three would they trust?"
 - **Why:** How many cards are out of date is unknown (`P-06`), and Halvard named these three records as the way to check (`HAL-44`).
-- **Known so far:** Some cards are out of date, found only when someone follows one (`HAL-39`). Cards are not always dated, and the spreadsheet may not be current (`HAL-44`). Asked in a group round who checks a card before it goes up, Halvard said "mostly nobody" (`HAL-24`). Bram, alone, said matching elves to stations lives on the lead's own spreadsheet or whiteboard "as far as I know", and may not be written the same way in every hall (`BRA-33`).
+- **Known so far:** Some cards are out of date, found only when someone follows one (`HAL-39`); "Nobody keeps a list of the cards" (`HAL-49`). Cards are not always dated, and the spreadsheet may not be current (`HAL-44`). Asked in a group round who checks a card before it goes up, Halvard said "mostly nobody" (`HAL-24`). Bram, alone, said matching elves to stations lives on the lead's own spreadsheet or whiteboard "as far as I know", and may not be written the same way in every hall (`BRA-33`).
 - **Asked before:** never; he suggested the comparison himself (`HAL-1` T15, T18).
 
 ## Mira Tallow
 
-Profile: [stakeholders/mira-tallow.md](stakeholders/mira-tallow.md). How her roster reached her has been asked twice; do not ask again (OQ-42).
+Profile: [stakeholders/mira-tallow.md](stakeholders/mira-tallow.md). OQ-23, OQ-49 and OQ-50 were answered on 11 December (see Closed). How her roster reached her has been asked of her before; do not ask her again (OQ-22, OQ-42).
 
 ### OQ-22 How returners hear about the new season before it starts
 
-- **Ask:** "Mira, before a new season starts, how do the elves you know find out which hall they are in or what to bring, if they find out at all?"
-- **Why:** No route to an elf before the first shift is confirmed (OQ-42). If returners already reach each other, that changes what can reach a newcomer before the first morning (`P-04`, `P-09`).
-- **Known so far:** Alone, Mira said some returners message each other before the season, through friends of friends (`MIR-04`). In a group, answering a question that asserted returners organise group chats, she said she knows of none (`MIR-12`). She does not remember how her own roster reached her (`MIR-18`).
-- **Asked before:** once alone (`MIR-1` T04) and once in a group (`ROUND-2` T03). The accounts differ. Ask alone, without mentioning chats.
-
-### OQ-23 What happens when a new hall learns a returner has worked before
-
-- **Ask:** "Mira, on a first morning in a hall that is new to you, does anyone find out that you have worked other seasons, how do they find out, and what changes once they know?"
-- **Why:** Whether a lead knowing about earlier seasons helps decides whether returner information is worth the Council's conditions (`P-03`, `P-04`, `EIR-11`, `EIR-13`).
-- **Known so far:** In one group round she said the most useful thing the lead could have known was her three seasons and that she had to keep saying she knew the work (`MIR-14`); in another, that she did not say it, to avoid being difficult (`MIR-22`). In a group round Bram said the roster gives the lead no history (`BRA-26`); alone, he said leads ask about experience at the station (`BRA-01`).
-- **Asked before:** twice in groups (`ROUND-2` T02, `ROUND-3` T21), with accounts that differ. Ask alone.
-
-### OQ-49 What contact details an elf gives NPE
-
-- **Ask:** "Mira, when you sign a contract for a season, what contact details do you give NPE, and would they still reach you the following summer?"
-- **Why:** Any message before the first shift or between seasons needs a route, and Saga could not say what Elf People holds or keeps (OQ-42; `P-04`, `P-09`). One elf's answer shows what one elf gave, not what ElfHR keeps.
-- **Known so far:** Saga could not say whether Elf People holds a personal email or phone for every seasonal elf (`SAG-34`) or how long ElfHR keeps contract data (`SAG-26`). Mira would answer an optional off-season check-in under conditions (`MIR-15`). She does not remember how her roster arrived (`MIR-18`).
-- **Asked before:** never.
-
-### OQ-50 What happens when nobody near an elf shares their language
-
-- **Ask:** "Mira, think of the last time someone near you had to wait because nobody around spoke their language. What did they do while they waited, and how did it end?"
-- **Why:** `P-08` has no account of what waiting costs or risks. Mira declined to give counts, so an episode is what she can give.
-- **Known so far:** She translates small spoken instructions and "floor words" (`MIR-21`), mostly where things are and how to do a step, and has no story of a misunderstanding going wrong at a station (`MIR-23`). In a group round she said elves without a shared language copy peers or stand around looking busy (`MIR-12`). Halvard said that on nights an elf who cannot use a card may wait or guess; his own shifts are mostly days (`HAL-10`). Halvard and Bram each said a nearby returner ends up helping, unplanned (`HAL-40`, `BRA-25`).
-- **Asked before:** never as an episode. Translation load once in a group (`ROUND-2` T04, T05) and once alone (`MIR-4` T03).
-
+- **Ask:** Ask Saga Mistel, not Mira. "Saga, how does a seasonal elf receive her roster before her first shift, and does anything else reach her with it?"
+- **Why:** The roster PDF is how elves learn their hall before a season (`MIR-29`), so how it travels is the one route known to reach an elf before the first morning (`P-04`, `P-09`; OQ-42).
+- **Known so far:** Alone, Mira said elves learn their hall "Mostly through the roster PDF", which gives hall or team and shift and nothing on what to bring, where to go or who the lead is; the rest is asking around, and returners end up answering (`MIR-29`). Bram describes the same contents (`BRA-33`). How the PDF reaches an elf Mira gave once as email (`MIR-17`) and later could not remember (`MIR-18`). Some returners message each other before the season (`MIR-04`). Saga did not know what the PDF holds beyond assignment and shift and named the hall leads or whoever in her team produces the PDFs (`SAG-01`).
+- **Asked before:** Mira three times (`MIR-1` T04, `ROUND-2` T03, `MIR-5` T02); do not ask her again. Saga never on how the PDF travels. If she names only her rostering team, this belongs with OQ-42.
 ## Pip Kettleby
 
 Profile: [stakeholders/pip-kettleby.md](stakeholders/pip-kettleby.md).
@@ -186,20 +137,6 @@ Profile: [stakeholders/pip-kettleby.md](stakeholders/pip-kettleby.md).
 - **Why:** IT's cost is part of every budget version, and nobody has said who would pay it. New hardware or licences above €50,000 go to the CFO (`PIP-18`).
 - **Known so far:** He would not quote lead time without a concrete design (`PIP-14`), nor size or cost anything without someone doing the sizing (`PIP-18`). Hosting a small internal web app is normal in principle; he wants the owner and support arrangement in writing (`PIP-18`) and to know who looks after it in January and owns it afterwards (`PIP-17`). Pip knows of nothing in the data centre set up to run a language model (`PIP-18`). IT has 38 staff, 4 seasonal (`PIP-14`). January to September is quieter for IT (`PIP-18`). In group rounds on 11 December Pip said IT's budget is spoken for ("Edwin would know the real numbers") and that as Head of IT he already administers every system; Saga, Bram and Halvard each said they would not administer one (`PIP-25`, `SAG-43`, `BRA-30`, `HAL-45`, all group). Asked alone who pays in a second season, Pip had no rule and named Edwin (`PIP-26`; OQ-54). His most likely reason to refuse a page reachable from outside is the season freeze and his headcount (`PIP-16`).
 - **Asked before:** twice, both without a written design (`ROUND-3` T15, `PIP-3` T02). Not asked on 11 December, because the Ask needs the written design first. Do not ask again without one. If a written design still gets no figure, move this entry to "Cannot be answered in the chat".
-
-### OQ-25 What happens when a hall finds a wrong page in The Hollow
-
-- **Ask:** "Pip, when someone in a hall finds a page in The Hollow that is wrong, what happens: can they change it themselves, and if not, who does and how long does it take?"
-- **Why:** Matters only if a proposal keeps hall guidance in The Hollow (`P-06`). IT wants a named owner and a last-verified date for any page (`PIP-05`).
-- **Known so far:** He would not guess whether a hall lead can edit directly (`PIP-09`). In a group round Pip said reports of wrong pages land with IT and sit if the page has no owner, and there is no step that Pip knows of to reassign a leaver's pages; asked for the last wrong-page report he gave no case: "Nobody logs those reports" (`PIP-12`).
-- **Asked before:** twice in groups (`ROUND-1` T25, T48; `ROUND-2` T22). Ask alone.
-
-### OQ-53 What a security log would hold, and how long IT keeps it
-
-- **Ask:** "Pip, for a small web tool inside NPE's network, what would IT's security log record by default, and how long would IT keep it?"
-- **Why:** Eira would take a technical log to the Council only if it holds nothing that points to an elf, is kept briefly and is used for security only, and she asked technical staff to spell out what such a log contains (`EIR-18`). Pip wants logs in case something goes wrong (`PIP-16`). Any version with a web tool needs both to agree.
-- **Known so far:** A log that lets anyone count who read what, or when, Eira would refuse (`EIR-18`). For a voluntary page she wants nothing logged, page analytics included (`EIR-17`).
-- **Asked before:** never.
 
 ## Eira Lund
 
@@ -212,13 +149,6 @@ Profile: [stakeholders/eira-lund.md](stakeholders/eira-lund.md).
 - **Known so far:** Free text can identify someone (`EIR-07`). Eira said a new use of data the Council has not seen needs the Council to look at it first (`EIR-26`). Saga would not want the extract joined to the incident log at elf level (`SAG-42`). Also ask Saga Mistel, who owns both datasets (`SAG-11`).
 - **Asked before:** never. In `EIR-4`, `PIP-3` and `HELGA-1` this path was not shown.
 
-### OQ-27 Keeping the name of the elf who confirms an answer
-
-- **Ask:** "Eira, if a card or sheet shows only the role that confirmed it, but the tool behind it keeps the name of the elf who confirmed it, what would the Council want to know about that name?"
-- **Why:** Pip wants a named owner for a page (`PIP-05`); in a group round Eira's condition was that the owner role never becomes one blamed elf (`EIR-14`). Whether a stored confirmer's name is acceptable decides part of any design (`P-06`).
-- **Known so far:** Eira said the Council would not object on its face to a veteran's answer entered without a name, provided it is written down that nobody reconstructs the author; her expectation, not an approval (`EIR-22`). Halvard would want to know who reads a judgment and what it is used for (`HAL-28`) and ties card ownership to blame in a group round (`HAL-29`).
-- **Asked before:** never.
-
 ### OQ-52 What reviewing a design costs the Council
 
 - **Ask:** "Eira, when the Council reads a written design and gives its view, how much time does that take from Council members and from the people who bring it, and does any cost fall on anyone?"
@@ -228,18 +158,10 @@ Profile: [stakeholders/eira-lund.md](stakeholders/eira-lund.md).
 
 ### OQ-58 Whether one hall's figures may be shown beside another's
 
-- **Ask:** "Eira, if each hall's figures were kept at hall level with nothing about any elf, who, if anyone, could see two halls' figures together, and what would the Council want to know first?"
-- **Why:** A version that covers several halls produces figures for each hall, and whether leadership may see them side by side is open ([budget versions](../proposals/budget-tiers.md)). This bears on any measure of success across halls (`P-11`).
-- **Known so far:** Eira's second concern about a hall figure is that a hall reporting one result beside another will be asked why, and the figure can become a target (`EIR-19`). Her condition: nothing marks one lead or hall against another (`EIR-20`). Bram: a tally must not become a number held against a hall (`BRA-17`). Eira said a count kept at hall level is permitted; her position, not a Council decision (`EIR-21`).
-- **Asked before:** never directly. The concern came from her unprompted (`EIR-3` T01).
-
-### OQ-59 Whether a returner may tell her new hall that she has worked before
-
-- **Ask:** "Eira, if a hall invited each arriving elf to say, only if she wished, whether she has worked other seasons, with nothing written down, would anything in that concern the Council?"
-- **Why:** Santa wants someone to know on the first morning that a returner has been there before (`SAN-08`). In a group round Eira called even a bare lead flag an individual-level record needing rules on use, retention and opting out (`EIR-13`), and no budget version includes one ([budget versions](../proposals/budget-tiers.md)). A choice the elf makes herself may fall on the other side of that line (`P-03`, `P-04`).
-- **Known so far:** In group rounds Eira said asking a returner for a preferred hall can be voluntary (`EIR-09`) and that putting prior seasons in front of a lead is not approved by default (`EIR-11`). Mira's accounts of telling a new hall differ (`MIR-14`, `MIR-22`; OQ-23).
-- **Asked before:** never. A lead flag was put to her in a group (`ROUND-3` T01).
-
+- **Ask:** Only after the team has decided who it proposes should see two halls' figures together (see "For the team"). Show first: that audience, what exactly is counted and why, and the smallest group shown. "Eira, here is who would see these figures and what is counted. What in it would concern the Council?"
+- **Why:** A version that covers several halls produces figures for each hall, and whether anyone may see them side by side is open ([budget versions](../proposals/budget-tiers.md)). This bears on any measure of success across halls (`P-11`).
+- **Known so far:** Alone, Eira said hall-level figures "are the kind of thing we can talk about", but who sees two halls side by side "is not something the Council has decided"; she wants the team to say who it has in mind, and the Council would ask what is counted and why, who the audience is, and whether a small hall could point at one person, before anything starts (`EIR-30`; her position, not a Council decision). Earlier she warned that a figure beside another hall's can become a target (`EIR-19`, `EIR-20`). Bram: a tally must not become a number held against a hall (`BRA-17`).
+- **Asked before:** once alone (`EIR-7` T01). The next step is the team's.
 ## Edwin Ledgerwood
 
 Profile: [stakeholders/edwin-ledgerwood.md](stakeholders/edwin-ledgerwood.md).
@@ -395,7 +317,7 @@ The people and records below are out of the chat's reach, or the people in it ha
 - **Last tries in the chat:** Ask Greta Nordberg alone: "Who on the Depot floor or at a hub sees a new elf's first week most closely, and could we speak to them?" Asking for Ilsa Featherquill, Wren Holloway or Captain Oskar Frostvik by name would also test the host's conflicting answers (OQ-39): "What happens to a seasonal elf in your department after the classroom days?"
 - **Assume or state:** About 3,600 seasonal elves work outside the halls (brief §3) and the evidence about them is two group-round rows (`P-13`). State that their first weeks were not studied.
 
-The ten entries below were open questions until 11 December, when each was asked alone of the person most likely to know. Nobody asked could give the answer. Most pointed to Edwin Ledgerwood, Mrs. Claus, Tove Ambersmith, Greta Nordberg or Finance, whom the host will not put on alone (`HST-04`, `HST-06`, `HST-07`); for OQ-28 Eira and Saga pointed to each other; for OQ-06 Saga could not supply the figures before the Night; for OQ-19 Halvard could not say and named nobody who could.
+The fourteen entries below were open questions until 11 December, when each was asked alone of the person most likely to know. Nobody asked could give the answer. Most pointed to Edwin Ledgerwood, Mrs. Claus, Tove Ambersmith, Greta Nordberg or Finance, whom the host will not put on alone (`HST-04`, `HST-06`, `HST-07`); for OQ-28 Eira and Saga pointed to each other; for OQ-06 Saga could not supply the figures before the Night; for OQ-19 Halvard could not say and named nobody who could; for OQ-09, OQ-10 and OQ-53 Saga and Pip pointed to their own unnamed staff or to Helga; for OQ-20 nobody keeps a list of the cards.
 
 ### OQ-01 What the February budget round needs, and by when
 
@@ -457,6 +379,30 @@ The ten entries below were open questions until 11 December, when each was asked
 - **Why out of reach:** Asked alone, Pip said "I can't give you a tidy rule on that": second-season budget is decided by Finance in February, and he named Edwin for the mechanics (`PIP-26`). The host does not put Edwin on alone (`HST-07`).
 - **Assume or state:** Who pays next year is one of Edwin's conditions (`EDW-01`, group). Each budget version states who it expects to pay in the second season, as the team's assumption.
 
+### OQ-09 What the one-day course covers
+
+- **What we need:** What the one-day course for late signers leaves out of the full three days.
+- **Why out of reach:** Alone, Saga said it is a shortened run of the same basics (history, the Children's Data Charter, the safety video, ElfHR and payroll) but would not guess what it drops; the one-day cut is run by the trainers at the Training Hall, whom the host does not put on (`SAG-47`; earlier `SAG-15`).
+- **Assume or state:** About 900 elves started mid-October with one day (`SAG-47`). What they missed is unknown; the course materials sample (OQ-37) may show the agenda. Saga thinks they signed late mostly because the halls sent headcount requests late (`SAG-47`; her view, see `BRA-09`).
+
+### OQ-10 Who can change the ElfHR assignment rule
+
+- **What we need:** Who in Elf People configures the ElfHR rule that places returners, and who must agree before it changes.
+- **Why out of reach:** Alone, Saga could not say who on her team set up the rule or how it is configured, and named her rostering team, Pip, Eira and Bram (`SAG-48`; earlier `SAG-16`, group). Pip could not name who controls it either (`PIP-10`, `PIP-19`). Her rostering team is out of reach (OQ-42).
+- **Assume or state:** Saga said any change to how shifts are scheduled is consulted on with the Works Council first and she would want the halls' view, with no "neat sign-off chain" beyond that (`SAG-48`). A proposal that changes placement names those two steps and says who configures the rule is unknown.
+
+### OQ-20 How a card change happens on the row
+
+- **What we need:** How long a card change takes, who makes the new card, and what happens to the old one.
+- **Why out of reach:** Halvard has now given three accounts and none has a record behind it: a reprint of a week or more with the old card left up (`HAL-02`), a card he laminated himself and was up in less than weeks (`HAL-34`, `HAL-35`), and, alone, an undated change where he could not say who made the card, has not timed it and guessed the old card was pulled (`HAL-49`). "Nobody keeps a list of the cards" (`HAL-49`). He pointed to Bram and to an unnamed elf on the laminator; Bram did not know who prints a card (`BRA-11`).
+- **Assume or state:** The usual way, in Halvard's words: he writes it by hand, someone in the hall laminates it, and it goes up (`HAL-49`). Any time or cost per card change is the team's estimate.
+
+### OQ-53 What a security log would hold, and how long IT keeps it
+
+- **What we need:** What IT's security log would record by default for a small web tool inside the network, and how long it is kept.
+- **Why out of reach:** Alone, Pip could not give a default or a retention period and would not guess; he named Helga Vinter for what may be kept and his own IT team, unnamed, for what logs capture, and said the Works Council would have a say if elf data is touched (`PIP-28`). The host does not reliably put Helga on alone (`HST-04`).
+- **Assume or state:** Eira would take a log to the Council only if it holds nothing that points to an elf, is kept briefly and is used for security only (`EIR-18`); for a voluntary page she wants nothing logged (`EIR-17`). Pip wants logs for anything new (`PIP-16`). A design states what it logs and for how long as its own choice, to be shown to the Council.
+
 ## For the team, not for a stakeholder
 
 Decisions that are the team's own and that the old documents left open. Each line names the open questions that feed it. No answer is proposed here.
@@ -471,6 +417,7 @@ Decisions that are the team's own and that the old documents left open. Each lin
 - Whether returner placement, classroom changes or off-season contact are in scope. Fed by OQ-02, OQ-03, OQ-10, OQ-22, OQ-23, OQ-42, OQ-46, OQ-49, OQ-59.
 - Whether onboarding outside the halls (`P-13`) and LISTA (`P-15`) are in scope. Fed by OQ-45, OQ-48.
 - How synthetic data stands in until the samples arrive, and how figures from it are labelled. Fed by OQ-37.
+- Who, if anyone, the team proposes should see two halls' figures side by side, and what is counted; Eira asked the team to say (`EIR-30`). Fed by OQ-58.
 - Whether to put questions to the six group-round people directly or only through the seven. Fed by OQ-39.
 
 ## Closed
@@ -501,6 +448,41 @@ Questions that earlier lists left open and that a finding has since answered. Mo
 
 - **Answered by:** `HAL-46`, 11 December.
 - **Answer:** Halvard, alone: "I'm usually the first"; he sees it in the hands and steps back a pace at a time. "Nobody writes it down." His own stations only, and no number of days.
+
+### OQ-18 Who could note veterans' teaching time for the hall
+
+- **Answered by:** `HAL-50`, 11 December.
+- **Answer:** Halvard, alone: only the veteran at the station could note it, on paper, because a supervisor walking past "wouldn't know teaching from fixing"; "The cost is attention", and a veteran "might find it counted against him", so he wants to know who it is for. He did not refuse. His stations only.
+
+### OQ-23 What happens when a new hall learns a returner has worked before
+
+- **Answered by:** `MIR-28`, 11 December.
+- **Answer:** Mira, alone: a new hall learns she has worked before "Only if I tell them"; once she said it people were friendlier and asked her things, "but nothing official changed": same three classroom days, same starter material. One returner, one hall; settles the difference between `MIR-14` and `MIR-22`.
+
+### OQ-25 What happens when a hall finds a wrong page in The Hollow
+
+- **Answered by:** `PIP-27`, 11 December.
+- **Answer:** Pip, alone: anyone with a login can edit most pages, but a wrong-page note to an owner who has left "sits there"; he tracks no corrections and nobody has checked which pages are correct. How halls handle it is for the people in the halls (OQ-44).
+
+### OQ-27 Keeping the name of the elf who confirms an answer
+
+- **Answered by:** `EIR-31`, 11 December.
+- **Answer:** Eira, alone: a name kept behind the screen means it "isn't anonymous"; the Council would want to know who can look it up, how long it is kept and what for; nothing may feed contracts, rehiring or pay, the purpose must be written down, the design seen first, and elves able to say no. Her position, not a Council decision.
+
+### OQ-49 What contact details an elf gives NPE
+
+- **Answered by:** `MIR-30`, 11 December.
+- **Answer:** Mira, alone and hedged: she thinks she gives address, phone and email, and the phone and email would "probably" reach her next summer; nobody has ever contacted her between seasons. One elf; says nothing about what ElfHR keeps (OQ-42).
+
+### OQ-50 What happens when nobody near an elf shares their language
+
+- **Answered by:** `MIR-31`, 11 December.
+- **Answer:** Mira, alone: one first-week episode of an elf who spoke neither English nor German, nodding through an explanation and tidying to look busy; it ended well only because Mira happened to be beside her, unarranged. One episode, a folding task, no length of wait.
+
+### OQ-59 Whether a returner may tell her new hall that she has worked before
+
+- **Answered by:** `EIR-32`, 11 December.
+- **Answer:** Eira, alone: if truly voluntary with nothing written, "it's a conversation, and we don't regulate conversations"; the Council would be concerned if "only if she wished" does not hold in practice, or if the answer changes placement or treatment. Her position, not a Council decision.
 
 Questions closed before 11 December, never numbered:
 

@@ -13,7 +13,7 @@ The source column says where the term comes from. Terms marked "findings" are no
 | Seasonal elf | A temporary employee hired for October–December | company §9 |
 | Returner, returning elf | A seasonal elf who worked a previous season. ElfHR treats each returning contract as a new hire | brief §1, brief §5, `SAG-01` |
 | First-season elf, newcomer | A seasonal elf new to NPE. The earlier business statement used "newcomer" for any elf in a hall new to them, first-season or returning | brief §5; business statement draft |
-| Late starter | A new seasonal elf who signed after 1 October and got a one-day course (about 900 last season) | findings: `SAG-15` (group) |
+| Late starter | A new seasonal elf who signed after 1 October and got a one-day course (about 900 last season) | findings: `SAG-15` (group), `SAG-47` |
 | Early leaver | A new seasonal elf who left in the first three weeks. ElfHR's `left_early` field is not always filled in | findings: `SAG-05`; brief §6 |
 | Veteran | A long-serving elf, often the one who teaches newcomers at the bench | brief §1, brief §9 |
 | Hall | One of six production halls: Woodcraft, Textiles, Electronics, Books & Games, Assembly & Wrapping, Repair & Refurbish. Run by the Workshops | company §9 |
@@ -27,7 +27,7 @@ The source column says where the term comes from. Terms marked "findings" are no
 | elf_key | The anonymised key for each elf in the ElfHR extract. Saga said it carries no names and could not say how it lines up with other systems' ids | brief §6, `SAG-40`, `PIP-11` (group) |
 | Tally | Halvard's paper count of questions put to him, one mark per question, no names | findings: `HAL-03`, `HAL-04` |
 | Near miss | A mistake caught before harm. Halvard did not log his; nobody has handed him a form, and Bram has not seen one in his halls | findings: `HAL-11`, `HAL-24` (group), `BRA-15` (group) |
-| Roster PDF | ElfHR's export of each hall's elves and shifts, sent to the halls | brief §3, company §5 |
+| Roster PDF | ElfHR's export of each hall's elves and shifts, sent to the halls | brief §3, company §5, `BRA-33`, `MIR-29` |
 | Headcount request | A department's request to Elf People for seasonal elves, usually in September | brief §3, `SAG-20` (group) |
 | Classroom onboarding, Training Hall | Three general days in the first week of October, run by Elf People, before rostering | brief §3, `SAG-31` |
 | Exit survey | Elf People's survey for elves who finish the season | brief §2, brief §6, `SAG-04` |
@@ -46,7 +46,7 @@ The source column says where the term comes from. Terms marked "findings" are no
 | Quality release | Quality's sign-off on a batch before it leaves the Depot | company §6 |
 | Central Depot, hub | The main warehouse, and the 7 regional hubs where sleighs are loaded | company §9 |
 | ElfHR | Employee records, seasonal hiring, rosters. 2016, licensed. Owner: Elf People | company §5 |
-| The Hollow | The internal wiki, ~9,000 pages. 2013. Owner: IT | company §5 |
+| The Hollow | The internal wiki, ~9,000 pages. 2013. Owner: IT | company §5, `PIP-27` |
 | FORGE | Workshop production planning: orders per hall, capacity, materials. 2006 desktop client. Owner: Workshops | company §5 |
 | LISTA | The Nice List registry and system of record. 1998. Owner: IT | company §5 |
 | StockKeeper | Warehouse stock at the Central Depot. Owner: Inventory | company §5 |

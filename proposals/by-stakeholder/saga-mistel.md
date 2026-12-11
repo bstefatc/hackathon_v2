@@ -38,7 +38,7 @@ ElfHR assigns returners using previous hall and stated preference. The classroom
 | A hall-level incident count | B | Aggregate only, small cells suppressed, Council sees the request (`SAG-42`) |
 | Her team's time | B, C | Depends on "who has time" in the season (`SAG-27`, `SAG-28`) |
 | A decision on the returners' classroom | C | Content is hers to look at; she expects the Council to want to see it and wants the halls ready (`SAG-26`) |
-| Finding who can change the ElfHR rule | C | She does not know (`SAG-16`) |
+| Finding who can change the ElfHR rule | C | Asked twice, she could not say; her rostering team would know (`SAG-16`, `SAG-48`) |
 
 ## Where it meets their conditions, and where it does not
 

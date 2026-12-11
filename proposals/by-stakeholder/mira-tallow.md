@@ -2,7 +2,7 @@
 
 Draft by an AI agent, 11 December 2026. Not reviewed by the team and not put to Mira Tallow. Profile: [Mira Tallow](../../knowledge/stakeholders/mira-tallow.md).
 
-Mira approves nothing and holds no gate. Her proposal tests whether a band changes anything for a seasonal elf, from three positions she has stood in: newcomer to a hall, returner moved to a new hall, and the elf who translates for others. It rests on one elf in two halls (`MIR-01`, `MIR-26`). No band tells a lead that an elf is a returner, which is what she said would have made the biggest difference (`MIR-14`, group) and what Santa said he would check (`SAN-08`, group). Eira reads such a flag as an individual record (`EIR-13`, group).
+Mira approves nothing and holds no gate. Her proposal tests whether a band changes anything for a seasonal elf, from three positions she has stood in: newcomer to a hall, returner moved to a new hall, and the elf who translates for others. It rests on one elf in two halls (`MIR-01`, `MIR-26`). No band tells a lead that an elf is a returner, which she said would have made the biggest difference (`MIR-14`, group) and Santa said he would check (`SAN-08`, group). Today a hall learns it only if she says so, and when she did, "nothing official changed" (`MIR-28`). Eira said a voluntary spoken question with nothing written is "a conversation"; acting on the answer is what the Council would want to see (`EIR-32`).
 
 ## What Mira Tallow has at stake
 
@@ -63,7 +63,7 @@ We are weighing several versions of one idea, and nothing is chosen. In the smal
 ## Before we could put this to her
 
 - Which hall goes first.
-- Whether ElfHR keeps contact details after 23 December (`SAG-26`, group).
+- Whether ElfHR keeps contact details after 23 December (`SAG-26`, group); she thinks hers would still reach her (`MIR-30`).
 - Her language, and whether it is among the largest groups (`MIR-27`, `SAG-28`).
 - Who can change the ElfHR placement rule (`SAG-16`, group).
 - Whether a role with an expiry date meets her distrust of names on paper (`MIR-20`).

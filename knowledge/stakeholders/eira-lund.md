@@ -8,7 +8,7 @@ Chair of the Elf Works Council (brief §4). The Council must be consulted on any
 | --- | --- |
 | Owns or decides | She chairs the Council. The Council, not she, decides; she said she signs nothing on a description (`EIR-19`) and that a minimum group size is "a decision for the Council as a body" (`EIR-05`). |
 | Reports to | The Council is an elected employee body (company §4); no reporting line is given. She is its elected chair, with 20 seasons in the Textiles hall (`EIR-28`). |
-| Heard in | Ten sessions: six alone (`EIR-1` to `EIR-6`; `EIR-5` T03 and T04 were a teammate's short follow-ups) and four with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`). `EIR-2` to `EIR-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
+| Heard in | Eleven sessions: seven alone (`EIR-1` to `EIR-7`; `EIR-5` T03 and T04 were a teammate's short follow-ups) and four with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`). `EIR-2` to `EIR-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
 | Standing as a source | One of the seven named interviewees (`HST-04`, `HST-05`). |
 | Part in approving a proposal | Consultation before anything changes how elves are measured, rostered or scheduled (company §6; brief §7). Any use that could identify or assess an individual elf needs the Council and Elf People (brief §8). She has approved nothing the team showed her. |
 
@@ -50,12 +50,14 @@ Conditions she attaches to almost every design: the Council sees it in writing b
 - Not disputed: Saga seeing individual ElfHR records in her HR work. "Anything new needs to be written down and shown to the Council first", and nothing used to rank or assess individual elves. She did not say what counts as a new use or who decides (`EIR-27`).
 - Not approved by default: putting an elf's prior seasons or previous hall in front of a lead, because leads turn facts into judgments (`EIR-11`). Even a bare "returning elf, asked for this hall" flag is an individual record needing strict rules on use, retention and no penalty for opting out (`EIR-13`). Holding records to decide something about an elf needs the design first (`EIR-25`).
 - Recording a veteran teaching needs prior agreement on consent, audience, use and retention (`EIR-06`).
+- Keeping the name of the elf who confirmed an answer, even behind a card that shows only the role, "isn't anonymous". She did not say a name may not be kept; if one is, its purpose is written down, the Council sees who can look it up, for how long and for what, nothing feeds contracts, rehiring or pay, and elves can say no (`EIR-31`).
 - In writing: what a lead can do with any flag, that it never reaches rehiring, contracts or pay, that elves are told plainly that answering or not changes nothing, and what happens to the answers afterwards (`EIR-13`).
 - Her positions, not Council decisions. She approved nothing here.
 
 ### Count or measure at hall, team or bench level
 
 - Would discuss: a hall or team aggregate large enough to protect people (`EIR-02`); hall-level teaching hours and an anonymous hall check-in (`EIR-10`); incidents grouped by hall and weeks since start with suppression (`EIR-12`); a figure at hall and intake level, which she says the agreement permits (`EIR-19`); a hall-level tally of questions (`EIR-21`).
+- Who may see two halls' figures side by side "is not something the Council has decided"; she wants the team to name the audience first, and the Council would ask what is counted and why, and whether a small hall could point at one person (`EIR-30`).
 - Her objections: comparing shift totals one after another can point at who left or was coached (`EIR-07`). A count per bench-shift points at a person when a bench has one newcomer (`EIR-21`). A total built by each elf logging time is "one step from a list of names" (`EIR-10`). A hall figure can become a target and set halls against each other (`EIR-19`). Counting or timing individual elves to prove teaching load is out (`EIR-08`).
 - In writing: what is counted and at what level, with bench-shifts only as a denominator and a rule for small halls and quiet weeks; who makes the marks, by role, and that the observer is not the lead who rosters or rehires; how elves are told; where the paper is kept, who reads it, when it is destroyed (`EIR-21`, `EIR-22`). She wants the Council to set the minimum group size first (`EIR-05`, `EIR-24`).
 - Station records are "equipment, not elves", provided anonymous near-miss notes cannot point at someone by shift and station, and the owner role never becomes one blamed elf (`EIR-14`).
@@ -71,6 +73,7 @@ Conditions she attaches to almost every design: the Council sees it in writing b
 ### Ask elves something voluntary
 
 - Asking a preferred hall can be voluntary, but she wants the wording and the protection for those who answer or decline (`EIR-09`).
+- A spoken, voluntary question on arrival about past seasons, with nothing written down, "is a conversation, and we don't regulate conversations". Her concerns: whether an elf facing her lead feels free to stay quiet, and what follows; if the answer changes placement or treatment the Council would want to see it (`EIR-32`; the question fixed both conditions).
 - Voluntary learning with private feedback is discussable (`EIR-02`, `EIR-06`). A volunteer answering questions at a mock bench "is being tested whatever is written down": they must be able to decline unnoticed, and the Council sees the questions first (`EIR-21`, `EIR-22`).
 - A voluntary page on an elf's own phone with no sign-in does not track anyone, if it is clearly optional and the same text is on paper at the bench (`EIR-17`). She would not want a break-area page to bring phones closer to stations (`EIR-18`). In writing: who writes and updates the text, that nothing is logged, and how an elf is told the page exists (`EIR-17`).
 - Her positions, not Council decisions. She approved nothing here.

@@ -8,7 +8,7 @@ Senior setup technician in the Electronics hall, 34 seasons (brief §4). His par
 | --- | --- |
 | Owns or decides | The setup of his own stations, and when a newcomer there is ready, judged by watching (`HAL-06`, `HAL-07`). He writes some cards at his stations; he said nobody ever gave anybody that job (`HAL-34`, `HAL-39`). He has kept a paper tally of questions since 2022 (`HAL-03`). No budget or formal role in any row; asked about money he said he has "a notebook and a soldering iron", and he would not administer a system (`HAL-45`, group). |
 | Reports to | Not given in company §4. Electronics is one of Bram Tinselwood's six halls (company §4). |
-| Heard in | Five sessions alone (`HAL-1` and `HAL-5` with transcripts; `HAL-2` to `HAL-4`, rows only), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). He corrected the team's word "row": "we work at stations" (`HAL-46`). See [sessions.csv](../sessions.csv). |
+| Heard in | Six sessions alone (`HAL-1`, `HAL-5` and `HAL-6` with transcripts; `HAL-2` to `HAL-4`, rows only), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). He corrected the team's word "row": "we work at stations" (`HAL-46`). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`). The only floor veteran heard. |
 | Part in approving a proposal | None stated. |
 
@@ -32,7 +32,7 @@ Part of what he said in `HAL-1` is not for write-ups (`HAL-43`; `AGENTS.md` rule
 - His first-hour walk covers what is hot or live, where trays, guards and glasses are, and how to tell a good joint. He said nothing written covers it (`HAL-32`).
 - Seen but not counted: an elf naming a revision and still needing help (`HAL-15`), card use ("I count questions, not cards", `HAL-38`), an elf finding the trays alone later (`HAL-14`).
 - Cannot say: who covers nights or how often elves there wait or guess, though he knows nights are thinner (`HAL-10`, `HAL-21`, group); how many revisions or stations change (`HAL-17`, group), how late starters differ (`HAL-20`, group), who keys a reject (`HAL-16`), why FORGE is hard (`HAL-25`, group), or how long settling an answer to each recurring question would take: "I've never timed it" (`HAL-48`).
-- Records to check: cards, bench whiteboards and the hall spreadsheet. Cards are not always dated, and nobody has compared them (`HAL-44`).
+- Records to check: cards, bench whiteboards and the hall spreadsheet. Cards are not always dated, and nobody has compared them (`HAL-44`). "Nobody keeps a list of the cards, so it's down to who remembers" (`HAL-49`).
 
 ## What he wants
 
@@ -47,6 +47,7 @@ His own positions, not written rules. He has given no approval.
 - He will not "write it all down" or be "the owner of a pile of pages", though he would say when something changed. An owner must be there the morning a revision changes and findable a year later (`HAL-42`).
 - He stays beside an elf setting up or calibrating a station (`HAL-06`) and wants qualified review before a board is called a reject (`HAL-16`). With an unreadable stamp or conflicting guidance, the elf stops and calls the shift's setup lead (`HAL-15`).
 - Time to settle answers would have to be "a line on someone's roster", counted as that job and not squeezed around the soldering: "Don't ask me to write it all down and then take October away from me as well" (`HAL-48`).
+- A count of teaching time: only the veteran at the station could keep it, on paper, and "the cost is attention" near a hot tool. He would want to know who it is for, since a veteran "might find it counted against him". He named the cost and did not refuse (`HAL-50`).
 - He would keep his judgment of a learner off named scorecards (`HAL-07`). He is not comfortable declaring someone ready where the hall reads it (`HAL-28`, group).
 
 ## Reactions to what he was shown
@@ -64,7 +65,7 @@ His own positions, not written rules. He has given no approval.
 
 His accounts differ on four points.
 
-- The last card change, both alone. On 10 December: whiteboard updated, next lead told, reprint "a week or more", old card left up (`HAL-02`). On 11 December: he made the battery-tray card himself, binned the old one, up in less than weeks (`HAL-34`, `HAL-35`). Shared: he checked it himself, nobody signed after him, and in his account nobody was given the job. Possibly different changes; he keeps no dates.
+- Card changes, three accounts, all alone and none with a record behind it. On 10 December: whiteboard updated, next lead told, reprint "a week or more", old card left up (`HAL-02`). On 11 December: he made and laminated the battery-tray card himself, binned the old one, up in less than weeks (`HAL-34`, `HAL-35`). An earlier Glowbot change, undated: he could not say who made the card; usually he writes it and "someone in the hall laminates it", and he cannot swear the old one was pulled (`HAL-49`). Shared: in his account nobody was given the job. He keeps no dates. His remark there that Bram once ran the hall appears nowhere else (`HAL-49`).
 - Revisions on a card, four accounts. Alone: a newcomer can match a legible stamp to a current reference (`HAL-15`). Group: a card can answer the lookup "if somebody keeps the card honest" (`HAL-23`, group). Alone, reacting to the description: never, because a card saying what a revision means is wrong when a new batch arrives (`HAL-37`). Alone again, to an open question: a card can say "which revision is which, by the markings on the board", and he could not say where the line on paper sits (`HAL-47`). Three accounts allow the lookup; `HAL-37` does not. All four keep what a revision means for setup off the card.
 - Which stations worry him most. Group, after Bram named them: Glowbot boards first (`HAL-27`, group; `BRA-16`). Alone: the soldering stations, no Glowbot (`HAL-31`); next day, unprompted, Glowbot boards as the ones whose change he spotted (`HAL-35`). Shared: setup by sound. Only the Glowbot ranking is unrepeated alone.
 - Why he names no card owner. Group, after Bram said the same: "who carries the blame" (`HAL-29`, group). Alone, no blame: a wrong card falls to him because he sees it, and nobody ever gave it to anybody (`HAL-34`). Shared: in both, he knows of nobody who was given the job.

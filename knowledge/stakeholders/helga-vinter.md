@@ -40,4 +40,4 @@ In `HELGA-1` she was shown the [11 December description](../../sources/transcrip
 
 - Give her the exact content and examples. She said she would say whether it is hers once she has seen what goes out (`HEL-02`).
 - Keep elf-data questions separate from family-data questions. She sends elf data to Elf People and the Council (`HEL-01`).
-- Pip pointed the team to her for outside services (`PIP-17`). The team reached her by asking for her by name (`HELGA-1`).
+- Pip pointed the team to her for outside services (`PIP-17`). Asked alone what a security log would keep and for how long, he could not say, and named Helga for what may be kept if a tool touches employee or family data (`PIP-28`). She reads her remit as family data (`HEL-01`, `HEL-02`). The team reached her by asking for her by name (`HELGA-1`).

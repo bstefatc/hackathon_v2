@@ -6,7 +6,7 @@ Chief Executive and the sponsor of Challenge F. He wrote the brief and set its t
 | --- | --- |
 | Owns or decides | "The promise to families; final say on priorities" (company §4). Approves new spending over €500,000 (company §6, `SAN-04`, `EDW-03`) |
 | Reports to | Not stated; he is Chief Executive. Finance, IT and Data Protection report to him; all other departments report to Mrs. Claus (company §4) |
-| Heard in | 25 answers in eight conversations. Alone: `SAN-1` (4 answers), `SAN-2` (2) and `SAN-3` (7), plus a one-answer greeting in `HELLO-1`. With other speakers: `ROUND-1` (5), `ROUND-2` (4), `MIX-2` (1) and `MIX-3` (1). See [sessions.csv](../sessions.csv) |
+| Heard in | 26 answers in nine conversations. Alone: `SAN-1` (4 answers), `SAN-2` (2), `SAN-3` (7) and `SAN-4` (1), plus a one-answer greeting in `HELLO-1`. With other speakers: `ROUND-1` (5), `ROUND-2` (4), `MIX-2` (1) and `MIX-3` (1). See [sessions.csv](../sessions.csv) |
 | Standing as a source | One of the seven named interviewees (`HST-04` to `HST-07`). The brief says he "gives short answers and sends detail questions to his heads of department" (brief §4) |
 | Part in approving a proposal | Approves new spending over €500,000 (company §6). He gave conditions and no approval, and offered no budget (`SAN-04`, `SAN-09`, `SAN-10`) |
 
@@ -68,7 +68,7 @@ What he will not do:
 
 ## What a proposal would need from him
 
-Money: he offered no budget and named no reasonable size of spend. Asked again on 11 December, he said "For this challenge I haven't set a number" (`SAN-04`, group). No finding row records him on running cost, savings, or who pays next year. The nearest he came is wanting veterans "still making toys in December" (`SAN-11`) and keeping their December capacity (`SAN-01`; brief §9). The Season 2027 budget is decided in February (brief §2). He has not decided what he would accept in place of a measured result if the decision comes before any hall has tried it. Such a result is something he "would have to take on trust", and he would want to know "who's vouching for it" (`SAN-14`).
+Money: he offered no budget and named no reasonable size of spend. Asked again on 11 December, he said "For this challenge I haven't set a number" (`SAN-04`, group). For a proposal he approves himself, he would want "the cost in plain numbers" and whose time it takes, and asked "does the person who pays for it ever see the benefit?" Asked who carries the cost after the first season, he did not answer (`SAN-15`). No row records him on savings. The nearest he came is wanting veterans "still making toys in December" (`SAN-11`) and keeping their December capacity (`SAN-01`; brief §9). The Season 2027 budget is decided in February (brief §2). He has not decided what he would accept in place of a measured result if the decision comes before any hall has tried it. Such a result is something he "would have to take on trust", and he would want to know "who's vouching for it" (`SAN-14`).
 
 A signature: his approval for spending over €500,000 (company §6). Below that the documents do not give him an approval.
 

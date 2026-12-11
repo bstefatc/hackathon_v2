@@ -18,7 +18,7 @@ The first hall is not chosen ([budget bands](../budget-tiers.md#what-the-team-ha
 
 ### Band A, under €50,000
 
-His tally's questions get answers confirmed and dated by a hall role. Paper carries only fixed answers such as where the trays are; the rest name a role to ask. Cards hang at the exact spot, and a withdrawn answer comes with a take-down list. If the Council accepts the written design, the hall counts the hours veterans spend beside newcomers in October, as a hall total. His teaching would be counted for the first time, but not reduced. Revisions still reach the bench as they do today, the same newcomers still come to his elbow in October, and succession in the hall is untouched. → P-05, P-06, parts of P-04 and P-14, P-07 counted
+His tally's questions get answers confirmed and dated by a hall role. Paper carries only fixed answers such as where the trays are; the rest name a role to ask. Cards hang at the exact spot, and a withdrawn answer comes with a take-down list. If the Council accepts the written design, the hall counts the hours veterans spend beside newcomers in October, as a hall total. He said only the veteran at the station could note them, on paper, at a cost in attention, and asked who it is for, since a veteran "might find it counted against him" (`HAL-50`). His teaching would be counted, not reduced. Revisions still reach the bench as they do today, the same newcomers still come to his elbow in October, and succession in the hall is untouched. → P-05, P-06, parts of P-04 and P-14, P-07 counted
 
 ### Band B, €50,000 to €500,000
 
@@ -48,7 +48,7 @@ FORGE's plan carries teaching time, which addresses his condition that teaching 
 - He would keep his judgment of a learner off named scorecards (`HAL-07`; `HAL-28`, group). No band stores readiness.
 - Fewer than six at once (`HAL-08`). No band lowers how many newcomers one veteran teaches. Say so.
 - A confirmer who has stood at the station (`HAL-36`). Bram wants the role filled by someone with years at the stations (`BRA-23`). No row names anyone for it.
-- Take-down lists read in the rush (`HAL-36`). A band can print the list. It cannot make anyone read it.
+- Take-down lists read in the rush (`HAL-36`). A band can print the list. It cannot make anyone read it, and he said nobody keeps a list of the cards today (`HAL-49`).
 
 ## How Halvard Pine would know it worked
 

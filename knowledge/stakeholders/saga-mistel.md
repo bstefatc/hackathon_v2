@@ -8,7 +8,7 @@ Head of Elf People (brief §4). Her department hires, onboards and rosters the s
 | --- | --- |
 | Owns or decides | Hiring, seasonal onboarding, rosters and the Works Council relationship (company §4). ElfHR (company §5). The course slides, the anonymised ElfHR extract, the exit survey and the incident log (brief §6; `SAG-11`, `SAG-18`). The content of the classroom course is "mine to look at" (`SAG-26`). She could not say who can change the ElfHR rostering rule (`SAG-16`). |
 | Reports to | Mrs. Claus (company §4). |
-| Heard in | Ten sessions: five alone (`SAG-1` to `SAG-5`) and five with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`, `MIX-3`). `SAG-2` to `SAG-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
+| Heard in | Eleven sessions: six alone (`SAG-1` to `SAG-6`) and five with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`, `MIX-3`). `SAG-2` to `SAG-4` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
 | Standing as a source | One of the seven named interviewees (`HST-04`, `HST-05`). |
 | Part in approving a proposal | Data owner for elf records: IT would not release a new ElfHR extract without her agreement (`PIP-11`), and by his account anything touching elf records needs her and the Works Council (`PIP-20`). She called the course content hers "to look at" but was careful with "within my power", and expects the Council to see changes that move where elves spend working days (`SAG-26`). She did not say what she can sign, knows of no budget set aside for this work, and would not administer a system: "that's Pip Kettleby's team" (`SAG-43`, group). She named the €50,000 threshold and the February budget decision (`SAG-12`); below €50,000, Edwin assumes the owner of the budget decides (`EDW-01`, group). |
 
@@ -40,7 +40,7 @@ Her figures, what each counts, and what she said she cannot show. "Alone" means 
 | About 58% in first three weeks | Share of about 190 reported incidents involving someone in their first three weeks in that hall | Exposure hours, unreported near misses, missing start weeks; how weeks since start is defined for returners | `SAG-08`, alone |
 | Roughly two thirds in a new hall | Reported incidents involving returners | She could not say how it was produced or promise it can be repeated | `SAG-09`, `SAG-42`, alone |
 | About 1,900 (roughly 14%) eligible to retire; 9 of 14 Electronics setup technicians | Permanent elves inside a three-season planning window, from ElfHR | Departures; she has not checked how the date is calculated; no successor count | `SAG-10`, alone |
-| About 900 late starters | New elves who signed after 1 October last season | What the one-day course drops; how they fared; a hall breakdown | `SAG-15`, group, repeated alone in `SAG-4` |
+| About 900 late starters | New elves who signed after 1 October last season | What the one-day course drops (she listed what it covers and named the Training Hall trainers); how they fared; a hall breakdown | `SAG-15`, group, repeated alone in `SAG-4`; `SAG-47`, alone |
 
 She read the exit-survey comments without counting them: the colleague next to them is what helped most, and not knowing what to do in the first days is what was missing (`SAG-29`). Her impression that the second theme comes more from the halls is not a number (`SAG-30`).
 
@@ -79,7 +79,7 @@ In `ROUND-3` the questions described a shorter classroom for returners (T13), a 
 - Data, on the conditions above: the extract, a count of blank previous-hall values (her team could do it at team level), a language breakdown, a fresh returner-incident count. Each depends on her team's time in the season (`SAG-27`, `SAG-28`).
 - A decision on course content and on releasing returners from classroom days, with the Council's view (`SAG-26`).
 - A route to the Council: "As I understand it, we send the design in writing and ask for it to go on the Council's agenda." She could back up no formal procedure, has kept no record of turnaround and named Eira (`SAG-46`). Eira, asked alone, could give no process or time and named Saga (`EIR-29`). Neither could say.
-- Answers only the people who run ElfHR day to day have (`SAG-16`, `SAG-32`, `SAG-34`).
+- Answers only the people who run ElfHR day to day have (`SAG-16`, `SAG-32`, `SAG-34`). Asked alone again, she could not say who on her team set up the assignment rule or how it is configured, and described no "neat sign-off chain" beyond the Council and the halls' view (`SAG-48`).
 - Calendar: the 2027 budget is decided in February, recruitment starts in May, summer planning precedes the October intake (`SAG-12`; brief §2).
 - Money: she said spending over €50,000 needs Edwin's approval (`SAG-12`; `SAG-1` T09). She knows of no budget set aside and did not say whose budget pays under €50,000 (`SAG-43`, group). She raised who pays for veterans' time as an open question for the halls (`SAG-35`). See [constraints](../constraints.md).
 

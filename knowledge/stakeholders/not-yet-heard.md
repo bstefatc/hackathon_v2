@@ -17,12 +17,14 @@ Two rules follow. No host answer gives a route to anyone outside the seven and o
 | Hall leads, in Electronics and the five other halls | P-03, P-04, P-05, P-06, P-07, P-10 | No route named | Bram, Mira as an elf |
 | The other Electronics setup technicians | P-05, P-06, P-12 | No route named | Halvard, for his row |
 | Whoever runs the ElfHR rosters day to day | P-03, P-04 | Saga answered when the team asked for them | Saga, who could not answer |
-| Whoever configures the ElfHR assignment rule | P-03 | No route named | Nobody could say |
+| Whoever configures the ElfHR assignment rule | P-03 | No route named | Saga and Pip could not say. Saga named her rostering team (`SAG-48`) |
+| Training Hall trainers who run the one-day course | P-01, P-02 | No route named | Saga, who could not list what the day drops (`SAG-47`) |
 | Whoever decides and announces board revisions | P-06, P-12 | Not even named | Nobody could say |
 | Henrik Dahl | P-15 | Not under any host answer | Pip |
 | Heads of the Letters Office, Family Relations and Sleigh Operations | P-13 | Only under `HST-03`. Untested | Saga, who could not say |
 | Depot-floor and hub leads | P-13 | No route named | Greta, who could not say |
 | First-season elves and early leavers | P-02, P-04, P-08, P-09 | No (`HST-04`, `HST-05`) | Mira, and Saga's callbacks |
+| IT staff who know what a security log keeps | None directly; a condition on any tool | No route named | Pip, who could not say (`PIP-28`) |
 | The Works Council as a body | P-03, P-07, P-09, P-10, P-11 | Only through its chair | Eira |
 | The budget owner for spending under €50,000 | Any proposal in the lowest band | Unknown, because nobody is named | Santa and Bram, asked alone, could not say (`SAN-12`, `BRA-31`) |
 
@@ -32,7 +34,7 @@ Halvard hands over to nights by word, walking the row (`HAL-21`, `HAL-33`). He c
 
 ## Hall leads
 
-Bram describes a hall lead who receives the roster PDF, posts it by the hall door and matches names to stations mostly from memory (`BRA-01`, `BRA-19`; he does not do this himself and gave no detail per hall). In a group round he put the cards with the lead and setup staff (`BRA-11`, group); alone he could not say who owns them (`BRA-20`). The lead hears its incidents (`BRA-15`) and decides what happens on the job (brief §3). The six halls are Woodcraft, Textiles, Electronics, Books & Games, Assembly & Wrapping, and Repair & Refurbish (company §9). No lead is named in any document. Every account from the five halls other than Electronics comes from Bram, at hall level, or from Mira in Woodcraft and Assembly & Wrapping. Bram has no numbers for other halls and does not know whether any of them writes repeat questions down (`BRA-14`). He would not promise hall leads' time without asking them (`BRA-17`). Asked alone, he named the hall leads twice more. Matching names to stations lives on "the lead's own spreadsheet or whiteboard", as far as he knows (`BRA-33`). The leads are the ones who would know what their own hall spreadsheets hold (`BRA-34`). Nobody on the team has seen one. Tove and Pip both point to hall leads for what happens on the floor (`TOV-03`, `PIP-13`).
+Bram describes a hall lead who receives the roster PDF, posts it by the hall door and matches names to stations mostly from memory (`BRA-01`, `BRA-19`; he does not do this himself and gave no detail per hall). In a group round he put the cards with the lead and setup staff (`BRA-11`, group); alone he could not say who owns them (`BRA-20`). The lead hears its incidents (`BRA-15`) and decides what happens on the job (brief §3). The six halls are Woodcraft, Textiles, Electronics, Books & Games, Assembly & Wrapping, and Repair & Refurbish (company §9). No lead is named in any document. Every account from the five halls other than Electronics comes from Bram, at hall level, or from Mira in Woodcraft and Assembly & Wrapping. Bram has no numbers for other halls and does not know whether any of them writes repeat questions down (`BRA-14`). He would not promise hall leads' time without asking them (`BRA-17`). Asked alone, he named the hall leads twice more. Matching names to stations lives on "the lead's own spreadsheet or whiteboard", as far as he knows (`BRA-33`). The leads are the ones who would know what their own hall spreadsheets hold (`BRA-34`). Nobody on the team has seen one. Tove and Pip both point to hall leads for what happens on the floor (`TOV-03`, `PIP-13`), and Pip said how halls handle a wrong page in The Hollow is for "the people in the halls" (`PIP-27`). Halvard said "Nobody keeps a list of the cards". Someone in the hall laminates the cards he writes, and he could not name who (`HAL-49`).
 
 ## The other Electronics setup technicians
 
@@ -44,7 +46,15 @@ Saga could not say how each elf is told their hall, how many days pass before th
 
 ## Whoever configures the ElfHR assignment rule
 
-Nobody could name who can change the rule that assigns returners to a hall: Elf People, IT or the vendor (`SAG-16`, `PIP-10`). Pip does not know whether ElfHR carries the previous hall into a new contract. He said it is a question for Saga's team or "whoever configures the product" (`PIP-19`). ElfHR is a licensed product (company §5). No document names the vendor.
+Nobody could name who can change the rule that assigns returners to a hall: Elf People, IT or the vendor (`SAG-16`, `PIP-10`). Pip does not know whether ElfHR carries the previous hall into a new contract. He said it is a question for Saga's team or "whoever configures the product" (`PIP-19`). ElfHR is a licensed product (company §5). No document names the vendor. Asked alone, Saga could not say who on her team set up the rule or how it is configured. She named her rostering team for how it is set up, Pip for what is technically possible, Eira for the Council and Bram for the halls (`SAG-48`, repeating `SAG-16`). Her rostering team is not among the people the host puts on.
+
+## Training Hall trainers
+
+About 900 late signers got a one-day course. Saga named what it covers but could not list what it drops from the three days. She said the trainers at the Training Hall who run it would know, as would the elves who took it; she gave no names (`SAG-47`).
+
+## IT staff who know what a security log keeps
+
+Pip could not say what IT's security log records by default or for how long. He named his own IT team, without a name, for what logs capture, and Helga Vinter for what may be kept if a tool touches employee or family data (`PIP-28`).
 
 ## Whoever decides and announces board revisions
 

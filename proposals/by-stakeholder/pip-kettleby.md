@@ -32,8 +32,8 @@ Screens off the floor in every hall, with no map or known inventory of hall term
 | A place to host the app, inside the data centre | A, B, C | Normal in principle; no place promised (`PIP-18`). By his account, hosting outside needs Helga's written approval (`PIP-20`, group) |
 | A named owner and support arrangement after January | A, B, C | Wants both in writing before saying yes (`PIP-18`) |
 | Logins through the normal setup | A, B, C | Listed for any new tool (`PIP-20`) |
-| A security review and logs | B, C | Wants logs in case something goes wrong (`PIP-16`) |
-| Publishing owned, dated pages in The Hollow | B, C | IT runs the wiki; he would not guess whether a hall lead can edit (`PIP-05`, `PIP-09`) |
+| A security review and logs | B, C | Wants logs (`PIP-16`), but could not say what they record by default or for how long (`PIP-28`) |
+| Publishing owned, dated pages in The Hollow | B, C | IT runs the wiki; anyone with a login can edit most pages; nobody has checked which are correct (`PIP-05`, `PIP-27`) |
 | Sizing and hosting a model, and hall screens | C | Knows of nothing set up; would not size it without someone doing the sizing (`PIP-18`) |
 | People | A, B, C | 38 staff, 4 seasonal; January to September quieter (`PIP-14`, `PIP-18`) |
 
@@ -65,7 +65,7 @@ One version we are discussing is a small web application used in one hall's offi
 
 - What hosting and supporting a small app would cost IT, in its first and second season, and from which budget (`PIP-26`).
 - Whether a freeze sign-off is needed, design by design.
-- What a security log would hold by default.
+- What a security log would hold by default, which he could not say (`PIP-28`).
 - Who in IT could own it after January.
 
 See [open questions for Pip Kettleby](../../knowledge/open-questions.md#pip-kettleby).

@@ -72,7 +72,7 @@ We are weighing several versions of one idea, and nothing is chosen. In the smal
 
 - Who pays veterans' hours, and whether they count as new spending. Bram, Santa and the host could not say (`BRA-31`, `SAN-12`, `HST-07`), and Edwin is not put on alone, so the chat cannot answer it.
 - Whether his leads and technicians would agree, and which hall would go first (`BRA-17`, group; `BRA-23`).
-- Who would write down the October shadowing hours, and how, without logging anyone (`BRA-24`; `EIR-10`, group).
+- Who would write down the October shadowing hours, and how, without logging anyone. Halvard said only the veteran could, at a cost in attention (`HAL-50`, `BRA-24`; `EIR-10`, group).
 - Whether January to August suits technicians who teach in October (`HAL-42`, `BRA-24`).
 - Who can change FORGE's capacity rules (`BRA-10`).
 

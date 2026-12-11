@@ -28,12 +28,12 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 
 **What stakeholders said about it.** Eight people saw [the description kept here](../sources/transcripts/design-review-description.md), each alone on 11 December, in conversations of one to three answers. The milestone (`EIR-19`) was put separately, in `EIR-3`.
 
-- Halvard: four failure modes; it "might cut the third time I'm asked, not the first" (`HAL-36`); no revision meanings or "is this right?" on cards (`HAL-37`); no case of a card used unaided (`HAL-38`).
-- Bram: stops it if veterans are pulled or a card is wrong; judges by hours (`BRA-22`); role needs (`BRA-23`); hours January to August, September not promised (`BRA-24`).
+- Halvard: four failure modes; it "might cut the third time I'm asked, not the first" (`HAL-36`); no revision meanings or "is this right?" on cards (`HAL-37`); no case of a card used unaided (`HAL-38`). Asked again alone the same day: a card can say which revision is which by the board markings, not what it means for setup (`HAL-47`); he could not say how long settling the answers would take (`HAL-48`).
+- Bram: stops it if veterans are pulled or a card is wrong; judges by hours (`BRA-22`); role needs (`BRA-23`); hours January to August, September not promised (`BRA-24`). Alone later: "Show me the output I lose and what I get back" (`BRA-32`).
 - Mira: what makes a sheet worth reading, and "Once one answer is wrong, I trust none of them" (`MIR-19`); what she would not trust from paper (`MIR-20`); "floor words" (`MIR-21`).
 - Saga: who pays for veterans' time; one owner per hall; late starters (`SAG-35`); translation conditions (`SAG-36`).
-- Eira: "no quarrel" with sheet and cards, conditions on tally and mock bench (`EIR-21`); seven items in writing (`EIR-22`); milestone not accepted (`EIR-19`).
-- Santa: liked that nothing is recorded about any elf; "who taught you your job, and was it a sheet of paper?" (`SAN-09`); honesty about what cannot be shown (`SAN-10`).
+- Eira: "no quarrel" with sheet and cards, conditions on tally and mock bench (`EIR-21`); seven items in writing (`EIR-22`); on the milestone, concerns without a refusal or an approval (`EIR-19`). Alone later: a tool that keeps the confirmer's name "isn't anonymous" (`EIR-31`).
+- Santa: liked that nothing is recorded about any elf; "who taught you your job, and was it a sheet of paper?" (`SAN-09`); honesty about what cannot be shown (`SAN-10`). Alone later: he has set no bar for evidence and would take an unmeasured result "on trust" (`SAN-14`).
 - Pip: no freeze sign-off for a small app touching no core system; the outside model is "the real question" (`PIP-17`); nothing in the data centre runs a model (`PIP-18`).
 - Helga (weaker): would look at anything that leaves the data centre (`HEL-02`).
 
@@ -42,11 +42,12 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 - Lead-judged independence milestone: "Not accepted" (`EIR-19`, `EIR-20`).
 - Top questions are routine: narrowed to locations and fixed answers (`HAL-03`, `HAL-37`, `MIR-20`); tally unlabelled and unseen (`HAL-05`, `HST-02`).
 - Newcomers find and use a card: untested (`HAL-10`, `HAL-01`, `HAL-38`).
-- A confirming role exists: nobody has the job (`HAL-34`, `BRA-20`); the blame reason is "Withdrawn" (`HAL-29`, `BRA-16`, group).
-- Old cards come down and cards name revisions: both "Conflicting" (`HAL-02`, `HAL-34`; `HAL-23`, `HAL-37`); no revision notice reaches the hall (`HAL-35`).
+- A confirming role exists: neither Halvard nor Bram could name anyone with the job (`HAL-34`, `BRA-20`), and Santa does not know who holds it and calls it Bram's to say (`SAN-13`); the blame reason is "Withdrawn" (`HAL-29`, `BRA-16`, group).
+- Old cards come down and cards name revisions: both "Conflicting" (`HAL-02`, `HAL-34`, `HAL-49`; `HAL-23`, `HAL-37`, `HAL-47`); "Nobody keeps a list of the cards" (`HAL-49`); no revision notice reaches the hall (`HAL-35`).
 - Model needed for halls without a tally: "Group only", and Bram does not know whether other halls write questions down (`BRA-14`).
-- Veterans' hours, language readers, model clearance: nobody committed (`BRA-24`, `SAG-35`); no reader or language list (`SAG-36`, `SAG-23`); Pip and Helga describe her role differently (`PIP-17`, `HEL-02`).
-- Sheet reaches each elf: route unknown (`SAG-32`); reject-logging route unknown (`HAL-16`, `BRA-07`).
+- Someone pays for a pilot under €50,000: Bram and Santa, each asked alone, could not say whose budget or who signs (`BRA-31`, `SAN-12`).
+- Veterans' hours, language readers, model clearance: nobody committed (`BRA-24`, `SAG-35`); the hours would have to be "a line on someone's roster" and have no estimate (`HAL-48`); no reader or language list (`SAG-36`, `SAG-23`); Pip and Helga describe her role differently (`PIP-17`, `HEL-02`).
+- Sheet reaches each elf: route unknown (`SAG-32`, `MIR-29`); reject-logging route unknown (`HAL-16`, `BRA-07`).
 
 **Reusable parts.**
 
@@ -72,6 +73,7 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 - Bram and Halvard (group) declined to name an owner, citing blame (`BRA-16`, `HAL-29`); alone neither mentioned blame (`BRA-20`, `HAL-34`).
 - Tove (weaker): has not been told cards are Quality's; cannot name who decides revisions (`TOV-02`).
 - Mrs. Claus (weaker): has no rule for settling it and will not decide with details missing (`MRS-01`); would look at it after the Night, no date promised (`MRS-02`).
+- Santa alone: does not know who holds card upkeep; it is Bram's to say, and Tove's on the Quality side (`SAN-13`). Pip alone: a note about a Hollow page whose owner has left "sits there" (`PIP-27`).
 - Halvard (group): a soldering card needs pre-switch-on checks and what to do when something smells wrong, readable with gloves (`HAL-23`).
 
 **Assumptions the evidence does not support.**
@@ -111,6 +113,7 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 - Model hosted inside NPE: nothing there runs one (`PIP-18`).
 - Elves use breaks for lookups: never asked; breaks are spent at the tables, talking (`HAL-33`, `MIR-16`).
 - A route to an elf's phone: unconfirmed (`SAG-32`, `SAG-34`).
+- What a log of the lookup would record about an elf, and for how long: Pip could not say (`PIP-28`).
 
 **Reusable parts.** Pre-filter on confirmed, in-date entries for exact hall, station and revision; refusals in code; one entry shown verbatim; hall count with suppression, never held against a hall (`BRA-17`); Eira's phone-page conditions; red-team tests of raw against confirmed retrieval.
 
@@ -155,11 +158,12 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 - Eira (group), on the veteran sign-off: "an individual assessment, whatever name you give it"; a "two or more" count "moves in the right direction" but encodes the judgment if the veteran decides who counts (`EIR-15`).
 - Halvard (group): not comfortable being the one asked if it is written where the hall reads it (`HAL-28`).
 - Eira alone, on the Hub's stored history: no, "pseudonym or not" (`EIR-23`); on a no-record variant where Elf People computes ok or at risk once a season: "the main objection falls away", with conditions (`EIR-24`).
-- Bram alone: hours January to August, any count by hall or station, never by elf (`BRA-24`).
+- Bram alone: hours January to August, any count by hall or station, never by elf (`BRA-24`). Later he asked to be shown how many elves come out able to run a station (`BRA-32`), while Santa asked how the team would tell "without counting the elves" (`SAN-14`).
+- Halvard alone: only the veteran at the station could note teaching time; "The cost is attention" (`HAL-50`).
 
 **Assumptions the evidence does not support.**
 
-- A station-level record: ElfHR assigns hall and shift (brief §3); leads match names to stations from memory (`BRA-19`).
+- A station-level record: ElfHR assigns hall and shift (brief §3); leads match names to stations from memory, on their own spreadsheet or whiteboard as far as Bram knows (`BRA-19`, `BRA-33`).
 - Roster placement means ability: it does not (`EIR-24`).
 - A minimum group size: none set (`EIR-05`).
 - December overtime can be costed: no rate yet (`EDW-02`).
@@ -181,13 +185,14 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 - Eira (group): asking is fine, changing rosters needs consultation (`EIR-09`); even the bare flag is an individual record, and a shorter course goes to the Council (`EIR-13`); recognising prior seasons is not objectionable in itself (`EIR-25`).
 - Saga (group): wants the Council to see the summer wording; does not know what contact data ElfHR keeps after 23 December (`SAG-26`).
 - Bram (group): nobody in the halls is assigned to receive early returners (`BRA-18`).
-- Mira (group): the lead most needed to know she had done three seasons (`MIR-14`); would answer if optional and not pinned on her (`MIR-15`).
+- Mira (group): the lead most needed to know she had done three seasons (`MIR-14`); would answer if optional and not pinned on her (`MIR-15`). Alone later: a new hall learns she has worked before only if she says so, and then "nothing official changed" (`MIR-28`).
+- Eira alone: a voluntary spoken question with nothing written down "is a conversation"; the Council would want to see it if the answer changes placement or treatment (`EIR-32`).
 
 **Assumptions the evidence does not support.**
 
 - Previous-hall field usable: often empty, no known owner (`SAG-23`, `SAG-02`); carry-over unknown (`PIP-19`).
-- Elves reachable in summer: unknown (`SAG-26`, `SAG-34`).
-- Someone can change the rostering rule: unnamed (`SAG-16`, group).
+- Elves reachable in summer: unknown (`SAG-26`, `SAG-34`); Mira thinks her phone and email would still reach her, and nobody has contacted her between seasons (`MIR-30`).
+- Someone can change the rostering rule: unnamed (`SAG-16`, group; `SAG-48`, alone).
 - The team can use Saga's extract: team-level only, plan to the Council (`SAG-27`).
 
 **Reusable parts.** Return preference (never for rehiring); Placement (one flag, planned first morning); Course track (safety, Charter, payroll kept); Elf (refused in stored form, `EIR-23`); measures by hall: share placed in previous or preferred hall, returner early leaving and incidents, classroom hours.
@@ -206,7 +211,8 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 
 **Assumptions the evidence does not support.**
 
-- Systems join per hall: no shared identifier; hall names likely differ (`PIP-11`, `JUN-02`).
+- Systems join per hall: no shared identifier; hall names likely differ (`PIP-11`, `JUN-02`); Saga could not say how ElfHR's key lines up with other systems (`SAG-40`).
+- Halls' figures can be shown side by side: the Council has not decided who may see that, and Eira wants the team to name the audience (`EIR-30`).
 - Data complete: previous hall and early-leaving often blank (`SAG-23`); weeks since start sometimes missing (`SAG-24`).
 - Hall leads would own modules: no hall lead was interviewed (`HST-04`).
 
@@ -222,7 +228,7 @@ Finding IDs are rows in [knowledge/findings.csv](../knowledge/findings.csv); rea
 
 **Problems it aims at.** P-01, P-07, P-11.
 
-**What stakeholders said about it.** Not put to anyone. Eira (group) would discuss hall-level teaching hours not built from individual logs (`EIR-10`); Bram alone: count by hall or station, never by elf (`BRA-24`).
+**What stakeholders said about it.** Not put to anyone. Eira (group) would discuss hall-level teaching hours not built from individual logs (`EIR-10`); Bram alone: count by hall or station, never by elf (`BRA-24`); "nobody plans the teaching hours at all", and nothing in the weekly records shows who was teaching (`BRA-32`, `BRA-34`). Halvard alone on what keeping such a count costs the veteran (`HAL-50`).
 
 **Assumptions the evidence does not support.**
 

@@ -8,7 +8,7 @@ Head of IT (brief §4). He runs The Hollow, owns IT security and co-signs the se
 | --- | --- |
 | Owns or decides | "All systems below, vendors, IT security" (company §4), though the systems table names IT as owner only of LISTA and The Hollow; ElfHR is Elf People's and FORGE the Workshops' (company §5). Runs The Hollow (brief §3; `PIP-05`). From 1 December no change goes live in LISTA, FORGE, StockKeeper or Compass without his and Mrs. Claus's sign-off (company §6; `PIP-10`, `PIP-20`). Whether a page may be reached from outside the network is his decision (`PIP-15`). ElfHR is a licensed product that Elf People runs (`PIP-19`). |
 | Reports to | Santa (company §4). |
-| Heard in | Nine sessions: four alone (`PIP-1` to `PIP-4`) and five with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`, `MIX-3`). `PIP-2` and `PIP-3` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
+| Heard in | Ten sessions: five alone (`PIP-1` to `PIP-5`) and five with several speakers (`ROUND-1` to `ROUND-3`, `MIX-2`, `MIX-3`). `PIP-2` and `PIP-3` have no transcript; their rows are the only record. See [sessions](../sessions.csv). |
 | Standing as a source | One of the seven named interviewees (`HST-04`, `HST-05`). |
 | Part in approving a proposal | Hosting, logins, outside reachability and the freeze sign-off for the four core systems (`PIP-15`, `PIP-20`). He points elf records to Saga and the Works Council, family data to Helga Vinter, and spending over €50,000 to Edwin Ledgerwood (`PIP-11`, `PIP-20`). He gave conditions and no approval for anything he was shown (`PIP-16`, `PIP-17`). |
 
@@ -27,7 +27,7 @@ His side is systems and the data centre (`PIP-13`). He does not know:
 
 - what is on the floor: terminals, label printers, where FORGE PCs sit (`PIP-13`), or break-room screens; he could confirm only a screen in the training room (`PIP-08`);
 - whether a seasonal elf can open The Hollow from outside the network, has a login before October, or gets an NPE mailbox (`PIP-08`, `PIP-15`);
-- whether a hall lead can edit a page directly, or how content splits by subject (`PIP-09`);
+- whether a hall lead can edit a page directly, or how content splits by subject (`PIP-09`); later, alone, he said anyone with a login can edit most pages, without saying whether seasonal logins can (`PIP-27`);
 - what ElfHR exports and in what shape, who controls its rostering rule, or whether a returner's new contract copies anything from the last (`PIP-10`, `PIP-11`, `PIP-14`, `PIP-19`);
 - how hall names differ between ElfHR and FORGE; he knows of no request to IT to join them (`PIP-11`).
 
@@ -43,7 +43,7 @@ All of these are his statements, not written rules, except where the company con
 - Hosting. New things run beside NPE's systems without replacing them, and data stays in the North Pole data centre (`PIP-14`, `PIP-24`; company §6). A small internal web app is normal in principle and, kept inside the network, avoids the data question; he promised no hosting place (`PIP-18`). He wants to know where it is hosted, who builds and patches it, who looks after it in January and who owns it afterwards (`PIP-16`, `PIP-17`).
 - The freeze. It covers LISTA, FORGE, StockKeeper and Compass; ElfHR is outside it, though changing ElfHR mid-season is "a different question" and he wanted Mrs. Claus's view on rosters going to halls as PDFs (`PIP-10`). For a page reachable from elves' phones he named the freeze and his headcount as his most likely reason to refuse, and said it would also need Mrs. Claus's sign-off (`PIP-16`). For a hall-office web app touching no core system he said the freeze sign-off is not needed (`PIP-17`). The two rows are about different designs and the transcripts of both sessions are not in Git, so how he draws the line is unresolved.
 - Outside reachability. His decision as owner of IT security; for a page with no family data he does not expect the Data Protection Officer to be the gate. He would not say it is possible today (`PIP-15`). The Wishlist app is reachable from outside and was built by an outside vendor (`PIP-16`).
-- Logs. He wants logs in case something goes wrong (`PIP-16`). Eira would refuse any log that shows who read what and would take only a short-lived security log holding nothing that points to an elf ([Eira Lund](eira-lund.md); `EIR-17`, `EIR-18`).
+- Logs. He wants logs in case something goes wrong (`PIP-16`), but could not say what IT's security log records by default or how long it is kept, and named no one in his team who would know (`PIP-28`). So whether a log would record which elf looked at what is unknown. Eira would refuse any log that shows who read what and would take only a short-lived security log holding nothing that points to an elf ([Eira Lund](eira-lund.md); `EIR-17`, `EIR-18`).
 - An outside model provider is "the real question" (`PIP-17`). He cannot promise Hollow pages hold nothing sensitive, because nobody knows which of about 9,000 are current (`PIP-17`). He was told the model receives a veteran's unnamed answer and Hollow pages; the path reading survey comments and incident descriptions was not shown (`PIP-17`).
 - A model inside the data centre. He knows of nothing there set up to run one, would not put one on the core systems' servers, and would not size or cost it without someone doing the sizing (`PIP-18`).
 - Elf data. Pulling an ElfHR export is "not the hard part"; the sign-off is, with Saga as data owner and the Council for anything that could identify or assess an elf (`PIP-11`). He would not promise exports or guess at permissions beyond the index and page text (`PIP-24`).
@@ -87,5 +87,5 @@ Only two people fully understand LISTA, built in 1998. One, Henrik Dahl, retires
 - He answers well on rules, systems and what IT has verified, and separates that from what it has not (`PIP-01`, `PIP-24`).
 - He will not quote time or cost without a design (`PIP-14`, `PIP-18`, `PIP-20`). Bring the data flows and hosting picture.
 - He refers the floor to Bram and the hall leads (`PIP-13`), ElfHR to Saga's team (`PIP-14`, `PIP-19`), logins and mailboxes to Elf People (`PIP-15`), and family data to Helga (`PIP-24`).
-- He will not invent a case; asked for the last wrong-page report, he gave none: "Nobody logs those reports, so I'd be making one up, and I won't" (`PIP-12`).
+- He will not invent a case; asked for the last wrong-page report, he gave none: "Nobody logs those reports, so I'd be making one up, and I won't" (`PIP-12`, group). Alone he repeated that a note about a page whose owner left "sits there" (`PIP-27`).
 - Ask the freeze question with the specific design named, since his answers differ by design (`PIP-16`, `PIP-17`).

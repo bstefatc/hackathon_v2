@@ -8,7 +8,7 @@ Seasonal elf, fourth season (brief §4): three seasons in Woodcraft, then moved 
 | --- | --- |
 | Owns or decides | Nothing at NPE. She speaks for her own four seasons in two halls, not for other returners or first-timers, and says so (`MIR-01`, `MIR-26`). |
 | Reports to | Not given in company §4. On the floor, what happens to a seasonal elf "is up to the hall or team lead" (brief §3). |
-| Heard in | Four sessions alone (`MIR-1`, transcript; `MIR-2` to `MIR-4`, rows only), `MIX-1` (a shared conversation; she answered before Bram joined), three group rounds (`ROUND-1` to `ROUND-3`) and `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
+| Heard in | Five sessions alone (`MIR-1` and `MIR-5` with transcripts; `MIR-2` to `MIR-4`, rows only), `MIX-1` (a shared conversation; she answered before Bram joined), three group rounds (`ROUND-1` to `ROUND-3`) and `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`), and the only seasonal elf among them. |
 | Part in approving a proposal | None stated. |
 
@@ -26,7 +26,7 @@ Seasonal elf, fourth season (brief §4): three seasons in Woodcraft, then moved 
 
 - The ribbon fold: a veteran tied it slowly, corrected her tension, glanced at her next box and left her to it (`MIR-02`, `MIR-07`). She later showed a newer elf in their shared language; the first try slipped, the second held, and the picture could not show "the order and the pull". A shift change stopped any later check; no Quality outcome is known (`MIR-06`).
 - Back in the same hall, her first-day questions were unannounced changes, settled in a day or two. In a new hall she asks where everything is, like a first-timer (`MIR-17`, `MIR-09`, group). In Assembly & Wrapping she followed her assigned veteran, then watched whom others asked (`MIR-24`, group).
-- She did not name her own language or the learner's (`MIR-21`, `MIR-27`). What she translates is mostly where things are and how to do a step, sometimes a safety rule on a sign, and "the floor words" such as bench, batch and reject (`MIR-21`, `MIR-23`, group). A wrong guess about a location costs about ten minutes. She knows of no misunderstanding that went wrong at a station (`MIR-23`, group). She last opened The Hollow on the classroom tour (`MIR-08`, group).
+- She did not name her own language or the learner's (`MIR-21`, `MIR-27`). What she translates is mostly where things are and how to do a step, sometimes a safety rule on a sign, and "the floor words" such as bench, batch and reject (`MIR-21`, `MIR-23`, group). A wrong guess about a location costs about ten minutes. She knows of no misunderstanding that went wrong at a station (`MIR-23`, group). Her one concrete episode: a first-week elf who spoke neither English nor German nodded through a lead's explanation of folding and taping a box, and was helped only because Mira happened to stand next to her; "Nobody had arranged that" (`MIR-31`). She last opened The Hollow on the classroom tour (`MIR-08`, group).
 - She said she could not give: days to work alone in either hall, or a ranking of her questions (`MIR-09`, group); translating time or numbers ("a handful", "don't take that as a number", `MIR-08`, `MIR-23`, group); other returners' preferences (`MIR-01`, `MIR-26`, group); whether other elves have phones (`MIR-18`); what happens to survey answers (`MIR-04`).
 
 ## What she wants
@@ -52,12 +52,12 @@ Her own conditions, not written rules.
 
 ## What a proposal would need from her
 
-Nothing she controls; she is the only account of a returner's first morning and of peer translation. Off-season contact would rely on the phone or email she gave when signing (`MIR-15`, group); whether ElfHR keeps it after 23 December is unknown (`SAG-26`, group).
+Nothing she controls; she is the only account of a returner's first morning and of peer translation. Off-season contact would rely on the details she gave when signing: she thinks address, phone and email, and the phone and email would "probably" still reach her. Nobody has ever contacted her between seasons (`MIR-30`, `MIR-15`, group). Whether ElfHR keeps them after 23 December is unknown (`SAG-26`, group).
 
 ## Where her account is weak or conflicts
 
-- How the roster reached her, both alone. In `MIR-2`, after a question offering email as one of three options: by email, read on her phone (`MIR-17`). In `MIR-3`, asked openly: she did not remember (`MIR-18`). Shared: it is a PDF (`MIR-01`). Saga could not say how elves are told (`SAG-32`), so the email has no second source.
-- Telling the new hall about her seasons, both in group rounds. `ROUND-2`: she did not say it, as she "didn't want to be difficult" (`MIR-22`, group). `ROUND-3`: she "had to keep saying" she knew how it worked (`MIR-14`, group). Shared: the hall did not know in advance and gave her the first-timer welcome.
+- How the roster reached her, both alone. In `MIR-2`, after a question offering email as one of three options: by email, read on her phone (`MIR-17`). In `MIR-3`, asked openly: she did not remember (`MIR-18`). Shared: it is a PDF (`MIR-01`). Asked alone a third time, she said elves learn their hall "mostly through the roster PDF", which gives hall or team and shift and nothing else, and did not say how it reaches them (`MIR-29`). Saga could not say how elves are told (`SAG-32`), so the email has no second source.
+- Telling the new hall about her seasons. In group rounds she first did not say it (`MIR-22`, group), then "had to keep saying" it (`MIR-14`, group). Asked alone, she settled it: the hall finds out "only if I tell them"; once she said it people were nicer, "but nothing official changed" (`MIR-28`).
 - Returners messaging. Alone she said some returners message each other before the season (`MIR-04`). In `ROUND-2`, where the question asserted returner group chats, she knew of none (`MIR-12`, group). Messages between friends and organised chats may both be true.
 - Eleven of her 25 rows come only from group rounds. In `MIR-25` the question invited her wish list.
 

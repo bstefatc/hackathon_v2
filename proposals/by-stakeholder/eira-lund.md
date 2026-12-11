@@ -16,7 +16,7 @@ Budget does not move her. What matters is which items she would take to the Coun
 
 ### Band A, under €50,000
 
-- No quarrel: the first-morning sheet and bench cards (`EIR-21`); records about stations and cards, "equipment, not elves", if the owner role never becomes one blamed elf (`EIR-14`).
+- No quarrel: the first-morning sheet and bench cards (`EIR-21`); records about stations and cards, "equipment, not elves", if the owner role never becomes one blamed elf (`EIR-14`). If the app also keeps the confirming elf's name, that "isn't anonymous": the purpose, who can look it up and for how long go to the Council, and elves can say no (`EIR-31`).
 - To the Council under conditions: the hall-level paper tally (`EIR-21`, `EIR-22`); the hall-level count of veterans' October hours beside newcomers, as hall hours and never a ranking of veterans (`EIR-21`); a veteran's unnamed answer to a model, if it is written down that nobody reconstructs the author (`EIR-22`).
 - In an earlier form, a tally reported per bench-shift: she wanted it kept at hall level. Band A's tally is hall-level, with bench-shifts only as a denominator (`EIR-21`, `EIR-22`).
 - If the translation reader is an unpaid returner, the band repeats what she called a possible fairness issue (`EIR-11`).
@@ -24,9 +24,9 @@ Budget does not move her. What matters is which items she would take to the Coun
 ### Band B, €50,000 to €500,000
 
 - To the Council under conditions: the ElfHR headcount export, a new use she wants written down and shown to the Council first (`EIR-26`, `EIR-27`); hall-level incident review with suppression (`EIR-12`); anonymous near-miss notes that cannot point at someone by shift and station (`EIR-14`); the voluntary off-season question, with the wording and protection for those who decline (`EIR-09`); a security log, if it holds nothing pointing to an elf (`EIR-18`).
-- One page per hall, which each hall sees for itself. She warned that a hall figure set beside another becomes a target, and asked that nothing mark one hall or lead against another (`EIR-19`, `EIR-20`). Whether leadership may see halls side by side would go to the Council.
+- One page per hall, which each hall sees for itself. She warned that a hall figure set beside another becomes a target, and asked that nothing mark one hall or lead against another (`EIR-19`, `EIR-20`). Who may see halls side by side the Council has not decided; she wants the team to name the audience first (`EIR-30`).
 - Paid readers answer part of her fairness concern, which was about unplanned translation on top of own work (`EIR-11`).
-- No band tells a lead that an elf is a returner; she called even a bare returner flag an individual record (`EIR-13`).
+- No band tells a lead that an elf is a returner; she called a written flag an individual record (`EIR-13`), but a voluntary spoken question with nothing written down "is a conversation", unless the answer changes placement or treatment (`EIR-32`).
 
 ### Band C, over €500,000
 
@@ -71,7 +71,8 @@ One version we are discussing would go to all six halls. Each hall prints confir
 
 - When the Council would need a written design to finish before next October; neither she nor Saga could say.
 - Whether the Council could set a minimum group size before reading a design.
-- Whether leadership may see hall pages side by side.
+- Whom the team proposes as the audience for halls side by side, if anyone (`EIR-30`).
+- Whether the app keeps the confirmer's name, and for what purpose (`EIR-31`).
 - Whether a model may read exit-survey comments and incident descriptions.
 
 See [open questions for Eira Lund](../../knowledge/open-questions.md#eira-lund).

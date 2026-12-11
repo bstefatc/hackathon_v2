@@ -13,11 +13,12 @@ Verbatim captures. Nothing in this folder is edited after capture. If a transcri
 | [`transcripts/round-3.md`](transcripts/round-3.md) | Session `ROUND-3`: 30 answers, including Edwin Ledgerwood and Mrs. Claus. | 10 December 2026 |
 | [`transcripts/11-december-afternoon.md`](transcripts/11-december-afternoon.md) | Four conversations a teammate ran on 11 December between 12:36 and 13:34: sessions `EIR-5`, `MIX-3`, `HOST-3`, `MIX-2`. | 11 December 2026 |
 | [`transcripts/11-december-open-questions.md`](transcripts/11-december-open-questions.md) | Seven conversations of 11 December, 15:49 to 16:05, each asking one person alone the questions from `knowledge/open-questions.md`: sessions `EIR-6`, `HOST-4`, `BRA-5`, `SAG-5`, `SAN-3`, `HAL-5`, `PIP-4`. | 11 December 2026 |
+| [`transcripts/11-december-open-questions-2.md`](transcripts/11-december-open-questions-2.md) | Six conversations of 11 December, 16:50 to 16:57, each asking one person alone: sessions `MIR-5`, `EIR-7`, `HAL-6`, `PIP-5`, `SAN-4`, `SAG-6`. | 11 December 2026 |
 | [`transcripts/design-review-description.md`](transcripts/design-review-description.md) | The description of an earlier proposal that eight people were shown on 11 December, word for word, with a note on what else was shown and what is not in Git. The answers themselves have no transcript here. | compiled 11 December 2026 from the round's plan |
 
-A finding cites a session key and answer turns. `T07` is the seventh answer in that conversation. In the three round files and the two 11 December files it is the reply to `Q7`.
+A finding cites a session key and answer turns. `T07` is the seventh answer in that conversation. In the three round files and the three 11 December files it is the reply to `Q7`.
 
-The two 11 December files were made from the page text by script, and each conversation's text was checked against a length and checksum computed in the page, so nothing in them was retyped.
+The three 11 December files were made from the page text by script, and each conversation's text was checked against a length and checksum computed in the page, so nothing in them was retyped.
 
 ## What is missing
 
