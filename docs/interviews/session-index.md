@@ -6,6 +6,8 @@
 
 **Checkpoint on 11 December 2026, 09:10 Kyiv.** Before the first new question the sidebar still showed 18 sessions and 488 messages, so nothing had been added overnight. After four short conversations it showed **22 sessions, 251 answered turns and 502 messages**. [Phone-channel checks](#phone-channel-checks)
 
+**Checkpoint on 11 December 2026, 09:40 Kyiv.** After three more solo conversations the sidebar showed **25 sessions, 257 answered turns and 514 messages**. [Solo re-asks](#solo-re-asks)
+
 Use the opening words to find the session, then count answered team questions from 1. **Through turn** is the last answer reviewed in Git. The linked notes preserve the findings and their limits. The signed-in history holds the exact wording. [Open evidence questions](../stakeholder-map.md#what-would-most-improve-the-evidence) · [How to resume the review](../interview-workflow.md#resume-from-git)
 
 ## Dedicated interviews
@@ -70,3 +72,15 @@ Four short conversations on 11 December 2026, 09:06–09:10 Kyiv, one speaker ea
 | **Mira Tallow** · “Mira, we're the…” · `MIR-3` | 1 | **1** how her roster reached her, what she wished she had known, and whether she would read a hall page on her phone. |
 
 Asked again alone, Mira did not confirm the roster email recorded in `MIR-17` and said she does not remember how her roster reached her. With Saga's two answers, no route from NPE to an elf's own phone is confirmed. [Findings `SAG-33`, `SAG-34`, `PIP-15`, `PIP-16`, `EIR-17`, `EIR-18` and `MIR-18`](../../evidence/findings.csv)
+
+## Solo re-asks
+
+Three short conversations on 11 December 2026, 09:36–09:38 Kyiv, one speaker each. They re-ask claims that the Gate 1 drafts rely on and that had been heard only in a group conversation or never asked. Each question was open, named no options and repeated nothing another speaker had said. [Claim ledger](../../evidence/claim-ledger.csv)
+
+| Session | Through turn | Where to find a particular answer |
+| --- | ---: | --- |
+| **Halvard Pine** · “Halvard, we're…” (09:36) · `HAL-3` | 2 | **1** the last card change on his row, who checked it, and whose job a wrong card is. **2** how he first learned of the revision, and how long until the new card was up. |
+| **Bram Tinselwood** · “Bram, we're…” (09:36) · `BRA-3` | 2 | **1** whose job a wrong station card is today, and whose it should be. **2** how FORGE counts an elf in their first week in a hall. |
+| **Eira Lund** · “Eira, we're the C…” (09:37) · `EIR-3` | 2 | **1** what concerns the Council about a milestone for an intake that a lead judges. **2** what would have to change for her to take it to the Council. |
+
+Asked alone, neither Halvard nor Bram gave blame as a reason for the cards having no owner, which both had done in the Session 03 roundtable. Halvard again recalled no notice of a board revision. Bram confirmed with an open question that FORGE counts a first-week elf as a head like any other. Eira did not accept the intake milestone as described. [Findings `HAL-34`, `HAL-35`, `BRA-20`, `BRA-21`, `EIR-19` and `EIR-20`](../../evidence/findings.csv)
