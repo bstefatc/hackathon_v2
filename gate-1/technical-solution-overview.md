@@ -2,11 +2,13 @@
 
 Team Candy Cane Crew · Gate 1 · Draft for team review, 10 December 2026, revised 11 December
 
+> **Proposed merge, not yet agreed by the team.** This draft presents the First-Morning Pack as the first phase of the [Station Coverage Hub](../docs/station-coverage-hub.md), a wider concept drawn up by a teammate. The passages that the merge adds are the sections "Data model" and "Roadmap: the Station Coverage Hub".
+
 This document builds on our business statement. The user is a seasonal elf in the first weeks in a production hall that is new to them, called a newcomer here. The pilot hall is Electronics. Success is measured for a hall and never for an elf. Codes in square brackets refer to our evidence table of stakeholder findings.
 
 ## What we will build
 
-The First-Morning Pack is a small web application that a hall's setup lead and veterans use away from the floor. Its output is paper: a first-morning sheet for every newcomer and cards for the bench. It turns the questions a hall's newcomers ask every year into answers the hall has confirmed and dated, in the languages its newcomers read, and it keeps those answers current as the hall changes.
+The First-Morning Pack is the first phase of the Station Coverage Hub. It is a small web application that a hall's setup lead and veterans use away from the floor. Its output is paper: a first-morning sheet for every newcomer and cards for the bench. It turns the questions a hall's newcomers ask every year into answers the hall has confirmed and dated, in the languages its newcomers read, and it keeps those answers current as the hall changes.
 
 Two rules shape the design:
 
@@ -112,6 +114,28 @@ The model takes part in four steps, shown by the dotted lines. It takes no part 
 
 A same-hall returner's first-day questions are about changes nobody announced [MIR-17]. The sheet therefore also lists what changed since the previous season, taken from the edition history without a model.
 
+## Data model
+
+We take the Hub's objects for a station, a card, a board revision, a recurring question and an owner role, and its rule that an owner is always a role and never a named elf. The table shows, for each object, which of its fields phase 1 uses, which wait for a later phase, and what the pack adds.
+
+| Hub object | Fields phase 1 uses | Fields that wait | What the pack adds |
+| --- | --- | --- | --- |
+| **Hall** | Name, department, hall lead role, shifts, stations. Languages for the hall as a whole, once Elf People produces the counts [SAG-28] | Capacity. Incident and near-miss counts | Nothing |
+| **Station** | Hall, station type, current board revision, current card versions, owner role, last and next review date, open recurring questions, status | Target coverage, coverage count and coverage status (phase 3). Near-miss notes (open point below). Transfer sessions (phase 3). Criticality, risk class and capacity are not needed yet | The places where each card hangs, for the take-down list |
+| **Card** | Station, version, status, linked board revision, languages, author role and reviewer role, dates issued, printed and placed, reason for change | Nothing | Two more statuses, withdrawn and past review. A review date. A mark for a hands-on question, which prints a referral and no steps. One confirmation for each language. The source pages it was checked against |
+| **Revision** | Station type, from and to version, deciding role, effective date, stations affected, date the notice was sent, date the correct card reached each station | Nothing | Nothing. No notice reaches the hall today [HAL-17, HAL-35], so the record starts when the hall learns of a change, and the notice date is often empty |
+| **Recurring question** | Station or hall, question text, times asked this season as a tally for the hall, answer, linked card. The asker is never recorded | Nothing | The grouped wordings of one question. The kind the model proposed and the kind the owner role confirmed |
+| **Owner role** | Name, stations owned, time allocated, whether the holder has stood at the station | Nothing | The say to withdraw a card the same day [BRA-23]. This is the confirming role of the rest of this document |
+| **Council policy** | Minimum group size, retention periods, views allowed for each role | Opt-out rules for records about an elf, which phase 1 does not hold | Nothing |
+
+Three things the pack needs are not in the Hub's model: the first-morning sheet, the edition that ties a sheet and its cards to one date, and a translation with its own confirmation by a reader.
+
+What a newcomer sees is still decided by the three print states described below. The Hub's card statuses of draft, current and superseded are not enough for that, which is why the pack adds withdrawn, past review and the hands-on mark.
+
+Phase 1 holds none of the Hub's objects about an elf: no elf record, placement, return preference, station history or course track. It also holds no transfer sessions and no knowledge items.
+
+**Open point for the team: near-miss notes.** The Hub puts them in its first phase. A near-miss note is free text about an event at a station, and this design stores no free text because it can point to a person [EIR-07]. In a group conversation the Council chair called stations and cards "equipment, not elves" and accepted anonymous near-miss notes if shift timing and a single station cannot identify anyone [EIR-14]. Workshops has no near-miss form today [BRA-15]. We have left the notes out of phase 1 and have not ruled them out.
+
 ## What happens when there is no trustworthy answer
 
 Every question in a pack is in one of three states, and the code decides which:
@@ -139,7 +163,7 @@ An answer can come from any experienced elf, not only from the longest-serving o
 
 ## Data and privacy
 
-- **Nothing about newcomers.** The store holds halls, questions, source references, answers, translations, editions and the stations where cards hang. It holds nothing about the elves who read the pack, so the tool cannot identify, time or rank them.
+- **Nothing about newcomers.** The store holds halls, stations, owner roles, questions, source references, answers, cards, board revisions, translations, editions and the places where cards hang. It holds nothing about the elves who read the pack, so the tool cannot identify, time or rank them.
 - **Confirmation by role.** The people who write and confirm answers sign in, and the pack shows the role, the hall and the date. IT asked for a named owner and a last-verified date [PIP-05]. Keeping the name behind a confirmation is a record about an elf, so that choice goes to the Works Council with the rest of the design.
 - **Employee data.** The ElfHR extract, the exit survey and the incident log are employee personal data (brief, section 8). The tool uses them only to count by hall or department and to find questions in free text. It stores the grouped question and not the comment, because free text can identify its author [EIR-07].
 - **Veterans are asked, not recorded.** The setup lead types a veteran's answer in without the veteran's name, and the veteran reads the draft before anyone else does. The Council chair did not object to that on its face. She asked for a written rule that nobody reconstructs the author, because a bench with one technician can still point at someone [EIR-22]. Recording a veteran needs advance agreement [EIR-06], so dictation stays off until the Council has seen it.
@@ -214,6 +238,37 @@ Both are for the team to confirm.
 3. The first journey again with the model switched off.
 4. The second data set, where most top questions are hands-on and the tool reports that a pack would cover little.
 5. The failure tests above, with counts from the answer key.
+
+## Roadmap: the Station Coverage Hub
+
+The Hub phases its own build so that the first phase stays small: station cards, then placement, then transfer sessions. Its author notes that one combined application is more likely to need the CFO's approval. We have priced nothing. This document specifies phase 1. The later phases are listed with what each needs first. Most of their claims are outside our claim ledger, and several rest on one group conversation, marked "group" below.
+
+| Phase | Hub objects | What it adds | What it needs first |
+| --- | --- | --- | --- |
+| **1 · Station cards (this document)** | Station, Card, Revision, Recurring question, Owner role, without the coverage fields | Confirmed, dated answers on a first-morning sheet and on bench cards, in the newcomers' languages, withdrawn when the floor changes | A named owner role with rostered hours, a reader for each language, Works Council review of the measures, and clearance for an outside model (business statement, section 5) |
+| **2 · Placement** | Elf (pseudonymous), Return preference, Placement, Station history, Course track | A returner is asked for a preferred hall and placed where their experience fits. The lead knows a returner is arriving. Returners skip course parts they know | Consultation with the Works Council, because it changes rostering (brief, section 7) and puts a record about one elf in front of a lead [EIR-09, EIR-11, EIR-13, group]. A filled previous-hall field [SAG-02]. Halls ready to receive returners who leave the classroom early [BRA-18, group] |
+| **3 · Transfer sessions and coverage** | Transfer session, Knowledge item, and the coverage fields of Station | Veterans' teaching is planned with cover, and a hall sees which critical stations are short of people who can run them | A minimum group size from the Council, which has set none [EIR-05; EIR-16, group]. Agreement that a count of who can run a station is not an assessment of individuals, which the chair disputed [EIR-15, group]. Veterans' hours on the roster from January to August [BRA-24] |
+
+Where each of the Hub's 16 issues sits:
+
+| Hub issue | Where it sits |
+| --- | --- |
+| 3 · Every card has an owner role, a version and a review date | Phase 1 |
+| 4 · A board revision reaches the bench as a new printed card | Phase 1. The tool can act only once the hall knows of the change |
+| 7 · Repeat questions are captured once and turned into cards | Phase 1. This is the starting point of the pack |
+| 9 · Cards are available in elves' languages | Phase 1, as far as readers can be found |
+| 10 · Mid-October starters get a station-specific first day | Phase 1. Each later intake gets the sheet on its own first morning. About 900 elves started late last season [SAG-37] |
+| 14 · FORGE reject logging becomes a card and a recurring question | Phase 1, as a visible gap. Nobody could say who enters a reject or where [HAL-16, BRA-07] |
+| 12 · Hall leads get one onboarding view | Phase 1 for which cards changed and which questions have no answer. Who is arriving and which stations are short come with phases 2 and 3 |
+| 13 · Every new elf has a named role to go to after day 3 | Phase 1 in part: the sheet says where to find the setup lead on each shift [MIR-19]. A buddy role is not designed |
+| 11 · Halls report course gaps through repeat questions and near misses | Phase 1 in part: the hall view shows the questions. Feeding them back to the course is Elf People's decision |
+| 8 · Veteran teaching is rostered with cover | A dependency of phase 1 for the hours that answers take, and the subject of phase 3 for teaching |
+| 5 · Near misses are recorded anonymously | Open point, described under the data model |
+| 2 · Elves are placed where their experience and preferences fit | Phase 2 |
+| 6 · Returners skip the parts of the course they already know | Phase 2 |
+| 16 · Seasonal elves have a voice between seasons | Phase 2, through the preference question |
+| 1 · Critical stations don't run short of people who can run them | Phase 3 |
+| 15 · A hall-level early signal for dropout | Not phased. The early-leaving field is often empty [SAG-23, group], and small groups can identify an elf [EIR-07] |
 
 ## Left out of the first version
 
