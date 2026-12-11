@@ -13,7 +13,7 @@ Two rules shape the design:
 1. **A newcomer never needs the application.** Electronics benches have no screens and phones stay in lockers [HAL-10], so what reaches the bench is printed text.
 2. **A model never has the last word.** AI works before the season, on drafts. A person confirms every line before it can be printed.
 
-One hall could write its sheet by hand in an afternoon. The software does what a hall cannot do by hand: find the questions where nobody kept a tally, compare them with about 9,000 wiki pages and 120 slides, keep every answer in date, and produce each edition in several languages for six halls. With real data, the comparison against The Hollow waits for the data officer's review, described under data and privacy.
+One hall could write its sheet by hand in an afternoon. The software does what a hall cannot do by hand: find the questions where nobody kept a tally, compare them with what NPE already says, keep every answer in date, and produce each edition in several languages. What NPE already says is the index of about 9,000 pages in The Hollow and 120 course slides. Full text is on offer for only about 200 of those pages, and IT could not say how they were chosen [PIP-03], so for most pages the tool can flag age, a missing owner and duplicates, and cannot compare the content. The first version serves one hall. The same work repeats in each of the six production halls. With real data, the comparison against The Hollow waits for the data officer's review, described under data and privacy.
 
 ### Why not ask veterans to write pages in The Hollow
 
@@ -106,7 +106,7 @@ The model takes part in four steps, shown by the dotted lines. It takes no part 
 | 2 · Check what NPE already says | The Hollow index and page texts, course slides | Finds the passages that bear on a question and points out where two disagree | Flags age, a missing owner and duplicates from the index fields, without the model | Nobody. This step informs the next ones |
 | 3 · Capture the hall's answer | A veteran's own words | Writes numbered steps, asks about gaps, proposes "routine" or "hands-on" | Keeps the result as a draft that cannot be printed, and stores no author's name | The veteran corrects the draft |
 | 4 · Confirm and date | The draft and the flags from step 2 | Nothing | Records hall, role, date, review date and version. Refuses while a flagged contradiction is unresolved | The hall's confirming role |
-| 5 · Translate | Confirmed text, and the hall's counts of preferred language from ElfHR | Translates, then translates back and marks where the meaning shifted | Prints a line in a language only after a reader has confirmed it. Until then prints it in the source language | A reader of that language who knows the station |
+| 5 · Translate | Confirmed text, and the hall's counts of preferred language from ElfHR. Elf People has not produced those counts yet [SAG-28] | Translates, then translates back and marks where the meaning shifted | Prints a line in a language only after a reader has confirmed it. Until then prints it in the source language | A reader of that language who knows the station |
 | 6 · Publish an edition | Confirmed entries that are in date | Nothing | Builds the sheet and the cards, stamps hall, edition and dates on each, and lists the cards to take down | The setup lead prints and posts |
 | 7 · Hall view | Everything above | Nothing | Shows which questions are confirmed, past review or unanswered, and which source pages the hall has marked as wrong | Workshops, the hall and IT read it |
 
