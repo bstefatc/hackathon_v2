@@ -58,7 +58,7 @@ Four short conversations on 10 December 2026, 19:36–19:48 Kyiv, one speaker ea
 | **Mira Tallow** · “Mira, we’re…” · `MIR-2` | 2 | **1** her day away from the station and where her phone is. **2** what a same-hall returner still asks, and how the roster reaches her. |
 | **Bram Tinselwood** · “Bram, we’re…” · `BRA-2` | 1 | **1** what a hall lead does with the roster PDF before the first shift. |
 
-Asked alone, Halvard repeated the tally figures and named the soldering stations. He did not mention Glowbot boards, which appear only in the Session 03 roundtable. [Findings `HAL-30` to `HAL-33`, `SAG-29` to `SAG-32`, `MIR-16`, `MIR-17` and `BRA-19`](../../evidence/findings.csv)
+Asked alone, Halvard repeated the tally figures and named the soldering stations. He did not mention Glowbot boards in that conversation. He named them alone the next day (`HAL-35`), and the Glowbot is in the company context as last season's most-wished toy. What was not repeated is only their ranking as his top concern. [Findings `HAL-30` to `HAL-33`, `SAG-29` to `SAG-32`, `MIR-16`, `MIR-17` and `BRA-19`](../../evidence/findings.csv)
 
 ## Phone-channel checks
 
