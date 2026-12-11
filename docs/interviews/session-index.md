@@ -4,6 +4,8 @@
 
 **Later checkpoint, 10 December 2026, 19:48 Kyiv.** The team sidebar showed **18 sessions, 244 answered turns and 488 messages**. Nothing else had been added since Session 03 ended at 17:14. The two later roundtables are transcribed in [Session 02](../../findings/session-02.md) and [Session 03](../../findings/session-03.md), and the four newest conversations are listed under [Follow-up checks](#follow-up-checks).
 
+**Checkpoint on 11 December 2026, 09:10 Kyiv.** Before the first new question the sidebar still showed 18 sessions and 488 messages, so nothing had been added overnight. After four short conversations it showed **22 sessions, 251 answered turns and 502 messages**. [Phone-channel checks](#phone-channel-checks)
+
 Use the opening words to find the session, then count answered team questions from 1. **Through turn** is the last answer reviewed in Git. The linked notes preserve the findings and their limits. The signed-in history holds the exact wording. [Open evidence questions](../stakeholder-map.md#what-would-most-improve-the-evidence) · [How to resume the review](../interview-workflow.md#resume-from-git)
 
 ## Dedicated interviews
@@ -55,3 +57,16 @@ Four short conversations on 10 December 2026, 19:36–19:48 Kyiv, one speaker ea
 | **Bram Tinselwood** · “Bram, we’re…” · `BRA-2` | 1 | **1** what a hall lead does with the roster PDF before the first shift. |
 
 Asked alone, Halvard repeated the tally figures and named the soldering stations. He did not mention Glowbot boards, which appear only in the Session 03 roundtable. [Findings `HAL-30` to `HAL-33`, `SAG-29` to `SAG-32`, `MIR-16`, `MIR-17` and `BRA-19`](../../evidence/findings.csv)
+
+## Phone-channel checks
+
+Four short conversations on 11 December 2026, 09:06–09:10 Kyiv, one speaker each. They test one idea: a hall's first-morning guidance readable on an elf's own phone between rostering and the first shift. The first conversation opens with **“Could we speak with someone from Elf People's rostering team?”**. The other three open like the 10 December follow-ups, so tell them apart by the date and time.
+
+| Session | Through turn | Where to find a particular answer |
+| --- | ---: | --- |
+| **Saga Mistel** · “someone from Elf People's rostering team…” · `SAG-3` | 2 | **1** there is no separate rostering contact, and she cannot say how each elf is told their hall or how many days before the first shift. **2** she cannot say how the classroom invitation goes out or whether Elf People holds a phone number or email address for every elf. |
+| **Pip Kettleby** · “Pip, we're the…” · `PIP-2` | 2 | **1** who decides on a page reachable from outside the network, and what he would need to see. **2** what remains after an owner and review dates, his most likely reason to refuse, and the one page reachable from outside today. |
+| **Eira Lund** · “Eira, we're the C…” · `EIR-2` | 2 | **1** reading guidance at home before a shift, and what the Council would want in writing. **2** which technical log she would take to the Council, and the break area. |
+| **Mira Tallow** · “Mira, we're the…” · `MIR-3` | 1 | **1** how her roster reached her, what she wished she had known, and whether she would read a hall page on her phone. |
+
+Asked again alone, Mira did not confirm the roster email recorded in `MIR-17` and said she does not remember how her roster reached her. With Saga's two answers, no route from NPE to an elf's own phone is confirmed. [Findings `SAG-33`, `SAG-34`, `PIP-15`, `PIP-16`, `EIR-17`, `EIR-18` and `MIR-18`](../../evidence/findings.csv)
