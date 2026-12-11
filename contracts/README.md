@@ -121,6 +121,6 @@ Rules:
 
 ## What is not settled here
 
-- **The store.** How B keeps halls, stations, cards and revisions is B's choice. A proposal for that data model is under discussion in the team repo.
+- **The store.** How B keeps halls, stations, cards and revisions is B's choice. The starting point is the [data model in the technical overview](../gate-1/technical-solution-overview.md#data-model), which takes the Station, Card and Revision objects of the Station Coverage Hub.
 - **The stack.** The contracts are plain CSV and JSON so that they do not depend on it.
 - **Languages.** Which languages a hall prints is unknown until Elf People produces the counts.
