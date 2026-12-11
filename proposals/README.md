@@ -4,7 +4,7 @@ Drafts of what the team might propose to North Pole Enterprises. **Nothing in th
 
 | File | What it is |
 | --- | --- |
-| [`gate-1-decision-proposal.md`](gate-1-decision-proposal.md) | Concise team review and decision proposal (v2, post-critic): NPE Station & Onboarding Operations Platform (4 work-centric workspaces + hard privacy wall to ElfHR), fair options comparison, structured-retrieval AI architecture (no LoRA), F1–F8 failure tests, phased measurement, live demo plan, and sign-off checklist. |
+| [`gate-1-decision-proposal.md`](gate-1-decision-proposal.md) | Unified team decision proposal (with a plain-English quick summary at the top): Station Knowledge & Change Control as Phase 1 of the Station Coverage Hub — one five-step flow in Electronics Hall, AI change-impact matching (no LoRA), Stop Card + three-way ownership split, F1–F8 failure tests, phased roadmap, and sign-off checklist. |
 | [`budget-tiers.md`](budget-tiers.md) | What a proposal could contain under €50,000, between €50,000 and €500,000 (Edwin Ledgerwood approves) and above €500,000 (Santa approves), which problems each band reaches and who else must agree. |
 | [`by-stakeholder/`](by-stakeholder/README.md) | One proposal per stakeholder: what we heard from them, what each band would change for them, what it asks of them, and what we still need to ask. |
 | [`station-coverage-hub.md`](station-coverage-hub.md) | Bohdamyr Stefaniuk's proposal of 10 December for one combined web app: station knowledge, coverage counts and returner placement, with 16 domain objects and a phased build. A teammate's own document, kept as written; it predates the merged evidence and uses the old IDs. |
