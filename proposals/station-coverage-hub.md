@@ -29,6 +29,81 @@ This doc merges the three priorities in the Gate 1 pack (`findings/gate-1-pack.m
 | 15 | A hall-level early signal for dropout: early leavers per hall and per station | C6 (runner-up) | new |
 | 16 | Seasonal elves have a voice between seasons through the summer preference question | C12 | new |
 
+## Problem groups
+
+The 16 issues fall into five groups. The hall-lead view spans all five. The challenge numbers are the old `C` IDs: [`../knowledge/problems.md`](../knowledge/problems.md) maps each one to a problem in its "Formerly" lines.
+
+| Group | Issues | Challenges | Build phase |
+|---|---|---|---|
+| A. Station knowledge at the bench | 3, 4, 9, 14 | C13, C4, C9, C17 | 1 |
+| B. Learning from the floor | 5, 7, 11 | C14, C5, C7 | 1 (near misses only) |
+| C. Critical-station succession | 1, 8 | C8, C3 | 3 |
+| D. Returners recognised | 2, 6, 16 | C1, C10, C11, C12 | 2 |
+| E. The first weeks for new and late starters | 10, 13, 15 | C2, C16, C6 | none yet |
+| Hall-lead view (spans all groups) | 12 | C15 | after the groups it shows |
+
+### A. Station knowledge at the bench
+
+Card change control. Issues 3 and 4 are one card lifecycle. Issue 14 is the first content for that lifecycle, not a separate feature.
+
+Problems it solves:
+
+- Station instructions have no owner and no change control, so they go stale when a board changes.
+- Wrong pages, and pages whose author has left, are never handed over or corrected.
+- Instructions exist in English only, so translation falls informally on the same few returners.
+- Untaught steps, such as FORGE reject logging, become part of a known card.
+
+### B. Learning from the floor
+
+A feedback loop. Issue 11 is a hall-level summary of issues 5 and 7, so it is not a separate build. Group B feeds group A: every captured question or near miss should end in a new card version, with the reason for the change recorded.
+
+Problems it solves:
+
+- The same mistakes and the same repeat questions come back every October.
+- Halls have no route back into the course content.
+- Near misses produce no change at the station.
+
+### C. Critical-station succession
+
+Issue 8 is how issue 1 is delivered. Knowledge items from transfer sessions also feed group A.
+
+Problems it solves:
+
+- When veterans retire, tacit skill such as "the sound" of a drifting station leaves with them.
+- Veteran teaching time is invisible and unplanned, and nothing measures how fast new elves get going.
+- A station handover slows output and raises rejects for weeks.
+
+### D. Returners recognised
+
+The summer preference question (issue 16) feeds placement (issue 2). The whole group depends on the Council approving station history.
+
+Problems it solves:
+
+- Returners are rostered as strangers ("fourth season, fourth first day").
+- The roster PDF tells a hall nothing about who is arriving.
+- Returners repeat the full course.
+- Seasonal elves have no contact between seasons.
+
+### E. The first weeks for new and late starters
+
+None of the build phases below covers this group yet.
+
+Problems it solves:
+
+- Late headcount leaves the ~900 mid-October starters with only a 1-day course.
+- A new elf with nobody assigned "stands there looking busy".
+- Elves drop out in the first weeks and nobody gets an early signal. The signal must stay at hall level.
+
+### Hall-lead view
+
+Issue 12 is not a problem group of its own. It shows group A (which cards changed), group C (which stations are short) and groups D and E (who is arriving), so it is built on top of them.
+
+### What the grouping shows
+
+1. Group E has no build phase. Issues 10, 13 and 15 are all new and unscheduled.
+2. The Council constrains every group except A. Group B needs anonymity rules, group C needs a minimum group size, group D needs approval for station history, and group E's dropout signal must stay at hall level. That makes A the safest place to start.
+3. The loop between A and B is the core of the idea. Cards without the feedback loop would go stale again.
+
 ## Domain objects
 
 ### Hall
