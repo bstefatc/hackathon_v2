@@ -194,9 +194,15 @@ def section_a():
         le = sum(1 for r in hn if r["left_early"] in ("Y", "yes") or (r["left_early"] == "" and d(r["contract_end"]) < cutoff))
         ls = sum(1 for r in hn if d(r["contract_start"]) > STD_START)
         one = sum(1 for r in hn if r["course_attended"].startswith("1-day"))
-        print("   %-22s %9s %12s %12s %10s %10s" % (h, sup(len(hn)), sup(le) + " (" + sup_pct(le, len(hn)) + ")",
-              sup(ls), sup(one), sup(len(hr))))
+        w3 = sum(1 for r in hn if (d(r["contract_end"]) - d(r["contract_start"])).days <= 21)
+        print("   %-22s %9s %12s %12s %10s %10s   contract <=21 days: %s" % (h, sup(len(hn)), sup(le) + " (" + sup_pct(le, len(hn)) + ")",
+              sup(ls), sup(one), sup(len(hr)), sup(w3) + " (" + sup_pct(w3, len(hn)) + ")"))
     print("   * left early = flag Y/yes, or blank flag with contract_end before 2025-12-23")
+    flagged = [r for r in new if r["left_early"] in ("Y", "yes") or (r["left_early"] == "" and d(r["contract_end"]) < cutoff)]
+    short = [r for r in new if (d(r["contract_end"]) - d(r["contract_start"])).days <= 21]
+    print("   Check against a three-week window: newcomers whose contract_end is within 21 days of contract_start: %d;"
+          " left early (definition above): %d; in both: %d" % (len(short), len(flagged), len(set(map(id, short)) & set(map(id, flagged)))))
+    print("   (contract_end is the contract's end date, not a recorded last day worked)")
     print("   Returners whose previous hall differs from current, by current hall (six halls, normalised):")
     for h in SIX_HALLS:
         hr = [r for r in rp if nh(r["hall_or_team"]) == h]

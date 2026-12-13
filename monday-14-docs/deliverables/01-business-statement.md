@@ -51,7 +51,7 @@ We expect stable answers kept current at the station, with hands-on teaching lef
 - hands-on, safety-relevant and "is this right?" teaching stays with a person and counts as work (`HAL-37`, `HAL-42`);
 - returners learn what differs in the new hall, which Mira wished she had known before starting (`MIR-18`) rather than starting from zero (`MIR-28`), with nothing recorded about them;
 
-**then**, for the hall in weeks 1–4: fewer recurring questions per newcomer reach veterans; hands-on questions do not fall, since a fall can mean elves have gone quiet (`HAL-12`); out-of-date guidance causes no harm and incidents do not rise; output and overtime are no worse; and elves say it felt better "without anyone being ranked or watched" (`SAN-11`).
+**then**, for the hall in weeks 1–4: fewer recurring questions per newcomer reach veterans; hands-on questions do not fall, since a fall can mean elves have gone quiet (`HAL-12`); incidents do not rise, and no harm from out-of-date guidance is found (absence of a record is not zero, see S4); output and overtime are no worse; and elves say it felt better "without anyone being ranked or watched" (`SAN-11`).
 
 **It is wrong if** the recurring questions need a person (`HAL-05`, `OQ-15`); elves ignore station guidance (Halvard knows no clean case of unaided card use, but never counted, `HAL-38`); or upkeep costs veterans more time than it saves.
 
@@ -66,9 +66,9 @@ Measures are per hall and intake, or per department where no hall is recorded (S
 | S1 | Recurring questions to veterans per newcomer in weeks 1–4, split into "answer does not change" and "must be shown" | First down, second not down | None comparable; the tally is one technician's season, unsplit (`HAL-03`, `HAL-05`) | Halvard would share it, standing by as it is read (`HAL-26`, group). Eira: hall level, marker not the lead who rosters or rehires, elves told, full written conditions to Council first (`EIR-21`, `EIR-22`) |
 | S2 | Checked stations whose guidance matches the current setup | Up | None: no card list (`HAL-49`) or comparison known (`HAL-44`) | Eira, group: "equipment, not elves" if nobody can be re-identified (`EIR-14`); alone: "a role is often one person" (`EIR-33`) |
 | S3 | Elves saying the first weeks went better, asked anonymously and voluntarily | Up | None | Eira: earlier slip wording was self-assessment (`EIR-35`); anonymous check-in discussable once she sees design (`EIR-10`, group). Bram expects hall-lead-run October slips forgotten when behind (`BRA-37`) |
-| S4 | Incidents by weeks since start, no names; harm from wrong guidance | Not up; zero | ~190 (brief §5); 58% early (`SAG-08`) | For grouped counts only, Eira (group): in principle, with suppression and Council review first (`EIR-12`); no cause field in sample (`DAT-12`); no known near-miss record (`P-10`) or Quality route (`OQ-56`) |
+| S4 | Incidents by weeks since start, hall level, no names | Not up | ~190 (brief §5); 58% early (`SAG-08`) | For grouped counts only, Eira (group): in principle, with suppression and Council review first (`EIR-12`). Harm from wrong guidance is not a measure but a stop condition (see below): with no cause field (`DAT-12`), no known near-miss record (`P-10`) and no known Quality route (`OQ-56`), its result stays "unknown", not zero, until a cause review is agreed |
 | S5 | Hall output against plan; overtime | No worse | Bram's weekly figures, unseen (`BRA-34`) | No cause claim (`EDW-02`, group); hall overtime is a new request to Saga, for Council review, small groups combined (`SAG-45`) |
-| S6 | Newcomers leaving within three weeks | Watch only | ~14% (`SAG-05`); sample 9.1–17.0% by hall (`DAT-07`) | Needs Saga (`SAG-44`); reasons uncertain (`SAG-05`, `DAT-03`) |
+| S6 | Newcomers leaving within three weeks | Watch only | ~14% (`SAG-05`). Sample: first-season contracts ending within 21 days of start, 9.1–17.0% by hall (`DAT-07`); a contract date, not a recorded last day worked | Needs Saga (`SAG-44`); reasons uncertain (`SAG-05`, `DAT-03`) |
 | S7 | Exit survey "prepared well", first-season and returning separately | Watch only | 38% (brief §5); sample `DAT-08` | No hall field in sample (`DAT-10`); misses leavers (`SAG-04`) |
 
 **No baseline and no accepted method yet:** time to work alone (brief §9, `P-11`), since a lead judging elf by elf assesses individuals, Eira said (`EIR-19`, `EIR-20`; Not accepted); and teaching hours, unrecorded (`BRA-24`) and not provable by counting or timing individuals (`EIR-08`, group round).
@@ -81,6 +81,7 @@ Both depend on the design (Appendix B). Stated stop conditions:
 
 - Bram, shown an earlier proposal on 11 December: a wrong or stale card at a bench, or veterans pulled off the floor when he cannot spare them (`BRA-22`).
 - Santa, shown the same: an elf getting hurt, or a veteran "treated as a source to be mined instead of asked" (`SAN-09`). At a station that can hurt an elf, he would "rather see a person there than a card nobody has checked" (`SAN-17`).
+- This draft's proposal, not a stated condition: confirmed harm from wrong or out-of-date guidance stops a pilot. Today it cannot be confirmed or ruled out (S4), so the team needs an agreed way to review incident causes before a pilot starts.
 
 Nothing may disrupt production before the Night (brief §7), so any earlier demonstration uses the synthetic data (brief §6).
 
