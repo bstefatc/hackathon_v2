@@ -119,7 +119,7 @@ The pod checks its own documents and demo for a stated condition written as an a
 
 ## 4. How our pod uses AI to deliver it
 
-AI drafts at every stage; a person decides what counts. Tools: Claude Code (Claude Opus) for agent workflows and builds, OpenAI Codex (GPT-6.3 Astra) for cross-model review and blind tests, and Gemini through Antigravity as a second critic. Consequential uses are logged in `process/ai-usage-log.md`; the rows for the 13 December workflows (rows 9 to 13) await a named teammate's sign-off, like every other row. Three examples of AI changing an outcome:
+AI drafts at every stage; a person decides what counts. Tools: Claude Code (Claude Opus) for agent workflows and builds, OpenAI Codex (GPT-6.3 Astra) for cross-model review and blind tests, and Gemini through Antigravity as a second critic. Consequential uses are logged in `process/ai-usage-log.md`; the rows for the work of 13 and 14 December (rows 9 to 14) await a named teammate's sign-off, like every other row. Three examples of AI changing an outcome:
 
 - **Blind tests, earlier design.** A Codex agent that never saw the guard code wrote tests from the spec; their first run caught a Python 3.11 import error and a spec that disagreed with the real problems file. Both were fixed (log row 6).
 - **Before asking stakeholders.** A browser agent found seven chat sessions the team had not recorded, so no duplicate question was posted (log row 7).
@@ -170,7 +170,7 @@ Tuesday's exit check: load, question board, trays, confirm, print and revisions 
 - **The confirmed answer is a rehearsal.** The tray location and confirmer are invented, and the role does not exist at NPE (BRA-20). M1 counts tool states, not an elf's outcome.
 - **Trays is the least-named phrase** in the sample (SD-43), and bench phrases are not more common in the hall departments (SD-44); paper can carry it (HAL-47).
 - **No owner after the demo** (SAN-19, OQ-54): an app with no named owner is Pip's one "no" (PIP-32).
-- **Who corrects a card in October is open.** Confirmers' hours are January to August only. Bram said a role covered only in those months is empty when the cards go wrong (BRA-35), and for an October change he would let setup technicians spend about fifteen minutes on a card but would not promise a rule (BRA-38).
+- **Who corrects a card in October is open.** Confirmers' hours are January to August only. Bram said a role covered only in those months is empty when the cards go wrong (BRA-35), and for an October change he would let setup technicians spend about fifteen minutes on a card but would not promise a rule (BRA-38). Asked on 13 December about a shift when the technicians are all teaching, he said checking a card is nobody's job today and that they, who have the authority, have no spare time (BRA-41, BRA-42).
 - **Human checks due by 14 December, 18:00 Kyiv.** As of 13 December: the four roles are not yet mapped to teammates; no usage-log row is signed by a named teammate; the answer key's two labellers and the sign-off for the hazard list and lane rule are not named; the hours are unchecked by a teammate.
 
 ## 8. Sources

@@ -378,6 +378,8 @@ Roles: P1 data and rules, P2 web and print, P3 AI and eval, P4 tests, CI and evi
 
 ## 12. What happens to each existing draft
 
+Each draft is described as it stood when this proposal was written, on 13 December 2026. Three of them (Bench Guide v3, Station Coach, and Station Knowledge & Change Control in `gate-1-decision-proposal.md`) were revised that evening in pull request 22; the rows below do not describe the revised versions.
+
 | Draft | Fate | What is reused, with path |
 | --- | --- | --- |
 | [`gate-1-bench-guide-zero-runtime-ai.md`](gate-1-bench-guide-zero-runtime-ai.md) | Superseded as a candidate; partly reused | The argument for no AI in the main path, the edition and withdrawal semantics, LOCATE/SHOW/ASK with unknown going to ASK, and the AI boundary table. Not reused: its invented fixtures, the hall-wide lock, `CHECK (h = 1)`. |
