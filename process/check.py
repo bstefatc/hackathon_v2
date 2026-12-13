@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KNOWLEDGE = ROOT / "knowledge"
 
-PREFIXES = "HAL SAG MIR BRA PIP EIR SAN TOV MRS EDW HEL JUN GRE HST".split()
+PREFIXES = "HAL SAG MIR BRA PIP EIR SAN TOV MRS EDW HEL JUN GRE HST DAT".split()
 FINDING_ID = re.compile(r"\b(?:%s)-\d{2}\b" % "|".join(PREFIXES))
 PROBLEM_ID = re.compile(r"\bP-\d{2}\b")
 QUESTION_ID = re.compile(r"\bOQ-\d{2}\b")
@@ -34,7 +34,7 @@ EVIDENCE_BASIS = {
     "Observation", "Reported record", "Reported aggregate", "Reported precedent",
     "Process account", "Estimate", "Preference", "Stakeholder judgment",
     "Council position", "Sponsor criterion", "Operational constraint",
-    "Evidence gap", "Host guidance",
+    "Evidence gap", "Host guidance", "Team measurement",
 }
 SIGNALS = {"core_problem", "hard_constraint", "measurement_trap", "process_context", "missing_data_gap"}
 REQUIRED = ["Finding ID", "Stakeholder", "Topic", "Finding", "Evidence basis",
@@ -98,7 +98,7 @@ def check_findings() -> tuple[set[str], dict[str, str]]:
         for column in ("Session", "Date", "Speakers", "Format", "Answers", "Opening words", "What it covered", "Shown a proposal", "Transcript"):
             if not (row.get(column) or "").strip():
                 err(where, f"empty cell: {column}")
-        if row.get("Format") not in {"solo", "group", "host"}:
+        if row.get("Format") not in {"solo", "group", "host", "dataset"}:
             err(where, f"unknown Format: {row.get('Format')!r}")
         if not (row.get("Answers") or "").isdigit():
             err(where, "Answers is not a number")

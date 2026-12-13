@@ -14,14 +14,14 @@ Head of IT (brief §4). He runs The Hollow, owns IT security and co-signs the se
 
 ## What they see going wrong
 
-- His 2025 audit of about 9,000 wiki pages found 61% unedited in three years and about 1,400 without an owner; old pages rank high in search (`PIP-01`, `PIP-02`). He described no process for settling conflicting pages; wrong-page reports sit with IT when a page has no owner, and he knows of no offboarding step that reassigns a leaver's pages (`PIP-05`, `PIP-12`). → P-06
+- His 2025 audit of about 9,000 wiki pages found 61% unedited in three years and about 1,400 without an owner; old pages rank high in search (`PIP-01`, `PIP-02`). The organisers' synthetic Hollow sample has 1,421 pages without a live owner, and its age share depends on the cutoff (`DAT-16`, `DAT-17`). He described no process for settling conflicting pages; wrong-page reports sit with IT when a page has no owner, and he knows of no offboarding step that reassigns a leaver's pages (`PIP-05`, `PIP-12`). → P-06
 - He is asked to "fix search", usually with nobody lined up to fix the content: "better search on top of 1,400 ownerless pages just finds the stale ones faster" (`PIP-23`). → P-06
 - He had read low views as elves not looking. Learning that the floor has no terminals and phones stay in lockers changed that reading (`PIP-04`). → P-05
 - LISTA, Henrik Dahl and other single-person knowledge; see the last part of this profile. → P-15
 
 ## What they know first-hand, and where it stops
 
-He can vouch for metadata: page counts, age, ownership, views, and what the index holds (`PIP-01`, `PIP-03`). The audit did not test whether any page is correct (`PIP-01`). He does not know how the 200 full-text pages in the sample were chosen (`PIP-03`), and by his account the sample has no field for station, revision, authority, language or permissions (`PIP-07`).
+He can vouch for metadata: page counts, age, ownership, views, and what the index holds (`PIP-01`, `PIP-03`). The audit did not test whether any page is correct (`PIP-01`). He does not know how the 200 full-text pages in the sample were chosen (`PIP-03`), and by his account the sample has no field for station, revision, authority, language or permissions (`PIP-07`). The sample received on 13 December matches that: eight index columns, none of those, and 203 texts, three for pages missing from the index (`DAT-16`, `DAT-18`).
 
 His side is systems and the data centre (`PIP-13`). He does not know:
 
