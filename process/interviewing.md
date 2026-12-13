@@ -97,6 +97,14 @@ These worked on 10 December 2026. The site may have changed since; check before 
 - If the line drops, read the transcript before pressing "Ask again", so the question is not sent twice.
 - In a long sidebar, match a distinctive phrase from the title rather than the whole title; a long lookup has timed out before.
 
+Added on 13 December 2026 from a read-only inspection of the chat on 12 December and the contradiction-check run of 13 December (`MIR-7`, `SAN-6`, `PIP-8`):
+
+- When a send fails the site answers with a state rather than a reply: `rate_limited` (wait a minute), `busy` (someone in the pod already has a question waiting in that conversation), `budget` (the pod's daily allowance is used up), `stopped` (the organisers paused the chat), `oversize` (over 2,000 characters), `conversation_limit` (turn 80 reached) or `unauthenticated` (sign in again). Only `rate_limited` and `busy` are worth one retry; stop on the others.
+- The per-minute limit is shared by the whole pod, so running several agents at once does not ask questions faster. Separate conversations do not clobber each other, but throughput stays at a few messages a minute in total.
+- The chat site is not reachable from a cloud container (the agent proxy returns 403). Run posting agents on a teammate's machine.
+- In a browser shared by several agents, each agent opens its own tab in the same browser profile. The sign-in is a cookie on that profile, so a new tab is already signed in once a person has signed in once, and nobody else's tab is touched.
+- `process/chat_to_transcript.py` calls `write_text(..., newline=...)`, which needs Python 3.10 or later. On macOS's built-in Python 3.9 it fails at the last step; use a newer Python.
+
 ## 7. Prompt for starting an interview session
 
 Paste this as the first message in a fresh agent conversation opened in the repo. Replace the bracketed parts.
