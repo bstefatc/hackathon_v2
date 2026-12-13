@@ -1,5 +1,7 @@
 # Technical Solution Overview: "Bench Answers"
 
+> **Earlier proposal, not the team's choice.** This overview describes one candidate design. The team has not chosen a solution ([`../../proposals/README.md`](../../proposals/README.md) records no decision), and the business statement it was based on (v0.2) has been replaced by a solution-neutral draft v0.6. Rewrite this document once the team decides.
+
 | Field | Value |
 |---|---|
 | Status | Draft v0.2 |

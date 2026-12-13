@@ -33,7 +33,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 1. **One fact, one place.** A fact about NPE lives in one row of `knowledge/findings.csv` or one section of an organisers' document. Every other file cites it by ID, like `(HAL-03)` or `(brief §7)`, and does not restate it at length. Before adding a file, a list or a table, check that none of the existing ones already holds that kind of thing. The repo was reorganised on 11 December 2026 because three parallel evidence bases had grown; do not start a fourth.
 2. **Evidence and proposals stay apart.** `knowledge/` says what was heard and how sure we are. `proposals/` says what we might do. A proposal never becomes evidence, and a file in `knowledge/` never recommends.
 3. **Keep the limit with the claim.** Each finding has a "Scope or limitation" cell. If you quote the finding, carry the limit that changes its meaning: one person, an estimate, a question that carried the answer, a group round, a later contradiction.
-4. **Grade before you lean.** Before a proposal relies on a claim, check its strength grade in `problems.md`, or grade it with the ten grades in `knowledge/README.md`. `Withdrawn`, `Conflicting` and `Not accepted` claims cannot carry a proposal.
+4. **Grade before you lean.** Before a proposal relies on a claim, check its strength grade in `problems.md`, or grade it with the eleven grades in `knowledge/README.md`. `Withdrawn`, `Conflicting` and `Not accepted` claims cannot carry a proposal.
 5. **Nothing is approved.** No stakeholder has approved anything. They stated conditions. Write "Eira Lund said the Council would need", never "the Council approved". Words such as "validated", "confirmed" and "recommended" need a finding ID or a dated team decision behind them.
 6. **Confidences stay out.** Halvard Pine told the team something about himself in confidence and asked that it stay out of write-ups (`HAL-43`). It is in a verbatim transcript and must not be repeated, summarised or hinted at anywhere else. Use only the hall-level facts he stated openly. Treat any similar request the same way.
 7. **Team decisions are recorded where they apply.** When the team decides something about the proposal, write the decision and its date in `proposals/README.md`. Until a decision is written there, it has not been made.
@@ -44,8 +44,8 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 
 | Pattern | Means | Defined in |
 | --- | --- | --- |
-| `HAL-03`, `SAG-40`, ... | A finding: one claim by one speaker. Prefixes are listed in `knowledge/README.md`. | `knowledge/findings.csv` |
-| `HAL-1`, `ROUND-2`, ... | A chat session. One digit, or a name. | `knowledge/sessions.csv` |
+| `HAL-03`, `SAG-40`, ... | A finding: one claim by one speaker. `DAT-01` and on are the team's counts from the organisers' synthetic sample datasets. Prefixes are listed in `knowledge/README.md`. | `knowledge/findings.csv` |
+| `HAL-1`, `ROUND-2`, ... | A chat session. One digit, or a name. `DATA-ELFHR` and the other `DATA-*` keys are the organisers' sample datasets, counted by the team. | `knowledge/sessions.csv` |
 | `T07` | The seventh answer in a session. | the transcript |
 | `P-07` | A problem. The number is a position along a seasonal elf's path, not a priority. | `knowledge/problems.md` |
 | `OQ-12` | An open question. | `knowledge/open-questions.md` |

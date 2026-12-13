@@ -5,7 +5,7 @@ Everything the team knows about North Pole Enterprises and Challenge F, in one p
 | File | What it answers |
 | --- | --- |
 | [`findings.csv`](findings.csv) | What did each person say, in which conversation, and what does that statement not establish? One row per claim. Every other file cites these rows by ID. |
-| [`sessions.csv`](sessions.csv) | Which conversations were held, with whom, what the person was shown, and where the transcript is. |
+| [`sessions.csv`](sessions.csv) | Which conversations were held, with whom, what the person was shown, and where the transcript is. Also one row per organisers' sample dataset the team has counted (see [Datasets](#datasets)). |
 | [`topics.csv`](topics.csv) | The 14 values allowed in the Topic column and what each covers. |
 | [`problems.md`](problems.md) | Which business problems does the evidence show, for whom, and how sure are we? `P-nn`. |
 | [`open-questions.md`](open-questions.md) | What do we still not know, and whom do we ask in the live chat? `OQ-nn`. |
@@ -22,14 +22,14 @@ The verbatim material these files rest on is in [`../sources/`](../sources/READM
 
 | Column | Rule |
 | --- | --- |
-| Finding ID | Speaker prefix and a two-digit number: `HAL` Halvard Pine, `SAG` Saga Mistel, `MIR` Mira Tallow, `BRA` Bram Tinselwood, `PIP` Pip Kettleby, `EIR` Eira Lund, `SAN` Santa, `TOV` Tove Ambersmith, `MRS` Mrs. Claus, `EDW` Edwin Ledgerwood, `HEL` Helga Vinter, `JUN` Juno Brightwater, `GRE` Greta Nordberg, `HST` the chat's host. A new row takes the next free number for its prefix. |
-| Stakeholder | The speaker. One row never mixes two speakers. |
+| Finding ID | Speaker prefix and a two-digit number: `HAL` Halvard Pine, `SAG` Saga Mistel, `MIR` Mira Tallow, `BRA` Bram Tinselwood, `PIP` Pip Kettleby, `EIR` Eira Lund, `SAN` Santa, `TOV` Tove Ambersmith, `MRS` Mrs. Claus, `EDW` Edwin Ledgerwood, `HEL` Helga Vinter, `JUN` Juno Brightwater, `GRE` Greta Nordberg, `HST` the chat's host, `DAT` the team's own count from an organisers' sample dataset (see [Datasets](#datasets)). A new row takes the next free number for its prefix. |
+| Stakeholder | The speaker. One row never mixes two speakers. `DAT` rows say `Organisers' sample data`. |
 | Topic | One value from `topics.csv`. |
 | Signal | A rough filter: `core_problem`, `hard_constraint`, `measurement_trap`, `process_context` or `missing_data_gap`. It was assigned by an agent and is a search aid, not evidence. |
 | Finding | What the person said or saw, in the team's words, with short quotes where the wording matters. No advice and no conclusions of ours. |
 | Evidence basis | How the speaker knows it. See the list below. |
 | Scope or limitation | What the statement cannot establish: one person, one shift, an estimate, a question that carried the answer, a later contradiction. This cell matters as much as the Finding cell. Quote a finding without its limit and you have overstated it. |
-| Session, Answer turns | Where it was said. `ROUND-2` with `T31` is the reply to question 31 of that conversation. Session keys are in `sessions.csv`. |
+| Session, Answer turns | Where it was said. `ROUND-2` with `T31` is the reply to question 31 of that conversation. Session keys are in `sessions.csv`. For a `DATA-*` session the turn is the section label (`A1` to `E4`) in the output of `process/sample_data_stats.py`. |
 | Also said in | Other sessions and turns where the same speaker said the same thing. Filled when a later repeat was merged into this row. |
 | Absorbed IDs | IDs of rows merged into this one. An absorbed ID is retired: cite the kept ID. |
 
@@ -50,10 +50,11 @@ Evidence basis values:
 | Operational constraint | is saying what cannot be done, and when. |
 | Evidence gap | could not say. The row records that the person who should know does not. |
 | Host guidance | is the chat's host answering out of character. |
+| Team measurement | is the team itself, counting an organisers' sample dataset with `process/sample_data_stats.py`. Used only on `DAT` rows. Nobody at NPE gave the figure. |
 
 ## How strong a claim is
 
-A single finding is one person's statement. Before a proposal leans on a claim, grade the claim with these ten grades. `problems.md` carries a grade for each claim it makes.
+A single finding is one person's statement. Before a proposal leans on a claim, grade the claim with these eleven grades. `problems.md` carries a grade for each claim it makes.
 
 | Grade | Meaning |
 | --- | --- |
@@ -67,6 +68,9 @@ A single finding is one person's statement. Before a proposal leans on a claim, 
 | Withdrawn | Not confirmed when asked again. |
 | Conflicting | The same person gave two accounts that do not agree. |
 | Not accepted | A design was put to the person who must agree, and they did not accept it as described. |
+| Measured in sample | The team counted it from the organisers' synthetic sample datasets (`DAT` rows), under a definition the row states. The data are synthetic: the count shows what the sample holds and that a figure can be produced from data of that shape, not what is true at NPE. |
+
+A sample count does not raise or lower a stakeholder's grade. Where a `DAT` row reproduces, qualifies or does not reproduce a stakeholder's figure, the strength cell keeps the stakeholder's grade and adds the `DAT` row with what it shows; `Measured in sample` alone grades a claim only the sample makes. Such a claim can describe the data NPE says it holds; it cannot carry a statement about NPE's elves.
 
 A repeat counts toward `Repeated` or `Two people` only if it was unprompted. When the question carried the figure or the story and the person agreed, note the repeat and leave the grade where it was. The grades for the claims the team has examined are in the strength tables of `problems.md`; a claim that is not there has not been graded.
 
@@ -81,6 +85,23 @@ Three things weaken a row whatever its grade, and the limitation cell says when 
 Sessions up to `ROUND-3`, and the seventeen sessions from 12:36 on 11 December (`EIR-5`, `MIX-2`, `MIX-3`, `HOST-3`, `EIR-6`, `HOST-4`, `BRA-5`, `SAG-5`, `SAN-3`, `HAL-5`, `PIP-4`, `MIR-5`, `EIR-7`, `HAL-6`, `PIP-5`, `SAN-4`, `SAG-6`), have verbatim transcripts under `../sources/transcripts/`. Twenty short sessions held on the evening of 10 December and the morning of 11 December (`HAL-2` to `HAL-4`, `SAG-2` to `SAG-4`, `MIR-2` to `MIR-4`, `BRA-2` to `BRA-4`, `PIP-2`, `PIP-3`, `EIR-2` to `EIR-4`, `SAN-2`, `HELGA-1`, `HOST-2`) do not. For those, the findings rows are the only record in Git and the exact wording is in the signed-in team history of the chat. Never shorten those rows.
 
 On 11 December the 44 rows citing `ROUND-2` and `ROUND-3` were checked against the transcripts: 41 were corrected and 19 statements nobody had recorded were added. Rows from the earlier sessions (`before-round-1.md` and `ROUND-1`) had a lighter check the same day: every answer was checked for coverage, which added 19 rows, and every direct quote was matched to its answer, but the paraphrased rows were not re-audited one by one. Rows from the 21 sessions without a transcript cannot be checked in Git at all.
+
+The five `DATA-*` sessions are not conversations. Their source is the dataset itself, named in the Transcript cell, and every `DAT` row can be re-checked by running the script.
+
+## Datasets
+
+The organisers' synthetic samples promised in brief §6 were added to [`../sample_data/`](../sample_data/) in commit `69ea075` on 13 December 2026. The brief says they are realistic, "so expect the same problems as the real data" (brief §6). They are not NPE's records, and a figure counted from them is about the sample.
+
+| File | Rows | Session |
+| --- | --- | --- |
+| `elfhr_seasonal_extract.csv` | 3,000 elves | `DATA-ELFHR` |
+| `exit_survey.csv` | 2,500 responses | `DATA-EXIT` |
+| `workplace_incident_log.csv` | 190 incidents | `DATA-INCIDENTS` |
+| `onboarding_course_slides.csv` | 112 slides | `DATA-SLIDES` |
+| `hollow_page_index.csv` | 9,000 pages | `DATA-HOLLOW` |
+| `hollow_page_texts.csv` | 203 page texts | `DATA-HOLLOW` |
+
+[`../process/sample_data_stats.py`](../process/sample_data_stats.py) computes every `DAT` figure (`python3 -I -B process/sample_data_stats.py`). It prints each numerator, denominator and definition, and alternatives where a definition choice changes the result. It prints per-hall figures only for halls, never for an elf, and shows cells under 5 as `<5`. To add a count, add it to the script, rerun it, and add a `DAT` row whose limitation names the definition choices.
 
 ## Changing this folder
 
