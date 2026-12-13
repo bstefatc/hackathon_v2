@@ -1,6 +1,6 @@
 # Challenge F (Elf Onboarding): one-place summary
 
-Status: both deliverables are **DRAFT**. Gate A (Business Statement) and Gate B (Technical Solution Overview) are **not approved**: approver and date are empty in both. Every stakeholder is an AI-played persona and all sample data is synthetic, so every figure describes the sample, not the real company. This file summarizes `deliverables/` and `discovery/`; it adds no new evidence. Where this page and a source document differ, the source document wins.
+Status: both deliverables are **DRAFT**. Gate A (Business Statement) and Gate B (Technical Solution Overview) are **not approved**: approver and date are empty in both. Every stakeholder is an AI-played persona and all sample data is synthetic, so every figure describes the sample, not the real company. This file summarizes the `deliverables/`, `evidence/` and `discovery/` folders next to it; it adds no new evidence. Where this page and a source document differ, the source document wins.
 
 ## 1. The situation in 60 seconds
 
@@ -136,6 +136,6 @@ North Pole Enterprises hires about 9,500 seasonal elves; about 40% are new each 
 
 - `discovery/sample-data-analysis.md` names `hollow_page_text_classes.csv`, which was never produced.
 - The six Mermaid diagrams parse but were not checked rendered.
-- Analysis scripts in `opus-review-2/evidence/scripts/` hard-code local paths.
+- Analysis scripts in `evidence/scripts/` hard-code local paths.
 - Size and role estimates in the technical document (pod size, three engineers, costs) are assumptions, not facts.
 - Halvard's personal disclosure made in confidence in one session was deliberately left out of every document.

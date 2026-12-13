@@ -13,6 +13,7 @@ opus-review-2/
 ```
 
 ## Start here
+0. [SUMMARY.md](SUMMARY.md) — the whole review on one page: documents, people, problems, solution, hypotheses, technical design, risks, open decisions.
 1. [deliverables/01-business-statement.md](deliverables/01-business-statement.md) — Gate A document.
 2. [deliverables/02-technical-solution-overview.md](deliverables/02-technical-solution-overview.md) — Gate B document.
 3. [discovery/critique-business-statement.md](discovery/critique-business-statement.md) and [discovery/critique-technical-solution-overview.md](discovery/critique-technical-solution-overview.md) — independent adversarial reviews (P0–P3) with the fixes logged in the two `revision-log-*.md` files.
