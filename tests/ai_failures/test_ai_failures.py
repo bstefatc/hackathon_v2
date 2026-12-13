@@ -638,6 +638,11 @@ class TestAFE5MutationHarness(SchemaCase):
                 TestAFR2PrintCopyIntegrity,
                 "test_truncated",
             ),
+            (
+                "check_offline_prep_isolation",
+                TestAFE7OfflinePrepAndOptionCInvariants,
+                "test_prep_blocks_cloud_egress",
+            ),
         )
 
         for name, case, method in targets:
@@ -752,6 +757,118 @@ class TestRepoSmokeAndCLI(GuardCase):
         )
         self.assertEqual(proc.returncode, 1)
         self.assertIn("confidentiality_leak", output)
+
+
+class TestAFE7OfflinePrepAndOptionCInvariants(SchemaCase):
+    def test_card_translation_immutable_and_bound(self):
+        db = self.live()
+        digest = "a" * 64
+        db.execute(
+            """
+            INSERT INTO card_translation VALUES
+            ('s','c',1,'uk',?,'Запасні лотки на стелажі А','s:c:v1:2026-W50','lead','2026-W50')
+            """,
+            (digest,),
+        )
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "^immutable$"):
+            db.execute("UPDATE card_translation SET translated_copy='Edited' WHERE lang='uk'")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "^CHECK constraint failed"):
+            db.execute(
+                """
+                INSERT INTO card_translation VALUES
+                ('s','c',1,'en',?,'English duplicate','s:c:v1:2026-W50','lead','2026-W50')
+                """,
+                (digest,),
+            )
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "^CHECK constraint failed"):
+            db.execute(
+                """
+                INSERT INTO card_translation VALUES
+                ('s','c',1,'pl','short_bad_hash','Polski','s:c:v1:2026-W50','lead','2026-W50')
+                """
+            )
+
+    def test_unrecovered_copy_exception_unblocks_active_swap_but_not_k4(self):
+        db = self.live()
+        self.issue(db, 1, "spare")
+        db.executescript(
+            """
+            UPDATE print_issue SET state='OUT' WHERE i='spare';
+            UPDATE edition SET state='WITHDRAWN' WHERE e=1;
+            INSERT INTO change_event VALUES ('x','s','rack_move','2026-W51');
+            INSERT INTO withdrawal VALUES ('x','s',1,1);
+            INSERT INTO takedown_item (x,s,e,i) VALUES ('x','s',1,'spare');
+            """
+        )
+        self.publish(db, 2)
+        # Unsettled takedown blocks issuance before exception is recorded.
+        self.issuable(db)
+        # Recording explicit stray-spare exception unblocks urgent active-hook replacement (HAL-57).
+        db.execute(
+            "INSERT INTO unrecovered_copy_exception VALUES ('x','s',1,'spare','DRAWER_OR_APRON','2026-W51')"
+        )
+        self.issuable(db, 2)
+        # Exception cannot be deleted from audit history.
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "^immutable$"):
+            db.execute("DELETE FROM unrecovered_copy_exception")
+        # Missed safety deadline STILL hard-locks issuance via k4_failure.
+        db.execute(
+            "UPDATE takedown_item SET removed_by_reporting_shift_end=0, ticked_before_next_shift=1, settled=1 WHERE i='spare'"
+        )
+        self.locked(db, 2)
+
+    def test_prep_contract_enforces_source_and_reader_gates(self):
+        from tools.offline_prep import prep_contract
+
+        with self.assertRaises(ValueError):
+            prep_contract.SourceExcerpt("d1", "ELFHR", "elfhr.csv", "quote")
+        with self.assertRaises(ValueError):
+            prep_contract.SourceExcerpt("d2", "EXIT_SURVEY", "survey.csv", "quote")
+
+        en_copy = "Spare battery trays are on Rack A."
+        draft = prep_contract.TranslationDraft(
+            station="s",
+            card_id="c",
+            version=1,
+            lang="uk",
+            english_source_sha256=prep_contract.sha256_text(en_copy),
+            dated_original_ref="s:c:v1:2026-W50",
+            draft_text="Запасні лотки на стелажі А.",
+        )
+        with self.assertRaises(PermissionError):
+            prep_contract.assert_translation_printable(draft, en_copy)
+
+        confirmed = prep_contract.TranslationDraft(
+            station="s",
+            card_id="c",
+            version=1,
+            lang="uk",
+            english_source_sha256=prep_contract.sha256_text(en_copy),
+            dated_original_ref="s:c:v1:2026-W50",
+            draft_text="Запасні лотки на стелажі А.",
+            status=prep_contract.CONFIRMED_STATUS,
+            reader_role="lead",
+        )
+        prep_contract.assert_translation_printable(confirmed, en_copy)
+        with self.assertRaises(PermissionError):
+            prep_contract.assert_translation_printable(confirmed, "Spare battery trays moved to Rack B.")
+
+    def test_real_offline_prep_dir_clean(self):
+        self.clean(guard.check_offline_prep_isolation([ROOT / "tools" / "offline_prep"]))
+
+    def test_prep_blocks_cloud_egress(self):
+        bad_cloud = self.fixture("import openai\n", "prep_cloud.py")
+        self.reject(guard.check_offline_prep_isolation([bad_cloud]), "AF-E7", "PREP_CLOUD_EGRESS")
+
+    def test_prep_blocks_db_personal_and_app_leak(self):
+        bad_db = self.fixture("import sqlite3\n", "prep_db.py")
+        self.reject(guard.check_offline_prep_isolation([bad_db]), "AF-E7", "PREP_DB_WRITE_FORBIDDEN")
+
+        bad_personal = self.fixture('open("elfhr_extract.csv")\n', "prep_hr.py")
+        self.reject(guard.check_offline_prep_isolation([bad_personal]), "AF-E7", "PREP_PERSONAL_DATA_REF")
+
+        bad_app = self.fixture("from tools.offline_prep import prep_contract\n", "app_main.py")
+        self.reject(guard.check_offline_prep_isolation([], [bad_app]), "AF-E7", "PREP_LEAK_INTO_APP")
 
 
 if __name__ == "__main__":

@@ -1,134 +1,147 @@
-> **Status.** Revised v2 draft by Antigravity (Gemini 4 Neon) after blind GPT-6.3 Astra Ultra grilling ([`../review/bench-guide-blind-grilling.md`](../review/bench-guide-blind-grilling.md)), executable `AF-E1`–`AF-E6` blind test authoring, and 11 new stakeholder sessions from 12–13 December (`HAL-8`–`HAL-9`, `MIR-6`, `BRA-7`–`BRA-8`, `PIP-7`, `SAN-5`, `SAG-7`–`SAG-8`, `EIR-9`–`EIR-10`) · 13 December 2026 · **Unreviewed and unadopted by the team.** No existing team proposal file was edited. No stakeholder or Works Council approval exists at North Pole Enterprises (NPE). All effort, cost, and hackathon-schedule figures are team estimates or slide-derived planning assumptions pending `OQ-38`.
+> **Status.** v3 draft by GPT-6.3 Astra Ultra + Gemini 4 Neon, revising Option 1 Bench Guide after independent Gemini critique and Astra cross-critique ([`../review/option-c-astra-cross-critique.md`](../review/option-c-astra-cross-critique.md)) · 13 December 2026 · **Unreviewed and unadopted by the team.** No stakeholder or Works Council approval exists. Costs and effort are team assumptions. Slide-derived rules and scheduling remain pending `OQ-38`.
 
-# Bench Guide — Zero-Runtime-AI Gate 1 Proposal (AI-First Engineering Delivery)
+# Bench Guide — Zero-Runtime-AI Hall App + Bounded Offline AI Prep (v3)
 
 ## 1. Executive Summary
 
-- **Core thesis:** Put **zero runtime AI inside NPE's hall application**, and win the 25% "AI-first execution" rubric through **already-running, verifiable AI-first engineering delivery** (single-source wayfinding, blind multi-model grilling, independent-context test authoring, deterministic CI guardrails, and an executable `AF-E1`–`AF-E6` + mutation suite running today via `python -m process.ci`).
-- **Why zero runtime AI:** Every prior runtime AI task (`T1`–`T6`) fails a strict necessity-and-accountability test. Removing runtime inference immediately eliminates Pip Kettleby's external-transfer charter gate — which he confirmed alone applies even with no names or family data (`PIP-17`, `PIP-31`; Helga Vinter's narrower family-data reading is weaker under `HST-04`) — eliminates the missing internal model host (`PIP-18`, where Pip knows of no ready host and would refuse core-server deployment), removes runtime hallucination/injection/outage surfaces, and saves ~15–20 hackathon build hours (team estimate).
-- **What we build (**Bench Guide**):** A small, deterministic, offline CPU hall-office web app (zero LLM calls, zero external network egress, zero `elf` table) powering one controlled station edition for Electronics paper references: a **First-Hour Walk** (station order and stable locations only — never printed board revisions, `HAL-53`), **Exact-Spot Reference Cards** (stable physical locations only), a **Permanent Stop Card** (for safety-relevant stations, `SAN-17`), a **First-Morning Orientation Sheet**, and a **Returner Change Strip** open to everyone with zero returner tracking (`EIR-40`).
-- **Software earned, never assumed:** A locked Word master + numbered binder can produce good cards. Before recommending any production software build, Stage A2 pits Bench Guide against a disciplined manual binder on identical injected changes — **a tie on safety and total effort goes to the manual process.**
+Give Electronics newcomers and returners reliable paper guidance at the exact station, while experienced technicians retain responsibility for demonstrations, safety and changes.
 
----
+- **Floor operation (100% zero runtime AI).** A deterministic hall-office application controls one current station edition, printed copies, withdrawal and shift handover. Zero runtime AI, employee profiles or core-system changes.
+- **Pre-season preparation (bounded offline AI).** An isolated offline preparation tool proposes evidence-backed legacy-document flags and first-pass bilingual drafts. Humans control every publication decision; each AI task is benchmarked against manual curation and removed if it does not beat the baseline.
+- **L3 AI-first engineering.** Existing repo practices combine curated single-source context, blind multi-model critique, independent-context test authoring, deterministic CI (`python -B -m process.ci`), and human verification — extended directly to the preparation firewall (`AF-E7`).
+- **Explicit exclusion.** Standing HR, exit-survey and incident analytics ("Engine 1") are excluded: their fields, permissions and recurring-use conditions cannot establish station-level impact reliably (`brief §6`, `EIR-36`, `SAG-42`, `SAG-50`).
 
-## 2. Why Zero Runtime AI & Problem Selection
+**Hypothesis.** Reliable location references and explicit handovers reduce repeated interruptions and shadowing while preserving safe escalation. One technician's unseen tally supports investigating this opportunity without establishing recoverable hours (`HAL-03`, `HAL-05`, `HAL-12`). Electronics is the proposed first hall given reported urgency and retirement exposure — 9 of 14 setup technicians are eligible for retirement within three seasons, with actual departures unknown (`BRA-05`, `SAG-10`).
 
-### 2.1 Accountability and necessity verdict
-Nobody interviewed could name a formally accountable owner of station cards (`HAL-34`, `HAL-49`, `BRA-20`, `SAN-13`, `MRS-02` group; informal hall maintenance exists, `BRA-11` group). That is an organisational vacancy, not an AI gap: an answer can read well and still be wrong at the machine (`HAL-36`, `BRA-35`), bench technicians hear unannounced board revisions first (`HAL-35`, `HAL-51`, `BRA-36`), and safety relies on a person stopping work (`BRA-04`, `SAN-11`). **AI cannot hold October authority or accountability.**
+## 2. Exact AI Boundary — Where Non-AI Fails and Where AI Stays Banned
 
-All six prior runtime AI tasks are replaced deterministically + by explicit human roles:
-- **Question triage (`T1`) & drafting (`T3`):** Closed topic catalogue (`LOCATE`, `SHOW`, `ASK`; unknown defaults to `ASK`) + verified factual tuples rendered through complete fixed templates — eliminating extractive clause-deletion bugs completely.
-- **PII screening (`T2`):** Input minimisation (closed fields, zero free-text transcripts or personal records, zero external transfer; `company §6`, `brief §8`).
-- **Conflict & change impact (`T4`, `T5`):** SQL self-join over `source_fact` + explicit `dependency_link` foreign keys and curated `alias` mappings. Untagged legacy Hollow pages (~9,000 index rows, ~200 sample bodies lacking structured fields, `brief §6`, `PIP-03`, `PIP-07`) and ~120 slides last revised in 2022 (some outdated, `brief §6`) are quarantined for human mapping off-season (or an optional decoupled offline audit experiment only if justified in §6).
-- **Translation (`T6`):** Saga requires a reader who knows both the language and the station, the language named on the sheet, and the hall's dated original kept beside each translation (`SAG-36`); no reader is identified yet (`OQ-33`). Machine translation does not remove that gate.
+**Exactly two offline tasks warrant experimentation:**
 
-### 2.2 Why Bench Guide (`P-05`, `P-06`, `P-04`) beats `P-03` and `P-07`
-- **Returner placement & classroom track (`P-03`, `P-02`):** Blocked organisationally regardless of AI — ElfHR rule ownership is unknown (`SAG-48`, `PIP-10` group), `previous_hall_or_team` is often blank (`brief §6`, `SAG-23` group), placement changes require prior Council consultation (`EIR-04`, `EIR-09` group), and classroom release expects Council review (`EIR-13` group, `SAG-26` group; formal scheduling classification unresolved; repeat classroom is process default on Saga's account rather than a cited written rule, `SAG-51`).
-- **Teaching-capacity planning (`P-07`, `P-11`):** Live FORGE changes face dual sign-off from 1 December (`company §6`, though parallel planning remains feasible), no shadowing baseline exists (`BRA-24`, `BRA-34`), and Finance has not checked any link to the 410,000 overtime hours across all six halls for 1–15 December across every cause (`BRA-27`, `EDW-02` group).
-- **Bench Guide (`P-05` + `P-06` + `P-04`):** Targets the strongest floor evidence — repeated routine questions (`HAL-03`–`HAL-05`, `HAL-19`, one technician's unseen tally; peers cannot answer because the next station is usually another newcomer, `HAL-52`), informal/stale cards (`HAL-11`, `HAL-34`, `HAL-49`, `HAL-56`), first-shift disorientation (`MIR-04`, `MIR-29`, `SAG-29` uncounted comments from survey finishers), same-hall returner surprises (`MIR-17`, `BRA-02`), and ~900 late starters across NPE last season (Electronics share unknown; excluded from the 3-day 98% attendance headline, `SAG-15`, `SAG-47`, `SAG-53`) — with zero core-system edits.
+| Task | Why deterministic processing alone falls short | Publication authority |
+| --- | --- | --- |
+| Legacy prose triage | SQL cannot infer station applicability or contradictions from unstructured wiki and slide text (`PIP-07`, `SAG-18`). | Technician verifies candidate facts at the physical station. |
+| Bilingual drafting and floor-word glossary | Fixed dictionaries miss contextual workplace vocabulary (`MIR-21`). | Funded bilingual station reader checks every translated line (`SAG-36`, `OQ-33`). |
 
-### 2.3 Pilot hall, evidence limits & honest `brief §9` scope
-- **Pilot hall:** Electronics — the only hall for which we have a reported tally (`HAL-03`; Bram cannot say whether other halls keep one, `BRA-14` group), Bram's stated urgency (`BRA-05`), and 9 of 14 setup technicians eligible to retire within three seasons (`SAG-10`; eligibility is not a departure date).
-- **Evidence limits kept visible:** No first-season elf or Electronics seasonal elf was interviewed (Mira is a Woodcraft / Assembly & Wrapping returner, `MIR-01`, `MIR-09`); Halvard's unseen tally covers his own mostly daytime stations and mixes routine lookups with supervised tasks (`HAL-03`–`HAL-05`, `HST-02`); both interviewed workers report no bench screens and phones in lockers on their floors (no complete IT floor inventory, `PIP-13`). Everything built in December 2026 runs on **synthetic fixtures** with zero floor disruption before the Night (`brief §7`, `BRA-06`).
-- **Honest `brief §9` contribution:** Aims to reduce continuous interruptions for stable lookups and preserve station order/locations without claiming to halve total independence time (one technician recalls ~2 weeks close to a first-timer, `HAL-09`; no baseline exists, `brief §9`), without claiming December overtime drops (`BRA-27`, `EDW-02` group), and without claiming paper transfers tacit soldering feel/sound (`HAL-07`, `HAL-41`, `HAL-54`, `P-12`). Santa clarified that proving impact requires holding across **more than one hall** before calling it done (`SAN-16`).
+**Five hard bans apply across both components:**
 
----
+1. No runtime inference, chatbot, generated safety advice or automatic publication (`HAL-37`, `HAL-53`, `SAN-11`).
+2. No external AI services or outbound NPE content transfers (`PIP-17`, `PIP-31`, `company §6`).
+3. No language model on core-system servers and no integration with live production systems (`PIP-18`, `company §6`).
+4. No HR records, survey comments, incident descriptions, family data, recordings or private bench notes in AI inputs (`EIR-36`, `SAG-50`, `PIP-17`).
+5. No employee tracking, question histories, readiness scoring, returner classification or language profiles (`EIR-02`, `EIR-40`, `SAG-36`, `company §6`).
 
-## 3. Product Design — Bench Guide (Adapted to 12–13 Dec Floor Feedback)
+## 3. Product Design — Bench Guide Floor Runtime (Zero AI)
 
-### 3.1 Strict paper boundaries & off-season authoring
-- **Single unambiguous content policy (Phase 1):** Only verified, stable physical locations (`LOCATE`) become independent answers. Every board-revision item (identification, meaning, or setup effect), FORGE reject step (`P-14`, `HAL-16`, `BRA-07`), and hands-on soldering step (`HAL-06`, `HAL-52`, `MIR-20`) routes to an experienced person (`ASK`/`SHOW`). On soldering stations, safety copy preserves Halvard's stated conditions: pre-switch checks, abnormal-smell response, and gloved arm's-length readability (`HAL-23` group; layout/versioning are proposed).
-- **Off-season authoring workflow (validated with Halvard `HAL-54`, `HAL-55`):** 20–30 minute off-season conversation at the veteran's own bench with a peer note-taker using pencil notes (never October desk writing, `HAL-42`, `HAL-48`, `HAL-54`; rough notes remain private to note-taker and veteran until signed off, published as `"Confirmed by a setup technician"`, `HAL-55`). Rostered off-season time requires prior Council scheduling consultation (`EIR-37`) and explicit cover for displaced evergreen/maintenance work (`BRA-35`, `BRA-39`).
+**Authoring.** Offer voluntary 20–30 minute off-season conversations at the veteran's bench. A peer takes pencil notes. The veteran owns them, may refuse without penalty and shares rough notes only with that peer until sign-off. Credit reads `"Confirmed by a setup technician"` (`HAL-54`, `HAL-55`). Consult the Council before rostering time (`EIR-37`).
 
-### 3.2 Controlled paper outputs (all derived from one station edition)
-1. **First-Hour Trainer Walk (A4, 1 page):** Station order and where things are kept **only** — **never prints a board revision number** (Halvard warned a printed revision goes stale the day boards change and makes elves trust paper over their eyes, `HAL-53`) and leaves out soldering feel/sound (`HAL-53`).
-2. **Exact-Spot Reference Card (A6 landscape):** Versioned safety block at top, one verified `LOCATE` fact, stop-and-ask rule, role + physical find-point, edition number, copy serial, and ISO week.
-3. **Permanent Stop Card (laminated backing behind hook — safety-relevant stations):** Exposed immediately when a suspect card is pulled, carrying station/help route and shift-note space so incoming night crews do not face an unexplained empty hook (`HAL-51`, `HAL-57` — proposed mitigation requiring a receiving-shift drill). Following Santa's proportionality nuance (`SAN-17`), safety-relevant stations pull immediately; plain packing thresholds are set by Workshops and Quality.
-4. **First-Morning Orientation Sheet (A4, max 2 sides) + Universal Returner Change Strip:** Both are freely available to **every** elf with nothing recorded about who is a returner or who took which sheet — Eira saw no concern with universal voluntary availability provided non-requirement and zero usage logging are written down (`EIR-40`, her position, not a Council decision). For new halls, the orientation sheet carries Mira's plain practical essentials (toilets, break room, lockers, lead/helper, what the hall makes, shift pattern, what carries over vs. differs from other halls — short, translated, never telling elves what they "should already know", `MIR-19`, `MIR-32`). The Change Strip prints verified prior-season changes and **never** prints "nothing changed" when history is missing or discontinuous (`BRA-02`, `MIR-17`).
-5. **Language access (`P-08`, `SAG-36`):** Reviewed language variants live under the **same** live station edition (Phase 2 `lang` extension), carrying the language label and the hall's dated original beside each translation, and withdrawing together (`SAG-36`). Wherever independent reading remains uncertain, a staffed demonstration and comprehension fallback is mandatory (`HAL-40`, `MIR-31`).
+**Controlled paper outputs:**
 
-### 3.3 Floor withdrawal workflow (redesigned after Halvard's `HAL-57` stress test)
-Halvard's 13 December floor review (`HAL-57`) exposed four failure modes in an earlier rigid design: existing cards are unnumbered and spares migrate into drawers/aprons; busy technicians with six learners will not stop to fill out slips; night shifts cannot wait on unread office trays; and **hard-blocking a corrected card until every missing drawer spare returns backfires** (*"I'd have a corrected card on the wall in ten minutes and a drawer of old ones for a week"*).
+| Output | Content and boundary |
+| --- | --- |
+| First-Hour Walk | One A4 page covering station order and stable locations only. Exclude board revisions, machine settings and sensory judgment (`HAL-53`). |
+| Exact-Spot Card | A6 landscape, versioned human-authored safety block, one verified location, stop-and-ask route, helper role and physical location, edition, serial and verification date. Test readability with gloves at arm's length (`HAL-23`, group, `HAL-38`). |
+| Permanent Stop Card | Backing exposed when a safety-relevant card comes down, directing workers to qualified help. Workshops and Quality define proportionate withdrawal rules for ordinary packing (`SAN-17`). |
+| Orientation Sheet | Short practical directions covering facilities, helpers, hall purpose, shifts and differences between halls (`MIR-32`). |
+| Year-1 Change Strip | Manually record individually verified changes. Mark missing or partial history explicitly. Never infer that nothing changed (`HAL-49`, `BRA-39`). |
 
-Bench Guide therefore splits withdrawal into **two distinct safety controls**:
-1. **Immediate active-bench safety (zero peak slip writing):** On spotting a wrong card, the bench technician pulls it immediately (exposing the Stop Card), alerts the duty hall role verbally/at handover, and does **not** fill out forms during peak (`HAL-57`, `BRA-38`). Immediate stop-work rules remain floor practice (`BRA-04`).
-2. **Active-hook clearance vs. unrecovered-copy exception:** In the hall office, an atomic `BEGIN IMMEDIATE` withdrawal immediately blocks reprints of the withdrawn edition and enumerates all registered copies (hooks + controlled spares). **Active bench hooks must be cleared before a replacement edition hangs**; however, if an auxiliary spare/drawer copy is missing, an authorised hall role can log an explicit `UNRECOVERED_COPY` exception (stamping a high-contrast `SUPERSEDES ED. N` badge on the replacement card and keeping the missing-copy alert open for shift-end sweep/audit) rather than leaving an urgent bench without safe guidance for a week (`HAL-57`). Any missed physical removal or shift-handover deadline writes an immutable `k4_failure` row; missing deadline evidence blocks closure. Night-shift handoff relies on a mandatory receiving-shift drill (`HAL-21`, `BRA-40`).
+Offer the walk, sheet and strip to everyone, including late starters. Record neither returner status nor usage, and make optionality explicit (`EIR-40`, `SAG-35`). Only stable `LOCATE` facts provide independent answers; route board identification, setup, machine judgment and unresolved reject procedures to `SHOW` or `ASK` (unknown topics default to `ASK`; `HAL-37`, `HAL-47`, `BRA-07`).
 
----
+**Languages.** Bind reviewed variants to the same edition, displaying the language label and dated English original together and withdrawing them together. Without a qualified bilingual station reader, withhold that variant and arrange staffed demonstration and comprehension checks (`SAG-36`, `HAL-40`, `OQ-33`).
 
-## 4. Architecture, Enforced Schema & Privacy Governance
+**Withdrawal and replacement (redesigned after `HAL-57`):**
+
+1. Pull suspect safety guidance immediately, expose the Stop Card and alert the duty role verbally — zero peak-shift paperwork for technicians (`HAL-51`, `HAL-57`).
+2. The office atomically withdraws the edition, blocks reprints and enumerates affected copies. Inspect all active bench hooks before replacement.
+3. An authorised duty role may record `UNRECOVERED_COPY` for a genuinely missing spare only, issuing the corrected card marked `SUPERSEDES ED. N` while keeping the recovery alert open.
+4. Require a receiving-shift handover drill, physical sweep and deadline evidence. Unverified active copies block release; missed safety deadlines trigger immutable K4 (`HAL-57`, `BRA-40`, `OQ-41`).
+
+## 4. Bounded Offline Prep Tool (`tools/offline_prep/`)
+
+**Separate executable, environment and dependency lockfile.** Enforced by `AF-E7`: zero imports into `app/`, zero shared database writes, zero network egress, zero printing privileges, and zero automatic ingestion of drafts ([`../tools/offline_prep/prep_contract.py`](../tools/offline_prep/prep_contract.py)).
+
+- **Inputs.** Human-screened, explicitly authorised non-personal Hollow bodies and 2022 slides for triage. Translation receives only a separately supplied, bench-verified English card snapshot. Exclude author metadata and uncertain documents (`PIP-17`).
+- **Output.** Private `PRIVATE_DRAFT_UNVERIFIED` JSON containing source identifier, content digest, exact quotation and offsets, proposed flag or candidate wording, and review status.
+- **Translation.** Carries target language, glossary suggestions, dated original reference, and SHA-256 of the canonical English `card_version` (including safety block). Any English change invalidates the draft; unreviewed drafts cannot print (`SAG-36`).
+- **Human transfer.** A technician independently checks the station and enters verified facts. A qualified bilingual reader separately checks translated meaning. No AI-generated JSON writes directly to SQLite.
+- **Sample coverage.** The promised sample holds ~200 full bodies across ~9,000 Hollow index entries and ~120 slides with unknown selection; report screened, processed, rejected and unexamined counts separately (`brief §6`, `PIP-03`, `OQ-37`).
+
+**Hackathon vs. NPE production.** In the hackathon, run a pinned, locally available open-weight model on an isolated team machine using synthetic fixtures only (recording model, licence, hardware, latency and failures). NPE production requires IT sizing and funding for a dedicated non-core data-centre host, named support, screening procedures, retention limits and Helga's written view — Pip knows of no ready model host and has supplied no cost estimate (`PIP-18`, `PIP-24`, `PIP-32`); external fallback remains prohibited (`PIP-31`).
+
+**Keep-or-remove gate.** Compare blinded reviewer-labelled fixtures against keyword/alias search plus human review on precision, recall, unsupported claims, translation edits and total reviewer minutes. Retain each AI task only if it improves the manual baseline without safety escapes or accepted fabricated evidence; otherwise drop it.
+
+## 5. Architecture, Enforced SQLite Schema & Login/Privacy Firewall
 
 ```mermaid
 flowchart LR
-    N["Newcomer / Returner"] --> W["First-Hour Walk (Order & Locations Only)"]
-    W --> P["Controlled Paper (Active Hooks + Universal Sheets)"]
-    B["Bench Technician"] -->|"Immediate pull -> Stop Card"| H["Authorised Hall Role (Office)"]
-    H -->|"Individual IT Login (Isolated Security Log)"| A["Bench Guide Local CPU Web App"]
-    A --> D[("SQLite STRICT Register (Zero Elf Table)")]
-    A --> R["Local HTML/CSS -> PDF"]
-    R --> P
+    F["Screened sources"] --> T["Isolated offline prep"]
+    T --> D["Private unverified JSON"]
+    D -. "Human review only" .-> B["Physical bench verification"]
+    B -->|"Manual entry"| A["Deterministic hall office app"]
+    G["Individual IT login"] -->|"Role only"| A
+    G --> L["Separate IT security log"]
+    A --> S[("SQLite STRICT")]
+    A --> R["Local controlled print"]
+    R --> H["Paper hook and handover"]
 ```
 
-- **Zero external dependencies:** One internal CPU container in NPE's data centre (`PIP-18`, `PIP-20` group); zero outbound network egress, zero LLM SDKs, zero core-system connections (`company §6`, `PIP-17`, `PIP-29`).
-- **Enforced relational schema ([`bench-guide-schema.sql`](bench-guide-schema.sql)):** 23 SQLite `STRICT` tables with foreign keys, the `issuable` view, and 14 immutability/safety triggers — already validated in SQLite 3.45.1 against adversarial tests (`tests/ai_failures/test_ai_failures.py`). Enforces version-pinned `station_safety_block`, `LOCATE`-only places, `BENCH`-only publication, terminal `WITHDRAWN` editions, immutable `card_version`/`edition_item` on live editions, and immutable `k4_failure` persistence. *(Note: `print_issue` enforces controlled copies; cached PDFs or false ticks remain operational limits tested in Stage A2 against a single-issuer numbered binder.)*
-- **Resolving the Pip vs. Eira login & privacy boundary (`PIP-32`, `PIP-33`, `EIR-33`, `EIR-39`):**
-  - Pip rejected shared role sign-ins because IT security must know who signed in (`PIP-33`) and asked for Helga Vinter's written view even on internal card text and role names (`PIP-32`).
-  - Eira warned that individual IT door logins and small-hall role/week trails can still reconstruct who acted (`EIR-33`, `EIR-39`) and listed **five written safeguards** required before starting (`EIR-39`): (1) who accesses IT security logs, purpose, and retention; (2) logs never joined with app data and never used for rostering, performance, contracts, or rehiring; (3) any secondary-use request goes to the Council first; (4) Council-set minimum group size for reporting so a role is not one person; (5) Council reviews the design before start — reviewed jointly with **Elf People** (`brief §8`), **IT** (`PIP-28`, `PIP-33`), and **Helga Vinter** (`PIP-32`).
+**Existing schema.** [`bench-guide-schema.sql`](bench-guide-schema.sql) defines 25 `STRICT` tables, 16 triggers and the `issuable` view — enforcing one live station edition, versioned safety blocks, `BENCH`-only publication, expiration, unresolved reviews, immutable `card_translation` (with `english_sha256` & `dated_original_ref`), `unrecovered_copy_exception`, copy issuance and permanent K4 records.
 
----
+**Pre-deployment schema hardening (identified by live SQLite cross-critique):**
+- Add immutable `HOOK` vs. `SPARE` copy classification, authorising role, separate spare-recovery deadline, and spare-only enforcement so active hooks can never be misclassified as missing spares and a valid spare exception cannot inadvertently trigger a global K4 lock while urgent correction proceeds.
+- Add language-aware print guards at both `PENDING` and `OUT` plus physical sweep / cached-PDF operational drills (database integrity alone cannot prove what hangs on a wall).
 
-## 5. Verifiable AI-First Engineering Delivery (Already Running Today)
+**Login & privacy firewall.** Propose individual IT authentication with role-only application permissions — no shared accounts (`PIP-33`), no `elf` table, no identifiable application audit trail. Pip left acceptance of this split open (`PIP-33`), and role + station + week can still identify someone (`EIR-33`). Eira's five written safeguards must be resolved before starting (`EIR-39`): (1) IT-log readers, security purpose and retention; (2) logs never joined to app records or used for rostering, performance, contracts or rehiring; (3) every secondary-use request goes to the Council first; (4) Council-set reporting minimum preventing small-group or single-role identification; (5) Council reviews the complete design before start. Require joint review with Elf People, IT and Helga (`brief §8`, `PIP-32`, `OQ-53`).
 
-Instead of promising future "AI-first" process theatre, every mechanism below is **already implemented and passing on this branch** (`python -m process.ci`):
+## 6. L3 AI-First Engineering Delivery & Executable Failure Suite
 
-| Mechanism | Live Implementation in Repo | Real Catch Already Logged ([`../process/ai-usage-log.md`](../process/ai-usage-log.md)) |
-| --- | --- | --- |
-| **Wayfinding & single-source context** | [`../AGENTS.md`](../AGENTS.md) + `knowledge/` (66 sessions, 293 findings) + [`../process/check.py`](../process/check.py) | Retired 3 parallel evidence bases (`1c5ad16`→`7c6e256`); sidebar sync caught 7 unrecorded 12 Dec sessions before posting. |
-| **Blind multi-model grilling (`/grill-me`)** | [`../process/grill-protocol.md`](../process/grill-protocol.md) + [`../review/bench-guide-blind-grilling.md`](../review/bench-guide-blind-grilling.md) | Blind GPT-6.3 Astra Ultra audit caught **33 semantic citation defects**, A1/K3 ordering error, 21 h over-scoping, and 35% bloat in our own v1 draft. |
-| **Deterministic CI guardrail hooks** | [`../process/guard.py`](../process/guard.py), [`../process/ci.py`](../process/ci.py), [`../process/guard-spec.md`](../process/guard-spec.md) | Zero-plaintext `AF-E2` guard caught **22 live `HAL-43` leaks across 10 unpatched PR #11 discovery files** with zero echoed text while passing Bench Guide cleanly. |
-| **Independent-context adversarial tests + `AF-E5` mutations** | [`../tests/ai_failures/test_ai_failures.py`](../tests/ai_failures/test_ai_failures.py) (38 tests, 0.4 s) authored blind by Astra *before* `guard.py` existed | Cold first run caught 2 real bugs in Gemini's `guard.py` (Python 3.11 `AbstractSet` import + `## P-nn` vs. `### P-nn` spec drift). `AF-E5` mutation harness kills all 6 disabled Python controls + dropped SQLite K4 trigger. |
+**Live evidence running in Git today (`python -B -m process.ci`):** 293 canonical findings across 66 sessions (0 errors), 0 guardrail violations across this proposal, schema and `tools/offline_prep/`, and **44 passing tests in ~0.4 s** (`AF-E1`–`AF-E7`, `AF-R2`, plus `AF-E5` killing 7 disabled Python controls and a dropped SQLite K4 trigger). Real multi-model catches already logged in [`../process/ai-usage-log.md`](../process/ai-usage-log.md): blind Astra grilling (33 semantic catches), blind Astra test authoring (Python 3.11 import + `## P-nn` spec drift), zero-echo `AF-E2` catching 22 live `HAL-43` leaks in PR #11 discovery files, independent Gemini data critique (killing Engine 1), and Astra's live SQLite schema reproduction. Recorded 25% judging weight remains pending `OQ-38`.
 
-### Executable AI Failure Suite (`AF-E1`–`AF-E6` & `AF-R2`)
-- **Layer A (Engineering-pipeline AI failures — live in CI today):** `AF-E1` hallucinated/absorbed/retired IDs & unresolved raw-input paths; `AF-E2` zero-echo confidentiality & synthetic marker leaks; `AF-E3` positive SQLite schema allowlist rejecting `elf` tables, `readiness_score`, and innocuous extra columns (`aux_flag`); `AF-E4` AST/template/dependency zero-egress & zero-AI guard; `AF-E5` real mutation harness disabling each control and dropping SQLite's K4 trigger to prove zero tautological tests; `AF-E6` unsupported stakeholder-approval & categorical `PIP-16` overstatement linter.
-- **Layer B (Excluded runtime-AI failures — structural proof):** `AF-R1` closed `topic.mode` prevents hallucinated hot-tool steps; `AF-R2` exact normalized wording check (`python -m process.guard demo condition-loss` blocks dropping `"except damaged carriers"` with `PRINT_TEXT_MISMATCH`); `AF-R3` zero-egress lock; `AF-R4` untrusted text has zero instruction privileges; `AF-R5` offline cold start with zero weights/keys.
+| Test | Required failure behaviour (status) |
+| --- | --- |
+| `AF-E1` | Reject invented, absorbed or retired citations and unresolved source paths. *(Live in CI)* |
+| `AF-E2` | Reject protected synthetic markers and `HAL-43` fingerprints with zero-echo diagnostics. *(Live in CI)* |
+| `AF-E3` | Enforce the positive 25-table SQLite allowlist, rejecting extra tables/columns. *(Live in CI)* |
+| `AF-E4` | Reject runtime AI dependencies, outbound network calls and external template URLs. *(Live in CI)* |
+| `AF-E5` | Mutation harness disables 7 Python controls and drops SQLite's K4 trigger; every mutant must fail. *(Live in CI)* |
+| `AF-E6` | Reject unsupported stakeholder endorsement claims and categorical `PIP-16` overstatements. *(Live in CI)* |
+| `AF-E7` | Reject offline-prep imports in `app/`, cloud/network SDKs, SQLite writes, or personal-dataset refs in `tools/offline_prep/`. *(Live in CI)* |
+| `AF-R1`–`AF-R5` | Closed `topic.mode` (`R1`), exact normalized copy check via `python -m process.guard demo condition-loss` (`R2`, *live*), offline E2E (`R3`), inert text render (`R4`), zero-weight cold start (`R5`). |
+| `AF-P1`–`AF-P4` | Offline prep tests (for build sprint): fabricated quotes/offsets (`P1`), negated/stale translations (`P2`), prompt injection (`P3`), synthetic personal/family markers blocked before inference with zero-echo diagnostics (`P4`). |
 
----
+## 7. Measurement, Manual-Binder Comparator & Kill Criteria
 
-## 6. Organiser Clarification & Bounded Contingency
+**Retire M1.** One technician's unseen historical tally mixes supervised and routine questions, covers mostly daytime work and records no coaching minutes (`HAL-03`, `HAL-04`, `HAL-05`); fewer questions alone can mean elves going quiet (`HAL-12`).
 
-Recorded judging weights come from unverified slides (`OQ-38`; [`../process/deliverables.md`](../process/deliverables.md)). Send this **1-minute clarification** to real organisers Sunday alongside GitLab/VPN logistics (`OQ-37`, `OQ-38`):
+| Stage | Decision rule |
+| --- | --- |
+| **A2 — Synthetic comparator** | Run identical changes, stale reprints, missing spares, incomplete histories and handovers through Bench Guide vs. a locked Word master + single-issuer numbered binder. Reject consequential safety escapes; compare full effort — **a tie goes to manual.** |
+| **K3 — Governance first** | Before any employee exercise, resolve Council, Elf People, IT and DPO requirements (consent, unnoticed refusal, complaints, access, retention, destruction, small-group rules, measurement purpose; `EIR-21`, `EIR-22`, `EIR-39`). |
+| **A1 — Voluntary mock bench** | After K3, counterbalance spoken orientation vs. walk + card on correct lookup and mandatory escalation; results stay inside exercise; any missed safety escalation stops the trial. |
+| **A3 / K1 — Addressable demand** | Obtain tally transcription + Halvard's walkthrough (`HAL-26` group, `OQ-15`, `OQ-37`); independently classify common questions before estimating addressable volume. |
+| **K2 — Peak ownership** | Require funded station-qualified duty holder, relief, same-day withdrawal authority and named December support; zero extra Oct–Dec veteran workload; account for displaced off-season work (`BRA-23`, `BRA-24`, `BRA-35`, `PIP-29`). |
+| **K4 — Physical safety** | Stop pilot on consequential stale-card escape, missed active-hook clearance or failed receiving-shift handover; preserve failure evidence. |
+| **K5 — Expansion** | Require fewer interruptions and lower hall-level shadowing hours with safety, output and overtime no worse; without comparable evidence, report descriptive results only (`BRA-22`, `BRA-34`, `SAG-45`). |
 
-> "Our main hall-floor workflow is safety-sensitive and runs more reliably without runtime model calls. For the 25% AI-first execution criterion and the requirement to explain and test important AI failure scenarios: (1) can a zero-runtime-AI product earn full marks and stay eligible to win through demonstrable AI-first engineering delivery plus executable engineering-pipeline AI failure tests? (2) If AI operating on NPE inputs is expected, would a separately runnable, human-reviewed offline document-audit CLI (benchmarked against keyword search on legacy slides/Hollow pages) count fully, or must inference run live inside the app?"
+**Stage B — Electronics pilot.** Predefine comparable intake windows and response coverage; bench-shifts serve as denominators only; zero individual timing or hazardous-work paperwork (`EIR-22`, `HAL-50`). Offer everyone a voluntary, translated, **checkbox-only** check-in during tea break away from the hall door asking two hall-condition questions (*"Were the station references clear today?"* and *"Was experienced help available when needed?"* — `Yes / Sometimes / No / Unable to tell`), with zero handwriting or self-rating, small halls skipped, and a Council-agreed neutral collector (hall leads excluded; Elf People neutrality unresolved; `EIR-35`, `MIR-33`, `BRA-37`, `SAG-52`). Demonstrate knowledge transfer through task performance checked by the expert (`SAN-03`), replicate in more than one hall (`SAN-16`), and address cross-hall visibility separately (`OQ-58`).
 
-- **Default / no-reply decision:** Stay on **pure zero runtime AI** (Posture 1) with our live `python -m process.ci` suite and `condition-loss` demo.
-- **Bounded contingency (Posture 2):** Activate an isolated `tools/offline_audit` CLI (separate lockfile, zero imports into `app/`, zero DB writes, synthetic-only inputs) **only** if organisers require product-data AI and it is separately budgeted and beats a frozen keyword+alias baseline with zero fabricated citations.
+**February 2027 feasibility ask.** Cap exploration at 6 internal person-days using existing print stock (zero hardware purchase). Stop at the cap; produce whole-year costs including prep hosting, screening, readers, relief, IT support and Year-2 succession, naming a payer and deputy before deployment (`PIP-32`, `SAN-18`, `OQ-11`, `OQ-54`). Spending over €50,000 requires Edwin Ledgerwood and over €500,000 requires Santa (`company §6`).
 
----
+## 8. Two-Day Hackathon Build Scope & Team Sync Decisions
 
-## 7. Measurement Design, Manual Comparator & Kill Criteria
+**Two-person core (~18–20 combined person-hours including reserve, team estimate).** Synthetic fixtures exclusively; zero live disruption (`brief §7`, `BRA-06`).
 
-- **Retire the historical single-technician M1 baseline:** Comparing future hall counts against Halvard's unseen last-season tally (`HAL-03`–`HAL-05`) is invalid because coverage, asker identity, and safe-vs-supervised mix are unrecorded.
-- **Stage A (Pre-pilot feasibility — governance-sequenced):**
-  - **A2 (Software vs. manual binder comparator, synthetic — before any employee test):** Run identical multi-copy changes, stale reprints, missing history, and shift handovers through a single-issuer numbered binder and Bench Guide. Reject either process on a consequential safety escape; compare total preparation, correction, reconciliation, and IT-upkeep effort — **ties go to the manual process.**
-  - **K3 (Governance clearance — mandatory BEFORE any employee participation, `EIR-21`, `EIR-22`, `EIR-39`, `PIP-32`, `brief §8`):** Written Works Council, Elf People, IT, and DPO review of login/log rules, small-hall thresholds, mock-bench protocol, and check-in wording.
-  - **A1 (Tabletop mock bench — employee volunteers only AFTER K3):** Counterbalanced comparison of spoken orientation vs. Bench Guide walk + exact-spot card; private unnoticed refusal, complaints route, results never leave exercise (`EIR-21`, `EIR-22`); any missed mandatory escalation halts for redesign.
-  - **A3 / K1 (Addressable volume, conditional on `OQ-37` + Halvard's walkthrough `HAL-26` group):** Independent sort of frozen top-25 tally questions after Halvard's walkthrough (zero added October typing).
-- **Stage B (Electronics pilot measure — redesigned after `EIR-35`, `MIR-33`, `BRA-37`, `SAG-52`):**
-  - **Retires competence self-assessment wording** (*"did you need someone beside you for routine work"*, rejected as self-assessment by `EIR-35` and ambiguous by `MIR-33`).
-  - **Proposed check-in (subject to prior Council & Elf People review):** Short, translated, **checkbox-only** (zero handwriting) hall-condition cards filled during **tea break away from the hall door** (`MIR-33`), asking about station-reference clarity and help availability without blaming veterans or singling out newcomers (`EIR-35`), collected by a **Council-agreed neutral collector** (never hall leads, ruled out by `BRA-37`; Elf People neutrality requires Eira's ruling, `SAG-52`). Skip small halls rather than risk re-identification (`EIR-35`).
-  - **Honest decision bar (`K5`):** Without a predefined comparable intake window, minimum response coverage, and credible evidence of reduced interruptions/shadowing burden (`BRA-22`) alongside unchanged safety, output, and overtime (`BRA-34`, `SAG-45` separate overtime feasibility gate), **report descriptive baseline results only and prohibit expansion.** Broad sign-off requires holding across **more than one hall** (`SAN-16`) plus named continuity if the owner leaves (`SAN-18`).
-- **Peak-season ownership hard stop (`K2`):** Bram ruled out additional veteran hours Oct–Dec (`BRA-24`); operational deployment requires a separately funded, station-qualified duty role, documented relief, and an agreed trade-off for displaced Jan–Aug evergreen/maintenance work (`BRA-35`, `BRA-39`). Without `K2`, no operational cards go up.
-- **February 2027 ask:** Request only a **small capped feasibility allocation** (~5–6 internal person-days + mock print materials, team illustration; IT declined to quote staff days/euros even on a written design, `PIP-32`; payer below €50,000 remains unnamed, `BRA-31`, `SAN-12`, `EDW-01` group) to run A2, K3, A1, K1, and whole-year costing (`SAN-18`).
+| Owner | Deliverable |
+| --- | --- |
+| Builder A | One station, two controlled copies, one change, two office views (*Prepare/Publish* & *Withdraw/Reconcile*), one A6 print template, and active-hook replacement with a missing-spare exception. |
+| Builder B | Isolated offline prep CLI on synthetic wiki and slide fixtures, one bilingual draft, `AF-P1`–`AF-P4` evidence/firewall tests, and adversarial fixtures. |
+| Together | Offline browser end-to-end journey, physical swap rehearsal, failed-publication demo, and live `python -B -m process.ci`. |
 
----
+**Demo journey.** A newcomer locates a verified item, encounters a change, sees the Stop Card and receives corrected guidance despite a missing spare; separately demonstrate a rejected fabricated quotation and a blocked unreviewed translation. Defer production model hosting, automated supplementary sheets, multi-hall administration and real employee measurement; if local inference cannot run on demo hardware, disclose the limitation and preserve the full deterministic journey.
 
-## 8. Realistic Two-Day Prototype Scope (Planning Assumption Pending `OQ-38`)
+**Schedule assumptions.** Monday 14 December 18:00 Kyiv Gate 1 deadline and judging weights are slide-derived pending `OQ-38`; Wednesday noon Curveball freeze, Thursday demo and 5-minute format remain provisional planning placeholders.
 
-*(Build schedule, Wednesday 12:00 Curveball freeze, Thursday demo, and 5-minute format are slide-derived planning assumptions pending `OQ-38`.)*
-
-- **2-person realistic core (~18–20 h + protected Curveball reserve):**
-  1. **One station, two controlled physical copies, one change event, two office views** (*Prepare/Publish* & *Withdraw/Reconcile*), **one controlled print template**, and **one offline browser journey** (plus active-hook vs. unrecovered-copy exception toggle).
-  2. **Already built & passing today:** [`bench-guide-schema.sql`](bench-guide-schema.sql), [`../process/guard.py`](../process/guard.py), [`../process/ci.py`](../process/ci.py), and 38 blind `AF-E1`–`AF-E6`/`AF-R2` + `AF-E5` mutation tests.
-  3. **Explicitly deferred past Wed 12:00 freeze:** Automated supplementary sheet variants, multi-hall administration, translation automation, and any Posture-2 offline audit CLI.
-- **Curveball readiness:** Unknown/untagged files quarantine for human mapping; a second-language Curveball adds a `lang` column under the same single `LIVE` station edition (`SAG-36`).
-- **Sunday actions before writing `gate-1/`:** (1) Send organiser clarification (§6) + GitLab/VPN/`OQ-37`/`OQ-38` request; (2) record team proposal choice in [`README.md`](README.md) (`AGENTS.md` Rule 7); (3) run 1-hour stack spike (Python/FastAPI vs. Node 24 + SQLite + Chromium PDF); (4) extract concise `gate-1/business-statement.md` and `gate-1/technical-solution-overview.md` aligned with `brief §10`.
+**Team sync decisions:**
+1. Adopt or reject Option C as the Gate 1 direction and record any dated team decision in [`README.md`](README.md).
+2. Agree the two-person build boundary, manual comparator and keep-or-remove bar for each offline AI task.
+3. Obtain synthetic materials, organiser slides, company GitLab URL and VPN access (`OQ-37`, `OQ-38`).
+4. After selection, extract concise `gate-1/business-statement.md` and `gate-1/technical-solution-overview.md` against `brief §10`.

@@ -21,7 +21,7 @@ def main() -> int:
     steps: list[tuple[str, list[str]]] = [
         ("Canonical Knowledge Checker", [py, "process/check.py"]),
         (
-            "Bench Guide Guardrails (AF-E1..AF-E3, AF-E6)",
+            "Bench Guide Guardrails (AF-E1..AF-E3, AF-E6, AF-E7)",
             [
                 py,
                 "-m",
@@ -33,6 +33,8 @@ def main() -> int:
                 "proposals/gate-1-bench-guide-zero-runtime-ai.md",
                 "--schema",
                 "proposals/bench-guide-schema.sql",
+                "--prep-dir",
+                "tools/offline_prep",
             ],
         ),
         (

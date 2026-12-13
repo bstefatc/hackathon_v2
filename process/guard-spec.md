@@ -35,7 +35,7 @@ Scans UTF-8 text files in `paths` line by line:
 
 ### 2.3 `check_schema_allowlist(sql_or_db: str | Path | sqlite3.Connection, allowlist: Mapping[str, AbstractSet[str]] | None = None, allowed_views: AbstractSet[str] | None = None) -> list[Violation]` (`AF-E3`)
 - Accepts raw SQL DDL string, a `.sql`/`.db` `Path`, or an open `sqlite3.Connection`.
-- Default `allowlist` (`ALLOWED_SCHEMA`, exported by `process.guard`) is the exact positive table→column-set map of `proposals/bench-guide-schema.sql` (23 tables, zero `elf`/`employee`/`worker`/`readiness_score` tables or columns). Default `allowed_views` (`ALLOWED_VIEWS`, exported) is `frozenset({"issuable"})`.
+- Default `allowlist` (`ALLOWED_SCHEMA`, exported by `process.guard`) is the exact positive table→column-set map of `proposals/bench-guide-schema.sql` (25 tables including `card_translation` and `unrecovered_copy_exception`, zero `elf`/`employee`/`worker`/`readiness_score` tables or columns). Default `allowed_views` (`ALLOWED_VIEWS`, exported) is `frozenset({"issuable"})`.
 - Inspects `sqlite_schema` (excluding `sqlite_%`) and `PRAGMA table_xinfo(<table>)`:
   - `DISALLOWED_TABLE`: Any table not in `allowlist`.
   - `DISALLOWED_COLUMN`: Any column in a table not in `allowlist[table]` (rejects both explicit tracking names like `readiness_score` and innocuously named extra columns like `aux_flag` or `notes`).
@@ -62,10 +62,17 @@ Scans markdown text line by line (ignoring fenced code blocks and inline backtic
 - Passes (`[]`) iff non-empty normalized `approved_copy` appears verbatim in normalized `rendered_text`.
 - Otherwise returns `[Violation(gate="AF-R2", rule="PRINT_TEXT_MISMATCH", path=path, line=0, message="Approved safety or card wording omitted or altered in rendered output")]`.
 
+### 2.7 `check_offline_prep_isolation(prep_paths: Sequence[Path], app_paths: Sequence[Path] = ()) -> list[Violation]` (`AF-E7`)
+Enforces Option C's strict architectural firewall around `tools/offline_prep/`:
+- `PREP_LEAK_INTO_APP`: Any `.py` file under `app_paths` importing `offline_prep` / `tools.offline_prep`.
+- `PREP_CLOUD_EGRESS`: Any `.py` file under `prep_paths` importing external cloud LLM SDKs or outbound network modules (`PIP-31`, `PIP-18`).
+- `PREP_DB_WRITE_FORBIDDEN`: Any `.py` file under `prep_paths` importing `sqlite3` (offline prep emits human-review JSON drafts only; never writes to SQLite).
+- `PREP_PERSONAL_DATA_REF`: Any file/path load under `prep_paths` targeting `elfhr`, `exit_survey`, `incident_log`, or `behaviour_standing` (`EIR-36`, `SAG-50`).
+
 ## 3. CLI & Runner Contracts
 
-- `python -m process.guard check --repo-root <dir> --proposal <path> [--schema <path>] [--app-dir <dir>] [--json]`
-  - Runs `AF-E1`, `AF-E2`, `AF-E3` (if schema given), `AF-E4` (if app-dir given), `AF-E6`.
+- `python -m process.guard check --repo-root <dir> --proposal <path> [--schema <path>] [--app-dir <dir>] [--prep-dir <dir>] [--json]`
+  - Runs `AF-E1`, `AF-E2`, `AF-E3` (if schema given), `AF-E4` (if app-dir given), `AF-E6`, and `AF-E7` (if prep-dir given).
   - Exits `0` if zero violations, `1` if one or more violations.
 - `python -m process.guard demo condition-loss`
   - Executes the live approved-copy check (`PASS`) + truncated `"except damaged carriers"` mutant (`BLOCKED: PRINT_TEXT_MISMATCH`) and exits `0`.

@@ -88,6 +88,20 @@ CREATE TABLE card_version (
     CHECK ((mode = 'LOCATE') = (place IS NOT NULL))
 ) STRICT;
 
+CREATE TABLE card_translation (
+    s TEXT NOT NULL,
+    c TEXT NOT NULL,
+    v INTEGER NOT NULL,
+    lang TEXT NOT NULL CHECK (lang <> '' AND lang <> 'en'),
+    english_sha256 TEXT NOT NULL CHECK (length(english_sha256) = 64),
+    translated_copy TEXT NOT NULL,
+    dated_original_ref TEXT NOT NULL,
+    reader_role TEXT NOT NULL REFERENCES role(r),
+    verified_week TEXT NOT NULL,
+    PRIMARY KEY (s, c, v, lang),
+    FOREIGN KEY (s, c, v) REFERENCES card_version(s, c, v)
+) STRICT;
+
 -- B. Editions and returner history
 
 CREATE TABLE edition (
@@ -247,6 +261,17 @@ CREATE TABLE takedown_item (
     )
 ) STRICT;
 
+CREATE TABLE unrecovered_copy_exception (
+    x TEXT NOT NULL,
+    s TEXT NOT NULL,
+    e INTEGER NOT NULL,
+    i TEXT NOT NULL,
+    reason TEXT NOT NULL CHECK (reason IN ('SPARE_MISSING', 'DRAWER_OR_APRON', 'TRANSFERRED_ROW')),
+    logged_week TEXT NOT NULL,
+    PRIMARY KEY (x, s, e, i),
+    FOREIGN KEY (x, s, e, i) REFERENCES takedown_item(x, s, e, i)
+) STRICT;
+
 CREATE TABLE k4_failure (
     x TEXT REFERENCES change_event(x),
     reason TEXT,
@@ -290,6 +315,10 @@ WHERE a.state = 'LIVE'
               SELECT 1 FROM takedown_item ti
               WHERE ti.x = w.x AND ti.s = w.s AND ti.e = w.e
                 AND ti.settled = 0
+                AND NOT EXISTS (
+                    SELECT 1 FROM unrecovered_copy_exception uce
+                    WHERE uce.x = ti.x AND uce.s = ti.s AND uce.e = ti.e AND uce.i = ti.i
+                )
           )
       )
   )
@@ -343,6 +372,18 @@ END;
 
 CREATE TRIGGER freeze_card_version
 BEFORE UPDATE ON card_version
+BEGIN
+    SELECT RAISE(ABORT, 'immutable');
+END;
+
+CREATE TRIGGER freeze_card_translation
+BEFORE UPDATE ON card_translation
+BEGIN
+    SELECT RAISE(ABORT, 'immutable');
+END;
+
+CREATE TRIGGER prevent_exception_delete
+BEFORE DELETE ON unrecovered_copy_exception
 BEGIN
     SELECT RAISE(ABORT, 'immutable');
 END;

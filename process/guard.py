@@ -32,6 +32,19 @@ class Violation:
 ALLOWED_SCHEMA: dict[str, frozenset[str]] = {
     "alias": frozenset({"norm", "t"}),
     "card": frozenset({"s", "c"}),
+    "card_translation": frozenset(
+        {
+            "s",
+            "c",
+            "v",
+            "lang",
+            "english_sha256",
+            "translated_copy",
+            "dated_original_ref",
+            "reader_role",
+            "verified_week",
+        }
+    ),
     "card_version": frozenset(
         {"s", "c", "v", "b", "d", "mode", "subject", "place", "verified_week", "expires_on", "owner"}
     ),
@@ -56,6 +69,7 @@ ALLOWED_SCHEMA: dict[str, frozenset[str]] = {
         {"x", "s", "e", "i", "removed_by_reporting_shift_end", "ticked_before_next_shift", "settled"}
     ),
     "topic": frozenset({"subject", "mode"}),
+    "unrecovered_copy_exception": frozenset({"x", "s", "e", "i", "reason", "logged_week"}),
     "withdrawal": frozenset({"x", "s", "e", "swept"}),
 }
 
@@ -679,6 +693,169 @@ def check_zero_egress_and_ai(paths: Sequence[Path]) -> list[Violation]:
     return violations
 
 
+BANNED_PREP_CLOUD_MODULES: frozenset[str] = frozenset(
+    {
+        "openai",
+        "anthropic",
+        "google.genai",
+        "google.generativeai",
+        "litellm",
+        "cohere",
+        "mistralai",
+    }
+)
+
+_PERSONAL_DATASET_RE = re.compile(
+    r"""(?:elfhr|exit[_-]?survey|incident[_-]?log|behaviou?r[_-]?standing)""",
+    re.IGNORECASE,
+)
+
+
+def check_offline_prep_isolation(
+    prep_paths: Sequence[Path], app_paths: Sequence[Path] = ()
+) -> list[Violation]:
+    """AF-E7: Enforce strict firewall around tools/offline_prep/ (zero DB write, zero cloud, zero app import)."""
+    violations: list[Violation] = []
+
+    for path in _iter_files(app_paths):
+        if path.suffix.lower() != ".py":
+            continue
+        source = path.read_text(encoding="utf-8", errors="replace")
+        try:
+            tree = ast.parse(source, filename=str(path))
+        except SyntaxError as exc:
+            violations.append(
+                Violation(
+                    gate="AF-E7",
+                    rule="SYNTAX_ERROR",
+                    path=str(path),
+                    line=exc.lineno or 0,
+                    message=f"Unable to parse app Python file: {exc.msg}",
+                )
+            )
+            continue
+        for node in ast.walk(tree):
+            mods: list[str] = []
+            if isinstance(node, ast.Import):
+                mods = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                base = node.module or ""
+                if "offline_prep" in base.split("."):
+                    mods = [base]
+                else:
+                    mods = [f"{base}.{a.name}" if base else a.name for a in node.names]
+            for mod in mods:
+                if "offline_prep" in mod.split("."):
+                    violations.append(
+                        Violation(
+                            gate="AF-E7",
+                            rule="PREP_LEAK_INTO_APP",
+                            path=str(path),
+                            line=node.lineno,
+                            message=f"Runtime app must never import offline prep module '{mod}'",
+                        )
+                    )
+
+    for path in _iter_files(prep_paths):
+        if path.suffix.lower() != ".py":
+            continue
+        source = path.read_text(encoding="utf-8", errors="replace")
+        try:
+            tree = ast.parse(source, filename=str(path))
+        except SyntaxError as exc:
+            violations.append(
+                Violation(
+                    gate="AF-E7",
+                    rule="SYNTAX_ERROR",
+                    path=str(path),
+                    line=exc.lineno or 0,
+                    message=f"Unable to parse offline prep Python file: {exc.msg}",
+                )
+            )
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    if _match_banned_module(alias.name, BANNED_PREP_CLOUD_MODULES) or _match_banned_module(
+                        alias.name, BANNED_EGRESS_MODULES
+                    ):
+                        violations.append(
+                            Violation(
+                                gate="AF-E7",
+                                rule="PREP_CLOUD_EGRESS",
+                                path=str(path),
+                                line=node.lineno,
+                                message=f"Offline prep must not import cloud/network module '{alias.name}'",
+                            )
+                        )
+                    elif alias.name == "sqlite3" or alias.name.startswith("sqlite3."):
+                        violations.append(
+                            Violation(
+                                gate="AF-E7",
+                                rule="PREP_DB_WRITE_FORBIDDEN",
+                                path=str(path),
+                                line=node.lineno,
+                                message="Offline prep must emit JSON drafts only and never import sqlite3",
+                            )
+                        )
+            elif isinstance(node, ast.ImportFrom):
+                base = node.module or ""
+                if (
+                    _match_banned_module(base, BANNED_PREP_CLOUD_MODULES)
+                    or _match_banned_module(base, BANNED_EGRESS_MODULES)
+                    or base == "sqlite3"
+                    or base.startswith("sqlite3.")
+                ):
+                    candidates = [base]
+                else:
+                    candidates = [f"{base}.{a.name}" if base else a.name for a in node.names]
+                for cand in candidates:
+                    if _match_banned_module(cand, BANNED_PREP_CLOUD_MODULES) or _match_banned_module(
+                        cand, BANNED_EGRESS_MODULES
+                    ):
+                        violations.append(
+                            Violation(
+                                gate="AF-E7",
+                                rule="PREP_CLOUD_EGRESS",
+                                path=str(path),
+                                line=node.lineno,
+                                message=f"Offline prep must not import cloud/network module '{cand}'",
+                            )
+                        )
+                    elif cand == "sqlite3" or cand.startswith("sqlite3."):
+                        violations.append(
+                            Violation(
+                                gate="AF-E7",
+                                rule="PREP_DB_WRITE_FORBIDDEN",
+                                path=str(path),
+                                line=node.lineno,
+                                message="Offline prep must emit JSON drafts only and never import sqlite3",
+                            )
+                        )
+            elif isinstance(node, ast.Call):
+                # Flag literal path/open calls attempting to ingest personal HR/survey/incident CSVs
+                fn_name = (
+                    node.func.id
+                    if isinstance(node.func, ast.Name)
+                    else (node.func.attr if isinstance(node.func, ast.Attribute) else "")
+                )
+                if fn_name in {"open", "Path", "read_text", "read_csv", "DictReader"}:
+                    for arg in node.args:
+                        if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                            if _PERSONAL_DATASET_RE.search(arg.value):
+                                violations.append(
+                                    Violation(
+                                        gate="AF-E7",
+                                        rule="PREP_PERSONAL_DATA_REF",
+                                        path=str(path),
+                                        line=node.lineno,
+                                        message="Offline prep must never ingest personal HR, survey, or incident files",
+                                    )
+                                )
+
+    return violations
+
+
 def check_claim_policy(paths: Sequence[Path]) -> list[Violation]:
     """AF-E6: Detect unsupported stakeholder approvals and categorical PIP-16 overstatements."""
     violations: list[Violation] = []
@@ -773,6 +950,10 @@ def _cmd_check(args: argparse.Namespace) -> int:
     if args.app_dir:
         violations.extend(check_zero_egress_and_ai([Path(args.app_dir)]))
 
+    if args.prep_dir:
+        app_list = [Path(args.app_dir)] if args.app_dir else []
+        violations.extend(check_offline_prep_isolation([Path(args.prep_dir)], app_list))
+
     if args.json:
         print(json.dumps({"ok": len(violations) == 0, "violations": [asdict(v) for v in violations]}, indent=2))
     else:
@@ -819,6 +1000,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_check.add_argument("--proposal", action="append", default=[], help="Proposal/markdown path to guard")
     p_check.add_argument("--schema", default=None, help="SQLite .sql or .db path to check against allowlist")
     p_check.add_argument("--app-dir", default=None, help="Application directory to check for zero egress / zero AI")
+    p_check.add_argument("--prep-dir", default=None, help="Offline prep directory to verify AF-E7 isolation")
     p_check.add_argument("--json", action="store_true", help="Emit JSON report")
     p_check.set_defaults(func=_cmd_check)
 
