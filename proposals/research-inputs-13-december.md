@@ -20,7 +20,7 @@
 
 ## 3. A payload sheet for Helga
 
-A one-page list of exactly what text, if any, leaves the building, where it goes, and what it never contains (no elf names, no family data). Hosting outside the data centre needs Helga's written approval (`PIP-20`), and Pip has now narrowed the outside-service rule to family data (`PIP-35`). With Bench Guide's zero runtime AI, the sheet may be short: it would cover the offline prep tool only.
+A one-page list of exactly what text, if any, leaves the building, where it goes, and what it never contains (no elf names, no family data). Hosting outside the data centre needs Helga's written approval (`PIP-20`), and Pip confirmed that any new use of family data, including sending it outside, needs her written approval (`PIP-35`). He did not say that text without family data needs none: for such text his earlier answer that anything sent outside needs her approval (`PIP-31`) stays unresolved, so ask Helga before anything is sent. With Bench Guide's zero runtime AI, the sheet may be short: it would cover the offline prep tool only.
 
 ## 4. Failure scenarios worth adding to the test list
 
@@ -30,7 +30,7 @@ From the working notes' F1–F11; these five are not obviously in Bench Guide's 
 | --- | --- | --- | --- |
 | F3 | A sound or feel cue becomes a written step | Sensory content goes to "stand beside it", never onto the card | "You hear it go off" never appears as a step |
 | F6 | A personal remark about a colleague leaks | Dropped; raw notes destroyed after signing | Seeded fictional remarks absent downstream |
-| F9 | Nobody confirms a card in October | Safety-relevant stations fail closed | No new paper is printed |
+| F9 | Nobody confirms a card in October | Safety-relevant stations fail closed; a station counts as verified only once the old card's take-down is ticked | (a) No new paper is printed. (b) The old card is already posted and nobody confirms it: until the take-down is ticked, the station never shows as verified and counts against coverage |
 | F10 | Owner post vacant | Banner, IT notice, "unverified" at 30 days | Vacancy fixture |
 | F11 | A small cell re-identifies someone | Suppress below the Council's minimum | A two-station hall shows "not shown" |
 

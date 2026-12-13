@@ -76,7 +76,7 @@ Three earlier designs, each answered under Conditions above: a read-only page be
 ## Where their account is weak or conflicts
 
 - The brief's IT quote "It's all in The Hollow. Nobody looks" (brief §3) is the reading he later gave up for the floor (`PIP-04`).
-- His account of Helga's role widened across sessions (table above), and `PIP-16` and `PIP-17` read differently on the freeze. Asked alone on 13 December where the rule is written, he narrowed it back to family data and could not name a written source (`PIP-35`, against `PIP-31`).
+- His account of Helga's role widened across sessions (table above), and `PIP-16` and `PIP-17` read differently on the freeze. Asked alone on 13 December where the rule is written, he described it as covering new use of family data and could not name a written source (`PIP-35`, against `PIP-31`). He did not say text without family data is exempt, so `PIP-31` stays unresolved for such text until Helga answers.
 - Some group answers agreed with what the question put to him: Juno's point on identifiers (`PIP-11`) and the four seasonal staff, which he later gave himself (`PIP-22`, `PIP-14`). Henrik's retirement and the missing plan were in the `ROUND-1` question, but he had volunteered both alone first (`PIP-06`, `PIP-21`).
 - `PIP-2` and `PIP-3` have no transcript in Git.
 
