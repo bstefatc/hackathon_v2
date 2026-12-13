@@ -65,6 +65,7 @@ What he will not do:
 - In `SAN-1` T04 he was shown three possible measures: a lead's observation that a cohort can do one task safely, voluntary feedback, and December coaching time at hall level. He did not judge them. He named early leavers as what he cares about and set out his knowledge-transfer criterion (`SAN-01`, `SAN-03`).
 - In `ROUND-2` Q57 the team played back three problems as its "top three". He would not rank them or confirm them (`SAN-07`, group).
 - In `SAN-2` he was shown the [11 December description](../../sources/transcripts/design-review-description.md). He liked that nothing is recorded about any elf. He named nothing it leaves out, would not rank its pieces and gave no approval (`SAN-09`, `SAN-10`). These are reactions to a description.
+- In `SAN-5` (12 December, [transcript](../../sources/transcripts/12-december-team-round.md)): clarified "half the time" was a hope rather than a formula and wants results to hold across **more than one hall** before saying yes (`SAN-16`); wants unchecked cards pulled immediately at safety-relevant stations while being slower to pull plain packing cards (`SAN-17`); and for under-€50k second-season tools wants whole-year cost, whose time it takes, a named owner, **and what happens if that person leaves**, plus asking veterans first (`SAN-18`). Reactions, not approval.
 
 ## What a proposal would need from him
 
