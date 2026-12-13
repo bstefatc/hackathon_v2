@@ -115,6 +115,7 @@ Each bullet is marked `rule` (written in an organisers' document), `position` (o
 
 ### Measurement and counts
 
+- `position` Eira wants the Council to see written custody, counting and destruction arrangements for the proposed tea-break slips. She also wants protection for each reported group and answer category, an agreement covering what leads say and freedom to decline (`EIR-42` to `EIR-48`).
 - `rule` Team-level and hall-level measures are fine (company §6).
 - `position` Eira could point to no minimum group size. Alone, she said she had not been given a threshold and would not invent one. In `ROUND-3`, answering first, she could point to none in the agreement. The Council as a body would set it when it reads a concrete design, with Elf People in the room and Helga's view (`EIR-05`). The agreement's text has not been inspected; this is her account of it.
 - `position` Group size and bench-shift level: a hall-level tally is permitted, but a count per bench-shift points at a person when a bench has one newcomer, so the Council would want it kept at hall level (`EIR-21`). Bench-shifts may be a denominator only, with a rule for small halls and quiet weeks (`EIR-22`). Not a Council decision.
@@ -156,6 +157,7 @@ Each bullet is marked `rule` (written in an organisers' document), `position` (o
 
 ### Translation
 
+- `position` At his stations, whoever is nearby usually translates. Halvard knows of nobody checking that the safety instruction still means the same thing (`HAL-58`, `HAL-59`).
 - `position` Eira could not sign off a translation herself and could identify no rule in the agreement for approving machine translation (`EIR-03`).
 - `position` Saga: a translated instruction must be read by someone who reads that language and knows the station, name the language and keep the hall's dated original beside it, so the translation comes down when the answer is withdrawn. She has no list of languages and cannot say who in the halls could read them (`SAG-36`). She asked who confirms each translated line (`SAG-35`).
 - `position` Peer translation that falls regularly on the same few people, unplanned and on top of their own work, could become a fairness issue for the Council. Eira said no elf has brought it to the Council as a complaint (`EIR-11`, group). Mira translates small spoken instructions and "floor words" for colleagues and does not count the time (`MIR-21`, `MIR-08`, group).
@@ -198,6 +200,7 @@ Each bullet is marked `rule` (written in an organisers' document), `position` (o
 
 ### Ownership of cards
 
+- `position` Bram said nobody has the job of checking cards. On the October shift described, setup technicians have the authority but are teaching. Leads sign off on stations and run the shift plan (`BRA-41` to `BRA-43`).
 - `position` Bram in a group round put station cards in the hall, with the lead and setup staff (`BRA-11`, group). Alone, he could not say who owns them: each hall keeps its own, he knows of no list or sign-off, and he declined to say whose job it should be (`BRA-20`).
 - `refusal` In `ROUND-3`, Bram and then Halvard, later in the same conversation, each refused to name an owner because it is a question of who carries the blame (`BRA-16`, group; `HAL-29`, group). Asked alone, neither mentioned blame. Halvard said a wrong card falls to him because he sees it, and "nobody ever gave it to anybody" (`HAL-34`). Bram said naming an owner is not his call (`BRA-20`).
 - Halvard's two accounts of the last card change differ. In one, nobody signed after him, the old card stayed up and a reprint could take a week or more (`HAL-02`). In the other, he wrote and laminated the new card himself, binned the old one, and it was up in less than weeks (`HAL-34`, `HAL-35`). They may describe different changes.
