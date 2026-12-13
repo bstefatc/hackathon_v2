@@ -20,8 +20,7 @@ The questions below hold up a decision the team has to take soon and can still b
 | [OQ-55](#oq-55-what-santa-wants-to-be-told-about-cost-for-a-proposal-he-approves-himself) | What Santa wants to be told about cost for a proposal he approves himself | Santa | an approval or sign-off |
 | [OQ-35](#oq-35-whether-sending-hall-text-to-an-outside-model-is-helgas-to-approve) | Whether sending hall text to an outside model is Helga's to approve | Helga Vinter, or Pip, after the outgoing text exists | an approval or sign-off |
 | [OQ-58](#oq-58-whether-one-halls-figures-may-be-shown-beside-anothers) | Whether one hall's figures may be shown beside another's | Eira Lund | a measure of success |
-| [OQ-37](#oq-37-the-five-synthetic-datasets-and-the-tally-transcription) | The five synthetic datasets and the tally transcription | The organisers | choosing what to propose |
-| [OQ-38](#oq-38-the-slides-with-the-gate-1-rules-and-the-judging-weights) | The slides with the Gate 1 rules and the judging weights | The organisers | a claim the Gate 1 text would rely on |
+| [OQ-37](#oq-37-the-five-synthetic-datasets-and-the-tally-transcription) | The tally transcription (the datasets arrived on 13 December) | The organisers | choosing what to propose |
 | [OQ-39](#oq-39-whether-people-outside-the-seven-can-be-interviewed) | Whether people outside the seven can be interviewed | The organisers | an approval or sign-off |
 
 On 11–13 December the money, cost, turnaround, delivery and approval questions were asked alone and nobody in the chat could give figures or name owners; they now sit under [Cannot be answered in the chat](#cannot-be-answered-in-the-chat) (including `OQ-07`, `OQ-22`, `OQ-24`, `OQ-52` added on 12–13 December, alongside `OQ-08`, `OQ-21`, `OQ-26`, `OQ-36` moved to [Closed](#closed)).
@@ -44,7 +43,7 @@ Profile: [stakeholders/saga-mistel.md](stakeholders/saga-mistel.md).
 
 - **Ask:** Show first: the exact questions the team wants answered from the extract and the cuts it would make, with the statement that nothing is shown for any one elf and small groups are combined. "Saga, here is everything we would ask for from the anonymised extract. Roughly how much work would it be for your team to run and check these cuts after the Night?" Second message: "Does the paperwork for that extract say whether someone outside Elf People may receive figures like these?"
 - **Why:** Every figure about returners, early leaving and language rests on Saga's word and has not been checked against a record (`P-03`, `P-08`, `P-09`, `P-11`). Any use of these records needs Elf People and the Works Council (brief §8). OQ-03, OQ-04 and OQ-05 depend on this route.
-- **Known so far:** Alone on 11 December, Saga said hall-level figures with small groups combined "are within what was agreed". Before releasing anything she wants the exact questions and cuts and the team's word that nothing is shown for one elf; she would not name who would produce the figures; she gave only "the substance" of the approval, not its wording; she could not say whether it covers people outside Elf People without looking at the paperwork, and wants the Council to see how the team plans to use it; she could give no date, her team is taken up until the 24th, and told how many cuts are needed she could say more about the effort; she described no earlier outside request (`SAG-44`). Alone earlier she called the extract approved for team-level analysis and listed its fields, with an elf_key and no names (`SAG-40`). In a group round she could not say whether the team can work from it (`SAG-27`). Eira, to a teammate's follow-up, described the extract as approved for team-level analysis and said any new use must be written down and shown to the Council first (`EIR-27`); earlier the same day she could not say which datasets carry which approval (`EIR-26`). Pip said the sign-off, not the export, is the hard part (`PIP-11`). Nobody gave a size below which groups are combined. The team has seen neither the approval text nor the extract.
+- **Known so far:** Alone on 11 December, Saga said hall-level figures with small groups combined "are within what was agreed". Before releasing anything she wants the exact questions and cuts and the team's word that nothing is shown for one elf; she would not name who would produce the figures; she gave only "the substance" of the approval, not its wording; she could not say whether it covers people outside Elf People without looking at the paperwork, and wants the Council to see how the team plans to use it; she could give no date, her team is taken up until the 24th, and told how many cuts are needed she could say more about the effort; she described no earlier outside request (`SAG-44`). Alone earlier she called the extract approved for team-level analysis and listed its fields, with an elf_key and no names (`SAG-40`). In a group round she could not say whether the team can work from it (`SAG-27`). Eira, to a teammate's follow-up, described the extract as approved for team-level analysis and said any new use must be written down and shown to the Council first (`EIR-27`); earlier the same day she could not say which datasets carry which approval (`EIR-26`). Pip said the sign-off, not the export, is the hard part (`PIP-11`). Nobody gave a size below which groups are combined. The team has seen neither the approval text nor the extract. The organisers' synthetic ElfHR sample of 13 December (`sample_data/elfhr_seasonal_extract.csv`) is not Saga's extract and carries no approval text.
 - **Asked before:** twice alone (`SAG-1` T05, T09; `SAG-5` T01 to T04) and once in a group (`ROUND-3` T12, T23). Do not ask again for the approval's wording, who would produce the figures or a date: she declined each on 11 December. Ask the effort only once the list of cuts exists.
 ### OQ-03 What Elf People's records show about where returners were placed
 
@@ -182,14 +181,9 @@ These can only come from the real event organisers, outside the chat (`HST-02`).
 
 ### OQ-37 The five synthetic datasets and the tally transcription
 
-- **What to request:** The five synthetic samples promised in brief §6 (ElfHR extract, course materials, The Hollow index with page texts, exit survey, incident log) and the transcription of Halvard Pine's question tally with a count per question.
-- **What it unlocks:** OQ-15 cannot be asked without the tally list. The samples show the shape of the data problems behind OQ-03, OQ-04, OQ-09 and OQ-36, and replace the team's generated test data. Any figure computed from them is synthetic and is not a finding about NPE.
-- **Known so far:** The host said delivery is handled outside the chat and gave no route (`HST-02`). Nothing has been received ([../sources/README.md](../sources/README.md#what-is-missing)).
-
-### OQ-38 The slides with the Gate 1 rules and the judging weights
-
-- **What to request:** A copy, for `sources/organisers/`, of the slides that give the Gate 1 deadline and submission route, what each Gate 1 document must contain, the judging criteria and weights, and the format of the final demo.
-- **What it unlocks:** Every fact in [../process/deliverables.md](../process/deliverables.md) marked as resting on the slides, which today has no source in Git ([../sources/README.md](../sources/README.md#what-is-missing)).
+- **What to request:** The transcription of Halvard Pine's question tally with a count per question. The five synthetic samples promised in brief §6 are no longer to request: see "Known so far".
+- **What it unlocks:** OQ-15 cannot be asked without the tally list.
+- **Known so far:** Partly answered on 13 December 2026: the five datasets of brief §6 arrived as six CSV files in `sample_data/` (commit `69ea075`; The Hollow comes as an index and a file of page texts). Figures from them are in [numbers.md](numbers.md#figures-from-the-organisers-sample-data) as `SD-01` to `SD-72`; each is a share of a synthetic sample and not a finding about NPE. The transcription of Halvard Pine's tally is not among them and has still not been received, so OQ-15 stays blocked. The host said delivery is handled outside the chat and gave no route (`HST-02`) ([../sources/README.md](../sources/README.md#what-is-missing)).
 
 ### OQ-39 Whether people outside the seven can be interviewed
 
@@ -323,7 +317,7 @@ The fourteen entries below were open questions until 11 December, when each was 
 
 - **What we need:** What the one-day course for late signers leaves out of the full three days.
 - **Why out of reach:** Alone, Saga said it is a shortened run of the same basics (history, the Children's Data Charter, the safety video, ElfHR and payroll) but would not guess what it drops; the one-day cut is run by the trainers at the Training Hall, whom the host does not put on (`SAG-47`; earlier `SAG-15`).
-- **Assume or state:** About 900 elves started mid-October with one day (`SAG-47`). What they missed is unknown; the course materials sample (OQ-37) may show the agenda. Saga thinks they signed late mostly because the halls sent headcount requests late (`SAG-47`; her view, see `BRA-09`).
+- **Assume or state:** About 900 elves started mid-October with one day (`SAG-47`). What they missed is unknown: the course slides sample of 13 December shows a three-day agenda and marks no one-day version (`SD-32` in [numbers.md](numbers.md#figures-from-the-organisers-sample-data)). Saga thinks they signed late mostly because the halls sent headcount requests late (`SAG-47`; her view, see `BRA-09`).
 
 ### OQ-10 Who can change the ElfHR assignment rule
 
@@ -380,7 +374,7 @@ Decisions that are the team's own and that the old documents left open. Each lin
 - Whether any version uses an outside AI model, a model inside NPE, or none. Fed by OQ-24, OQ-26, OQ-35.
 - Whether returner placement, classroom changes or off-season contact are in scope. Fed by OQ-02, OQ-03, OQ-10, OQ-22, OQ-23, OQ-42, OQ-46, OQ-49, OQ-59.
 - Whether onboarding outside the halls (`P-13`) and LISTA (`P-15`) are in scope. Fed by OQ-45, OQ-48.
-- How synthetic data stands in until the samples arrive, and how figures from it are labelled. Fed by OQ-37.
+- How figures from the organisers' samples in `sample_data/` are labelled (numerator, denominator, file, columns, alias table) and which of them a proposal leans on. The labels in use are in [numbers.md](numbers.md#figures-from-the-organisers-sample-data). Fed by OQ-37.
 - Who, if anyone, the team proposes should see two halls' figures side by side, and what is counted; Eira asked the team to say (`EIR-30`). Fed by OQ-58.
 - Whether to put questions to the six group-round people directly or only through the seven. Fed by OQ-39.
 
@@ -467,6 +461,11 @@ Questions that earlier lists left open and that a finding has since answered. Mo
 
 - **Answered by:** `SAG-50`, 12 December (confirming `JUN-02` and `PIP-11` group).
 - **Answer:** Saga, alone: hall and department names are not consistent across ElfHR, the incident log and the exit survey, and she knows of no lookup table matching them. Any hall-level cross-system reporting needs explicit name reconciliation.
+
+### OQ-38 The slides with the Gate 1 rules and the judging weights
+
+- **Answered by:** the organisers' slides, now in the repo root as `AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf` (commit `08562fc`), not a finding.
+- **Answer:** Page 7 gives the week: Gate 1 on Monday 14 December, build and test on 15 and 16 December, and on Thursday 17 December a release candidate, an evidence pack and a 5-minute demo with 3 minutes of questions. Page 8 gives the Monday deadline, 18:00 Kyiv, with disqualification for a pod that misses it, what the business statement and the technical solution overview must each contain, and the push of both to the pod's GitLab repository over the VPN. Page 11 gives the four judging criteria at 25% each and the three ways a project cannot win. Still not on those pages: the address of the pod's GitLab repository, and whether the demo needs a deck or a video ([../process/deliverables.md](../process/deliverables.md)).
 
 Questions closed before 11 December, never numbered:
 
