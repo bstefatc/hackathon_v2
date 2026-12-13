@@ -12,6 +12,7 @@ Drafts of what the team might propose to North Pole Enterprises. **Nothing in th
 | [`by-stakeholder/`](by-stakeholder/README.md) | One proposal per stakeholder: what we heard from them, what each band would change for them, what it asks of them, and what we still need to ask. |
 | [`station-coverage-hub.md`](station-coverage-hub.md) | Bohdamyr Stefaniuk's proposal of 10 December for one combined web app: station knowledge, coverage counts and returner placement, with 16 domain objects and a phased build. A teammate's own document, kept as written; it predates the merged evidence and uses the old IDs. |
 | [`earlier-options.md`](earlier-options.md) | A digest of the nine solution ideas drafted before 11 December, with what stakeholders said when shown them and the parts worth reusing. |
+| [`research-inputs-13-december.md`](research-inputs-13-december.md) | Oleg Kuts's research inputs of 13 December, carried over from his working notes: candidate measures, owner-as-post with a vacancy rule, a payload sheet for Helga, five extra failure tests, returner orientation lines and outside analogues, each marked as fitting or conflicting with Bench Guide v3. Inputs, not decisions. |
 
 ## Where this stands
 
