@@ -4,6 +4,7 @@ Drafts of what the team might propose to North Pole Enterprises. **Nothing in th
 
 | File | What it is |
 | --- | --- |
+| [`option-scoring-13-december.md`](option-scoring-13-december.md) | Three independent evaluations of the current Gate 1 candidates, with score spread, gate and stakeholder disagreements, hybrid proposals and evidence that could change the ranking. Unreviewed input for the team. |
 | [`gate-1-bench-guide-zero-runtime-ai.md`](gate-1-bench-guide-zero-runtime-ai.md) | Bench Guide v3 candidate (13 December): zero-runtime-AI deterministic hall app + bounded offline pre-season AI prep (`tools/offline_prep/`) + live L3 AI-first CI guardrails (`python -m process.ci`). |
 | [`gate-1-station-coach.md`](gate-1-station-coach.md) | Alternative Gate 1 draft for 13 December discussion. Station Coach helps a trainer prepare and deliver the first station walk, with a mock-bench comparison against ordinary teaching and a manual template. |
 | [`gate-1-decision-proposal.md`](gate-1-decision-proposal.md) | Unified team decision proposal (with a plain-English quick summary at the top): Station Knowledge & Change Control as Phase 1 of the Station Coverage Hub — one five-step flow in Electronics Hall, AI change-impact matching (no LoRA), Stop Card + three-way ownership split, F1–F8 failure tests, phased roadmap, and sign-off checklist. Revised 12 December: the journey starts and ends with the elf, an anonymous hall check-in is the headline measure, and translation moves to Phase 2. |
