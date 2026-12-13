@@ -157,7 +157,8 @@ def check_findings() -> tuple[set[str], dict[str, str]]:
 
 
 def markdown_files() -> list[Path]:
-    skip = {".git", "sources", "node_modules"}
+    # .claude and _bmad hold vendored agent skills whose links point into their upstream repos.
+    skip = {".git", "sources", "node_modules", ".claude", "_bmad"}
     return sorted(p for p in ROOT.rglob("*.md") if not (set(p.relative_to(ROOT).parts[:-1]) & skip))
 
 
