@@ -8,7 +8,7 @@ Senior setup technician in the Electronics hall, 34 seasons (brief §4). His par
 | --- | --- |
 | Owns or decides | The setup of his own stations, and when a newcomer there is ready, judged by watching (`HAL-06`, `HAL-07`). He writes some cards at his stations; he said nobody ever gave anybody that job (`HAL-34`, `HAL-39`). He has kept a paper tally of questions since 2022 (`HAL-03`). No budget or formal role in any row; asked about money he said he has "a notebook and a soldering iron", and he would not administer a system (`HAL-45`, group). |
 | Reports to | Not given in company §4. Electronics is one of Bram Tinselwood's six halls (company §4). |
-| Heard in | Seven sessions alone (`HAL-1`, `HAL-5`, `HAL-6` and `HAL-7` with transcripts; `HAL-2` to `HAL-4`, rows only), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). He corrected the team's word "row": "we work at stations" (`HAL-46`). See [sessions.csv](../sessions.csv). |
+| Heard in | Ten sessions alone (`HAL-1`, `HAL-5` to `HAL-10` with transcripts; `HAL-2` to `HAL-4`, rows only), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). He corrected the team's word "row": "we work at stations" (`HAL-46`). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`). The only floor veteran heard. |
 | Part in approving a proposal | None stated. |
 
@@ -16,6 +16,7 @@ Part of what he said in `HAL-1` is not for write-ups (`HAL-43`; `AGENTS.md` rule
 
 ## What he sees going wrong
 
+- At his stations, whoever is nearby usually translates. Halvard knows of nobody checking that the safety instruction still means the same thing (`HAL-58`, `HAL-59`).
 - The same questions every October: about 1,100 tally marks last season, about 25 questions making up roughly 70%, repeated alone. The common ones: where things are, which board revision this is, how to log a reject in FORGE (`HAL-03`, `HAL-19`). One morning three benches asked about the same revision stamp (`HAL-01`). → P-05
 - Teaching on top of his own work: six learners at his elbow last October, his setup finished after they left (`HAL-08`), the most of them in mid-October (`HAL-20`, group). → P-07
 - Cards hang where a newcomer does not look, are in English, and an out-of-date one "looks exactly like" a current one (`HAL-10`). He learns a card is out of date when someone follows it (`HAL-39`, group). "Mostly nobody" checks a card before it goes up (`HAL-24`, group). He remembers nobody telling him of the last revision; the new boards turned up at the station, and he cannot name where revisions come from (`HAL-17`, group; `HAL-35`). → P-06
