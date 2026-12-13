@@ -8,12 +8,13 @@ Chief Elf of the Workshops: the six production halls, shift planning and make-vs
 | --- | --- |
 | Owns or decides | The six halls and shift planning (company §4). FORGE, the production planning system, belongs to Workshops (company §5), and his headcount requests come out of the FORGE plan in September (`BRA-09`, group). He puts naming setup successors with the hall and himself (`BRA-12`, group). The roster is not his: it is ElfHR's and Elf People's (`BRA-01`, `BRA-29`). |
 | Reports to | Mrs. Claus (company §4). |
-| Heard in | Six sessions alone (`BRA-1`, `BRA-5` and `BRA-6` with transcripts; `BRA-2` to `BRA-4`, rows only), `MIX-1` (a shared conversation; he answered after Mira), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
+| Heard in | Nine sessions alone (`BRA-1`, `BRA-5` to `BRA-9` with transcripts; `BRA-2` to `BRA-4`, rows only), `MIX-1` (a shared conversation; he answered after Mira), three group rounds (`ROUND-1` to `ROUND-3`) and one-line answers in `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`). The only manager of the halls heard. |
 | Part in approving a proposal | His budget is "overtime and production, not training", with no pot for this (`BRA-30`, group). Alone he could not say who pays or signs for a hall purchase under €50,000 and named Edwin or Greta Nordberg (`BRA-31`); Santa, asked alone, could not say either (`SAN-12`), and the host does not put Edwin on alone (`HST-07`). Taking a veteran's off-season hours for other work is "my call as Chief Elf, with the hall leads" (`BRA-32`). He would not administer a system (`BRA-30`, group). He said what would make him stop a pilot in his halls (`BRA-22`). Changing shifts needs the Works Council (`BRA-10`, group; brief §7). |
 
 ## What he sees going wrong
 
+- Bram said nobody has the job of checking cards. On the October shift described, setup technicians have the authority but are teaching. Leads sign off on stations and run the shift plan (`BRA-41` to `BRA-43`).
 - "Every October I get strangers, and my best people turn into teachers" (brief §3, `BRA-28`). → P-07
 - FORGE counts a first-week elf as a full head and teaching veterans at full output, so a hall's October capacity is overstated on paper; halls correct it by hand in their own spreadsheets (`BRA-10`). He guesses a teaching veteran makes about 30% less in October (`BRA-03`, `BRA-24`). → P-07
 - By his rough figure, half his returners land in someone else's hall, and he gets no say (`BRA-29`, `BRA-02`). → P-03

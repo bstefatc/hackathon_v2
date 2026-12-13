@@ -4,7 +4,7 @@ This is the single list of what the team still does not know about NPE and Chall
 
 Each entry has four parts. **Ask** is the question as it could be typed into the chat after asking for the person by name; where something must be shown first, it says what. **Why** says what the answer would settle. **Known so far** lists what is already on record, including who already said they could not say. **Asked before** says how often and where, with session keys from [sessions.csv](sessions.csv). The chat closes on 20 December at 23:59 Kyiv (welcome).
 
-On 11 December the team chose not to ask OQ-03, OQ-04, OQ-05, OQ-07, OQ-08, OQ-51, OQ-21 and OQ-52, judging that each would likely get "I don't know"; they stay open by that choice.
+On 11 December the team chose not to ask OQ-03, OQ-04, OQ-05, OQ-07, OQ-08, OQ-51, OQ-21 and OQ-52, judging that each would likely get "I don't know"; on 13 December the team asked about the methods in OQ-03 and OQ-05. Both remain open.
 
 If you are editing this file, say so to the team first: it is the file most likely to be changed by two people at once.
 
@@ -51,7 +51,7 @@ Profile: [stakeholders/saga-mistel.md](stakeholders/saga-mistel.md).
 - **Ask:** A request to send once the route in OQ-02 is agreed, not a question about whether it can be done. First message: "Saga, could your team send us, by hall and with small groups combined, how many returners in the extract have no previous hall recorded, and how many went back to the hall or team they had before, out of how many returners?" Second message: "Could the same figures show how many returners left early, split by whether they went back to the same hall or not?"
 - **Why:** `P-03` rests on a share of returners placed in the same hall whose denominator and treatment of blanks Saga could not reconstruct (`SAG-02`). Whether a move is linked to early leaving is unknown. The answer decides whether placement belongs in what the team proposes.
 - **Known so far:** About 45% went back to the same hall or team, with an unknown denominator; she repeated the figure unprompted in a group round, saying it was worked out from the extract she built (`SAG-02`); Bram's rough "half" is not from a record (`BRA-02`, `BRA-29`). The field is often empty (brief §6, `SAG-23`). Saga said her team could count the blanks at team level (`SAG-27`) and that comparing early leaving of same-hall and moved returners would be new team-level work she has not done; she wants the team to say how many rows it set aside (`SAG-40`). In the organisers' synthetic sample, which is not Elf People's records, 626 of 1,763 returners have no previous hall and the same-hall share is 45% only with names normalised and blanks left out (`DAT-04`); the hall-level cut can be made with small cells suppressed (`DAT-07`). Depends on OQ-02.
-- **Asked before:** whether it can be done, answered yes with conditions (`SAG-1` T02, T05; `ROUND-3` T12). The figures themselves have never been requested.
+- **Asked before:** whether it can be done, answered yes with conditions (`SAG-1` T02, T05; `ROUND-3` T12). In `SAG-9` T01 Saga could not say how the review handled blanks or name variants (`SAG-55`). The hall breakdown remains outstanding.
 
 ### OQ-04 Which languages new elves read, and what the exit survey says by group
 
@@ -65,7 +65,7 @@ Profile: [stakeholders/saga-mistel.md](stakeholders/saga-mistel.md).
 - **Ask:** "Saga, when Elf People's incident figures count an elf as being in their first weeks in a hall, from what date are those weeks counted for a returner, and who in your team produced the comparison between returners in a new hall and those in a familiar one?"
 - **Why:** The share of incidents in an elf's first weeks in the hall is not in the brief, Bram had not checked it and Quality could neither confirm nor dispute it (`BRA-13`, `TOV-01`; `P-10`, [numbers.md](numbers.md)). The returner split could not be reproduced. A Gate 1 text that quotes either needs to know what they count. Exposure hours are missing, so no rate per hour can be given either way (`SAG-08`).
 - **Known so far:** About 58% of roughly 190 reported incidents (`SAG-08`). Roughly two thirds of returner incidents in a hall new to the elf, not reproducible from the extracts; she did not know how the comparison was made and would have to check who produced it (`SAG-09`). Her conditions for a fresh count: aggregate only, small cells suppressed, the Council sees the request (`SAG-42`). The log's fields (`SAG-24`); weeks since start is sometimes missing (brief §6). Bram had not checked the share (`BRA-13`); Quality could neither confirm nor dispute it (`TOV-01`). In the organisers' synthetic incident sample the two thirds is not reproduced, and weeks since start is blank in 24 of 190 rows with no stated definition (`DAT-13`, `DAT-12`).
-- **Asked before:** the split once alone (`SAG-1` T05 to T07); the definition of weeks since start never.
+- **Asked before:** the split once alone (`SAG-1` T05 to T07); in `SAG-9` T01 Saga could not specify how a hall was classed as new (`SAG-56`). The definition of weeks since start is still unasked.
 
 ### OQ-51 What Elf People's part of a proposal would cost it
 
@@ -131,8 +131,8 @@ Profile: [stakeholders/tove-ambersmith.md](stakeholders/tove-ambersmith.md). Whe
 
 - **Ask:** "Who at NPE could check that a station's safety instruction, translated into another language, says the same as the original, and does anyone approve such translations today?"
 - **Why:** Any version that hands an elf a translated instruction needs a reader for each language (`P-08`). Saga wants every translated instruction read by someone who knows the language and the station before it reaches an elf, and she could name nobody who could do it (`SAG-36`).
-- **Known so far:** Saga wants a reader who knows the language and the station, and cannot say who in the halls could do it (`SAG-36`, `SAG-35`). Eira cannot sign off a translation and knows of no rule for machine translation (`EIR-03`). Bram knew of no approved translation and referred the team to Quality (`BRA-06`). Today a nearby returner who shares the language ends up helping, unplanned (`HAL-40`, `BRA-25`, `MIR-21`). If redirected: Halvard Pine, for who on a row could check one.
-- **Asked before:** never to Tove. Saga, Eira and Bram each could not name anyone (`SAG-4` T02, `EIR-1` T03, `BRA-1` T06).
+- **Known so far:** Saga wants a reader who knows the language and the station, and cannot say who in the halls could do it (`SAG-36`, `SAG-35`). Eira cannot sign off a translation and knows of no rule for machine translation (`EIR-03`). Bram knew of no approved translation and referred the team to Quality (`BRA-06`). Today a nearby returner who shares the language ends up helping, unplanned (`HAL-40`, `BRA-25`, `MIR-21`). Halvard knows of no check at his stations and says nearby elves translate without an assigned role (`HAL-58`, `HAL-59`). Who could check remains open.
+- **Asked before:** Halvard on current checks (`HAL-10` T01), never to Tove. Saga, Eira and Bram each could not name anyone (`SAG-4` T02, `EIR-1` T03, `BRA-1` T06).
 
 ### OQ-34 What Quality checks of the work at batch release
 
@@ -209,6 +209,7 @@ The people and records below are out of the chat's reach, or the people in it ha
 
 ### OQ-41 Night-shift leads: what the next shift actually receives
 
+- **Partial answer (`MIR-8` T01).** Mira learns of changes from neighbours, sometimes after a mistake. Laminated cards can be stale. Her account covers Assembly & Wrapping and Woodcraft, with no evidence specific to Electronics or nights (`MIR-36`, `MIR-37`).
 - **What we need:** Whether the incoming shift, especially nights, gets a changed revision or card at handover, and who leads the nights.
 - **Why out of reach:** No night-shift lead is on offer (`HST-01`, `HST-03`). Halvard could not say who covers nights or verify what nights received (`HAL-21`, `HAL-02`).
 - **Assume or state:** Halvard says handover between shifts on his row is spoken (`HAL-33`) and its receipt is unverified. Bram's account of leads telling the incoming shift is a description of practice, not a check (`BRA-04`). Say so wherever a proposal depends on handover.
@@ -240,6 +241,7 @@ The people and records below are out of the chat's reach, or the people in it ha
 
 ### OQ-46 The Works Council as a body
 
+- **Partial answer (`EIR-11` T01).** On the proposed tea-break check-in, Eira flagged subtraction across reports, visible or recognisable slips, small answer counts, paper custody and leads talking. She also raised freedom to decline. She gave no threshold or Council decision (`EIR-42` to `EIR-48`).
 - **What we need:** A minimum group size for any count; whether moving returners out of classroom days counts as a change to scheduling; whether the existing approval of Saga's extract covers the team's use; a decision on any design.
 - **Why out of reach:** Alone, Eira said she had not been given a size threshold and would not invent one. In a group round she could point to no minimum group size in the agreement, would not make one up, and said the Council as a body would set it when it reads a concrete design (`EIR-05`). Eira said whether a classroom change counts as scheduling the Council would decide with a design in front of it, and Saga could not say (`EIR-13`, `SAG-26`). Eira could not say which datasets carry which approval (`EIR-26`). She said consultation cannot happen mid-season (`EIR-04`). Every position recorded is hers, not the Council's ([constraints.md](constraints.md)).
 - **Assume or state:** No design has Council approval. Any figure for a group is shown only above a size the Council has yet to set, and the proposal says so. Neither Eira nor Saga could say how a design reaches the Council or how long it takes (OQ-28).
@@ -309,6 +311,7 @@ The fourteen entries below were open questions until 11 December, when each was 
 
 ### OQ-32 Who can name a role that keeps one hall's cards correct
 
+- **Partial answer (`BRA-9` T01).** Bram said nobody has the job of checking cards. On the October shift described, setup technicians have the authority but are teaching. Leads sign off on stations and run the shift plan (`BRA-41` to `BRA-43`).
 - **What we need:** Who can decide which role in a hall keeps its station cards correct and takes old ones down, and whether that could be decided for one hall before next October.
 - **Why out of reach:** Asked alone, Santa said "I don't know who holds that today, and I won't guess"; what happens at a station is Bram's to say, one hall first is Bram's and Mrs. Claus's call, and the accounts the decision needs are for Bram and Tove Ambersmith (`SAN-13`). Bram, alone, declined to name an owner and said it is not his call (`BRA-20`; also `BRA-16`, group). Tove, in a group round, would not take on card ownership in a meeting (`TOV-02`). Mrs. Claus, in a group round, wanted evidence from the halls and Quality and would look at it after the Night (`MRS-01`, `MRS-02`). The host does not put Mrs. Claus or Tove on alone (`HST-04`, `HST-06`).
 - **Assume or state:** Nobody the chat can reach can assign the role. A proposal names the role it needs and says NPE has not assigned it. Santa wants whoever does it to ask the people at the stations first, and nobody to be made to feel measured for it (`SAN-13`).
