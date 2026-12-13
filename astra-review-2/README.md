@@ -2,7 +2,9 @@
 
 # Challenge F · Give Electronics veterans time to teach
 
-**AI INTERPRETATION** · Start with the [Business Statement](deliverables/01-business-statement.md). The decision is whether to test if clear directions to routine supplies would leave setup technicians more time to teach. First check whether enough questions qualify to justify the work.
+**[Read the complete project briefing](BRIEFING.md)** for the one-minute summary, all 13 stakeholder roles, the 15 problems and how we would test the proposal.
+
+**AI INTERPRETATION** · The [Business Statement](deliverables/01-business-statement.md) asks whether to test if clearer directions to routine supplies would give setup technicians more time to teach. First check whether enough questions qualify to justify the work.
 
 **FACT** · One technician recorded about 1,100 questions of all kinds, mostly on day shifts. The share that concerns stable locations is unknown (HAL-03, HAL-05, HAL-52). [P-05](../knowledge/problems.md) grades the tally as repeated evidence from the same person. Two people support the distinction between simple directions and hands-on teaching. The disputed revision lookup is excluded.
 
