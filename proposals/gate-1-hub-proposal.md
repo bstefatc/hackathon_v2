@@ -132,7 +132,7 @@ Live order: 60 to 90 s on who has the problem, the hub's type counts and what is
 | 6 Revisions | Tool | As step 2 | Rule: 273 pages, claim A on 3 rows and B on 4, which differ without strictly contradicting (SD-39); status DIFFERENT TEXTS, ROUTED; prints "Which board revision: ask the setup lead, found at `<find-point>`; if nobody is there, do not guess: wait"; shows that "newest wins" would have printed `HOL-02844` | **Invented**: find-point |
 | 7 Rejects | Tool | As step 2 | Rule: three routes on four rows (SD-42); "how to log" split from "is this a reject" (`HAL-16`); left open. Prints `P-14`'s route sheet. | None |
 | 8 Safety hold | Tool | Texts | Rule: hazard lexicon independent of `text_class()`; `HOL-02691` held with the lathe-guard and Building 2 texts | **Invented**: lexicon (teammate signs off) |
-| L Lane board | Tool | Index and texts, all 31 subjects (24 how-to topics, 7 station-setup titles) | Rule: per subject, pages, delivered texts, no-owner count, competing texts, hazard hits and a proposed lane: **card**, **qualified person writes and shows**, **shown only at the station**, or **no instruction in the delivered texts**. Headline 7 of 31 (SD-70; selection unknown, `PIP-03`). The seven setup titles are equal rows: 0 of 14 texts with setup content (SD-41). Pointer-to-person texts folded into one "no instruction" count; retirement-retrospective texts and `P-12`'s eligibility figure never shown. | **Invented**: lane rule (team-written, signed by a teammate) |
+| L Lane board | Tool | Index and texts, all 31 subjects (24 how-to topics, 7 station-setup titles) | Rule: per subject, pages, delivered texts, no-owner count, competing texts, hazard hits and a proposed lane: **card**, **qualified person writes and shows**, **shown only at the station**, or **no instruction in the delivered texts**. Headline 7 of 31 (SD-70; selection unknown, `PIP-03`). The seven setup titles are equal rows: 0 of 14 texts with setup content (SD-41). Pointer-to-person texts folded into one "no instruction" count; retrospective notes are not shown; no interview figure appears on the board. | **Invented**: lane rule (team-written, signed by a teammate) |
 | C Course check | Tool | Slides: `section`, `title`, `slide_text`, `speaker_notes`, `last_revised` | Rule: safety section shown; six slides whose notes record a changed or doubted fact (24, 26, 56, 79, 102, 105; SD-33); "0 of 112 slides name a machine, a control or a station" (SD-34, SD-67). One read-only screen, labelled "synthetic deck: an example of Elf People's check". Writes no instruction. | None |
 | 10 Bench moment (before 9) | Teammate as elf | Printed cards | Reads the tray card at a mock shelf, then the revision card | **Invented**: shelf, board, elf |
 | 9 Change reported | Person, then tool | Store | Rule: "trays moved"; interim card "being checked, ask the setup lead, found at `<find-point>`; if nobody is there, do not guess: wait" prints at once; take-down alert on both spots | **Invented**: change event |
@@ -196,14 +196,14 @@ In Plan A no model runs: every status, card and count comes from a rule or a per
 | F13 | Unseen or reworded text treated as known | Default-deny | FX: a non-author's held-out set prints 0 lines without a person |
 | F14 | Stale card left up; race at commit | Interim card first; per-spot take-down; re-read at commit | Two spots; a late tick counts only in the season counter |
 | F15 | A person-lane subject printed | Only the card lane reaches the print page | DR: soldering station and lathe guard cannot print. FX: a lane changed without a signed rule fails |
-| F16 | A screen leaks a person or retirement framing | AF-E2 scan on every output; retrospective texts excluded | DR: no owner id, no pointer-to-person text, none of the four retirement-retrospective rows (SD-69) on any output |
+| F16 | A screen names a person | AF-E2 scan on every output; retrospective notes excluded | DR: no owner id, no pointer-to-person text and no text of a retrospective note (a class of SD-39) on any output |
 | F17 | Sourceless or empty line printed | Source tag required; empty slots dropped | FX: both refused |
 | F18 | A qualified line treated as a look-up (`HAL-38`) | A line holding "but", "unless", "except", "only if" or "only when" never reaches the card lane, and is never cut | FX only, none delivered (SD-73): three planted texts go to a person |
 | F19 | Hostile page text | Escaping on every screen; leading `=`, `+`, `-`, `@` neutralised if an export is added; oversized or malformed files refused | FX: markup in a text renders inert |
 | F20 | Nobody at the find-point, as at night (`HAL-10`, `HAL-57`) | Interim and pointer cards say "do not guess: wait" | FX: find-point absent; the card still says "being checked" and prints no answer |
 | F21 | A small cell picks someone out | HD-7 suppression | FX: cells of 9 and of exactly 10 show "not shown"; 11 shows |
 
-Plan M adds F3, F7, F8 and F9 (second appendix). Pod-side failures: "session held" becoming "successor ready", a condition upgraded to an approval, sample shares written as NPE counts, drift from the `HAL-43` confidence. Controls: `process/check.py`, rule 4 grading, the AF-E2 scan.
+Plan M adds F3, F7, F8 and F9 (second appendix). Pod-side failures: "session held" becoming "successor ready", a condition upgraded to an approval, sample shares written as NPE counts. Rule 6 drift is checked separately. Controls: `process/check.py`, rule 4 grading, the AF-E2 scan.
 
 ## 9. How the pod uses AI to deliver
 
@@ -295,7 +295,7 @@ No date is promised for a Council step (`EIR-29`, `SAG-46`, `OQ-28`). Nothing ru
 | Small cells | `EIR-05`, `EIR-12` | HD-7's rule, shown only at 11 or more, proposed here and not yet decided by the team (none agreed, `EIR-05`; the Council sets it, `OQ-46`); F21 tests it. Pooling only on `EIR-35`'s two conditions, and not before the Council has seen it |
 | Freeze; nothing before the Night | company §6, `BRA-06` | No core system touched; no floor pilot |
 | Safety | brief §8, `SAN-11`, `MIR-20` | Hazard and setup text never prints |
-| The `HAL-43` confidence | `AGENTS.md` rule 6 | Nothing from it. Eligibility only as the hall figure (`HAL-13`), never on a screen. No individual named as the person whose knowledge is at risk, here or for LISTA (F16). |
+| The `HAL-43` confidence | `AGENTS.md` rule 6 | Nothing from it; only hall-level facts recorded in their own rows. |
 | Nothing approved; outside model; production app | rule 5; `PIP-31`, `PIP-35`, `HEL-02`, `PIP-32` | Plan A runs no model; production sends nothing until Helga has seen HD-6's exact text, examples and provider handling; even with no model, Pip's written conditions (section 7) |
 | Off-season veteran time | `BRA-24`, `BRA-39`, `EIR-37`, `SAG-51` | January to August only, after Bram's rostering decision, the Council step and Elf People's contract check |
 
@@ -329,12 +329,12 @@ The tool builds a printed agenda of what has to be handed on at one station type
 
 **Scores** (business, working, engineering, AI-first):
 - Jury: 6.5, 5.5, 6.5, 6.
-- Stakeholders and evidence: 5, 6, 7, 6, with one fatal-flaw vote. That lens saw an obvious privacy and confidence risk in its screens and a cell of exactly 10.
+- Stakeholders and evidence: 5, 6, 7, 6, with one fatal-flaw vote. That lens saw a privacy risk in its screens and a cell of exactly 10.
 - Builder and data: 6, 6, 7, 6.
 
 Two further weaknesses: its metric moves mostly through ticks a teammate types, and beside S1 it adds about 39 h.
 
-**Taken:** the three-lane vocabulary (lane board), the Hollow-only station-setup counts (SD-41), and the off-season bench session as `P-12`'s agreement. **Not taken:** incident parsing, the station tick and any retirement framing.
+**Taken:** the three-lane vocabulary (lane board), the Hollow-only station-setup counts (SD-41), and the off-season bench session as `P-12`'s agreement. **Not taken:** incident parsing and the station tick.
 
 ### S3: Start Sheet (arrivals at the hall door)
 

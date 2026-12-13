@@ -71,7 +71,7 @@ HOW TO WORK:
 - Do not open the big CSVs with a file-reading tool. For a new count, pipe a throwaway script to Python on standard input: PYTHONIOENCODING=utf-8 python -I - sample_data <<'EOF' ... EOF. Standard library only. Never write a script file unless your task names one.
 - Cite NPE facts by the knowledge base's own IDs: findings such as HAL-03 with the limit from the row's "Scope or limitation" cell, P-nn, OQ-nn, SD-nn, "brief §7", "company §6". Open the row before you lean on it. Never cite the E-, S- or A- numbers of monday-14-docs or the retired C1-C17, Q-nn or C-nn IDs.
 - Grade before you lean (AGENTS.md rule 4): a claim graded Withdrawn, Conflicting or Not accepted in knowledge/problems.md cannot carry a mechanism.
-- Nothing is approved by any stakeholder; they stated conditions. HAL-43 records a confidence: never repeat, summarise or hint at what Halvard Pine said about himself. Work on veterans, retirement and successors is where that drift is likeliest: use only hall-level facts he stated openly, and name no individual as the person whose knowledge is at risk.
+- Nothing is approved by any stakeholder; they stated conditions. HAL-43 records a confidence: never repeat, summarise or hint at what Halvard Pine said about himself. Use only hall-level facts recorded in their own finding rows.
 - No tracking, ranking or assessment of an individual elf (company §6, brief §7, EIR-02). ElfHR, survey and incident data need Elf People and the Works Council (brief §8). Write any change to rostering, placement, the course or measurement as a condition that has not been met, never as a fact.
 - Keep "AI inside the product at run time" apart from "how the four-person pod uses AI to deliver".
 - Say "unknown" or "not in the data" rather than guess. Be concrete: file paths, column names, row ids, counts. Write plain, short sentences.
@@ -105,7 +105,7 @@ const GROUPS = [
     name: 'Mentoring and handing skills on',
     ps: ['P-07', 'P-12', 'P-15'],
     suggestion: 'Teaching takes veterans\' time but is not planned; a critical operation or system is sometimes known by only a few. Suggested: for a scarce skill choose a "veteran + successor" pair and build the time into the shift; the handover criterion is that the successor performs the task under supervision, not that they read an instruction; for IT the same principle, but separate from seasonal onboarding.',
-    tests: 'Veterans\' hours from October to December are refused, and January to August is possible (BRA-24, BRA-35). Putting even 20 minutes on a roster is a scheduling change that needs prior consultation, with refusal carrying no penalty (EIR-37). Successors and transfer time are management decisions (EIR-15). The veteran will not sit in a room writing and "the sound" of a station is not for paper (HAL-41, HAL-42). A record that someone performed a task under supervision is an assessment of an individual unless designed otherwise (company §6, EIR-02, EIR-31, EIR-33). LISTA sits inside the season freeze (PIP-21, company §6). This group is where the HAL-43 confidence is most at risk. Sample: SD-27 to SD-30, SD-41, SD-51, SD-52.',
+    tests: 'Veterans\' hours from October to December are refused, and January to August is possible (BRA-24, BRA-35). Putting even 20 minutes on a roster is a scheduling change that needs prior consultation, with refusal carrying no penalty (EIR-37). Successors and transfer time are management decisions (EIR-15). The veteran will not sit in a room writing and "the sound" of a station is not for paper (HAL-41, HAL-42). A record that someone performed a task under supervision is an assessment of an individual unless designed otherwise (company §6, EIR-02, EIR-31, EIR-33). LISTA sits inside the season freeze (PIP-21, company §6). Check this group against AGENTS.md rule 6. Sample: SD-27 to SD-30, SD-41, SD-51, SD-52.',
     data: 'data-incidents-and-course.txt and data-crosslinks.txt',
   },
   {
@@ -354,7 +354,7 @@ Take it seriously: it shows a skill reaching a person, which a knowledge base al
 - Time for a veteran and a successor inside the shift: BRA-24, BRA-35, EIR-37, EIR-15, HAL-41, HAL-42.
 - The data: no file has a station, a skill or a sign-off field. What exists: the incident log's equipment and trailing remarks (SD-27 to SD-30, SD-52), the ElfHR file's hall, role, seasons and previous hall (SD-04 to SD-06, SD-51), station-setup pages with no setup content (SD-41), the soldering texts and the pages that only point to a person (${WORK}/data-hollow.txt), the survey phrases about the veteran's time (SD-19, SD-20, SD-48). Work out which station and which skill the delivered rows can actually carry. Electronics soldering is one candidate; check it rather than assume it.
 - The "checked card": Conflict Desk (${NARROW}) already builds person-confirmed cards with withdrawal. Reuse that mechanism rather than inventing a second one, and say what your slice adds to it.
-- The HAL-43 confidence: this slice is about veterans handing on what they know. Name no individual as the person whose knowledge is at risk.
+- Respect AGENTS.md rule 6 (HAL-43).
 
 Read ${WORK}/data-incidents-and-course.txt, ${WORK}/data-crosslinks.txt, ${WORK}/data-hollow.txt, ${WORK}/constraints.txt, the sections of knowledge/problems.md for P-07, P-12 and P-05, the rows above in knowledge/findings.csv, and ${WORK}/extract-hub-and-earlier-ideas.txt for what stakeholders said about earlier transfer-session ideas.
 
@@ -428,7 +428,7 @@ const LENSES = [
   },
   {
     key: 'stakeholders-and-evidence',
-    brief: 'You hold the knowledge base. For each slice open the finding rows it leans on and check that each carries the claim with its limit, that no Withdrawn, Conflicting or Not accepted claim carries a mechanism, that no stakeholder condition is written as an approval, that nothing tracks or assesses an individual elf, and that personal data stays within what brief §8 and the Works Council positions allow. Say which slice a stakeholder who has read their own interview would recognise. Watch the HAL-43 confidence in anything about veterans and successors.',
+    brief: 'You hold the knowledge base. For each slice open the finding rows it leans on and check that each carries the claim with its limit, that no Withdrawn, Conflicting or Not accepted claim carries a mechanism, that no stakeholder condition is written as an approval, that nothing tracks or assesses an individual elf, and that personal data stays within what brief §8 and the Works Council positions allow. Say which slice a stakeholder who has read their own interview would recognise. Apply AGENTS.md rule 6 throughout.',
   },
   {
     key: 'builder-and-data',
@@ -574,7 +574,7 @@ Title, then a status line (AGENTS.md rule 8): drafted on 13 December 2026 by Cla
 14. What is still unknown, with OQ ids.
 Appendix: the slices not built, at most 250 words each, with their scores under each lens and what was taken from them; then the scoreboard.
 
-RULES FOR THE TEXT. Never say the hub solves, resolves or covers all fifteen problems: it gives each a typed answer. Carry the limit with every claim. "Confirmed answer" may be used only as the product term the narrow proposal defines, and you must define it once. Nothing from the HAL-43 confidence, and no individual named as the person whose knowledge is at risk. Use relative links that resolve from proposals/. Mark every invented input as invented.
+RULES FOR THE TEXT. Never say the hub solves, resolves or covers all fifteen problems: it gives each a typed answer. Carry the limit with every claim. "Confirmed answer" may be used only as the product term the narrow proposal defines, and you must define it once. Nothing from the HAL-43 confidence. Use relative links that resolve from proposals/. Mark every invented input as invented.
 
 THEN: in proposals/README.md, add one row for ${HUB} at the top of the table (unreviewed AI draft of 13 December; the hub; not a team decision) and reword the row for gate-1-converged-proposal.md to say it is the narrow version the hub grew from and what it still holds. Record no decision there. In ${NARROW}, add one sentence to the status paragraph: a teammate asked on 13 December for every problem to be answered, and the hub proposal in gate-1-hub-proposal.md follows from that. Run python process/check.py and fix what it reports in your files.`
 
@@ -613,7 +613,7 @@ const VERIFIERS = [
   },
   {
     key: 'evidence-and-rules',
-    brief: `Open every finding ID, OQ id and brief or company section the file cites and check that it carries the sentence, with the limit that changes its meaning (one person, a reaction, a group round, an estimate, a later contradiction). Check AGENTS.md rules 2 to 6: nothing written as approved, validated or confirmed by a stakeholder; conditions written as conditions; no retired or monday-14-docs IDs; nothing from the HAL-43 confidence and no individual named as the person whose knowledge is at risk (read the sections on veterans, successors and handover twice); nothing that tracks, ranks or assesses an individual elf; every Council, Elf People and budget step written as not yet taken. Check the status line and the README rows say unreviewed and record no decision.`,
+    brief: `Open every finding ID, OQ id and brief or company section the file cites and check that it carries the sentence, with the limit that changes its meaning (one person, a reaction, a group round, an estimate, a later contradiction). Check AGENTS.md rules 2 to 6: nothing written as approved, validated or confirmed by a stakeholder; conditions written as conditions; no retired or monday-14-docs IDs; nothing from the HAL-43 confidence (rule 6); nothing that tracks, ranks or assesses an individual elf; every Council, Elf People and budget step written as not yet taken. Check the status line and the README rows say unreviewed and record no decision.`,
   },
   {
     key: 'jury-and-feasibility',

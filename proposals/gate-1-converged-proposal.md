@@ -370,7 +370,7 @@ Roles: P1 data and rules, P2 web and print, P3 AI and eval, P4 tests, CI and evi
 | R6 | Withdrawal fails on busy or night shifts (`HAL-57`, one technician) | The interim card needs no office round trip. Still untested on a floor. |
 | R7 | The demo's invented answer is mistaken for NPE fact | Watermark on every demo print; the spoken script says it |
 | R8 | The stack fails to install; no person has recounted SD-43 to SD-52 (published by an AI agent on 13 December 2026 and recounted by a second agent only) | Stdlib default; install check, script commit and a teammate's hand recount of the figures section 9 names before the Gate 1 push (TD-8, TD-16) |
-| R9 | Text reused from monday-14-docs brings in `HAL-43` residue and a private ID scheme ([`../review/pr-11-astra-ultra-review.md`](../review/pr-11-astra-ultra-review.md)) | Rewrite with knowledge-base IDs; run AF-E2 |
+| R9 | Text reused from monday-14-docs may carry content rule 6 excludes, and a private ID scheme | Rewrite with knowledge-base IDs; run AF-E2 |
 | R10 | Nobody can confirm the reject route (`P-14`, Unknown twice), which carries 25 of the 35 rows of trays + rejects | K1's reject fallback: rejects routed, M2 on trays only, descriptive |
 | R11 | Legacy cards nobody found stay up and contradict a tool-issued card | Pre-pilot sweep (K2); its coverage is stated as a limit (`HAL-49`) |
 | R12 | Confirmation and take-down records point at one person when one person holds the role (`EIR-33`, `EIR-39`) | Role and month only; G7 per hall and season; read, retention and no-reuse rules in the Council packet (TD-6) |

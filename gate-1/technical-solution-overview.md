@@ -108,7 +108,7 @@ Below are the failures a later model or a careless rule would bring. Each has a 
 | 8 | Always refuse | Utility gate | Tray card prints; an always-refuse build fails the checks |
 | 9 | Unseen text treated as known | Default-deny | Held-out set written by a non-author prints 0 lines without a person |
 | 10 | Stale card left up | Interim card first; per-spot take-down; re-read at commit | Both spots alerted |
-| 11 | A screen names a person | Output scan; retrospective texts excluded | No owner id or retirement text on any output (SD-69) |
+| 11 | A screen names a person | Output scan; retrospective notes excluded | No owner id, pointer-to-person text or text of a retrospective note on any output (SD-39) |
 | 12 | Sourceless or empty line | Source tag required | Both fixtures refused |
 | 13 | Qualified line ("unless", "only if") treated as a look-up (HAL-38) | Such lines never reach the card lane | Fixtures only; none in the delivered texts (SD-73) |
 | 14 | Hostile page text | Escaping on every screen; oversized files refused | Markup renders inert |
