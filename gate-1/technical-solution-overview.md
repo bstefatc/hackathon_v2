@@ -40,7 +40,7 @@ A 60 to 90 second opening, then the journey in about 3.5 minutes: under 5 minute
 
 Screens kept for questions: **rejects**, where "how to log a reject" is kept apart from "is this a reject" (HAL-16) and P-14's route sheet prints as evidence; **safety hold**, where a hazard word list holds the soldering-iron, lathe-guard and Building 2 texts; a **lane board** of all 31 subjects, 7 with any instruction (SD-70), as evidence for P-12; and a read-only **course check** of slides whose notes record a changed fact (SD-33), as evidence for P-02.
 
-**Cost.** Band A (one hall, on paper), under EUR 50,000 (35 to 50 person-days, an AI-drafted estimate the team has not checked), so it does not go to the CFO, who would need to approve anything over EUR 50,000 (company §6). Nobody is named as payer below that (OQ-11; EDW-01, heard in a group only).
+**Cost.** Band A (one hall, on paper), under EUR 50,000 (35 to 50 person-days at an assumed EUR 700 a day, leaving out veterans' hours, readers, printing, hosting and devices; an AI-drafted estimate the team has not checked), so it does not go to the CFO, who would need to approve anything over EUR 50,000 (company §6). Nobody is named as payer below that (OQ-11; EDW-01, heard in a group only).
 
 **Out of scope.** Deciding which answer is correct; any safety instruction; usage analytics or sign-ins (EIR-17, EIR-18); anything on a live hall floor before the Night (BRA-06); touching FORGE or LISTA during the freeze (company §6), or ElfHR at all; translation.
 
@@ -88,11 +88,11 @@ flowchart LR
 
 **Text classes are a labelled key, not a classifier.** One agent hand-labelled the 34 delivered distinct texts (22 exact entries and two prefix rules). An unseen or reworded text is UNCLASSIFIED and never printed, so the slice finds conflicts only among texts someone has labelled; at NPE a person would label each new text first.
 
-**Model off, network down.** Nothing changes: the product is model-off by design. A guard check fails the build if app code imports an AI or network library. In production it would be a small hall-office app inside the North Pole data centre; Pip sees that as outside the freeze sign-off, his view and not a ruling (PIP-17), and wants a named owner and written conditions first (PIP-32).
+**Model off, network down.** Nothing changes: the product is model-off by design. A guard check fails the build if app code imports an AI or network library. In production it would be a small hall-office app inside the North Pole data centre; Pip sees that as outside the freeze sign-off, his view and not a ruling (PIP-17). He wants three things in writing first: who owns the content, Helga Vinter's view on whether internal card text and role names are a new use of data, and confirmation that it runs alongside the core systems (PIP-32).
 
 ## 3. AI in the product, and how it can fail
 
-No model runs in the product. Which bench answer is right is a fact about a shelf or a board that only a person at the station can know. A model would add a confident third answer to two that disagree, and a wrong card left up is worse than none (HAL-36, one technician's reaction to a described proposal). The rest is rule work a test can pin down exactly. Sending Hollow text to an outside model would also need Helga to see the exact outgoing text first (PIP-31, HEL-02, weaker under HST-04; OQ-35).
+No model runs in the product. Which bench answer is right is a fact about a shelf or a board that only a person at the station can know. A model would add a confident third answer to two that disagree, and a wrong card left up is worse than none (HAL-36, one technician's reaction to a described proposal). The rest is rule work a test can pin down exactly. Sending Hollow text to an outside model would also need Helga to see the exact outgoing text first (PIP-31 and PIP-35, Pip's two differing accounts; HEL-02, which may rest on less, since the host does not list Helga among the seven people who can be interviewed, HST-04; OQ-35).
 
 Below are the failures a later model or a careless rule would bring. Each has a guard and a test to be written on 15 and 16 December, on delivered rows or a marked fixture; four more belong only to a model-based variant we are not building. A failure reaching a card blocks release; one stopped by a later layer is reported as contained.
 
@@ -119,7 +119,7 @@ The pod checks its own documents and demo for a stated condition written as an a
 
 ## 4. How our pod uses AI to deliver it
 
-AI drafts at every stage; a person decides what counts. Tools: Claude Code (Claude Opus) for agent workflows and builds, OpenAI Codex (GPT-6.3 Astra) for cross-model review and blind tests, and Gemini through Antigravity as a second critic. Consequential uses are logged in `process/ai-usage-log.md`; the rows for the 13 December workflows (rows 9 to 12) await a named teammate's sign-off, like every other row. Three examples of AI changing an outcome:
+AI drafts at every stage; a person decides what counts. Tools: Claude Code (Claude Opus) for agent workflows and builds, OpenAI Codex (GPT-6.3 Astra) for cross-model review and blind tests, and Gemini through Antigravity as a second critic. Consequential uses are logged in `process/ai-usage-log.md`; the rows for the 13 December workflows (rows 9 to 13) await a named teammate's sign-off, like every other row. Three examples of AI changing an outcome:
 
 - **Blind tests, earlier design.** A Codex agent that never saw the guard code wrote tests from the spec; their first run caught a Python 3.11 import error and a spec that disagreed with the real problems file. Both were fixed (log row 6).
 - **Before asking stakeholders.** A browser agent found seven chat sessions the team had not recorded, so no duplicate question was posted (log row 7).
@@ -128,7 +128,7 @@ AI drafts at every stage; a person decides what counts. Tools: Claude Code (Clau
 | Stage | What the AI does | What a person checks | Evidence |
 | --- | --- | --- | --- |
 | Discovery (done) | Posts team-approved questions in the stakeholder chat, makes transcripts, drafts finding rows with their limits | A teammate approves each question; `process/check.py` checks every ID | `knowledge/findings.csv` |
-| Data analysis (done) | Computes SD-01 to SD-73 with a standard-library script; an agent recounted the three bench subjects with a throwaway script, counts matching | A named teammate recounts SD-42, SD-43 and SD-45 on 15 December; no person has yet | `knowledge/numbers.md` |
+| Data analysis (done) | Computes SD-01 to SD-73 with a standard-library script; an agent recounted the three bench subjects with a throwaway script, counts matching. A teammate's separately written script (`process/sample_data_stats.py`, findings DAT-01 to DAT-18) gives the same counts wherever the two overlap, and the same split of the 203 texts | A named teammate recounts SD-42, SD-43 and SD-45 on 15 December; no person has yet | `knowledge/numbers.md` |
 | Design (13 Dec) | Slice designers, three judging lenses, an auditor, adversarial readers, a comparison with two teammates' reviews | The team records its decisions, dated, in `proposals/README.md` | `proposals/gate-1-hub-proposal.md` |
 | Build (15 to 16 Dec) | Coding agents build to the proposal's build section; a separate context writes tests blind to the code | A teammate who did not prompt it reviews every merge | Merge history |
 | Test (15 to 16 Dec) | Drafts planted fixtures and mutates rules to break the guards | Two people label the answer key; a non-author writes held-out texts | `tests/ai_failures/` |
@@ -140,7 +140,7 @@ AI drafts at every stage; a person decides what counts. Tools: Claude Code (Clau
 
 **Personal data.** ElfHR, survey and incident data are personal data needing Elf People and the Works Council (brief §8). NPE forbids tracking or ranking an individual elf (company §6, brief §7), and any use that could assess one needs the Works Council and Elf People (brief §8). The design keeps to this:
 
-- The app opens only the two Hollow files and the slides; never ElfHR or the incident log. Survey counts come from a script outside the app, shown only at 11 or more, the team's threshold, since none is agreed (EIR-05, OQ-46).
+- The app opens only the two Hollow files and the slides; never ElfHR or the incident log. Survey counts come from a script outside the app, shown only at 11 or more, a threshold this draft sets, not yet a team decision, since none is agreed (EIR-05, OQ-46).
 - The loader reduces the index's `author` and `owner` user ids to a has-owner flag; no user id is stored or shown.
 - The store has no elf table, and a schema test fails if any column could hold an elf identifier.
 - A confirmer is stored as a role chosen from a fixed list, and a month. A role can still be one person (EIR-31, EIR-33), so confirmations are never used to judge anyone. The place field and every printed line are scanned for person names and user ids before print.
@@ -151,7 +151,7 @@ No read log or sign-in is kept, nothing leaves the laptop, and the pages listen 
 
 Capacity is 4 people × 2 days × 8 hours = 64 person-hours. Eight are held for the changed requirement (the Christmas Curveball), two per person at the end of Wednesday morning, and the two 20-minute run-throughs. That leaves 56: 51.5 for the slice, 4.5 for the add-ons. The guard and CI rework takes 4 hours because its checks are replaced, not repointed; 2 of those hours come from the lane board, which becomes a static table. All hours are an AI agent's estimate.
 
-| Role | Tue morning | Tue afternoon | Wed morning | Wed afternoon (after the freeze) |
+| Role | Tue morning | Tue afternoon | Wed morning | Wed afternoon (after the code freeze) |
 | --- | --- | --- | --- | --- |
 | P1 rules | Loader, subject engine, command line | Anomaly rules; survey script; router with revision routing | Qualifier rule; hazard list | Rehearsal script |
 | P2 app | App skeleton, schema, escaping, bind | Subject sheets, confirm form | Lane board; course check | Rehearsal; merge reviews |
@@ -160,7 +160,7 @@ Capacity is 4 people × 2 days × 8 hours = 64 person-hours. Eight are held for 
 
 Tuesday's exit check: load, question board, trays, confirm, print and revisions run end to end. The code freezes after the held hours, whenever the change lands; afternoon reviews merge only fixes. Thursday 17 December is the release candidate and demo.
 
-**Cut line**, first cut first: the course check; the lane board; the rejects and safety screens as print-only sheets, with the hazard hold staying inside the print validator; the second rehearsal. The live journey, the print validator, the hazard, always-refuse and person-lane tests, the schema test, the guard rework and the freeze are never cut.
+**Cut line**, first cut first: the course check; the lane board; the rejects and safety screens as print-only sheets (the safety sheet lists the held page IDs, never their text), with the hazard hold staying inside the print validator; the second rehearsal. The live journey, the print validator, the hazard, always-refuse and person-lane tests, the schema test, the guard rework and the code freeze are never cut.
 
 **A changed requirement** goes into a config table or a rule lane, with the quality role's acceptance test written first. "Use the incident log" becomes offline hall-by-equipment counts outside the app. "Translate" gives "needs a named reader".
 
@@ -176,7 +176,7 @@ Tuesday's exit check: load, question board, trays, confirm, print and revisions 
 
 IDs in brackets resolve in the Candy Cane Crew repository:
 
-- Finding IDs (HAL-03, BRA-20 and so on): `knowledge/findings.csv`, with transcripts in `sources/transcripts/`.
+- Finding IDs (HAL-03, BRA-20 and so on): `knowledge/findings.csv`, with transcripts in `sources/transcripts/`. DAT-nn rows in the same file are the team's counts from the sample data.
 - P-nn: `knowledge/problems.md`. OQ-nn: `knowledge/open-questions.md`. SD-nn: `knowledge/numbers.md`, computed by `process/sample_data_profile.py`. HOL-nnnnn: page IDs in `sample_data/`.
 - brief §n and company §n: `sources/organisers/brief.md` and `sources/organisers/company.md`.
 - The proposal followed: `proposals/gate-1-hub-proposal.md`. Guards, CI, tests and the AI usage log: `process/`, `tests/ai_failures/`.

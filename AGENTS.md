@@ -50,7 +50,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | `P-07` | A problem. The number is a position along a seasonal elf's path, not a priority. | `knowledge/problems.md` |
 | `OQ-12` | An open question. | `knowledge/open-questions.md` |
 | `brief §7`, `company §6` | A section of an organisers' document. | `sources/organisers/` |
-| `SD-07` | A figure computed from the organisers' sample data. | `knowledge/numbers.md` |
+| `SD-07` | A figure computed from the organisers' sample data, cited by the Gate 1 proposals. The findings from the same files are the `DAT` rows; `knowledge/numbers.md` maps each `DAT` row to its `SD` rows. Which of the two registers the team keeps is not decided. | `knowledge/numbers.md` |
 
 IDs are never reused. A finding merged into another keeps its old ID in the kept row's `Absorbed IDs` cell; cite the kept ID.
 
