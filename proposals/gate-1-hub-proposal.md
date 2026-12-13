@@ -110,7 +110,7 @@ Grades are from [`../knowledge/problems.md`](../knowledge/problems.md). Types ar
 - **K1, 31 August 2027** (or one quiet-month block after the gates): no tray answer confirmed at the station, or no role and find-point for the revision card.
 - **K1b, 30 June 2027**: any of the three steps for confirmers' time missing (section 12), so the pilot is reported as not run.
 - **K2, before any card goes up**: no hall role with the same-day say to pull a card (`BRA-23`), or no legacy-card sweep. A pilot rule, not built: if the role falls vacant, nothing new prints and the interim card stays up.
-- **K5**: a wrong card is followed; withdraw every pilot card in that hall the same shift and stop.
+- **K5**: a wrong or out-of-date card is found at a bench (`BRA-22`); withdraw every pilot card in that hall the same shift and stop.
 - **K6, January 2028**: G4 rises.
 - **Inconclusive**: a target met with an interval that includes no change, or missing gates or data, is reported as inconclusive, never as a result.
 

@@ -170,6 +170,7 @@ Tuesday's exit check: load, question board, trays, confirm, print and revisions 
 - **The confirmed answer is a rehearsal.** The tray location and confirmer are invented, and the role does not exist at NPE (BRA-20). M1 counts tool states, not an elf's outcome.
 - **Trays is the least-named phrase** in the sample (SD-43), and bench phrases are not more common in the hall departments (SD-44); paper can carry it (HAL-47).
 - **No owner after the demo** (SAN-19, OQ-54): an app with no named owner is Pip's one "no" (PIP-32).
+- **Who corrects a card in October is open.** Confirmers' hours are January to August only. Bram said a role covered only in those months is empty when the cards go wrong (BRA-35), and for an October change he would let setup technicians spend about fifteen minutes on a card but would not promise a rule (BRA-38).
 - **Human checks due by 14 December, 18:00 Kyiv.** As of 13 December: the four roles are not yet mapped to teammates; no usage-log row is signed by a named teammate; the answer key's two labellers and the sign-off for the hazard list and lane rule are not named; the hours are unchecked by a teammate.
 
 ## 8. Sources
