@@ -42,7 +42,7 @@ FORGE carries teaching time and counts a first-week elf at less than full capaci
 - Nothing before the Night (`BRA-06`). All bands start after the season.
 - Hours only in weeks he can spare (`BRA-22`, `BRA-24`). Every band asks for January to August. Halvard, his own setup technician, said October is when he would teach, at the station (`HAL-42`). A design has to say which work happens in which window. October shadowing continues in bands A and B: his condition is not broken, but his load is not relieved either.
 - "Show me the output I lose and what I get back": how many elves come out able to run a station, and how fast (`BRA-32`). Band A counts the hours given, not the output lost, and no band measures what comes back; a per-station count is what Eira treats as individual assessment in a small hall (`EIR-15`, group).
-- No wrong card at a bench (`BRA-22`). This depends on the role and the take-down list working in the rush, which Halvard doubts (`HAL-36`). By his own condition, one stale card could be reason to stop band A.
+- No wrong card at a bench (`BRA-22`). This depends on the role and the take-down list working in the rush, which Halvard doubts (`HAL-36`). Asked about a stale copy at handover, he said stopping depends on the station and the card’s content (`BRA-49`). He also wants to know whose October hours a check would take (`BRA-47`).
 - The role needs a place in the plan (`BRA-23`). That place is formal only in band C. Before then the job sits outside the plan, and he said such jobs are the first to go.
 - Counts by hall or station, never by elf (`BRA-24`). Every band keeps to this.
 
