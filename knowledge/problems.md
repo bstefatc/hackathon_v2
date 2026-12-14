@@ -176,7 +176,7 @@ Full conditions: [constraints.md, what may go on a card or sheet](constraints.md
 | About 1,100 marks, about 25 questions carry roughly 70%, the same every year | `HAL-03`, `HAL-19` | Repeated |
 | The common questions are kinds paper can carry: where things are, and answers that do not change | `HAL-03`, `HAL-14`, `HAL-38`, `MIR-20` | Two people |
 | Hands-on skill has to be shown by a person at the station | `HAL-06`, `HAL-07`, `HAL-23`, `MIR-02`, `MIR-20` | Two people. Halvard alone (`HAL-1`) and Mira alone (`MIR-1`); the welcome page only carries Halvard's persona line |
-| A bench card can answer "which revision is this board" | `HAL-15`, `HAL-23`, `HAL-37`, `HAL-47` | Conflicting. Three accounts say yes, including an open question alone (`HAL-47`); `HAL-37` says never |
+| A bench card can answer "which revision is this board" | `HAL-15`, `HAL-23`, `HAL-37`, `HAL-47`, `HAL-64` | Conflicting. Four accounts say yes, including an open question alone (`HAL-47`); `HAL-37` says never |
 | Benches have no screens and phones stay in lockers | `HAL-10`, `HAL-33`, `MIR-03`, `MIR-16`, `MIR-18`, `EIR-18` | Repeated |
 | The Hollow is not used on the floor | `HAL-10`, `MIR-08`, `PIP-04` | Two people |
 | Every hall lead hears the same repeat questions, with no standard teaching kit, by Bram's account | `BRA-14` | Group only. The question supplied Halvard's tally |
@@ -212,6 +212,10 @@ Full conditions: [constraints.md, what may go on a card or sheet](constraints.md
 | Nobody asked knew of a revision notice reaching the hall before the board does | `HAL-17`, `HAL-35`, `BRA-15`, `TOV-02`, `TOV-03` | Repeated |
 | Checking a card is unassigned. Setup technicians have authority while leads sign off on stations | `BRA-41` to `BRA-43` | Once, alone for the division of duties. The question assumed technicians were teaching |
 | On a described October wrong-card workflow, new elves hesitate to pull a card ("They'll think they are the mistake"), and Halvard has seen a card "fixed" by someone who never stood at that station | `HAL-60`, `HAL-61` | Once, alone. Reaction to a described workflow in Electronics (`HAL-11`); adds an observation to `HAL-36` |
+| Halvard knows cards made in the hall and has never seen one copied from a wiki page | `HAL-63` | Once, alone. Short questions about wiki use, limited to his experience |
+| Bram calls withdrawal the lead’s decision. Halvard usually decides what goes back up at his benches | `BRA-48`, `HAL-65` | Once, alone for each account. Separate pilot questions, roles offered to Bram. Neither identified a written rule |
+| Halvard has found stale cards at handover and relies on spoken notice for pen changes | `HAL-66`, `HAL-67` | Once, alone. His benches, frequency unknown |
+| Bram said stopping a pilot over a stale copy depends on station and content | `BRA-49`, `BRA-22` | Once, alone. Offered two options in a different scenario from the earlier proposal. Halvard distinguished stations when prompted but spoke about stopping the floor (`HAL-66`) |
 | Bram cannot list which stations need a Stop Card or are safe without a card, deferring to setup technicians and Quality | `BRA-44`, `BRA-45` | Once, alone. Reaction to a described October Electronics scenario (`BRA-10`) |
 | Mira can discover a change through correction after a mistake, and the laminated card can be stale | `MIR-36`, `MIR-37` | Once, alone. Her two halls give no evidence of night handover in Electronics |
 | The hall owns its station cards in practice, and nobody has been given the job | `BRA-11`, `BRA-20`, `HAL-34`, `BRA-23`, `SAG-35` | Two people |
@@ -253,7 +257,8 @@ Full conditions: [constraints.md, ownership of cards](constraints.md#ownership-o
 
 | Claim | Findings | Strength |
 | --- | --- | --- |
-| A veteran who teaches makes about 30% less in October, and FORGE has no allowance for teaching | `BRA-03`, `BRA-24`, `BRA-10` | Repeated. Bram's own guess, not measured |
+| A veteran who teaches makes about 30% less in October, and FORGE has no allowance for teaching | `BRA-03`, `BRA-24`, `BRA-10`, `BRA-47` | Repeated. Bram's own guess, not measured |
+| Bram wants to know whose October hours a card check takes and has no procedure to reserve and pay for them | `BRA-47` | Once, alone. The question offered paid cover for a stopped station. No hours or payer identified |
 | FORGE plans a newcomer as full capacity from the first day | `BRA-10` | Once, alone. The group-round question offered the answer, so only the open answer alone in `BRA-3` counts |
 | Nobody plans or records veterans' October teaching hours | `BRA-24`, `BRA-32`, `BRA-34`, `HAL-48` | Repeated. Bram alone in `BRA-4` and `BRA-5`; Halvard alone agrees |
 | One technician had six learners at once and finished his setup after they left | `HAL-08`, `HAL-40` | Repeated. Alone in `HAL-1` and again in a group round (`HAL-40`) |
@@ -589,7 +594,8 @@ The old lists can be read in Git history at commit 1c5ad16: `findings/session-01
 | C-09 | Hands-on skill has to be shown by a person at the station | P-05, P-12 | Bench guidance in P-05; tacit station skill in P-12 |
 | C-10 | A newcomer needs about two weeks before working alone | P-11 | The only baseline, recalled |
 | C-11 | A teaching veteran makes about 30% less in October | P-07 | Same claim |
-| C-12 | FORGE plans a newcomer as full capacity from day one | P-07 | Same claim |
+| C-12 | Bram wants to know whose October hours a card check takes and has no procedure to reserve and pay for them | `BRA-47` | Once, alone. The question offered paid cover for a stopped station. No hours or payer identified |
+| FORGE plans a newcomer as full capacity from day one | P-07 | Same claim |
 | C-13 | About 58% of roughly 190 incidents in an elf's first three weeks in the hall | P-10 | Same claim |
 | C-14 | About 14% of new elves left in their first three weeks | P-09 | Same claim |
 | C-15 | 61% of wiki pages unedited for three years, about 1,400 without an owner | P-06 | Same claim |
