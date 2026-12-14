@@ -1,0 +1,191 @@
+incident_id,date,hall,equipment,seasons_worked,weeks_since_start,severity,description
+INC-25-131,2025-10-06,Books and Games,guillotine,3,0,minor,"Near miss, hand under blade. Experienced elf, new to this hall"
+INC-25-022,2025-10-07,Hall 1 - Woodcraft,lathe,5,0,lost time,"Guard left open, sleeve caught"
+INC-25-093,2025-10-07,Electronics,soldering station,2,0,serious,Burn - iron left out of holder
+INC-25-106,2025-10-07,Woodcraft,sander,1,0,minor,Abrasion to knuckles
+INC-25-114,2025-10-07,Electronics,soldering station,2,,minor,Touched hot tip while changing board
+INC-25-130,2025-10-07,Electronics,hot air rework,1,0,lost time,"Burn to wrist. New elf, shadowing"
+INC-25-140,2025-10-07,Electronics,soldering station,1,0,minor,Burn to fingers from iron tip
+INC-25-150,2025-10-07,Assembly & Wrapping,shrink wrapper,1,,first aid,"Burn from heat tunnel. New elf, shadowing"
+INC-25-017,2025-10-08,Woodcraft,lathe,3,0,minor,"Chip in eye, guard not lowered"
+INC-25-032,2025-10-08,Woodcraft,band saw,9,0,minor,Cut to thumb
+INC-25-055,2025-10-08,A&W,pallet jack,1,0,first aid,Foot run over
+INC-25-152,2025-10-08,Electronics,hot air rework,1,0,minor,Burn to wrist
+INC-25-014,2025-10-09,Assembly & Wrapping,tape gun,1,0,first aid,Cut from tape blade
+INC-25-045,2025-10-09,Woodcraft,lathe,1,0,minor,"Guard left open, sleeve caught"
+INC-25-056,2025-10-09,Woodcraft,sander,2,0,first aid,Abrasion to knuckles. Normally works in Books & Games
+INC-25-156,2025-10-09,Woodcraft,lathe,4,0,first aid,"Guard left open, sleeve caught"
+INC-25-011,2025-10-10,ELEC,battery charger,1,0,minor,"Battery got hot, burn"
+INC-25-038,2025-10-10,Woodcraft,sander,1,0,first aid,Abrasion to knuckles
+INC-25-048,2025-10-10,Woodcraft,lathe,1,0,first aid,Did not know guard interlock had to be reset. First week on the station
+INC-25-162,2025-10-10,Assembly & Wrapping,pallet jack,1,0,lost time,Foot run over
+INC-25-167,2025-10-10,Electronics,soldering station,1,0,minor,"Touched hot tip while changing board. New elf, shadowing"
+INC-25-171,2025-10-10,WOOD,sander,1,0,first aid,Abrasion to knuckles. First week on the station
+INC-25-041,2025-10-13,ELEC,battery charger,3,1,first aid,"Battery got hot, burn"
+INC-25-050,2025-10-13,Textiles,steam press,1,1,minor,Steam burn. First week on the station
+INC-25-053,2025-10-13,Assembly & Wrapping,pallet jack,2,1,first aid,"Foot run over. Experienced elf, new to this hall"
+INC-25-111,2025-10-13,Electronics,soldering station,1,1,minor,Burn to fingers from iron tip. First week on the station
+INC-25-132,2025-10-13,Electronics,soldering station,1,1,first aid,Touched hot tip while changing board
+INC-25-184,2025-10-13,Electronics,soldering station,1,1,minor,Burn to fingers from iron tip
+INC-25-010,2025-10-14,Books & Games,guillotine,1,,minor,Cut to finger
+INC-25-018,2025-10-14,Assembly & Wrapping,tape gun,1,1,minor,Cut from tape blade
+INC-25-082,2025-10-14,Assembly & Wrapping,tape gun,1,,first aid,Cut from tape blade. Veteran was with another new elf
+INC-25-126,2025-10-14,Assembly & Wrapping,conveyor,1,,first aid,Sleeve caught at roller
+INC-25-141,2025-10-14,Assembly and Wrapping,conveyor,1,1,lost time,Sleeve caught at roller
+INC-25-146,2025-10-14,Books & Games,guillotine,2,1,minor,Cut to finger
+INC-25-185,2025-10-14,Electronics,hot air rework,1,1,first aid,"Burn to wrist. New elf, shadowing"
+INC-25-002,2025-10-15,Textiles,steam press,2,1,minor,"Steam burn. Returning elf, first season in Textiles (usually Assembly & Wrapping)"
+INC-25-021,2025-10-15,Repair & Refurbish,workbench,1,1,lost time,Strain lifting crate
+INC-25-065,2025-10-15,Electronics,soldering station,6,1,lost time,"Fume exposure, extractor not switched on. Normally works in Textiles"
+INC-25-079,2025-10-15,Repair & Refurbish,grinder,1,1,minor,"Spark in eye, no goggles"
+INC-25-095,2025-10-15,Assembly & Wrapping,conveyor,1,1,minor,"Finger pinched in conveyor. New elf, shadowing"
+INC-25-121,2025-10-15,Books & Games,guillotine,1,1,minor,"Near miss, hand under blade"
+INC-25-129,2025-10-15,Woodcraft,lathe,5,1,serious,"Guard left open, sleeve caught"
+INC-25-137,2025-10-15,WOOD,band saw,6,1,lost time,Cut to thumb
+INC-25-169,2025-10-15,Textiles,sewing machine,1,1,minor,Needle through finger
+INC-25-006,2025-10-16,Woodcraft,lathe,8,,minor,"Chip in eye, guard not lowered"
+INC-25-074,2025-10-16,Woodcraft,lathe,4,1,first aid,"Hand slipped near chuck, guard not used"
+INC-25-170,2025-10-16,Electronics,battery charger,1,1,minor,"Battery got hot, burn"
+INC-25-176,2025-10-16,Textiles,sewing machine,1,1,minor,"Needle through finger. New elf, shadowing"
+INC-25-008,2025-10-17,Books & Games,printing press,1,1,first aid,Hand pinched. Veteran was with another new elf
+INC-25-029,2025-10-17,ELEC,test bench,1,1,first aid,Minor electric shock from test lead
+INC-25-039,2025-10-20,Hall 1 - Woodcraft,band saw,2,2,first aid,"Cut to thumb. Returning elf, first season in Woodcraft (usually Repair & Refurbish)"
+INC-25-058,2025-10-20,Electronics,soldering station,4,,lost time,Burn to fingers from iron tip
+INC-25-086,2025-10-20,Electronics,soldering station,7,2,first aid,Touched hot tip while changing board
+INC-25-097,2025-10-20,Assembly & Wrapping,tape gun,1,,minor,Cut from tape blade
+INC-25-115,2025-10-20,Wrapping,conveyor,1,2,lost time,Sleeve caught at roller. First week on the station
+INC-25-001,2025-10-21,Repair & Refurbish,battery tester,1,2,first aid,"Battery swelled during test. New elf, shadowing"
+INC-25-052,2025-10-21,Electronics,soldering station,1,2,lost time,"Fume exposure, extractor not switched on"
+INC-25-064,2025-10-21,Electronics,hot air rework,1,2,minor,"Burn to wrist. New elf, shadowing"
+INC-25-090,2025-10-21,Textiles,sewing machine,12,2,first aid,"Needle through finger. Experienced elf, new to this hall"
+INC-25-113,2025-10-21,Woodcraft,lathe,8,2,first aid,"Chip in eye, guard not lowered"
+INC-25-135,2025-10-21,Woodcraft,lathe,3,2,minor,"Guard left open, sleeve caught"
+INC-25-143,2025-10-21,Woodcraft,lathe,2,2,minor,"Chip in eye, guard not lowered. Normally works in Repair & Refurbish"
+INC-25-148,2025-10-21,Books & Games,printing press,1,,minor,"Hand pinched. New elf, shadowing"
+INC-25-164,2025-10-21,Electronics,soldering station,1,2,minor,Touched hot tip while changing board
+INC-25-067,2025-10-22,Woodcraft Hall,chisel bench,5,,first aid,Cut to palm
+INC-25-080,2025-10-22,Assembly & Wrapping,shrink wrapper,3,2,lost time,Burn from heat tunnel
+INC-25-088,2025-10-22,Woodcraft,band saw,1,2,lost time,Blade guard set too high
+INC-25-098,2025-10-22,Electronics,battery charger,1,2,first aid,"Battery got hot, burn. Veteran was with another new elf"
+INC-25-101,2025-10-22,Repair & Refurbish,workbench,4,2,minor,"Strain lifting crate. Experienced elf, new to this hall"
+INC-25-116,2025-10-22,Assembly & Wrapping,shrink wrapper,1,2,minor,Burn from heat tunnel. Veteran was with another new elf
+INC-25-119,2025-10-22,Electronics Hall,soldering station,6,,minor,"Touched hot tip while changing board. Returning elf, first season in Electronics (usually Woodcraft)"
+INC-25-013,2025-10-23,Woodcraft,lathe,1,2,lost time,"Chip in eye, guard not lowered"
+INC-25-133,2025-10-23,Woodcraft,lathe,1,2,minor,"Hand slipped near chuck, guard not used. First week on the station"
+INC-25-187,2025-10-23,Repair & Refurbish,grinder,1,2,minor,"Spark in eye, no goggles"
+INC-25-047,2025-10-24,Woodcraft Hall,lathe,1,2,minor,"Guard left open, sleeve caught. Veteran was with another new elf"
+INC-25-059,2025-10-24,Woodcraft,lathe,1,2,minor,"Hand slipped near chuck, guard not used"
+INC-25-103,2025-10-24,Electronics,soldering station,2,,first aid,"Fume exposure, extractor not switched on"
+INC-25-110,2025-10-24,Assembly & Wrapping,tape gun,2,2,first aid,Cut from tape blade
+INC-25-122,2025-10-24,Books & Games,guillotine,1,2,minor,"Near miss, hand under blade"
+INC-25-149,2025-10-24,Woodcraft,lathe,2,2,minor,Did not know guard interlock had to be reset
+INC-25-177,2025-10-24,Textile Hall,sewing machine,4,2,minor,Needle through finger
+INC-25-069,2025-10-27,Hall 2 - Textiles,cutting table,1,3,first aid,"Cut from rotary cutter. New elf, shadowing"
+INC-25-081,2025-10-27,Books & Games,printing press,1,3,minor,"Hand pinched. New elf, shadowing"
+INC-25-004,2025-10-28,Electronics Hall,soldering station,3,3,lost time,Burn to fingers from iron tip. Normally works in Books & Games
+INC-25-072,2025-10-28,Electronics,hot air rework,5,3,minor,Burn to wrist
+INC-25-075,2025-10-28,Hall 2 - Textiles,sewing machine,2,3,minor,Needle through finger
+INC-25-099,2025-10-28,Assembly & Wrapping,shrink wrapper,1,3,minor,Burn from heat tunnel
+INC-25-108,2025-10-28,Woodcraft,band saw,4,,lost time,"Cut to thumb. Experienced elf, new to this hall"
+INC-25-127,2025-10-28,Textiles,cutting table,11,3,first aid,Cut from rotary cutter
+INC-25-134,2025-10-28,Electronics,soldering station,1,3,minor,Touched hot tip while changing board. First week on the station
+INC-25-154,2025-10-28,Assembly & Wrapping,pallet jack,2,3,minor,"Foot run over. Experienced elf, new to this hall"
+INC-25-158,2025-10-28,Assembly & Wrapping,shrink wrapper,3,3,minor,Burn from heat tunnel
+INC-25-174,2025-10-28,Textiles,sewing machine,1,3,minor,Needle through finger. Veteran was with another new elf
+INC-25-061,2025-10-29,Woodcraft,sander,1,3,minor,Abrasion to knuckles
+INC-25-063,2025-10-29,Assembly & Wrapping,shrink wrapper,1,3,lost time,Burn from heat tunnel
+INC-25-078,2025-10-29,Woodcraft,band saw,1,3,lost time,Blade guard set too high
+INC-25-118,2025-10-29,Woodcraft,lathe,1,3,minor,"Chip in eye, guard not lowered"
+INC-25-125,2025-10-29,Repair & Refurbish,grinder,2,,lost time,"Spark in eye, no goggles. Returning elf, first season in Repair & Refurbish (usually Electronics)"
+INC-25-138,2025-10-29,Repair & Refurbish,battery tester,10,3,minor,"Battery swelled during test. Experienced elf, new to this hall"
+INC-25-183,2025-10-29,Assembly & Wrapping,pallet jack,1,3,first aid,Foot run over
+INC-25-188,2025-10-29,Hall 1 - Woodcraft,lathe,1,3,lost time,"Chip in eye, guard not lowered. New elf, shadowing"
+INC-25-009,2025-10-30,Textiles,steam press,4,3,minor,Steam burn. Normally works in Repair & Refurbish
+INC-25-016,2025-10-30,Electronics,soldering station,5,3,first aid,"Fume exposure, extractor not switched on. Returning elf, first season in Electronics (usually Woodcraft)"
+INC-25-027,2025-10-30,Textiles,cutting table,1,3,lost time,"Cut from rotary cutter. New elf, shadowing"
+INC-25-042,2025-10-30,Woodcraft,lathe,1,,first aid,"Hand slipped near chuck, guard not used"
+INC-25-102,2025-10-30,Electronics Hall,soldering station,1,3,minor,"Fume exposure, extractor not switched on. New elf, shadowing"
+INC-25-105,2025-10-30,Woodcraft,lathe,1,3,minor,"Guard left open, sleeve caught"
+INC-25-112,2025-10-30,Assembly & Wrapping,pallet jack,4,3,minor,"Foot run over. Returning elf, first season in Assembly & Wrapping (usually Repair & Refurbish)"
+INC-25-178,2025-10-30,Books & Games,binding machine,1,3,minor,Burn from glue pot
+INC-25-189,2025-10-30,Textiles,cutting table,1,3,first aid,Cut from rotary cutter
+INC-25-003,2025-10-31,Hall 1 - Woodcraft,lathe,3,3,first aid,"Hand slipped near chuck, guard not used. Returning elf, first season in Woodcraft (usually Electronics)"
+INC-25-024,2025-10-31,Woodcraft,band saw,4,3,minor,Cut to thumb
+INC-25-066,2025-10-31,Assembly & Wrapping,tape gun,1,3,lost time,Cut from tape blade
+INC-25-077,2025-10-31,Repair & Refurbish,battery tester,6,3,minor,Battery swelled during test
+INC-25-136,2025-10-31,Woodcraft,lathe,1,3,first aid,"Guard left open, sleeve caught"
+INC-25-173,2025-10-31,Electronics,soldering station,1,3,first aid,Burn to fingers from iron tip
+INC-25-084,2025-11-03,Electronics,soldering station,12,4,minor,"Fume exposure, extractor not switched on"
+INC-25-019,2025-11-04,Textiles,sewing machine,1,4,serious,Needle through finger
+INC-25-046,2025-11-04,Assembly & Wrapping,tape gun,2,4,minor,Cut from tape blade
+INC-25-033,2025-11-05,Assembly & Wrapping,pallet jack,1,4,first aid,Foot run over
+INC-25-089,2025-11-06,Textiles,cutting table,1,4,lost time,Cut from rotary cutter
+INC-25-144,2025-11-06,Hall 1 - Woodcraft,sander,1,4,first aid,Abrasion to knuckles
+INC-25-161,2025-11-07,Electronics,soldering station,1,4,minor,Touched hot tip while changing board
+INC-25-073,2025-11-10,Textiles,sewing machine,1,5,lost time,Needle through finger
+INC-25-036,2025-11-11,Woodcraft,lathe,18,5,minor,"Hand slipped near chuck, guard not used. Experienced elf, new to this hall"
+INC-25-057,2025-11-11,Assembly & Wrapping,tape gun,1,5,lost time,Cut from tape blade. Veteran was with another new elf
+INC-25-100,2025-11-12,Books & Games,guillotine,1,5,minor,"Cut to finger. New elf, shadowing"
+INC-25-160,2025-11-12,Repair & Refurbish,grinder,1,5,first aid,"Spark in eye, no goggles. New elf, shadowing"
+INC-25-012,2025-11-14,Repair & Refurbish,workbench,3,,first aid,Strain lifting crate
+INC-25-104,2025-11-14,Assembly & Wrapping,tape gun,3,5,first aid,"Cut from tape blade. Returning elf, first season in Assembly & Wrapping (usually Electronics)"
+INC-25-107,2025-11-14,Woodcraft,lathe,1,5,first aid,"Hand slipped near chuck, guard not used. New elf, shadowing"
+INC-25-139,2025-11-14,Woodcraft,sander,3,,minor,Abrasion to knuckles
+INC-25-157,2025-11-14,Assembly & Wrapping,shrink wrapper,2,5,minor,Burn from heat tunnel
+INC-25-051,2025-11-17,Woodcraft,lathe,2,6,minor,Did not know guard interlock had to be reset
+INC-25-070,2025-11-17,Woodcraft,lathe,1,6,first aid,"Guard left open, sleeve caught. First week on the station"
+INC-25-094,2025-11-17,Repair & Refurbish,grinder,1,6,minor,"Spark in eye, no goggles. First week on the station"
+INC-25-030,2025-11-18,Assembly & Wrapping,pallet jack,1,6,lost time,Foot run over. Veteran was with another new elf
+INC-25-068,2025-11-18,Assembly & Wrapping,tape gun,7,6,first aid,Cut from tape blade
+INC-25-044,2025-11-19,Electronics,soldering station,1,6,lost time,Burn to fingers from iron tip
+INC-25-147,2025-11-19,Textiles,steam press,1,6,minor,Steam burn
+INC-25-071,2025-11-20,Electronics,soldering station,1,6,minor,Burn to fingers from iron tip
+INC-25-172,2025-11-20,Textiles,sewing machine,1,6,first aid,Needle through finger. First week on the station
+INC-25-026,2025-11-21,Electronics,soldering station,11,6,minor,"Touched hot tip while changing board. Experienced elf, new to this hall"
+INC-25-166,2025-11-21,WOOD,band saw,2,6,first aid,Cut to thumb
+INC-25-120,2025-11-25,Woodcraft Hall,sander,1,,minor,Abrasion to knuckles
+INC-25-153,2025-11-25,Textile Hall,sewing machine,3,7,first aid,Needle through finger
+INC-25-037,2025-11-26,Woodcraft,lathe,1,7,lost time,Did not know guard interlock had to be reset. First week on the station
+INC-25-181,2025-11-26,Woodcraft,band saw,3,,first aid,Cut to thumb
+INC-25-151,2025-11-27,Electronics,soldering station,1,7,serious,"Fume exposure, extractor not switched on"
+INC-25-168,2025-11-27,Electronics,soldering station,1,7,minor,"Fume exposure, extractor not switched on. First week on the station"
+INC-25-028,2025-11-28,Books & Games,printing press,3,,minor,Hand pinched
+INC-25-091,2025-11-28,Assembly & Wrapping,conveyor,2,7,first aid,Finger pinched in conveyor
+INC-25-085,2025-12-02,Woodcraft,band saw,1,8,lost time,Cut to thumb
+INC-25-159,2025-12-02,Woodcraft,lathe,4,8,first aid,"Guard left open, sleeve caught"
+INC-25-092,2025-12-03,Textiles,steam press,2,8,minor,Steam burn
+INC-25-109,2025-12-03,Woodcraft,lathe,1,8,minor,"Guard left open, sleeve caught"
+INC-25-182,2025-12-03,Electronics,hot air rework,10,8,minor,Burn to wrist. Normally works in Assembly & Wrapping
+INC-25-040,2025-12-04,Woodcraft,sander,1,8,serious,Abrasion to knuckles
+INC-25-043,2025-12-04,Woodcraft,sander,6,8,minor,"Abrasion to knuckles. Experienced elf, new to this hall"
+INC-25-165,2025-12-04,Books and Games,guillotine,1,8,first aid,Cut to finger
+INC-25-005,2025-12-05,Woodcraft,sander,4,8,minor,Abrasion to knuckles
+INC-25-007,2025-12-05,Electronics,soldering station,2,8,lost time,Touched hot tip while changing board
+INC-25-124,2025-12-05,Hall 1 - Woodcraft,lathe,1,8,first aid,"Guard left open, sleeve caught. First week on the station"
+INC-25-155,2025-12-05,Assembly & Wrapping,conveyor,1,8,minor,Finger pinched in conveyor
+INC-25-123,2025-12-08,ELEC,test bench,7,9,minor,"Minor electric shock from test lead. Experienced elf, new to this hall"
+INC-25-015,2025-12-09,Woodcraft,lathe,6,,first aid,"Hand slipped near chuck, guard not used"
+INC-25-035,2025-12-10,Repair & Refurbish,battery tester,1,9,minor,Battery swelled during test
+INC-25-087,2025-12-10,Books & Games,printing press,2,9,minor,Hand pinched
+INC-25-020,2025-12-11,Electronics,soldering station,5,9,lost time,Touched hot tip while changing board. Normally works in Woodcraft
+INC-25-083,2025-12-11,Assembly & Wrapping,tape gun,1,9,lost time,"Cut from tape blade. New elf, shadowing"
+INC-25-031,2025-12-15,Electronics,soldering station,1,10,first aid,"Touched hot tip while changing board. New elf, shadowing"
+INC-25-023,2025-12-16,Books & Games,guillotine,1,10,lost time,Cut to finger
+INC-25-060,2025-12-16,Assembly & Wrapping,shrink wrapper,2,10,lost time,"Burn from heat tunnel. Returning elf, first season in Assembly & Wrapping (usually Woodcraft)"
+INC-25-117,2025-12-16,Assembly & Wrapping,tape gun,1,10,first aid,"Cut from tape blade. New elf, shadowing"
+INC-25-128,2025-12-16,Hall 1 - Woodcraft,lathe,2,10,lost time,Did not know guard interlock had to be reset. Normally works in Books & Games
+INC-25-186,2025-12-17,Electronics,soldering station,1,10,first aid,Burn - iron left out of holder
+INC-25-034,2025-12-18,Textiles,cutting table,5,10,first aid,Cut from rotary cutter. Normally works in Woodcraft
+INC-25-049,2025-12-18,Repair & Refurbish,grinder,1,,minor,"Spark in eye, no goggles"
+INC-25-175,2025-12-18,ELEC,soldering station,1,10,minor,"Burn to fingers from iron tip. New elf, shadowing"
+INC-25-054,2025-12-19,Wrapping,shrink wrapper,1,10,lost time,Burn from heat tunnel
+INC-25-076,2025-12-19,Textile Hall,cutting table,2,,minor,Cut from rotary cutter
+INC-25-142,2025-12-19,Electronics,test bench,1,11,minor,Minor electric shock from test lead. Veteran was with another new elf
+INC-25-163,2025-12-19,Repair & Refurbish,battery tester,1,11,first aid,Battery swelled during test. Veteran was with another new elf
+INC-25-190,2025-12-19,Hall 2 - Textiles,sewing machine,1,10,minor,Needle through finger
+INC-25-062,2025-12-21,Assembly & Wrapping,pallet jack,2,11,minor,Foot run over
+INC-25-145,2025-12-21,Hall 6 - Repair,workbench,1,,lost time,Strain lifting crate
+INC-25-180,2025-12-21,Assembly & Wrapping,conveyor,4,11,first aid,Sleeve caught at roller
+INC-25-025,2025-12-22,Hall 2 - Textiles,steam press,1,11,first aid,Steam burn
+INC-25-096,2025-12-22,Assembly & Wrapping,tape gun,1,11,first aid,Cut from tape blade. Veteran was with another new elf
+INC-25-179,2025-12-22,Assembly & Wrapping,conveyor,1,11,minor,Finger pinched in conveyor. Veteran was with another new elf
