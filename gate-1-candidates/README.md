@@ -15,3 +15,4 @@ Nothing in this folder is a team decision. The team picks one package, records t
 | Folder | Author | Builds on | Status |
 | --- | --- | --- | --- |
 | [`oleg-bench-guide-v3-1/`](oleg-bench-guide-v3-1/README.md) | Oleg Kuts, with AI agents | [A · Bench Guide v3](../proposals/gate-1-bench-guide-zero-runtime-ai.md), scoped as v3.1 in [gap-to-4](../proposals/gap-to-4-13-december.md) | Draft, not reviewed by the team |
+| [`maksym-bench-guide-hall-office/`](maksym-bench-guide-hall-office/README.md) | Maksym Dragomirov, with AI agents | [Bench Guide v3.2](oleg-bench-guide-v3-1/README.md): design docs, a clickable mock and static screens; no new proposal | Draft, not reviewed by the team |
