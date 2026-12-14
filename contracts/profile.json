@@ -1,0 +1,20 @@
+{
+  "status": "draft_pending_decision",
+  "active_option": "UNDECIDED",
+  "baseline_path": "UNDECIDED",
+  "supported_options": {
+    "option_a": {
+      "name": "Bench Guide v3.2",
+      "zero_product_ai": true,
+      "loopback_only": true,
+      "demo_steps": 6
+    },
+    "option_b": {
+      "name": "Station Cards Prototype",
+      "zero_product_ai": true,
+      "loopback_only": true,
+      "schema_reference": "prototype/domain-schema.sql",
+      "requirements_reference": "prototype/priority_1/business_requirements.md"
+    }
+  }
+}

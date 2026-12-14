@@ -1,0 +1,48 @@
+{
+  "status": "draft_pending_decision",
+  "forbidden_imports": [
+    "openai",
+    "anthropic",
+    "google.genai",
+    "litellm",
+    "langchain",
+    "requests",
+    "httpx",
+    "aiohttp",
+    "urllib.request",
+    "http.client",
+    "subprocess"
+  ],
+  "layers": {
+    "ui": {
+      "paths": ["app/ui"],
+      "allowed_layers": ["service", "domain"],
+      "forbidden_imports": ["sqlite3"]
+    },
+    "service": {
+      "paths": ["app/service"],
+      "allowed_layers": ["domain", "data", "pdf", "rules"],
+      "forbidden_imports": []
+    },
+    "domain": {
+      "paths": ["app/domain"],
+      "allowed_layers": [],
+      "forbidden_imports": ["sqlite3"]
+    },
+    "data": {
+      "paths": ["app/data"],
+      "allowed_layers": ["domain"],
+      "forbidden_imports": []
+    },
+    "pdf": {
+      "paths": ["app/pdf"],
+      "allowed_layers": ["domain"],
+      "forbidden_imports": ["sqlite3"]
+    },
+    "rules": {
+      "paths": ["app/rules"],
+      "allowed_layers": ["domain"],
+      "forbidden_imports": ["sqlite3"]
+    }
+  }
+}

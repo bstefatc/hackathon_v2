@@ -1,0 +1,13 @@
+{
+  "status": "draft_pending_decision",
+  "entries": [
+    {
+      "id": "ENT-01",
+      "kind": "cli",
+      "route_or_cmd": "run.ps1 / run.sh",
+      "allowed_roles": ["hall_admin", "setup_technician", "shift_lead"],
+      "data_testids": [],
+      "req_ids": ["REQ-01"]
+    }
+  ]
+}
