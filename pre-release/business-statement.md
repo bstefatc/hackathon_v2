@@ -17,7 +17,7 @@ No North Pole Enterprises (NPE) stakeholder has approved anything in this docume
 | Question | Answer |
 | --- | --- |
 | **Who has the problem** | First-season elves at Electronics benches who keep asking the same three questions, and the setup technicians who answer them every season. The tool's user is the Electronics hall-office role that would keep bench cards right — a role NPE has not assigned ([P-06](../knowledge/problems.md#p-06-nobody-asked-could-name-an-owner-of-station-cards-or-revision-notices-so-out-of-date-guidance-stays-in-use)). |
-| **Why it matters** | The written answers are missing, differ or contradict each other, so veterans' time goes on repeat questions and a newcomer can follow a wrong card. Only 38% of seasonal elves said onboarding prepared them well (brief §1, §5). |
+| **Why it matters** | The written answers are missing, differ or contradict each other, so veterans' time goes on repeat questions and a newcomer can follow a wrong card. Only 38% of seasonal elves said onboarding prepared them well ([brief §1](../sources/organisers/brief.md#1-the-situation), [§5](../sources/organisers/brief.md#5-what-we-know-in-numbers)). |
 | **Hypothesis** | Showing the competing written answers side by side and printing only a station-checked answer (otherwise routing the elf to a named role) means no wrong card reaches a bench and veterans are asked these three questions less. |
 | **How we measure success** | Demo (17 Dec): M1, settled bench subjects, must end at 0 confirmed / 2 routed / 1 open with zero unsafe lines printed. Later pilot: veteran interruptions on the three questions, in hours at hall level ([BRA-22](../knowledge/findings.csv?plain=1#L162)), against a baseline still to be gathered. |
 
@@ -33,13 +33,13 @@ No North Pole Enterprises (NPE) stakeholder has approved anything in this docume
 | **Setup technician** (who carries the cost today) | Answers the same questions every season; when written guidance conflicts, passes them to the shift setup lead. | [HAL-15](../knowledge/findings.csv?plain=1#L16), [HAL-03](../knowledge/findings.csv?plain=1#L4) |
 | **Hall-office card keeper** (the user of the slice) | Would keep bench cards right, but NPE has not given anyone that job. Bram Tinselwood, Chief Elf of Workshops, declined to name an owner ([BRA-20](../knowledge/findings.csv?plain=1#L156)); Santa did not know who holds it ([SAN-13](../knowledge/findings.csv?plain=1#L235)). In the demo a labelled teammate plays this role. | [BRA-20](../knowledge/findings.csv?plain=1#L156), [SAN-13](../knowledge/findings.csv?plain=1#L235), [P-06](../knowledge/problems.md#p-06-nobody-asked-could-name-an-owner-of-station-cards-or-revision-notices-so-out-of-date-guidance-stays-in-use) |
 
-**Scale.** Every October about 4,000 elves arrive at NPE for the first time and about 5,500 return (brief §1); about 5,900 seasonal elves work in the six production halls (brief §3).
+**Scale.** Every October about 4,000 elves arrive at NPE for the first time and about 5,500 return ([brief §1](../sources/organisers/brief.md#1-the-situation)); about 5,900 seasonal elves work in the six production halls ([brief §3](../sources/organisers/brief.md#3-how-onboarding-works-today)).
 
 **Decision we leave to NPE.** Who owns the station cards is problem [P-06](../knowledge/problems.md#p-06-nobody-asked-could-name-an-owner-of-station-cards-or-revision-notices-so-out-of-date-guidance-stays-in-use). We do not answer it; the slice is what that person would use once named.
 
 ### What is wrong with the written answers
 
-- **They disagree.** One Hollow tray page says cupboard E-14; another, last edited in 2018, says the trays moved to the stores cage in 2023 ([SD-39](../knowledge/numbers.md?plain=1#L129); pages HOL-05569 and HOL-02079). Both sit outside the Electronics space and had 0 views last season ([`sample_data/hollow_page_index.csv`](../sample_data/hollow_page_index.csv)).
+- **They disagree.** One Hollow tray page says cupboard E-14; another, last edited in 2018, says the trays moved to the stores cage in 2023 ([SD-39](../knowledge/numbers.md?plain=1#L129); pages [HOL-05569](../sample_data/hollow_page_index.csv?plain=1#L5570) and [HOL-02079](../sample_data/hollow_page_index.csv?plain=1#L2080)). Both sit outside the Electronics space and had 0 views last season ([`sample_data/hollow_page_index.csv`](../sample_data/hollow_page_index.csv)).
 - **They are not what the elf reads.** Bench cards are not Hollow pages ([SD-49](../knowledge/numbers.md?plain=1#L139)): the texts show that the written record disagrees, not what is on the bench.
 - **A wrong card is worse than none** ([HAL-36](../knowledge/findings.csv?plain=1#L159), one technician's reaction to a described proposal). The same technician caught one wrong setup that came from a stale card before anyone was hurt, and did not log it ([HAL-11](../knowledge/findings.csv?plain=1#L12), his account alone). One returner, in two other halls, said a laminated card is not always the latest version ([MIR-37](../knowledge/findings.csv?plain=1#L327)).
 - **Missing evidence.** The sample incident log cannot show such a case: it has no cause field, and none of its 190 descriptions mentions a card ([DAT-12](../knowledge/findings.csv?plain=1#L309)).
@@ -64,7 +64,7 @@ How the delivered texts were chosen is unknown ([PIP-03](../knowledge/findings.c
 
 ### Onboarding outcome signals
 
-- Santa's brief: only **38%** of seasonal elves said onboarding prepared them well (brief §1, §5). The survey goes only to elves who finished the season ([SAG-04](../knowledge/findings.csv?plain=1#L27)).
+- Santa's brief: only **38%** of seasonal elves said onboarding prepared them well ([brief §1](../sources/organisers/brief.md#1-the-situation), [§5](../sources/organisers/brief.md#5-what-we-know-in-numbers)). The survey goes only to elves who finished the season ([SAG-04](../knowledge/findings.csv?plain=1#L27)).
 - Sample exit survey: **217 of 843** first-season respondents (25.7%) scored 4 or 5, against **652 of 1,551** returners (42.0%); reading 4 or 5 as "well" is our choice ([SD-16](../knowledge/numbers.md?plain=1#L106)).
 - Saga Mistel (Elf People) said about **14%** of new seasonal elves left within their first three weeks — one Elf People review nobody else has checked. Elf People phones about a third of them (a sample Saga says she did not choose carefully); the reasons heard most are "I didn't know what I was supposed to do" and "I felt I was in the way" ([SAG-05](../knowledge/findings.csv?plain=1#L28)).
 - **227 of 2,500** survey respondents (9.1%) name one of the three bench phrases: revisions 89, rejects 84, trays 54 ([SD-43](../knowledge/numbers.md?plain=1#L133)).
@@ -72,9 +72,9 @@ How the delivered texts were chosen is unknown ([PIP-03](../knowledge/findings.c
 
 ### Strategic fit and timing
 
-- **Santa's target:** by next October a new seasonal elf works without a veteran at their elbow in half today's time, without taking more of the veterans' December (brief §9). Nobody measures that time today (brief §9, [BRA-22](../knowledge/findings.csv?plain=1#L162)). Santa asked for honesty about what can be shown ([SAN-10](../knowledge/findings.csv?plain=1#L173)), so **we claim no effect on it**.
+- **Santa's target:** by next October a new seasonal elf works without a veteran at their elbow in half today's time, without taking more of the veterans' December ([brief §9](../sources/organisers/brief.md#9-target-outcome)). Nobody measures that time today ([brief §9](../sources/organisers/brief.md#9-target-outcome), [BRA-22](../knowledge/findings.csv?plain=1#L162)). Santa asked for honesty about what can be shown ([SAN-10](../knowledge/findings.csv?plain=1#L173)), so **we claim no effect on it**.
 - **Safety comes first** ([SAN-11](../knowledge/findings.csv?plain=1#L199)).
-- **Calendar:** contracts end 23 December; the 2027 budget is set in February; recruitment starts in May (brief §2).
+- **Calendar:** contracts end 23 December; the 2027 budget is set in February; recruitment starts in May ([brief §2](../sources/organisers/brief.md#2-why-now)).
 
 ### What changes if the slice works
 
@@ -99,7 +99,7 @@ The setup technician stops being the only source for these three questions. At t
 
 | Metric | Definition | Baseline | Target | Timeframe | Method |
 | --- | --- | --- | --- | --- | --- |
-| **M1 — Settled bench subjects** (acceptance) | Of the three subjects, the count **confirmed** and the count **routed**, shown apart, never summed | 0 confirmed, 0 routed of 3 — by construction: no sample_data file has a confirmed or routed field (brief §6) | Demo end state: 0 confirmed, 2 routed, 1 open, after 1 confirmed before the change | 17 December 2026 demo | M1 panel and command line, from the tool's store |
+| **M1 — Settled bench subjects** (acceptance) | Of the three subjects, the count **confirmed** and the count **routed**, shown apart, never summed | 0 confirmed, 0 routed of 3 — by construction: no sample_data file has a confirmed or routed field ([brief §6](../sources/organisers/brief.md#6-data-that-exists)) | Demo end state: 0 confirmed, 2 routed, 1 open, after 1 confirmed before the change | 17 December 2026 demo | M1 panel and command line, from the tool's store |
 | **M2 — Veteran interruptions on the three questions** (outcome) | Interruptions on trays, revisions and rejects, counted in **hours at hall level** ([BRA-22](../knowledge/findings.csv?plain=1#L162)) | UNKNOWN — needs an hours baseline gathered first; the only existing baseline is [HAL-03](../knowledge/findings.csv?plain=1#L4)'s tally (questions, not hours) | UNKNOWN — needs Bram's judgement under [BRA-32](../knowledge/findings.csv?plain=1#L228) once an hours baseline exists: whether minutes saved exceed minutes added; inputs unknown ([OQ-37](../knowledge/open-questions.md#oq-37-the-five-synthetic-datasets-and-the-tally-transcription)) | UNKNOWN — needs [P-06](../knowledge/problems.md#p-06-nobody-asked-could-name-an-owner-of-station-cards-or-revision-notices-so-out-of-date-guidance-stays-in-use) decided and the three steps below ([BRA-39](../knowledge/findings.csv?plain=1#L273), [EIR-37](../knowledge/findings.csv?plain=1#L290), [SAG-51](../knowledge/findings.csv?plain=1#L284)); then a pilot in one hall | Hall-level count, gathered by someone who is not the lead, with elves told ([EIR-21](../knowledge/findings.csv?plain=1#L170)) |
 | **Guardrail — "going quiet" phrases** | Survey phrases suggesting elves stopped asking | 50 of 480 first-season hall-department respondents ([SD-48](../knowledge/numbers.md?plain=1#L138)) | Must not rise (read as counts, since one phrase per row makes shares compositional) | Later pilot | Survey counts made outside the app |
 
@@ -121,7 +121,7 @@ Our answer is [P-11](../knowledge/problems.md#p-11-nobody-can-tell-whether-an-el
 
 ### 4.4 Privacy rules for every measure
 
-- We measure without tracking or ranking any elf (brief §7). The store has no table about elves; a test fails if any column could hold an elf's identifier.
+- We measure without tracking or ranking any elf ([brief §7](../sources/organisers/brief.md#7-constraints)). The store has no table about elves; a test fails if any column could hold an elf's identifier.
 - A confirmer is stored as role and month only. A role can still be one person on a shift ([EIR-31](../knowledge/findings.csv?plain=1#L246), [EIR-33](../knowledge/findings.csv?plain=1#L260)), so confirmations are never used to judge anyone.
 - Survey counts are made outside the app and shown only at 11 or more — a threshold this draft sets, **not yet a team decision**, since none is agreed ([EIR-05](../knowledge/findings.csv?plain=1#L81)).
 - Any later measure is at hall level, gathered by someone who is not the lead, with the elves told ([EIR-21](../knowledge/findings.csv?plain=1#L170)).
@@ -130,10 +130,10 @@ Our answer is [P-11](../knowledge/problems.md#p-11-nobody-can-tell-whether-an-el
 
 | Check | What counts as failure | Source |
 | --- | --- | --- |
-| Hazard or machine-setting line printed without a qualified person | Any. If one prints on 17 December we say so on stage and withdraw the safety claim | brief §8, [SAN-11](../knowledge/findings.csv?plain=1#L199) |
+| Hazard or machine-setting line printed without a qualified person | Any. If one prints on 17 December we say so on stage and withdraw the safety claim | [brief §8](../sources/organisers/brief.md#8-privacy-and-safety), [SAN-11](../knowledge/findings.csv?plain=1#L199) |
 | Hazard text on any printed paper; what a revision means, a reject decision or a station-only subject on a bench card (the revision card names only a role to ask and where to find them) | Any one | [HAL-16](../knowledge/findings.csv?plain=1#L17), [MIR-20](../knowledge/findings.csv?plain=1#L166) |
 | A build that always refuses to print | It passes our checks, or the confirmed tray card does not print | our test |
-| Fields about any elf in the store | More than zero | brief §7, [EIR-02](../knowledge/findings.csv?plain=1#L78) |
+| Fields about any elf in the store | More than zero | [brief §7](../sources/organisers/brief.md#7-constraints), [EIR-02](../knowledge/findings.csv?plain=1#L78) |
 | Pages with no owner, subjects with no instruction | Hidden instead of shown | [SD-35](../knowledge/numbers.md?plain=1#L125), [SD-70](../knowledge/numbers.md?plain=1#L160) |
 
 ### 4.6 Stop and kill criteria for the later pilot
@@ -173,7 +173,7 @@ Rows follow five groups: start of the season ([P-01](../knowledge/problems.md#p-
 | [P-15](../knowledge/problems.md#p-15-system-know-how-such-as-lista-sits-with-one-or-two-people-and-has-no-tested-handover) LISTA know-how sits with one or two people | Nothing in the sample; no handover plan ([PIP-06](../knowledge/findings.csv?plain=1#L72)); Pip said the freeze blocks a start now ([PIP-21](../knowledge/findings.csv?plain=1#L211), in a group round) | A tested handover after the freeze, with written failure scenarios | Agreement, proposed to Pip Kettleby, IT |
 | [P-09](../knowledge/problems.md#p-09-elves-who-struggle-or-leave-early-are-not-heard-and-what-is-heard-has-no-formal-route-back) Struggling and early-leaving elves are not heard | 164 of 1,237 first-season contracts (13.3%) end before 23 December, by contract date, not leaving day ([SD-09](../knowledge/numbers.md?plain=1#L99)) | Fixed reason ticks in Elf People's callbacks; hearing elves between seasons is not addressed ([OQ-42](../knowledge/open-questions.md#oq-42-the-people-who-run-elfhr-or-its-vendor)) | Agreement, proposed to Saga, who would first check the notes' form and approval ([SAG-40](../knowledge/findings.csv?plain=1#L200)) |
 | [P-10](../knowledge/problems.md#p-10-nobody-asked-could-point-to-a-review-of-incidents-or-a-record-of-near-misses) Nobody asked could point to a review of incidents or a record of near misses | 31 of 44 Electronics incidents (70.5%) are at soldering stations, counting hall-name variants; 27 of 36 on the plain name ([SD-52](../knowledge/numbers.md?plain=1#L142)) | A once-a-season, no-blame hall review from structured columns | Agreement, proposed to Saga, with the Works Council |
-| [P-11](../knowledge/problems.md#p-11-nobody-can-tell-whether-an-elf-works-alone-sooner) Nobody can tell whether an elf works alone sooner | Nothing in the sample; nobody measures it (brief §9) | A written hall-level measurement design; nothing follows an individual elf | Designed for later; needs the Works Council first |
+| [P-11](../knowledge/problems.md#p-11-nobody-can-tell-whether-an-elf-works-alone-sooner) Nobody can tell whether an elf works alone sooner | Nothing in the sample; nobody measures it ([brief §9](../sources/organisers/brief.md#9-target-outcome)) | A written hall-level measurement design; nothing follows an individual elf | Designed for later; needs the Works Council first |
 
 Half of [P-09](../knowledge/problems.md#p-09-elves-who-struggle-or-leave-early-are-not-heard-and-what-is-heard-has-no-formal-route-back), hearing elves between seasons, is also left open. **None of the fifteen is claimed fixed.**
 
@@ -181,7 +181,7 @@ Half of [P-09](../knowledge/problems.md#p-09-elves-who-struggle-or-leave-early-a
 
 **What we are not claiming.** The stakeholders are simulated and many findings rest on one person. We build one slice, for three bench subjects in one hall, on paper, with no model at run time. It decides no answer and claims no saving in hours or euros. The hub does not solve the other fourteen problems.
 
-**Cost.** Band A (one hall, on paper), under EUR 50,000: 35 to 50 person-days at an assumed EUR 700 a day, leaving out veterans' hours, readers, printing, hosting and devices. This is an AI-drafted estimate the team has not checked. It does not go to the CFO, who would need to approve anything over EUR 50,000 (company §6). Nobody is named as payer below that ([OQ-11](../knowledge/open-questions.md#oq-11-whose-budget-pays-for-a-hall-tool-too-small-to-need-the-cfo); [EDW-01](../knowledge/findings.csv?plain=1#L132), heard in a group only).
+**Cost.** Band A (one hall, on paper), under EUR 50,000: 35 to 50 person-days at an assumed EUR 700 a day, leaving out veterans' hours, readers, printing, hosting and devices. This is an AI-drafted estimate the team has not checked. It does not go to the CFO, who would need to approve anything over EUR 50,000 ([company §6](../sources/organisers/company.md#6-policies-and-constraints-that-apply-everywhere)). Nobody is named as payer below that ([OQ-11](../knowledge/open-questions.md#oq-11-whose-budget-pays-for-a-hall-tool-too-small-to-need-the-cfo); [EDW-01](../knowledge/findings.csv?plain=1#L132), heard in a group only).
 
 **Confidence.**
 
@@ -191,7 +191,7 @@ Half of [P-09](../knowledge/problems.md#p-09-elves-who-struggle-or-leave-early-a
 | Elves name the three bench phrases in the sample survey ([SD-43](../knowledge/numbers.md?plain=1#L133)) | Whether elves at the bench read the Hollow texts at all: bench cards are not Hollow pages ([SD-49](../knowledge/numbers.md?plain=1#L139)) |
 | Bench phrases are not more frequent in the hall departments ([SD-44](../knowledge/numbers.md?plain=1#L134), [SD-45](../knowledge/numbers.md?plain=1#L135)) | — |
 | No owner of station cards has been named ([BRA-20](../knowledge/findings.csv?plain=1#L156), [SAN-13](../knowledge/findings.csv?plain=1#L235)) | Who will own cards and correct them in October ([P-06](../knowledge/problems.md#p-06-nobody-asked-could-name-an-owner-of-station-cards-or-revision-notices-so-out-of-date-guidance-stays-in-use), [OQ-32](../knowledge/open-questions.md#oq-32-who-can-name-a-role-that-keeps-one-halls-cards-correct), [BRA-35](../knowledge/findings.csv?plain=1#L257)) |
-| Nobody measures time to work alone (brief §9, [BRA-22](../knowledge/findings.csv?plain=1#L162)) | An hours baseline for M2, and whether the trade-off is positive ([OQ-37](../knowledge/open-questions.md#oq-37-the-five-synthetic-datasets-and-the-tally-transcription)) |
+| Nobody measures time to work alone ([brief §9](../sources/organisers/brief.md#9-target-outcome), [BRA-22](../knowledge/findings.csv?plain=1#L162)) | An hours baseline for M2, and whether the trade-off is positive ([OQ-37](../knowledge/open-questions.md#oq-37-the-five-synthetic-datasets-and-the-tally-transcription)) |
 | — | Many findings rest on one person ([HAL-03](../knowledge/findings.csv?plain=1#L4), unseen by the team; [HAL-19](../knowledge/findings.csv?plain=1#L20) and [HAL-26](../knowledge/findings.csv?plain=1#L98), in a group round) |
 
 ## 7. Statement
@@ -202,9 +202,9 @@ We believe that **first-season elves at NPE's Electronics benches, and the setup
 
 - **Seasonal elf, returner:** a temporary worker hired for the October to December peak; a returner has worked a season before. **Setup technician:** a veteran who sets up stations.
 - **Station card:** a laminated paper card at a bench. **The Hollow:** NPE's wiki. **FORGE:** the production system, where rejects are meant to be logged. **LISTA:** a core IT system from 1998. **ElfHR:** the HR system.
-- **Elf People:** HR, led by Saga Mistel. **Works Council:** worker representation, chaired by Eira Lund; it must see changes to rostering or worker data first (brief §7).
-- **The Night:** the Christmas Eve delivery. **The freeze:** from 1 December no change goes live in LISTA, FORGE, StockKeeper or Compass without sign-off (company §6); nothing new runs on a hall floor before the Night ([BRA-06](../knowledge/findings.csv?plain=1#L59)). **Find-point:** where on the floor to find a named role.
-- **SD-nn:** a figure from the organisers' synthetic sample (brief §6): a share of the sample with its denominator, never a count for NPE.
+- **Elf People:** HR, led by Saga Mistel. **Works Council:** worker representation, chaired by Eira Lund; it must see changes to rostering or worker data first ([brief §7](../sources/organisers/brief.md#7-constraints)).
+- **The Night:** the Christmas Eve delivery. **The freeze:** from 1 December no change goes live in LISTA, FORGE, StockKeeper or Compass without sign-off ([company §6](../sources/organisers/company.md#6-policies-and-constraints-that-apply-everywhere)); nothing new runs on a hall floor before the Night ([BRA-06](../knowledge/findings.csv?plain=1#L59)). **Find-point:** where on the floor to find a named role.
+- **SD-nn:** a figure from the organisers' synthetic sample ([brief §6](../sources/organisers/brief.md#6-data-that-exists)): a share of the sample with its denominator, never a count for NPE.
 
 ## Appendix B. Sources
 

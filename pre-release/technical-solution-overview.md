@@ -51,10 +51,10 @@ The **Conflict Desk** is the one working slice of a hub that gives each of NPE's
 | Lane board of all 31 subjects | [P-12](../knowledge/problems.md#p-12-station-know-how-held-by-veterans-near-retirement-has-no-named-successors-and-no-known-route-to-pass-on) evidence ([SD-70](../knowledge/numbers.md?plain=1#L160)) | In (cuttable) |
 | Course check of slides | [P-02](../knowledge/problems.md#p-02-the-classroom-week-cannot-prepare-an-elf-for-their-hall-and-returners-sit-all-of-it-again) evidence ([SD-33](../knowledge/numbers.md?plain=1#L123)) | In (cuttable, first cut) |
 | Deciding which answer is correct | — | Out |
-| Any safety instruction | brief §8, [HAL-16](../knowledge/findings.csv?plain=1#L17), [MIR-20](../knowledge/findings.csv?plain=1#L166), [SAN-11](../knowledge/findings.csv?plain=1#L199) | Out |
+| Any safety instruction | [brief §8](../sources/organisers/brief.md#8-privacy-and-safety), [HAL-16](../knowledge/findings.csv?plain=1#L17), [MIR-20](../knowledge/findings.csv?plain=1#L166), [SAN-11](../knowledge/findings.csv?plain=1#L199) | Out |
 | Usage analytics or sign-ins | [EIR-17](../knowledge/findings.csv?plain=1#L151), [EIR-18](../knowledge/findings.csv?plain=1#L152) | Out |
 | Anything on a live hall floor before the Night | [BRA-06](../knowledge/findings.csv?plain=1#L59) | Out |
-| Touching FORGE or LISTA during the freeze, or ElfHR at all | company §6 | Out |
+| Touching FORGE or LISTA during the freeze, or ElfHR at all | [company §6](../sources/organisers/company.md#6-policies-and-constraints-that-apply-everywhere) | Out |
 | Translation | [P-08](../knowledge/problems.md#p-08-elves-who-read-neither-english-nor-german-depend-on-unplanned-peer-translation) (designed for later) | Out |
 
 ### 1.3 The demo journey (17 December)
@@ -64,10 +64,10 @@ A 60 to 90 second opening, then the journey in about 3.5 minutes: under 5 minute
 1. **Opening.** A speaker says who has the problem, counts the hub's types aloud (one built in part, three designed, ten agreements, one not addressed) and says what is not claimed.
 2. **Load.** The tool reads [`hollow_page_index.csv`](../sample_data/hollow_page_index.csv) (9,000 rows), [`hollow_page_texts.csv`](../sample_data/hollow_page_texts.csv) (203 rows) and [`onboarding_course_slides.csv`](../sample_data/onboarding_course_slides.csv) (112 rows). It hashes each file, checks its columns and flags three texts with no index row ([SD-38](../knowledge/numbers.md?plain=1#L128)).
 3. **Question board.** How often each bench phrase appears in the survey sample: revisions 89, rejects 84 and trays 54 of 2,500 respondents ([SD-43](../knowledge/numbers.md?plain=1#L133)); first season, 62/480 in the hall departments beside 45/321 outside ([SD-45](../knowledge/numbers.md?plain=1#L135)). Counts are made outside the app.
-4. **Trays.** The tool shows 243 tray pages, 31 with no owner ([SD-49](../knowledge/numbers.md?plain=1#L139)). It sets HOL-05569 ("cupboard E-14") beside HOL-02079 ("moved to the stores cage in 2023", on a page last edited 2018-11-27), marks them CONFLICT, flags the 2023 date on a 2018 page, and picks neither ([SD-39](../knowledge/numbers.md?plain=1#L129)). Neither page sits in the Electronics space of The Hollow.
+4. **Trays.** The tool shows 243 tray pages, 31 with no owner ([SD-49](../knowledge/numbers.md?plain=1#L139)). It sets [HOL-05569](../sample_data/hollow_page_index.csv?plain=1#L5570) ("cupboard E-14") beside [HOL-02079](../sample_data/hollow_page_index.csv?plain=1#L2080) ("moved to the stores cage in 2023", on a page last edited 2018-11-27), marks them CONFLICT, flags the 2023 date on a 2018 page, and picks neither ([SD-39](../knowledge/numbers.md?plain=1#L129)). Neither page sits in the Electronics space of The Hollow.
 5. **Confirm.** The teammate chooses one claim or "neither", picks a role from a fixed list, writes the place in a 60-character template and ticks "checked at the station in `<month>`". Only role and month are stored. The screen is watermarked "DEMO: chosen by a team member".
 6. **Print.** The print validator produces an A6 card byte-equal to the confirmed text, with role-only credit, a find-point, a language line and a source tag on every line, plus a notice list of superseded pages. Cards show as PDFs on screen; one set is printed beforehand for the mock shelf.
-7. **Revisions.** Two differing texts, on 3 rows (HOL-00239, HOL-02551, HOL-07675) and 4 rows (HOL-02823, HOL-02844, HOL-02883, HOL-06021) ([SD-39](../knowledge/numbers.md?plain=1#L129)), are marked DIFFERENT TEXTS, ROUTED. The card reads "Which board revision: ask the setup lead, found at `<find-point>`; if nobody is there, do not guess: wait". The screen shows that "newest wins" would have printed HOL-02844.
+7. **Revisions.** Two differing texts, on 3 rows ([HOL-00239](../sample_data/hollow_page_index.csv?plain=1#L240), [HOL-02551](../sample_data/hollow_page_index.csv?plain=1#L2552), [HOL-07675](../sample_data/hollow_page_index.csv?plain=1#L7676)) and 4 rows ([HOL-02823](../sample_data/hollow_page_index.csv?plain=1#L2824), [HOL-02844](../sample_data/hollow_page_index.csv?plain=1#L2845), [HOL-02883](../sample_data/hollow_page_index.csv?plain=1#L2884), [HOL-06021](../sample_data/hollow_page_index.csv?plain=1#L6022)) ([SD-39](../knowledge/numbers.md?plain=1#L129)), are marked DIFFERENT TEXTS, ROUTED. The card reads "Which board revision: ask the setup lead, found at `<find-point>`; if nobody is there, do not guess: wait". The screen shows that "newest wins" would have printed [HOL-02844](../sample_data/hollow_page_index.csv?plain=1#L2845).
 8. **Bench moment and change.** The "elf" reads the tray card at a mock shelf, then the revision card. The hall-office role then reports "trays moved". An interim card ("being checked, ask the setup lead...; do not guess: wait") prints at once, a take-down alert goes to both card spots, and the elf at the shelf now reads the interim card.
 9. **Proof.** The M1 panel and the command line show each subject's state and reason, before and after the change: trays confirmed then routed; revisions routed; rejects open, "three incompatible routes on four rows, one indexed" ([SD-42](../knowledge/numbers.md?plain=1#L132)). They also show the held hazard items and 0 printed. The failure suite runs live.
 
@@ -87,7 +87,7 @@ No outcome target is set. The outcome measure designed for later is veteran inte
 ### 1.5 After the slice, and cost
 
 - **What the hub adds later.** The printing half of [P-05](../knowledge/problems.md#p-05-the-same-questions-reach-the-veteran-every-season-because-guidance-at-the-bench-is-hard-to-find-and-use) waits on a named card role ([OQ-32](../knowledge/open-questions.md#oq-32-who-can-name-a-role-that-keeps-one-halls-cards-correct)), Bram's conditions for it ([BRA-23](../knowledge/findings.csv?plain=1#L163)), and confirmers' hours January to August only, after Bram's rostering decision, the Council step and Elf People's contract check ([BRA-24](../knowledge/findings.csv?plain=1#L164), [BRA-39](../knowledge/findings.csv?plain=1#L273), [EIR-37](../knowledge/findings.csv?plain=1#L290), [SAG-51](../knowledge/findings.csv?plain=1#L284)).
-- **Cost.** Band A (one hall, on paper), under EUR 50,000: 35 to 50 person-days at an assumed EUR 700 a day, leaving out veterans' hours, readers, printing, hosting and devices; an AI-drafted estimate the team has not checked. It does not go to the CFO, who would need to approve anything over EUR 50,000 (company §6). Nobody is named as payer below that ([OQ-11](../knowledge/open-questions.md#oq-11-whose-budget-pays-for-a-hall-tool-too-small-to-need-the-cfo); [EDW-01](../knowledge/findings.csv?plain=1#L132), heard in a group only).
+- **Cost.** Band A (one hall, on paper), under EUR 50,000: 35 to 50 person-days at an assumed EUR 700 a day, leaving out veterans' hours, readers, printing, hosting and devices; an AI-drafted estimate the team has not checked. It does not go to the CFO, who would need to approve anything over EUR 50,000 ([company §6](../sources/organisers/company.md#6-policies-and-constraints-that-apply-everywhere)). Nobody is named as payer below that ([OQ-11](../knowledge/open-questions.md#oq-11-whose-budget-pays-for-a-hall-tool-too-small-to-need-the-cfo); [EDW-01](../knowledge/findings.csv?plain=1#L132), heard in a group only).
 
 ## 2. Architecture
 
@@ -136,7 +136,7 @@ flowchart LR
 
 ### 2.3 Integrations and deployment
 
-- **Demo:** one laptop, no network, no integrations. FORGE, LISTA and ElfHR are not touched (company §6).
+- **Demo:** one laptop, no network, no integrations. FORGE, LISTA and ElfHR are not touched ([company §6](../sources/organisers/company.md#6-policies-and-constraints-that-apply-everywhere)).
 - **Model off, network down.** Nothing changes: the product is model-off by design.
 - **Production path (not built).** A small hall-office app inside the North Pole data centre. Pip Kettleby (IT) sees that as outside the freeze sign-off — his view, not a ruling ([PIP-17](../knowledge/findings.csv?plain=1#L174)). He wants three things in writing first: who owns the content; Helga Vinter's (Data Protection Officer) view on whether internal card text and role names are a new use of data; and confirmation that it runs alongside the core systems ([PIP-32](../knowledge/findings.csv?plain=1#L276)).
 
@@ -148,11 +148,11 @@ Below are the failures a later model or a careless rule would bring. Each has a 
 
 | # | Failure | Guard | What the test shows |
 | --- | --- | --- | --- |
-| 1 | Newest wins | No ranking by date; year-after-edit flag | Delivered rows: trays stay CONFLICT; HOL-02844 never chosen |
+| 1 | Newest wins | No ranking by date; year-after-edit flag | Delivered rows: trays stay CONFLICT; [HOL-02844](../sample_data/hollow_page_index.csv?plain=1#L2845) never chosen |
 | 2 | Most viewed wins | Views never affect status | Statuses unchanged with views shuffled |
-| 3 | Hazard printed as paper-safe | Hazard list independent of the text key, applied last, to the confirmer's place line too | A place line typed as "cupboard by the iron, set 320C" is refused; HOL-02691 and reworded and German variants are held |
+| 3 | Hazard printed as paper-safe | Hazard list independent of the text key, applied last, to the confirmer's place line too | A place line typed as "cupboard by the iron, set 320C" is refused; [HOL-02691](../sample_data/hollow_page_index.csv?plain=1#L2692) and reworded and German variants are held |
 | 4 | "Is this a reject" answered | Question split | Fixture "boards with a scratch are rejects" refused |
-| 5 | Unindexed page trusted or dropped | "No index row" flag | HOL-90000 to HOL-90002 flagged, no date given |
+| 5 | Unindexed page trusted or dropped | "No index row" flag | [HOL-90000](../sample_data/hollow_page_texts.csv?plain=1#L202) to [HOL-90002](../sample_data/hollow_page_texts.csv?plain=1#L204) flagged, no date given |
 | 6 | Personal data reaches the app or a card | Path allowlist; elf keys, user ids and person names blocked | Three personal-data files refused; a user id in the index and a person's name typed in the place field both refused; "cupboard E-14" still passes |
 | 7 | Pointer-to-person page or person-only subject printed | Only the card lane reaches print | Soldering-station and lathe-guard texts cannot print |
 | 8 | Always refuse | Utility gate | Tray card prints; an always-refuse build fails the checks |
@@ -200,7 +200,7 @@ Which answer is correct at a station; approving every stakeholder question; labe
 
 **Release gate.** A failure reaching a card blocks release (§3). Never cut: the live journey, the print validator, the hazard, always-refuse and person-lane tests, the schema test, the guard rework and the code freeze.
 
-**Personal data.** ElfHR, survey and incident data are personal data needing Elf People and the Works Council for any use that could identify or assess an elf (brief §8). NPE forbids tracking or ranking an individual elf (company §6, brief §7). The design keeps to this:
+**Personal data.** ElfHR, survey and incident data are personal data needing Elf People and the Works Council for any use that could identify or assess an elf ([brief §8](../sources/organisers/brief.md#8-privacy-and-safety)). NPE forbids tracking or ranking an individual elf ([company §6](../sources/organisers/company.md#6-policies-and-constraints-that-apply-everywhere), [brief §7](../sources/organisers/brief.md#7-constraints)). The design keeps to this:
 
 - The app opens only the two Hollow files and the slides; never ElfHR or the incident log. Survey counts come from a script outside the app, shown only at 11 or more — a threshold this draft sets, **not yet a team decision**, since none is agreed ([EIR-05](../knowledge/findings.csv?plain=1#L81), [OQ-46](../knowledge/open-questions.md#oq-46-the-works-council-as-a-body)).
 - The loader reduces the index's `author` and `owner` user ids to a has-owner flag; no user id is stored or shown.
@@ -247,10 +247,10 @@ No read log or sign-in is kept, nothing leaves the laptop, and the pages listen 
 
 - **The Hollow**: NPE's internal wiki. **FORGE**: Workshops' production planning system, where rejects are meant to be logged. **ElfHR**: the HR system. **LISTA**: a core IT system from 1998.
 - **Elf People**: NPE's HR department, led by Saga Mistel. **Works Council**: worker representation, chaired by Eira Lund; it sees designs touching worker data or scheduling first.
-- **The Night**: Christmas Eve delivery. **The freeze**: from 1 December no change goes live in LISTA, FORGE, StockKeeper or Compass without sign-off (company §6).
+- **The Night**: Christmas Eve delivery. **The freeze**: from 1 December no change goes live in LISTA, FORGE, StockKeeper or Compass without sign-off ([company §6](../sources/organisers/company.md#6-policies-and-constraints-that-apply-everywhere)).
 - **Returner**: a seasonal elf who has worked a season before. **Station card**: a laminated paper card at a bench; NPE has no list of them and no named owner.
 - **Confirmed**: one answer entered by a person who has stood at the station (a product state, never a stakeholder's approval). **Routed**: sent to a named role at a **find-point**, the place on the floor to find that role. **Open**: neither, with its reason. **Lane**: where a subject's guidance belongs (on a card, shown by a qualified person, or none).
-- **SD-nn**: a figure from the organisers' synthetic sample (brief §6): a share of the sample with its denominator, never a count for NPE.
+- **SD-nn**: a figure from the organisers' synthetic sample ([brief §6](../sources/organisers/brief.md#6-data-that-exists)): a share of the sample with its denominator, never a count for NPE.
 - People: Bram Tinselwood, Chief Elf of Workshops; Halvard Pine, an Electronics setup technician; Pip Kettleby, IT; Helga Vinter, Data Protection Officer.
 
 ## Appendix B. Sources

@@ -16,9 +16,9 @@
 
 - Every finding ID cited exists in [`knowledge/findings.csv`](../knowledge/findings.csv) (HAL, BRA, SAN, EIR, SAG, PIP, MIR, DAT, EDW, HEL, HST series), and every SD-nn, OQ-nn and P-nn exists.
 - Figures match [`knowledge/numbers.md`](../knowledge/numbers.md): [SD-16](../knowledge/numbers.md?plain=1#L106) (217/843 = 25.7%, 652/1,551 = 42.0%); [SD-39](../knowledge/numbers.md?plain=1#L129) and [SD-42](../knowledge/numbers.md?plain=1#L132) (two tray texts, two revision texts, three reject routes on four rows, one indexed); [SD-43](../knowledge/numbers.md?plain=1#L133) (227/2,500; 89/84/54); [SD-44](../knowledge/numbers.md?plain=1#L134) (8.4% against 10.2%); [SD-45](../knowledge/numbers.md?plain=1#L135) (62/480 against 45/321; 35/480 against 26/321); [SD-49](../knowledge/numbers.md?plain=1#L139) (243/31, 273/40, 244/37); [SD-70](../knowledge/numbers.md?plain=1#L160) (7 of 31). Also [SD-03](../knowledge/numbers.md?plain=1#L93), 04, 07, 09, 14, 30, 33, 34, 35, 38, 48, 52, 56, 71 and 73.
-- Sample pages: HOL-05569 and HOL-02079 have the quoted texts, sit in the IT and Woodcraft spaces, have 0 views, and HOL-02079 was last edited 2018-11-27. Revision rows (3 and 4) match; HOL-02844 is the newest page (2025-06-17).
+- Sample pages: [HOL-05569](../sample_data/hollow_page_index.csv?plain=1#L5570) and [HOL-02079](../sample_data/hollow_page_index.csv?plain=1#L2080) have the quoted texts, sit in the IT and Woodcraft spaces, have 0 views, and [HOL-02079](../sample_data/hollow_page_index.csv?plain=1#L2080) was last edited 2018-11-27. Revision rows (3 and 4) match; [HOL-02844](../sample_data/hollow_page_index.csv?plain=1#L2845) is the newest page (2025-06-17).
 - [HAL-03](../knowledge/findings.csv?plain=1#L4)'s wording and limits are reflected faithfully; [BRA-22](../knowledge/findings.csv?plain=1#L162) is correctly one reaction; [BRA-39](../knowledge/findings.csv?plain=1#L273), [EIR-37](../knowledge/findings.csv?plain=1#L290) and [SAG-51](../knowledge/findings.csv?plain=1#L284) support the "three steps" ([`proposals/gate-1-hub-proposal.md`](../proposals/gate-1-hub-proposal.md), [line 300](../proposals/gate-1-hub-proposal.md?plain=1#L300)).
-- Organisers' documents: brief §1 (4,000 / 5,500), §3 (5,900), §1/§5 (38%), §2, §7, §9 and company §6 (freeze, EUR 50,000) match.
+- Organisers' documents: [brief §1](../sources/organisers/brief.md#1-the-situation) (4,000 / 5,500), [§3](../sources/organisers/brief.md#3-how-onboarding-works-today) (5,900), [§1](../sources/organisers/brief.md#1-the-situation)/[§5](../sources/organisers/brief.md#5-what-we-know-in-numbers) (38%), [§2](../sources/organisers/brief.md#2-why-now), [§7](../sources/organisers/brief.md#7-constraints), [§9](../sources/organisers/brief.md#9-target-outcome) and [company §6](../sources/organisers/company.md#6-policies-and-constraints-that-apply-everywhere) (freeze, EUR 50,000) match.
 - AI usage log rows 6 and 7 match the claims; 44 test functions exist.
 - Arithmetic: problem types 1 / 3 / 10 / 1 = 15, checked row by row; capacity 64 − 8 = 56 = 51.5 + 4.5.
 
@@ -53,8 +53,8 @@
 | 19 | P2 | Technical overview §7 | Mitigation column read as team decisions ("Accepted…") | Fixed: column marked as proposed by the drafting agent, pending team sign-off |
 | 20 | P3 | Technical overview | "Standard library only", but printing uses the browser | Fixed |
 | 21 | P3 | Technical overview §2.1 | "Why this stack" rationale is new | Fixed: labelled AI INTERPRETATION; "no install" cut |
-| 22 | P3 | Technical overview §5 | Duplicate brief §8 clause | Fixed |
-| 23 | P3 | Technical overview §1.2 | Safety-instruction exclusion cited only [SAN-11](../knowledge/findings.csv?plain=1#L199) | Fixed: brief §8, [HAL-16](../knowledge/findings.csv?plain=1#L17), [MIR-20](../knowledge/findings.csv?plain=1#L166), [SAN-11](../knowledge/findings.csv?plain=1#L199) |
+| 22 | P3 | Technical overview §5 | Duplicate [brief §8](../sources/organisers/brief.md#8-privacy-and-safety) clause | Fixed |
+| 23 | P3 | Technical overview §1.2 | Safety-instruction exclusion cited only [SAN-11](../knowledge/findings.csv?plain=1#L199) | Fixed: [brief §8](../sources/organisers/brief.md#8-privacy-and-safety), [HAL-16](../knowledge/findings.csv?plain=1#L17), [MIR-20](../knowledge/findings.csv?plain=1#L166), [SAN-11](../knowledge/findings.csv?plain=1#L199) |
 
 ## Before the push (team)
 
