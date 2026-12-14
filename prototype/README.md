@@ -1,4 +1,4 @@
-# Prototype: Картки станцій (station cards)
+# Prototype: (station cards)
 
 A working prototype of the team's four mockups of 14 December 2026: halls, then stations, then a station's boards and cards, and the flow that replaces a card on the floor when a board changes. It is not a remake of `prototypes_v2/` (ElfHub, removed from the tree; `git show 09446be:prototypes_v2/README.md`). It is a different, smaller idea, presented the same way: one working app, screen captures and this README.
 
