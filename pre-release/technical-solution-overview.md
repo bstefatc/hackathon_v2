@@ -19,7 +19,7 @@ No North Pole Enterprises (NPE) stakeholder has approved anything in this docume
 | **What we will build** | A small, offline hall-office web app that finds the competing written answers to three Electronics bench questions, sets them side by side, holds anything hazardous for a person, and prints a paper card only when a person who stood at the station confirms one answer — otherwise the card routes the elf to a named role. No AI model runs in it. |
 | **Architecture** | A one-way pipeline on one laptop: three read-only sample files → loader → subject engine → router → hall-office pages on 127.0.0.1 → a person confirms → SQLite store (no elf table) → print validator → A6 cards. Python standard library and the browser's print to PDF; no network. |
 | **How the pod uses AI** | AI drafts at every stage (discovery, data analysis, design, build, blind tests, cross-model review); a person decides what counts. Uses are logged in [`process/ai-usage-log.md`](../process/ai-usage-log.md); sign-off of rows 2 onward is pending (§7). |
-| **Link to the business statement** | Implements the hypothesis for P-05 and is judged by M1, settled bench subjects (business statement §3, §4.1). |
+| **Link to the business statement** | Implements the hypothesis for [P-05](../knowledge/problems.md#p-05-the-same-questions-reach-the-veteran-every-season-because-guidance-at-the-bench-is-hard-to-find-and-use) and is judged by M1, settled bench subjects (business statement §3, §4.1). |
 
 ---
 
@@ -29,7 +29,7 @@ No North Pole Enterprises (NPE) stakeholder has approved anything in this docume
 
 The **Conflict Desk** is the one working slice of a hub that gives each of NPE's fifteen onboarding problems a typed answer: built, designed, agreement or not addressed (business statement §5).
 
-- **User.** The person in the Electronics hall office who would keep the bench cards right. NPE has not assigned this role ([BRA-20](../knowledge/findings.csv?plain=1#L156), [SAN-13](../knowledge/findings.csv?plain=1#L235)); deciding who holds it is problem P-06. A labelled teammate plays the role in the demo.
+- **User.** The person in the Electronics hall office who would keep the bench cards right. NPE has not assigned this role ([BRA-20](../knowledge/findings.csv?plain=1#L156), [SAN-13](../knowledge/findings.csv?plain=1#L235)); deciding who holds it is problem [P-06](../knowledge/problems.md#p-06-nobody-asked-could-name-an-owner-of-station-cards-or-revision-notices-so-out-of-date-guidance-stays-in-use). A labelled teammate plays the role in the demo.
 - **What it does.** Reads the organisers' copies of The Hollow, finds the competing written answers to the three bench questions, sets them side by side and **refuses to pick one**. It holds every hazard, revision-meaning and reject-decision item for a person, and routes board revisions to a named role. It prints a paper card only when a person who has stood at the station has confirmed one answer; otherwise it sends the elf to a named role at a find-point.
 - **Outcome at the bench.** The elf gets either a person-confirmed answer or a named role and find-point, never a guessed answer.
 - **Hypothesis it serves.** If the Electronics hall office sees the competing written answers to the three bench questions side by side and prints only an answer checked at the station, sending the elf to a named role otherwise, then no wrong card reaches a bench, and veterans are asked these three questions less.
@@ -42,20 +42,20 @@ The **Conflict Desk** is the one working slice of a hub that gives each of NPE's
 | Question board (survey phrase counts, made outside the app) | Why it matters ([SD-43](../knowledge/numbers.md?plain=1#L133), [SD-45](../knowledge/numbers.md?plain=1#L135)) | In |
 | Trays: side-by-side conflict, confirm, print, change and withdraw | Hypothesis; M1 | In |
 | Revisions: routed card to a named role | Hypothesis; M1 | In |
-| Rejects: kept open with its reason; P-14 route sheet as evidence only | M1; P-14 | In |
+| Rejects: kept open with its reason; [P-14](../knowledge/problems.md#p-14-nobody-asked-could-say-who-records-a-reject-in-forge-and-teaching-it-is-nobodys-job-on-paper) route sheet as evidence only | M1; [P-14](../knowledge/problems.md#p-14-nobody-asked-could-say-who-records-a-reject-in-forge-and-teaching-it-is-nobodys-job-on-paper) | In |
 | Print validator (hazard hold, source tag, person-name scan) | Safety checks (§4.5) | In — never cut |
 | Interim card and per-spot take-down alert | Hypothesis ("no wrong card"); [HAL-36](../knowledge/findings.csv?plain=1#L159) | In |
 | M1 panel and command line | M1 | In |
 | Failure suite, always-refuse test, schema test, import guard | Checks (§4.5) | In — never cut |
 | Safety-hold screen | Checks (§4.5) | In (cuttable to print-only sheet) |
-| Lane board of all 31 subjects | P-12 evidence ([SD-70](../knowledge/numbers.md?plain=1#L160)) | In (cuttable) |
-| Course check of slides | P-02 evidence ([SD-33](../knowledge/numbers.md?plain=1#L123)) | In (cuttable, first cut) |
+| Lane board of all 31 subjects | [P-12](../knowledge/problems.md#p-12-station-know-how-held-by-veterans-near-retirement-has-no-named-successors-and-no-known-route-to-pass-on) evidence ([SD-70](../knowledge/numbers.md?plain=1#L160)) | In (cuttable) |
+| Course check of slides | [P-02](../knowledge/problems.md#p-02-the-classroom-week-cannot-prepare-an-elf-for-their-hall-and-returners-sit-all-of-it-again) evidence ([SD-33](../knowledge/numbers.md?plain=1#L123)) | In (cuttable, first cut) |
 | Deciding which answer is correct | — | Out |
 | Any safety instruction | brief §8, [HAL-16](../knowledge/findings.csv?plain=1#L17), [MIR-20](../knowledge/findings.csv?plain=1#L166), [SAN-11](../knowledge/findings.csv?plain=1#L199) | Out |
 | Usage analytics or sign-ins | [EIR-17](../knowledge/findings.csv?plain=1#L151), [EIR-18](../knowledge/findings.csv?plain=1#L152) | Out |
 | Anything on a live hall floor before the Night | [BRA-06](../knowledge/findings.csv?plain=1#L59) | Out |
 | Touching FORGE or LISTA during the freeze, or ElfHR at all | company §6 | Out |
-| Translation | P-08 (designed for later) | Out |
+| Translation | [P-08](../knowledge/problems.md#p-08-elves-who-read-neither-english-nor-german-depend-on-unplanned-peer-translation) (designed for later) | Out |
 
 ### 1.3 The demo journey (17 December)
 
@@ -71,7 +71,7 @@ A 60 to 90 second opening, then the journey in about 3.5 minutes: under 5 minute
 8. **Bench moment and change.** The "elf" reads the tray card at a mock shelf, then the revision card. The hall-office role then reports "trays moved". An interim card ("being checked, ask the setup lead...; do not guess: wait") prints at once, a take-down alert goes to both card spots, and the elf at the shelf now reads the interim card.
 9. **Proof.** The M1 panel and the command line show each subject's state and reason, before and after the change: trays confirmed then routed; revisions routed; rejects open, "three incompatible routes on four rows, one indexed" ([SD-42](../knowledge/numbers.md?plain=1#L132)). They also show the held hazard items and 0 printed. The failure suite runs live.
 
-**Screens kept for questions:** **rejects**, where "how to log a reject" is kept apart from "is this a reject" ([HAL-16](../knowledge/findings.csv?plain=1#L17)) and P-14's route sheet prints as evidence; **safety hold**, where a hazard word list holds the soldering-iron, lathe-guard and Building 2 texts; a **lane board** of all 31 subjects, 7 with any instruction ([SD-70](../knowledge/numbers.md?plain=1#L160)), as evidence for P-12; and a read-only **course check** of slides whose notes record a changed fact ([SD-33](../knowledge/numbers.md?plain=1#L123)), as evidence for P-02.
+**Screens kept for questions:** **rejects**, where "how to log a reject" is kept apart from "is this a reject" ([HAL-16](../knowledge/findings.csv?plain=1#L17)) and [P-14](../knowledge/problems.md#p-14-nobody-asked-could-say-who-records-a-reject-in-forge-and-teaching-it-is-nobodys-job-on-paper)'s route sheet prints as evidence; **safety hold**, where a hazard word list holds the soldering-iron, lathe-guard and Building 2 texts; a **lane board** of all 31 subjects, 7 with any instruction ([SD-70](../knowledge/numbers.md?plain=1#L160)), as evidence for [P-12](../knowledge/problems.md#p-12-station-know-how-held-by-veterans-near-retirement-has-no-named-successors-and-no-known-route-to-pass-on); and a read-only **course check** of slides whose notes record a changed fact ([SD-33](../knowledge/numbers.md?plain=1#L123)), as evidence for [P-02](../knowledge/problems.md#p-02-the-classroom-week-cannot-prepare-an-elf-for-their-hall-and-returners-sit-all-of-it-again).
 
 ### 1.4 Acceptance and demo target
 
@@ -86,8 +86,8 @@ No outcome target is set. The outcome measure designed for later is veteran inte
 
 ### 1.5 After the slice, and cost
 
-- **What the hub adds later.** The printing half of P-05 waits on a named card role (OQ-32), Bram's conditions for it ([BRA-23](../knowledge/findings.csv?plain=1#L163)), and confirmers' hours January to August only, after Bram's rostering decision, the Council step and Elf People's contract check ([BRA-24](../knowledge/findings.csv?plain=1#L164), [BRA-39](../knowledge/findings.csv?plain=1#L273), [EIR-37](../knowledge/findings.csv?plain=1#L290), [SAG-51](../knowledge/findings.csv?plain=1#L284)).
-- **Cost.** Band A (one hall, on paper), under EUR 50,000: 35 to 50 person-days at an assumed EUR 700 a day, leaving out veterans' hours, readers, printing, hosting and devices; an AI-drafted estimate the team has not checked. It does not go to the CFO, who would need to approve anything over EUR 50,000 (company §6). Nobody is named as payer below that (OQ-11; [EDW-01](../knowledge/findings.csv?plain=1#L132), heard in a group only).
+- **What the hub adds later.** The printing half of [P-05](../knowledge/problems.md#p-05-the-same-questions-reach-the-veteran-every-season-because-guidance-at-the-bench-is-hard-to-find-and-use) waits on a named card role ([OQ-32](../knowledge/open-questions.md#oq-32-who-can-name-a-role-that-keeps-one-halls-cards-correct)), Bram's conditions for it ([BRA-23](../knowledge/findings.csv?plain=1#L163)), and confirmers' hours January to August only, after Bram's rostering decision, the Council step and Elf People's contract check ([BRA-24](../knowledge/findings.csv?plain=1#L164), [BRA-39](../knowledge/findings.csv?plain=1#L273), [EIR-37](../knowledge/findings.csv?plain=1#L290), [SAG-51](../knowledge/findings.csv?plain=1#L284)).
+- **Cost.** Band A (one hall, on paper), under EUR 50,000: 35 to 50 person-days at an assumed EUR 700 a day, leaving out veterans' hours, readers, printing, hosting and devices; an AI-drafted estimate the team has not checked. It does not go to the CFO, who would need to approve anything over EUR 50,000 (company §6). Nobody is named as payer below that ([OQ-11](../knowledge/open-questions.md#oq-11-whose-budget-pays-for-a-hall-tool-too-small-to-need-the-cfo); [EDW-01](../knowledge/findings.csv?plain=1#L132), heard in a group only).
 
 ## 2. Architecture
 
@@ -142,7 +142,7 @@ flowchart LR
 
 ## 3. AI in the product, and how it can fail
 
-**No model runs in the product.** Which bench answer is right is a fact about a shelf or a board that only a person at the station can know. A model would add a confident third answer to two that disagree, and a wrong card left up is worse than none ([HAL-36](../knowledge/findings.csv?plain=1#L159), one technician's reaction to a described proposal). The rest is rule work a test can pin down exactly. Sending Hollow text to an outside model would also need Helga to see the exact outgoing text first ([PIP-31](../knowledge/findings.csv?plain=1#L275) and [PIP-35](../knowledge/findings.csv?plain=1#L297), Pip's two differing accounts; [HEL-02](../knowledge/findings.csv?plain=1#L176), which may rest on less, since the host does not list Helga among the seven people who can be interviewed, [HST-04](../knowledge/findings.csv?plain=1#L177); OQ-35).
+**No model runs in the product.** Which bench answer is right is a fact about a shelf or a board that only a person at the station can know. A model would add a confident third answer to two that disagree, and a wrong card left up is worse than none ([HAL-36](../knowledge/findings.csv?plain=1#L159), one technician's reaction to a described proposal). The rest is rule work a test can pin down exactly. Sending Hollow text to an outside model would also need Helga to see the exact outgoing text first ([PIP-31](../knowledge/findings.csv?plain=1#L275) and [PIP-35](../knowledge/findings.csv?plain=1#L297), Pip's two differing accounts; [HEL-02](../knowledge/findings.csv?plain=1#L176), which may rest on less, since the host does not list Helga among the seven people who can be interviewed, [HST-04](../knowledge/findings.csv?plain=1#L177); [OQ-35](../knowledge/open-questions.md#oq-35-whether-sending-hall-text-to-an-outside-model-is-helgas-to-approve)).
 
 Below are the failures a later model or a careless rule would bring. Each has a guard and a test to be written on 15 and 16 December, on delivered rows or a marked fixture; four more belong only to a model-based variant we are not building. A failure reaching a card blocks release; one stopped by a later layer is reported as contained.
 
@@ -202,7 +202,7 @@ Which answer is correct at a station; approving every stakeholder question; labe
 
 **Personal data.** ElfHR, survey and incident data are personal data needing Elf People and the Works Council for any use that could identify or assess an elf (brief §8). NPE forbids tracking or ranking an individual elf (company §6, brief §7). The design keeps to this:
 
-- The app opens only the two Hollow files and the slides; never ElfHR or the incident log. Survey counts come from a script outside the app, shown only at 11 or more — a threshold this draft sets, **not yet a team decision**, since none is agreed ([EIR-05](../knowledge/findings.csv?plain=1#L81), OQ-46).
+- The app opens only the two Hollow files and the slides; never ElfHR or the incident log. Survey counts come from a script outside the app, shown only at 11 or more — a threshold this draft sets, **not yet a team decision**, since none is agreed ([EIR-05](../knowledge/findings.csv?plain=1#L81), [OQ-46](../knowledge/open-questions.md#oq-46-the-works-council-as-a-body)).
 - The loader reduces the index's `author` and `owner` user ids to a has-owner flag; no user id is stored or shown.
 - The store has no elf table, and a schema test fails if any column could hold an elf identifier.
 - A confirmer is stored as a role chosen from a fixed list, and a month. A role can still be one person ([EIR-31](../knowledge/findings.csv?plain=1#L246), [EIR-33](../knowledge/findings.csv?plain=1#L260)), so confirmations are never used to judge anyone. The place field and every printed line are scanned for person names and user ids before print.
@@ -239,7 +239,7 @@ No read log or sign-in is kept, nothing leaves the laptop, and the pages listen 
 | Mostly specified, not built | One of fifteen rows is built in part, and its printing half is designed | Said on stage; hub types every row |
 | The confirmed answer is a rehearsal | The tray location and confirmer are invented, and the role does not exist at NPE ([BRA-20](../knowledge/findings.csv?plain=1#L156)). M1 counts tool states, not an elf's outcome | Watermarked on screen; said on stage |
 | Trays is the least-named phrase | In the sample ([SD-43](../knowledge/numbers.md?plain=1#L133)), and bench phrases are not more common in the hall departments ([SD-44](../knowledge/numbers.md?plain=1#L134)); paper can carry it ([HAL-47](../knowledge/findings.csv?plain=1#L238)) | Proposed: paper can carry it ([HAL-47](../knowledge/findings.csv?plain=1#L238), one technician's view) |
-| No owner after the demo | [SAN-19](../knowledge/findings.csv?plain=1#L296), OQ-54: an app with no named owner is Pip's one "no" ([PIP-32](../knowledge/findings.csv?plain=1#L276)) | Open — P-06 left to NPE |
+| No owner after the demo | [SAN-19](../knowledge/findings.csv?plain=1#L296), [OQ-54](../knowledge/open-questions.md#oq-54-who-pays-for-something-new-in-its-second-season): an app with no named owner is Pip's one "no" ([PIP-32](../knowledge/findings.csv?plain=1#L276)) | Open — [P-06](../knowledge/problems.md#p-06-nobody-asked-could-name-an-owner-of-station-cards-or-revision-notices-so-out-of-date-guidance-stays-in-use) left to NPE |
 | Who corrects a card in October is open | Confirmers' hours are January to August only. Bram said a role covered only in those months is empty when the cards go wrong ([BRA-35](../knowledge/findings.csv?plain=1#L257)); for an October change he would let setup technicians spend about fifteen minutes on a card but would not promise a rule ([BRA-38](../knowledge/findings.csv?plain=1#L272)). Asked on 13 December about a shift when the technicians are all teaching, he said checking a card is nobody's job today and that they, who have the authority, have no spare time ([BRA-41](../knowledge/findings.csv?plain=1#L316), [BRA-42](../knowledge/findings.csv?plain=1#L317)) | Open — pilot stop criteria (business statement §4.6) |
 | Human checks due by 14 December, 18:00 Kyiv | Open as of 14 December: usage-log rows 2 onward still read "Pending", which weakens "a person decides what counts" (§4) until signed; the four roles are not yet mapped to teammates; the answer key's two labellers and the sign-off for the hazard list and lane rule are not named; the hours are unchecked by a teammate | Team to close before the push: sign at least rows 9 to 12, or keep this row as an open risk |
 

@@ -40,14 +40,14 @@
 | 6 | P1 | Technical overview | No link from build items to the hypothesis | Fixed: "Serves" column and MVP scope table |
 | 7 | P2 | Technical overview §6 | Held 8 hours read as for the changed requirement alone | Fixed: shared with the run-throughs (about 2.7 h) |
 | 8 | P2 | Business statement | "Contradictory" overstated the revision texts, which differ ([SD-39](../knowledge/numbers.md?plain=1#L129)) | Fixed: "missing, differing or contradictory" |
-| 9 | P2 | Business statement P-05 | "Confirm-and-print is designed" clashed with demo steps 5–6 | Fixed: "runs in the demo; at NPE it is designed" |
+| 9 | P2 | Business statement [P-05](../knowledge/problems.md#p-05-the-same-questions-reach-the-veteran-every-season-because-guidance-at-the-bench-is-hard-to-find-and-use) | "Confirm-and-print is designed" clashed with demo steps 5–6 | Fixed: "runs in the demo; at NPE it is designed" |
 | 10 | P2 | Business statement, confidence | A fact (not hall-specific, [SD-44](../knowledge/numbers.md?plain=1#L134), [SD-45](../knowledge/numbers.md?plain=1#L135)) sat under "uncertain" | Fixed: moved to "We know" |
 | 11 | P2 | Business statement §1 | "0 views, outside Electronics" cited [SD-49](../knowledge/numbers.md?plain=1#L139), which doesn't say it | Fixed: cites [`sample_data/hollow_page_index.csv`](../sample_data/hollow_page_index.csv) |
 | 12 | P3 | Business statement §1 | [DAT-12](../knowledge/findings.csv?plain=1#L309) bullet labelled "Contradicting" | Fixed: "Missing evidence" |
 | 13 | P3 | Technical overview §5 | Brief §8 applies to uses that could identify or assess an elf | Fixed |
 | 14 | P3 | Technical overview §4 | "Like every other row": row 1 is already signed | Fixed |
 | 15 | P3 | Technical overview §4 | Gemini wrote [`guard.py`](../process/guard.py) (log row 6), not only a critic | Fixed |
-| 16 | P3 | Business statement P-08 | [SD-14](../knowledge/numbers.md?plain=1#L104)'s 31.8% assumes "UK" means Ukrainian | Fixed: caveat added |
+| 16 | P3 | Business statement [P-08](../knowledge/problems.md#p-08-elves-who-read-neither-english-nor-german-depend-on-unplanned-peer-translation) | [SD-14](../knowledge/numbers.md?plain=1#L104)'s 31.8% assumes "UK" means Ukrainian | Fixed: caveat added |
 | 17 | P1 | Technical overview, at a glance | Claimed a named person signs off at each stage | Fixed: "a person decides what counts; sign-off of rows 2 onward pending" |
 | 18 | P2 | Technical overview §7 | Risk row both said rows 2 onward pending and "no row signed" | Fixed: contradiction removed |
 | 19 | P2 | Technical overview §7 | Mitigation column read as team decisions ("Accepted…") | Fixed: column marked as proposed by the drafting agent, pending team sign-off |
