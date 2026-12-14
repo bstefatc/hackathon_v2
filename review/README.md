@@ -1,6 +1,6 @@
 # review: findings on the Monday 14 December package
 
-Review rounds on the proposals in [`../monday-14-docs/`](../monday-14-docs/README.md), so the team can review both the proposals and the findings against them.
+Review rounds on the proposals in `monday-14-docs/` (removed from the tree; in Git at commit `09446be`), so the team can review both the proposals and the findings against them.
 
 ## All Gate 1 versions side by side (14 December)
 
@@ -8,7 +8,7 @@ Review rounds on the proposals in [`../monday-14-docs/`](../monday-14-docs/READM
 
 ## Priority of the fifteen problems against the Gate 1 documents (14 December)
 
-[`gate-1-priority-coverage.md`](gate-1-priority-coverage.md) proposes a severity order of `P-01` to `P-15` and checks how the two files in `gate-1/` cover it, judging only what those files say. It finds `P-05` covered thoroughly, `P-06` typed "Not addressed" although the demo withdraws a stale card, `P-04` and `P-10` given one thin row each, no reason given for choosing `P-05` first, and Santa's target quoted without its returner and retirement parts. Written by a Claude agent on 14 December 2026; not reviewed by the team.
+[`gate-1-priority-coverage.md`](gate-1-priority-coverage.md) proposes a severity order of `P-01` to `P-15` and checks how the two files then in `gate-1/` (in Git at commit `09446be`) cover it, judging only what those files say. It finds `P-05` covered thoroughly, `P-06` typed "Not addressed" although the demo withdraws a stale card, `P-04` and `P-10` given one thin row each, no reason given for choosing `P-05` first, and Santa's target quoted without its returner and retirement parts. Written by a Claude agent on 14 December 2026; not reviewed by the team.
 
 ## The review rounds
 
@@ -38,11 +38,11 @@ Round 2 outcome on the ten round 1 findings: 8 partial, 2 open (R1-02 comparable
 
 ## Other review material produced with the package
 
-These are inside the package because the two gate documents cite them:
+These were inside the package because the two gate documents cite them. The package was removed from the tree; read each with `git show 09446be:<path>`:
 
-- [Business Statement critique](../monday-14-docs/discovery/critique-business-statement.md) (23 findings) and [revision log](../monday-14-docs/discovery/revision-log-business-statement.md)
-- [Technical Solution Overview critique](../monday-14-docs/discovery/critique-technical-solution-overview.md) (39 findings) and [revision log](../monday-14-docs/discovery/revision-log-technical-solution-overview.md)
-- [Evidence audit](../monday-14-docs/discovery/evidence-audit.md) (51 of 87 findings verified, 24 unverifiable) and [consistency check](../monday-14-docs/discovery/consistency-check.md)
+- Business Statement critique (`monday-14-docs/discovery/critique-business-statement.md`) (23 findings) and revision log (`monday-14-docs/discovery/revision-log-business-statement.md`)
+- Technical Solution Overview critique (`monday-14-docs/discovery/critique-technical-solution-overview.md`) (39 findings) and revision log (`monday-14-docs/discovery/revision-log-technical-solution-overview.md`)
+- Evidence audit (`monday-14-docs/discovery/evidence-audit.md`) (51 of 87 findings verified, 24 unverifiable) and consistency check (`monday-14-docs/discovery/consistency-check.md`)
 
 ## How to review
 

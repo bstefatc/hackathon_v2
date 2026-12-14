@@ -1,6 +1,6 @@
 # Knowledge base
 
-Everything the team knows about North Pole Enterprises and Challenge F, in one place. Nothing here proposes a solution. Proposals live in [`../proposals/`](../proposals/README.md) and cite this folder.
+Everything the team knows about North Pole Enterprises and Challenge F, in one place. Nothing here proposes a solution. Proposals (the Gate 1 documents at the repo root and [`../prototype/`](../prototype/README.md)) cite this folder.
 
 | File | What it answers |
 | --- | --- |
@@ -14,7 +14,7 @@ Everything the team knows about North Pole Enterprises and Challenge F, in one p
 | [`glossary.md`](glossary.md) | NPE's terms, their plain-industry equivalents, and the words this folder uses in a fixed sense. |
 | [`stakeholders/`](stakeholders/README.md) | One profile per person: what they own, what they see going wrong, what they refuse, what they need to see. |
 
-The verbatim material these files rest on is in [`../sources/`](../sources/README.md).
+The verbatim material these files rest on (the organisers' documents and the interview transcripts) was in `sources/`, removed from the tree on 14 December 2026; read it with `git show 09446be:sources/README.md`.
 
 ## The findings table
 
@@ -82,11 +82,11 @@ Three things weaken a row whatever its grade, and the limitation cell says when 
 
 ## What has a transcript and what does not
 
-Sessions up to `ROUND-3`, and the seventeen sessions from 12:36 on 11 December (`EIR-5`, `MIX-2`, `MIX-3`, `HOST-3`, `EIR-6`, `HOST-4`, `BRA-5`, `SAG-5`, `SAN-3`, `HAL-5`, `PIP-4`, `MIR-5`, `EIR-7`, `HAL-6`, `PIP-5`, `SAN-4`, `SAG-6`), have verbatim transcripts under `../sources/transcripts/`. Twenty short sessions held on the evening of 10 December and the morning of 11 December (`HAL-2` to `HAL-4`, `SAG-2` to `SAG-4`, `MIR-2` to `MIR-4`, `BRA-2` to `BRA-4`, `PIP-2`, `PIP-3`, `EIR-2` to `EIR-4`, `SAN-2`, `HELGA-1`, `HOST-2`) do not. For those, the findings rows are the only record in Git and the exact wording is in the signed-in team history of the chat. Never shorten those rows.
+Sessions up to `ROUND-3`, and the seventeen sessions from 12:36 on 11 December (`EIR-5`, `MIX-2`, `MIX-3`, `HOST-3`, `EIR-6`, `HOST-4`, `BRA-5`, `SAG-5`, `SAN-3`, `HAL-5`, `PIP-4`, `MIR-5`, `EIR-7`, `HAL-6`, `PIP-5`, `SAN-4`, `SAG-6`), have verbatim transcripts under `sources/transcripts/` (in Git at commit `09446be`). Twenty short sessions held on the evening of 10 December and the morning of 11 December (`HAL-2` to `HAL-4`, `SAG-2` to `SAG-4`, `MIR-2` to `MIR-4`, `BRA-2` to `BRA-4`, `PIP-2`, `PIP-3`, `EIR-2` to `EIR-4`, `SAN-2`, `HELGA-1`, `HOST-2`) do not. For those, the findings rows are the only record in Git and the exact wording is in the signed-in team history of the chat. Never shorten those rows.
 
 On 11 December the 44 rows citing `ROUND-2` and `ROUND-3` were checked against the transcripts: 41 were corrected and 19 statements nobody had recorded were added. Rows from the earlier sessions (`before-round-1.md` and `ROUND-1`) had a lighter check the same day: every answer was checked for coverage, which added 19 rows, and every direct quote was matched to its answer, but the paraphrased rows were not re-audited one by one. Rows from the 21 sessions without a transcript cannot be checked in Git at all.
 
-The 25 solo follow-ups on 12–14 December have transcripts, including the [five evening checks](../sources/transcripts/13-december-evening-checks.md), the [three Bench Guide v3.1 checks](../sources/transcripts/14-december-bench-guide-v31-checks.md) and the [three afternoon checks](../sources/transcripts/14-december-afternoon-checks.md).
+The 25 solo follow-ups on 12–14 December have transcripts, in Git at commit `09446be`, including the five evening checks (`sources/transcripts/13-december-evening-checks.md`), the three Bench Guide v3.1 checks (`sources/transcripts/14-december-bench-guide-v31-checks.md`) and the three afternoon checks (`sources/transcripts/14-december-afternoon-checks.md`).
 
 The 347 findings cover 80 chat sessions and five datasets. The five `DATA-*` sessions are not conversations. Their source is the dataset itself, named in the Transcript cell, and every `DAT` row can be re-checked by running the script.
 
@@ -103,7 +103,7 @@ The organisers' synthetic samples promised in brief §6 were added to [`../sampl
 | `hollow_page_index.csv` | 9,000 pages | `DATA-HOLLOW` |
 | `hollow_page_texts.csv` | 203 page texts | `DATA-HOLLOW` |
 
-[`../process/sample_data_stats.py`](../process/sample_data_stats.py) computes every `DAT` figure (`python3 -I -B process/sample_data_stats.py`). It prints each numerator, denominator and definition, and alternatives where a definition choice changes the result. It prints per-hall figures only for halls, never for an elf, and shows cells under 5 as `<5`. To add a count, add it to the script, rerun it, and add a `DAT` row whose limitation names the definition choices.
+`process/sample_data_stats.py` computes every `DAT` figure. It was removed from the tree with `process/`; restore it with `git show 09446be:process/sample_data_stats.py > sample_data_stats.py` and run `python3 -I -B sample_data_stats.py sample_data` from the repo root. It prints each numerator, denominator and definition, and alternatives where a definition choice changes the result. It prints per-hall figures only for halls, never for an elf, and shows cells under 5 as `<5`. To add a count, add it to the script, rerun it, and add a `DAT` row whose limitation names the definition choices.
 
 ## Changing this folder
 

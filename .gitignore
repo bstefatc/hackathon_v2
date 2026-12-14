@@ -1,3 +1,5 @@
 /Candy-Cane-Crew-briefing.zip
 _bmad-output/
 _bmad/custom/*.user.toml
+.DS_Store
+.idea/

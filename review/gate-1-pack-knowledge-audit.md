@@ -1,4 +1,4 @@
-> **Status.** Urgent line-by-line knowledge & feasibility audit of [`../proposals/gate-1-pack.md`](../proposals/gate-1-pack.md) (10 Dec 2026) against all 66 sessions and 293 canonical findings through 13 December 2026 · Authored by GPT-6.3 Astra Ultra · 13 December 2026.
+> **Status.** Urgent line-by-line knowledge & feasibility audit of [`../prototype/gate-1-pack.md`](../prototype/gate-1-pack.md) (10 Dec 2026) against all 66 sessions and 293 canonical findings through 13 December 2026 · Authored by GPT-6.3 Astra Ultra · 13 December 2026.
 
 # Knowledge & Feasibility Audit — `proposals/gate-1-pack.md` (10 Dec Pack vs. 13 Dec Evidence)
 
@@ -12,7 +12,7 @@
 
 ## 2. Line-by-line fact and claim audit
 
-The restored document places constraints at **L133–146**, asks at **L148–163**, and the register at **L165–187**. Line numbers below follow [`../proposals/gate-1-pack.md`](../proposals/gate-1-pack.md).
+The restored document places constraints at **L133–146**, asks at **L148–163**, and the register at **L165–187**. Line numbers below follow [`../prototype/gate-1-pack.md`](../prototype/gate-1-pack.md).
 
 | Line(s) | Claim in pack | Verdict | Canonical evidence and truth | Required fix |
 | --- | --- | --- | --- | --- |

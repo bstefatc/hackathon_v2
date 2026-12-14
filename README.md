@@ -1,29 +1,32 @@
 # hackathon_v2
 
-Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in the Winter AI Hackathon. North Pole Enterprises wants seasonal elves to learn their jobs safely and sooner, and wants what its veterans know to survive their retirement ([the brief](sources/organisers/brief.md#9-target-outcome)).
+Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in the Winter AI Hackathon. North Pole Enterprises wants seasonal elves to learn their jobs safely and sooner, and wants what its veterans know to survive their retirement. The organisers' challenge pack is [`AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf`](<AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf>).
 
 ## Where we are
 
-- **Evidence: merged.** 80 chat sessions with 13 people, and the team's counts from the organisers' five synthetic datasets (`DAT-01` to `DAT-18`, received 13 December), are in one table of findings (347 rows), each with its source and its limit. The rows from the two late group rounds were re-checked against the transcripts on 11 December, and 25 solo follow-up sessions from 12–14 December are captured verbatim. [Knowledge base](knowledge/README.md)
+- **Evidence: merged.** 80 chat sessions with 13 people, and the team's counts from the organisers' synthetic datasets (`DAT-01` to `DAT-18`), are in one table of findings (347 rows), each with its source and its limit. [Knowledge base](knowledge/README.md)
 - **Problems: formulated.** Fifteen problems, `P-01` to `P-15`, each with how strong its evidence is. [Problems](knowledge/problems.md)
 - **Stakeholders: profiled.** One profile per person, and a list of the people nobody has heard. [Profiles](knowledge/stakeholders/README.md)
-- **Proposal: not chosen.** There are drafts for three budget bands and one per stakeholder. The team has reviewed none of them. [Proposals](proposals/README.md)
-- **Live chat: thirty open questions asked on 11 December.** Each was put to one person alone, in two runs. Budget and approval questions came back as "ask Edwin or Mrs. Claus", whom the chat's host will not put on. What is still open, and what cannot be answered in the chat, is listed by person. [Open questions](knowledge/open-questions.md)
+- **Gate 1 documents: Bench Guide v3.2.** The business statement and technical solution overview at the root were proposed by Oleg Kuts on 14 December 2026 and drafted by an AI agent. The team has not reviewed them; they are not a team decision.
+- **Prototype: Картки станцій (station cards).** A one-file working app built from the team's mockups of 14 December 2026, with screen captures, a data model and priority 1 requirements. Draft, not reviewed by the team, invented data. [Prototype](prototype/README.md)
+- **Reviews.** AI review rounds of the Gate 1 versions and the problem coverage. Not reviewed by the team. [Reviews](review/README.md)
 
 ## What we deliver
 
-- **Gate 1, Monday 14 December 2026, 18:00 Kyiv:** a business statement and a technical solution overview. AI drafts of both, written on 13 December 2026 from `proposals/gate-1-hub-proposal.md`, are in `gate-1/`; the team has not reviewed or signed them off. The drafts made for an earlier idea were removed and are in Git at commit `1c5ad16`.
+- **Gate 1, Monday 14 December 2026, 18:00 Kyiv:** a business statement and a technical solution overview. Current drafts: [`business-statement.md`](business-statement.md) and [`technical-solution-overview.md`](technical-solution-overview.md).
 - **Final:** a live end-to-end demonstration.
-
-Details, rules and the checklist are in [process/deliverables.md](process/deliverables.md).
 
 ## Finding your way
 
-| Folder | What is in it |
+| Path | What is in it |
 | --- | --- |
-| [`sources/`](sources/README.md) | The organisers' documents and the interview transcripts, verbatim. |
-| [`knowledge/`](knowledge/README.md) | Findings, problems, open questions, constraints, numbers, glossary, stakeholder profiles. |
-| [`proposals/`](proposals/README.md) | Budget tiers, a proposal per stakeholder, a teammate's Station Coverage Hub proposal, a digest of earlier ideas. None adopted by the team. |
-| [`process/`](process/interviewing.md) | How to interview and record; what is due and when. |
+| [`business-statement.md`](business-statement.md) | Gate 1 business statement draft (Bench Guide v3.2). |
+| [`technical-solution-overview.md`](technical-solution-overview.md) | Gate 1 technical solution overview draft (Bench Guide v3.2). |
+| [`knowledge/`](knowledge/README.md) | Findings, sessions, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. |
+| [`prototype/`](prototype/README.md) | The station-cards demo app ([`app/index.html`](prototype/app/index.html)), screen captures, data model (`domain-schema.sql`, `domain-schema.png`), priority 1 business requirements, and the unadopted 10 December Gate 1 pack. |
+| [`review/`](review/README.md) | Review rounds and audits of the Gate 1 material. |
+| [`sample_data/`](sample_data/) | The organisers' synthetic sample datasets (CSV), counted in the `DAT` findings. |
+
+Earlier folders (`sources/`, `proposals/`, `process/`, `gate-1/`, `gate-1-candidates/` and the older prototypes) were removed from the tree and remain in Git history.
 
 How to navigate and edit the repo, for people and for agents: [AGENTS.md](AGENTS.md).
