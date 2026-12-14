@@ -7,8 +7,8 @@
 | Status | Final draft, awaiting team sign-off |
 | Approvers (team) | UNKNOWN — names to be added by the team before the push |
 | Date approved | UNKNOWN — before Monday 14 December 2026, 18:00 Kyiv |
-| Drafted | 13 December 2026 with AI agents (Claude Opus) from `proposals/gate-1-hub-proposal.md`; restructured 14 December 2026 |
-| Companion | `pre-release/technical-solution-overview.md` (what we build and how) |
+| Drafted | 13 December 2026 with AI agents (Claude Opus) from [`proposals/gate-1-hub-proposal.md`](../proposals/gate-1-hub-proposal.md); restructured 14 December 2026 |
+| Companion | [`pre-release/technical-solution-overview.md`](technical-solution-overview.md) (what we build and how) |
 
 No North Pole Enterprises (NPE) stakeholder has approved anything in this document: each position cited is a condition a stakeholder stated, not an approval.
 
@@ -39,7 +39,7 @@ No North Pole Enterprises (NPE) stakeholder has approved anything in this docume
 
 ### What is wrong with the written answers
 
-- **They disagree.** One Hollow tray page says cupboard E-14; another, last edited in 2018, says the trays moved to the stores cage in 2023 (SD-39; pages HOL-05569 and HOL-02079). Both sit outside the Electronics space and had 0 views last season (`sample_data/hollow_page_index.csv`).
+- **They disagree.** One Hollow tray page says cupboard E-14; another, last edited in 2018, says the trays moved to the stores cage in 2023 (SD-39; pages HOL-05569 and HOL-02079). Both sit outside the Electronics space and had 0 views last season ([`sample_data/hollow_page_index.csv`](../sample_data/hollow_page_index.csv)).
 - **They are not what the elf reads.** Bench cards are not Hollow pages (SD-49): the texts show that the written record disagrees, not what is on the bench.
 - **A wrong card is worse than none** (HAL-36, one technician's reaction to a described proposal). The same technician caught one wrong setup that came from a stale card before anyone was hurt, and did not log it (HAL-11, his account alone). One returner, in two other halls, said a laminated card is not always the latest version (MIR-37).
 - **Missing evidence.** The sample incident log cannot show such a case: it has no cause field, and none of its 190 descriptions mentions a card (DAT-12).
@@ -208,12 +208,12 @@ We believe that **first-season elves at NPE's Electronics benches, and the setup
 
 ## Appendix B. Sources
 
-The IDs resolve in the pod's repository (`bstefatc/hackathon_v2`), at commit `840b0071` (14 December 2026) unless the team pushes from a later one:
+The IDs resolve in the pod's repository ([`bstefatc/hackathon_v2`](https://github.com/bstefatc/hackathon_v2)), at commit [`840b0071`](https://github.com/bstefatc/hackathon_v2/commit/840b0071e8698aaf8ef6daba2913243fbb61c638) (14 December 2026) unless the team pushes from a later one:
 
-- Finding IDs such as HAL-03 or BRA-20: `knowledge/findings.csv`, one row per claim, with its scope or limitation. DAT-nn rows in the same file are the team's counts from the organisers' synthetic sample.
-- Problems P-01 to P-15 and their evidence grades: `knowledge/problems.md`.
-- Open questions such as OQ-32: `knowledge/open-questions.md`.
-- SD-nn figures: `knowledge/numbers.md`, computed by `process/sample_data_profile.py` from `sample_data/`. HOL-nnnnn are page IDs in `sample_data/`.
-- "brief §n" and "company §n": `sources/organisers/brief.md` and `sources/organisers/company.md`.
-- Each problem's typed answer, decider and hand-over: `proposals/gate-1-hub-proposal.md`.
-- Stated conditions by person: `knowledge/constraints.md`; verbatim interviews: `sources/transcripts/`.
+- Finding IDs such as HAL-03 or BRA-20: [`knowledge/findings.csv`](../knowledge/findings.csv), one row per claim, with its scope or limitation. DAT-nn rows in the same file are the team's counts from the organisers' synthetic sample.
+- Problems P-01 to P-15 and their evidence grades: [`knowledge/problems.md`](../knowledge/problems.md).
+- Open questions such as OQ-32: [`knowledge/open-questions.md`](../knowledge/open-questions.md).
+- SD-nn figures: [`knowledge/numbers.md`](../knowledge/numbers.md), computed by [`process/sample_data_profile.py`](../process/sample_data_profile.py) from [`sample_data/`](../sample_data/). HOL-nnnnn are page IDs in [`sample_data/`](../sample_data/).
+- "brief §n" and "company §n": [`sources/organisers/brief.md`](../sources/organisers/brief.md) and [`sources/organisers/company.md`](../sources/organisers/company.md).
+- Each problem's typed answer, decider and hand-over: [`proposals/gate-1-hub-proposal.md`](../proposals/gate-1-hub-proposal.md).
+- Stated conditions by person: [`knowledge/constraints.md`](../knowledge/constraints.md); verbatim interviews: [`sources/transcripts/`](../sources/transcripts/).

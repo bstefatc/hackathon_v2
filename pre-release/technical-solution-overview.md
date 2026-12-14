@@ -5,10 +5,10 @@
 | Pod | Candy Cane Crew, Challenge F |
 | Gate | Gate 1 (Technical Solution Overview) |
 | Status | Final draft, awaiting team sign-off |
-| Based on | `pre-release/business-statement.md` (same commit; team sign-off pending) |
+| Based on | [`pre-release/business-statement.md`](business-statement.md) (same commit; team sign-off pending) |
 | Approvers (team) | UNKNOWN — names to be added by the team before the push |
 | Date approved | UNKNOWN — before Monday 14 December 2026, 18:00 Kyiv |
-| Drafted | 13 December 2026 with AI agents (Claude Opus) from `proposals/gate-1-hub-proposal.md`; restructured 14 December 2026 |
+| Drafted | 13 December 2026 with AI agents (Claude Opus) from [`proposals/gate-1-hub-proposal.md`](../proposals/gate-1-hub-proposal.md); restructured 14 December 2026 |
 
 No North Pole Enterprises (NPE) stakeholder has approved anything in this document: each position cited is a condition a stakeholder stated.
 
@@ -18,7 +18,7 @@ No North Pole Enterprises (NPE) stakeholder has approved anything in this docume
 | --- | --- |
 | **What we will build** | A small, offline hall-office web app that finds the competing written answers to three Electronics bench questions, sets them side by side, holds anything hazardous for a person, and prints a paper card only when a person who stood at the station confirms one answer — otherwise the card routes the elf to a named role. No AI model runs in it. |
 | **Architecture** | A one-way pipeline on one laptop: three read-only sample files → loader → subject engine → router → hall-office pages on 127.0.0.1 → a person confirms → SQLite store (no elf table) → print validator → A6 cards. Python standard library and the browser's print to PDF; no network. |
-| **How the pod uses AI** | AI drafts at every stage (discovery, data analysis, design, build, blind tests, cross-model review); a person decides what counts. Uses are logged in `process/ai-usage-log.md`; sign-off of rows 2 onward is pending (§7). |
+| **How the pod uses AI** | AI drafts at every stage (discovery, data analysis, design, build, blind tests, cross-model review); a person decides what counts. Uses are logged in [`process/ai-usage-log.md`](../process/ai-usage-log.md); sign-off of rows 2 onward is pending (§7). |
 | **Link to the business statement** | Implements the hypothesis for P-05 and is judged by M1, settled bench subjects (business statement §3, §4.1). |
 
 ---
@@ -62,7 +62,7 @@ The **Conflict Desk** is the one working slice of a hub that gives each of NPE's
 A 60 to 90 second opening, then the journey in about 3.5 minutes: under 5 minutes in all. A teammate plays the hall-office role, another plays an elf, and every invented input is labelled on screen.
 
 1. **Opening.** A speaker says who has the problem, counts the hub's types aloud (one built in part, three designed, ten agreements, one not addressed) and says what is not claimed.
-2. **Load.** The tool reads `hollow_page_index.csv` (9,000 rows), `hollow_page_texts.csv` (203 rows) and `onboarding_course_slides.csv` (112 rows). It hashes each file, checks its columns and flags three texts with no index row (SD-38).
+2. **Load.** The tool reads [`hollow_page_index.csv`](../sample_data/hollow_page_index.csv) (9,000 rows), [`hollow_page_texts.csv`](../sample_data/hollow_page_texts.csv) (203 rows) and [`onboarding_course_slides.csv`](../sample_data/onboarding_course_slides.csv) (112 rows). It hashes each file, checks its columns and flags three texts with no index row (SD-38).
 3. **Question board.** How often each bench phrase appears in the survey sample: revisions 89, rejects 84 and trays 54 of 2,500 respondents (SD-43); first season, 62/480 in the hall departments beside 45/321 outside (SD-45). Counts are made outside the app.
 4. **Trays.** The tool shows 243 tray pages, 31 with no owner (SD-49). It sets HOL-05569 ("cupboard E-14") beside HOL-02079 ("moved to the stores cage in 2023", on a page last edited 2018-11-27), marks them CONFLICT, flags the 2023 date on a 2018 page, and picks neither (SD-39). Neither page sits in the Electronics space of The Hollow.
 5. **Confirm.** The teammate chooses one claim or "neither", picks a role from a fixed list, writes the place in a 60-character template and ticks "checked at the station in `<month>`". Only role and month are stored. The screen is watermarked "DEMO: chosen by a team member".
@@ -165,24 +165,24 @@ Below are the failures a later model or a careless rule would bring. Each has a 
 | 15 | Nobody at the find-point (HAL-10, HAL-57) | Cards say "do not guess: wait" | Find-point absent: card says "being checked", no answer |
 | 16 | A small cell picks someone out, or the app is reachable from the network | Cells of 10 or under hidden; server bound to 127.0.0.1 | 9 and 10 show "not shown", 11 shows; the bind address is asserted |
 
-**Checks on our own documents.** The pod checks its documents and demo for a stated condition written as an approval, a sample share written as an NPE count, and disclosure of anything a stakeholder asked to keep out of write-ups, with `process/check.py`, evidence grading and the output scan. A number check, to be written on 15 December, compares every figure printed beside an SD-nn in these documents with `knowledge/numbers.md`.
+**Checks on our own documents.** The pod checks its documents and demo for a stated condition written as an approval, a sample share written as an NPE count, and disclosure of anything a stakeholder asked to keep out of write-ups, with [`process/check.py`](../process/check.py), evidence grading and the output scan. A number check, to be written on 15 December, compares every figure printed beside an SD-nn in these documents with [`knowledge/numbers.md`](../knowledge/numbers.md).
 
 ## 4. How our pod uses AI to deliver it
 
 **Principle: AI drafts at every stage; a person decides what counts.**
 
-**Tools.** Claude Code (Claude Opus) for agent workflows and builds; OpenAI Codex (GPT-6.3 Astra) for cross-model review and blind tests; Gemini through Antigravity as a second critic and, for `guard.py`, a builder (log row 6). Consequential uses are logged in `process/ai-usage-log.md`; row 1 is signed, and rows 2 onward (including the work of 13 and 14 December, rows 9 onward) await a named teammate's sign-off.
+**Tools.** Claude Code (Claude Opus) for agent workflows and builds; OpenAI Codex (GPT-6.3 Astra) for cross-model review and blind tests; Gemini through Antigravity as a second critic and, for [`guard.py`](../process/guard.py), a builder (log row 6). Consequential uses are logged in [`process/ai-usage-log.md`](../process/ai-usage-log.md); row 1 is signed, and rows 2 onward (including the work of 13 and 14 December, rows 9 onward) await a named teammate's sign-off.
 
 ### 4.1 AI and human ownership by stage
 
 | Stage | What the AI does | What a person checks or owns | Evidence |
 | --- | --- | --- | --- |
-| Discovery (done) | Posts team-approved questions in the stakeholder chat, makes transcripts, drafts finding rows with their limits | A teammate approves each question; `process/check.py` checks every ID | `knowledge/findings.csv` |
-| Data analysis (done) | Computes SD-01 to SD-73 with a standard-library script; an agent recounted the three bench subjects with a throwaway script, counts matching. A teammate's separately written script (`process/sample_data_stats.py`, findings DAT-01 to DAT-18) gives the same counts wherever the two overlap, and the same split of the 203 texts | A named teammate recounts SD-42, SD-43 and SD-45 on 15 December; no person has yet | `knowledge/numbers.md` |
-| Design (13 Dec) | Slice designers, three judging lenses, an auditor, adversarial readers, a comparison with two teammates' reviews | The team records its decisions, dated, in `proposals/README.md` | `proposals/gate-1-hub-proposal.md` |
+| Discovery (done) | Posts team-approved questions in the stakeholder chat, makes transcripts, drafts finding rows with their limits | A teammate approves each question; [`process/check.py`](../process/check.py) checks every ID | [`knowledge/findings.csv`](../knowledge/findings.csv) |
+| Data analysis (done) | Computes SD-01 to SD-73 with a standard-library script; an agent recounted the three bench subjects with a throwaway script, counts matching. A teammate's separately written script ([`process/sample_data_stats.py`](../process/sample_data_stats.py), findings DAT-01 to DAT-18) gives the same counts wherever the two overlap, and the same split of the 203 texts | A named teammate recounts SD-42, SD-43 and SD-45 on 15 December; no person has yet | [`knowledge/numbers.md`](../knowledge/numbers.md) |
+| Design (13 Dec) | Slice designers, three judging lenses, an auditor, adversarial readers, a comparison with two teammates' reviews | The team records its decisions, dated, in [`proposals/README.md`](../proposals/README.md) | [`proposals/gate-1-hub-proposal.md`](../proposals/gate-1-hub-proposal.md) |
 | Build (15 to 16 Dec) | Coding agents build to the proposal's build section; a separate context writes tests blind to the code | A teammate who did not prompt it reviews every merge | Merge history |
-| Test (15 to 16 Dec) | Drafts planted fixtures and mutates rules to break the guards | Two people label the answer key; a non-author writes held-out texts | `tests/ai_failures/` |
-| Review (16 to 17 Dec) | Cross-model review; guard and number checks on these documents | A named teammate accepts or rejects each finding | `process/ai-usage-log.md` |
+| Test (15 to 16 Dec) | Drafts planted fixtures and mutates rules to break the guards | Two people label the answer key; a non-author writes held-out texts | [`tests/ai_failures/`](../tests/ai_failures/) |
+| Review (16 to 17 Dec) | Cross-model review; guard and number checks on these documents | A named teammate accepts or rejects each finding | [`process/ai-usage-log.md`](../process/ai-usage-log.md) |
 
 ### 4.2 Where AI already changed an outcome
 
@@ -196,7 +196,7 @@ Which answer is correct at a station; approving every stakeholder question; labe
 
 ## 5. Quality, security and privacy
 
-**Tests and CI.** The failure suite, a full-journey test from load to the end state, the guard checks and `process/check.py` run in one CI gate, `process/ci.py`; any failure fails the build. Today that gate and its 44 tests check the pod's earlier design. Its schema, mutation and offline-preparation checks are replaced, and the gate is pointed at the app's folder so the import guard checks real code.
+**Tests and CI.** The failure suite, a full-journey test from load to the end state, the guard checks and [`process/check.py`](../process/check.py) run in one CI gate, [`process/ci.py`](../process/ci.py); any failure fails the build. Today that gate and its 44 tests check the pod's earlier design. Its schema, mutation and offline-preparation checks are replaced, and the gate is pointed at the app's folder so the import guard checks real code.
 
 **Release gate.** A failure reaching a card blocks release (§3). Never cut: the live journey, the print validator, the hazard, always-refuse and person-lane tests, the schema test, the guard rework and the code freeze.
 
@@ -255,9 +255,9 @@ No read log or sign-in is kept, nothing leaves the laptop, and the pages listen 
 
 ## Appendix B. Sources
 
-IDs in brackets resolve in the Candy Cane Crew repository (`bstefatc/hackathon_v2`), at commit `840b0071` (14 December 2026) unless the team pushes from a later one:
+IDs in brackets resolve in the Candy Cane Crew repository ([`bstefatc/hackathon_v2`](https://github.com/bstefatc/hackathon_v2)), at commit [`840b0071`](https://github.com/bstefatc/hackathon_v2/commit/840b0071e8698aaf8ef6daba2913243fbb61c638) (14 December 2026) unless the team pushes from a later one:
 
-- Finding IDs (HAL-03, BRA-20 and so on): `knowledge/findings.csv`, with transcripts in `sources/transcripts/`. DAT-nn rows in the same file are the team's counts from the sample data.
-- P-nn: `knowledge/problems.md`. OQ-nn: `knowledge/open-questions.md`. SD-nn: `knowledge/numbers.md`, computed by `process/sample_data_profile.py`. HOL-nnnnn: page IDs in `sample_data/`.
-- brief §n and company §n: `sources/organisers/brief.md` and `sources/organisers/company.md`.
-- The proposal followed: `proposals/gate-1-hub-proposal.md`. Guards, CI, tests and the AI usage log: `process/`, `tests/ai_failures/`.
+- Finding IDs (HAL-03, BRA-20 and so on): [`knowledge/findings.csv`](../knowledge/findings.csv), with transcripts in [`sources/transcripts/`](../sources/transcripts/). DAT-nn rows in the same file are the team's counts from the sample data.
+- P-nn: [`knowledge/problems.md`](../knowledge/problems.md). OQ-nn: [`knowledge/open-questions.md`](../knowledge/open-questions.md). SD-nn: [`knowledge/numbers.md`](../knowledge/numbers.md), computed by [`process/sample_data_profile.py`](../process/sample_data_profile.py). HOL-nnnnn: page IDs in [`sample_data/`](../sample_data/).
+- brief §n and company §n: [`sources/organisers/brief.md`](../sources/organisers/brief.md) and [`sources/organisers/company.md`](../sources/organisers/company.md).
+- The proposal followed: [`proposals/gate-1-hub-proposal.md`](../proposals/gate-1-hub-proposal.md). Guards, CI, tests and the AI usage log: [`process/`](../process/), [`tests/ai_failures/`](../tests/ai_failures/).
