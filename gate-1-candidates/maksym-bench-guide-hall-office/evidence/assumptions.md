@@ -1,0 +1,21 @@
+> **Status.** Proposed by Maksym Dragomirov on 14 December 2026, drafted with AI agents (Claude Opus 5.5 and GPT-6.3 Astra). Builds on Oleg Kuts's [Bench Guide v3.2](../../oleg-bench-guide-v3-1/README.md). Not reviewed by the team. Not a team decision.
+
+**FACT** · Assumptions for the Bench Guide v3.2 prototype. Sources: [evidence register](evidence-map.md). Started 14 December 2026.
+
+# Assumptions register · Bench Guide v3.2 prototype
+
+**AI INTERPRETATION** · Every claim in the second column is an **ASSUMPTION**. Owners are proposed. No test has passed. Impact / risk use H, M or L.
+
+| ID | ASSUMPTION | Why it is open | Impact / risk | Cheapest decisive check | Proposed owner | Status |
+|---|---|---|---|---|---|---|
+| A-101 | Setup technicians would write and verify station cards in an office app if it is fast. | Halvard writes some cards today, by hand (E-301). Nobody has tried an app with technicians. October time is spoken for (E-317). | H / H | Clickable prototype walkthrough with a technician: time to author and verify one card. Fail if it takes longer than writing by hand. | Product | Open |
+| A-102 | A large revision code and a verified date on a card let the next shift tell current from stale. | "An out-of-date card looks exactly like a current one" (E-318). Pen fixes carry no trusted mark (E-302). The code is untested on the floor. | H / M | Paper comprehension test: show two printed cards and ask which is current. | Design | Open |
+| A-103 | The shift lead pulls a card, and at a safety station only a technician puts a new revision up. | **Team proposal**, not a stakeholder statement. Bram and Halvard each describe a different decider (E-306). | H / H | Present both rules to Bram, Halvard and Quality together. Record who disagrees. | PM | Open |
+| A-104 | Which Electronics stations are safety stations. The prototype uses an invented classification. | No list exists. Bram defers to technicians and Quality (E-307). | H / H | Technicians and Quality classify the real stations. Until then every real station stays UNCLASSIFIED. | Quality (proposed) | Open — invented in fixtures |
+| A-105 | Hiding cells under 5 and single-technician or single-shift units protects people in a hall report. | Eira set no group size. The Council sets it after reading a design (EIR-05, E-311). The floor of 5 is Oleg's. | H / H | Council reads the written design. Replace 5 with the Council's number. | Works Council | Open — proposed value |
+| A-106 | A free hook can take the new revision at once. Missing spare copies are logged as unrecovered and do not block it. | Halvard's reaction to a described design (E-305). Spares are not numbered today. | M / M | Walk the swap with Halvard on paper. Count where spares really are. | Product | Open |
+| A-107 | One hall-office PC with the existing printer and stock is enough. | Floor has no screens (E-318). Printer, stock and IT hosting are not confirmed. | M / M | IT confirms a PC, a printer and a personal-login route (E-312). | IT (proposed) | Open |
+| A-108 | Labelling linked Hollow pages (placeholder, no live owner, another version exists) helps technicians more than it misleads. | Rules are drawn from the synthetic sample (E-313). Age is not accuracy. A page missing from the index has an unknown owner, not a missing one, and missing text is not a placeholder (Astra audit). | M / M | Technician reviews 10 labelled pages and marks each label right or wrong. | Product | Open |
+| A-109 | A hall change strip offered to every arrival helps moved returners without recording who is a returner. | Eira would accept it in writing (E-315). Whether returners use it is unknown. | M / M | Offer it in a mock first hour. Count uses without recording anyone. | Elf People (proposed) | Open |
+| A-110 | English-only cards are acceptable for the trial. | About 30% prefer a language outside EN/DE. Nobody checks translated safety copy (HAL-58). | H / M | Decide with Elf People which stations need a translated card, and who checks it. | Elf People (proposed) | Open |
+| A-111 | Six person-days in January–February are enough to verify the trial stations. | Oleg's draft assumption, unbudgeted (S-301, Appendix A). | M / H | Time two real station verifications with a technician. | Workshops (proposed) | Open |
