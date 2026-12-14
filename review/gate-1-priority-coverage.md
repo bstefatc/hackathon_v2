@@ -13,6 +13,37 @@ Partly. The business statement covers one top problem thoroughly and gives the o
 - The business statement never says why it chose P-05 first. Brief §10 makes that choice part of the challenge, and Santa said he wants to hear why the chosen group needs it first (`SAN-05`).
 - It quotes Santa's target with two of its four parts missing (line 32): "a returning elf from their first day" and "what they know shouldn't retire with them" (brief §9).
 
+## What our solution does itself, and what it leaves to NPE's people
+
+This section answers: which problems does the Conflict Desk solve as software, and which does Gate 1 hand to NPE's managers as a change in how they work? It reads the business statement's Type column (lines 70 to 86) and the technical overview's demo (section 1). Rows are in the priority order explained below.
+
+None of the people-and-process answers manages individual elves. Each asks a manager (Bram, Saga, Pip, the hall leads) to change how they plan, review or hand over work. Tracking or ranking an elf is ruled out anyway (company §6, brief §7).
+
+| Priority | Problem | What our app does | What NPE's people must do | Who |
+| --- | --- | --- | --- | --- |
+| 1 | P-06 Stale cards, no owner | **Half, in the demo.** It counts unowned pages and shows conflicts on the delivered rows. A reported change prints an interim card, alerts every card spot and withdraws the answer (line 42; overview step 8, test 10). The row still says "Not addressed" (finding 2). | Name a role that owns each hall's card list. Nobody reachable can (`OQ-32`) | Not named |
+| 1 | P-04 First shift | Nothing. The overview does not mention it | Hand every arrival the same paper first-morning sheet | Bram and the hall leads |
+| 3 | P-05 Repeat questions to the veteran | **Most of it, in the demo.** Sets competing answers side by side and picks none, holds hazard text, routes board revisions to a named role and leaves reject routes open (line 76). Prints a card only after a person confirms it (shown on stage with a teammate) | Name the card role so confirmed cards can print at NPE (`BRA-20`, `BRA-23`) | Not named |
+| 3 | P-10 No incident review | Nothing | Hold a once-a-season, no-blame hall review from structured columns | Saga, with the Works Council |
+| 5 | P-02 Classroom; returners repeat it | Evidence only: a course-check screen flags slides whose notes record a changed fact | Check the real deck; offer returners an optional skip of non-safety sections | Saga; the Council first |
+| 5 | P-03 Returners placed away from their hall | Nothing | Change the ElfHR placement rule so a returner goes back to their hall when it has room | Elf People, after the Council and a rule owner (`OQ-10`) |
+| 5 | P-07 Teaching counted nowhere | Nothing directly. Fewer repeat questions might lighten the load; that is untested | Put a cap and a "teach" allowance in the hall's October plan | Bram, who has said no (`BRA-24`) |
+| 5 | P-11 Time to work alone not measured | Nothing | Run a hall-level measurement design that follows no elf | Works Council first, then Saga and Bram |
+| 5 | P-12 Retiring know-how | Evidence only: a lane board shows that no station-setup page holds setup content | Roster covered off-season bench conversations for volunteers | Bram, after the Council |
+| 10 | P-08 Peer translation | **First step, in the demo:** a language line on every card. Later, a checked translation, never of hazard text | Name a reader for each language (`OQ-33`) | Not named |
+| 10 | P-09 Early leavers not heard | Nothing | Callers tick fixed reasons; hearing elves between seasons is not addressed | Saga |
+| 12 | P-01 Late headcount | Nothing | Halls send a provisional headcount May to August | Bram, with Elf People |
+| 12 | P-13 No owner outside the halls | Nothing | Each non-hall unit writes down who owns a newcomer's first weeks | Saga, then each unit head |
+| 12 | P-15 LISTA know-how | Nothing | A tested handover after the freeze | Pip |
+| 15 | P-14 Who logs a reject | Evidence only: prints the three conflicting routes on a sheet marked "not for the bench" | See the route done at the station | Bram |
+
+In short:
+- **The app handles directly:** most of P-05, half of P-06 and the first step of P-08.
+- **The app only shows evidence for:** P-02, P-12 and P-14.
+- **Left entirely to NPE's people:** the other ten.
+
+Of the four most severe problems, two (P-04 and P-10) rest entirely on people and process. Process answers are a fair way to handle problems that are about who decides. Their weakness is that the documents give those rows one line each (findings 3 and 5).
+
 ## How the problems were ranked
 
 [`../knowledge/problems.md`](../knowledge/problems.md) does not rank on purpose: Santa declined to (`SAN-05`, `SAN-07`). This order is one agent's proposal for the team to change.

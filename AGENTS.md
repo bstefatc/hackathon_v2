@@ -27,6 +27,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | Record a new answer | [`process/interviewing.md`](process/interviewing.md#5-how-to-record-an-answer) and the checklist in [`knowledge/README.md`](knowledge/README.md#changing-this-folder). |
 | Know what is due and when | [`process/deliverables.md`](process/deliverables.md). |
 | Use the Claude Code skills to analyse inputs or draft documents | [`process/claude-skills.md`](process/claude-skills.md). |
+| Continue the app build or the demo from a new session | [`process/prompts/README.md`](process/prompts/README.md): prompts to paste into Claude Code. Read [`review/gate-1-priority-coverage.md`](review/gate-1-priority-coverage.md) first. |
 
 ## Rules
 
