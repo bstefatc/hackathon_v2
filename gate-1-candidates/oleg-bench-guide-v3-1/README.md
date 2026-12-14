@@ -1,13 +1,15 @@
-> **Status.** Proposed by Oleg Kuts on 14 December 2026, revised 14 Dec 2026 by AI agent (Gemini Neon): product AI removed at the author's request. Not reviewed by the team. Not a team decision.
+> **Status.** Proposed by Oleg Kuts on 14 December 2026; v3.2 drafted by AI agent (Gemini Neon) from the author's decisions in a structured Q&A session. Not reviewed by the team. Not a team decision.
 
-# Bench Guide v3.1 · Gate 1 package (Oleg's proposal)
+# Bench Guide v3.2 · Gate 1 package (Oleg's proposal)
 
-**The solution contains no AI (not on the floor and not in the office). AI is how the team builds, tests and reviews it.**
+**The solution contains no AI. AI is how the team builds it.**
+
+Bench Guide v3.2 is a zero-AI, hall-office local app (Python + SQLite, loopback `127.0.0.1`, local PDF printing) for one Electronics hall. It solves wrong and stale bench cards (`P-06`) by letting setup technicians author and station-verify printed revision-coded cards (`ST-07 · Rev C`) with a fail-closed Stop Card for safety stations, while treating The Hollow as a read-only optional source with deterministic labels (no AI). It aims to reduce and measure repeat interruptions (`P-05`, `P-07`) subject to tally review, reduce starting over for moved returners via a universal First-Hour Walk and hall Change strip (`P-03`), and preserve retiring technicians' know-how in a role-only revision history (`P-12`), all with zero individual-elf tracking and full Works Council and data-protection gates.
 
 | Document | What it answers |
 | --- | --- |
-| [Business statement](business-statement.md) | Who has the problem, why it matters, the hypothesis, how success is measured (brief §10). |
-| [Technical solution overview](technical-solution-overview.md) | What will be built, the architecture, and how the team uses AI to deliver it. |
+| [Business statement](business-statement.md) | Who needs help, the four problems with honest promise levels, the one-solution hypothesis, metrics, conditions, and Year-2 money (`brief §10`). |
+| [Technical solution overview](technical-solution-overview.md) | The 6-step demo journey, hall-office architecture, schema delta, deterministic source-label rules, roles/security (G2), and AI-first delivery with G3 testing. |
 
 ## Before submission (humans)
 
