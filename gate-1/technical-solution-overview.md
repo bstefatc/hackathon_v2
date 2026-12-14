@@ -119,7 +119,7 @@ The pod checks its own documents and demo for a stated condition written as an a
 
 ## 4. How our pod uses AI to deliver it
 
-AI drafts at every stage; a person decides what counts. Tools: Claude Code (Claude Opus) for agent workflows and builds, OpenAI Codex (GPT-6.3 Astra) for cross-model review and blind tests, and Gemini through Antigravity as a second critic. Consequential uses are logged in `process/ai-usage-log.md`; the rows for the work of 13 and 14 December (rows 9 to 14) await a named teammate's sign-off, like every other row. Three examples of AI changing an outcome:
+AI drafts at every stage; a person decides what counts. Tools: Claude Code (Claude Opus) for agent workflows and builds, OpenAI Codex (GPT-6.3 Astra) for cross-model review and blind tests, and Gemini through Antigravity as a second critic. Consequential uses are logged in `process/ai-usage-log.md`; the rows for the work of 13 and 14 December (rows 9 onward) await a named teammate's sign-off, like every other row. Three examples of AI changing an outcome:
 
 - **Blind tests, earlier design.** A Codex agent that never saw the guard code wrote tests from the spec; their first run caught a Python 3.11 import error and a spec that disagreed with the real problems file. Both were fixed (log row 6).
 - **Before asking stakeholders.** A browser agent found seven chat sessions the team had not recorded, so no duplicate question was posted (log row 7).
