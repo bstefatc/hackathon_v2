@@ -115,7 +115,7 @@ The setup technician stops being the only source for these three questions. At t
 - **Three steps before it runs** (off-season veteran time): Bram's rostering decision, the Works Council step, and Elf People's contract check ([BRA-39](../knowledge/findings.csv?plain=1#L273), [EIR-37](../knowledge/findings.csv?plain=1#L290), [SAG-51](../knowledge/findings.csv?plain=1#L284)).
 - **Description only:** trays plus rejects phrases among first-season respondents — 35 of 480 in the hall departments beside 26 of 321 outside ([SD-45](../knowledge/numbers.md?plain=1#L135)).
 
-### 4.3 Measuring Santa's "time to work alone" (brief §9)
+### 4.3 Measuring Santa's "time to work alone" ([brief §9](../sources/organisers/brief.md#9-target-outcome))
 
 Our answer is [P-11](../knowledge/problems.md#p-11-nobody-can-tell-whether-an-elf-works-alone-sooner)'s written hall-level design: an unsigned hall-condition question, Elf People's survey split, and a walk-through in several halls, behind the Works Council ([EIR-19](../knowledge/findings.csv?plain=1#L157), [EIR-21](../knowledge/findings.csv?plain=1#L170)). Shown a tea-break version on 13 December, Eira — for herself and from a description — listed what it must still close: the smallest group applied to every reported slice and answer, with no day or shift results to subtract; an unwatched place to tick; unmarked slips whose handwriting nobody can recognise; custody, counting and destruction in writing for the Council; a rule on what leads say about a dissenting answer; and freedom to decline ([EIR-42](../knowledge/findings.csv?plain=1#L319) to [EIR-48](../knowledge/findings.csv?plain=1#L325)). She set no threshold and said she has further conditions. **It is not run on 17 December.**
 
