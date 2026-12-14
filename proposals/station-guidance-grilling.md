@@ -4,6 +4,8 @@
 
 **FACT · Decision record** · The requester approved Business Statement v0.1 for Gate A as PM and customer-facing reviewer, then Technical Solution Overview v0.1 for Gate B as PM and tech lead on 14 December 2026. These approvals cover design and planning for this candidate. Team selection, spending, a live pilot and release remain open. [Q1–Q38](#grilling-results)
 
+**Full v0.1 documents** · [Business Statement](electronics-station-guidance/01-business-statement.md) · [Technical Solution Overview](electronics-station-guidance/02-technical-solution-overview.md)
+
 ## Business statement
 
 **ASSUMPTION · H1** · We believe seasonal workers at an unfamiliar station could resolve routine questions with verified printed guidance and still reach a qualified person for judgment calls. If this works, experienced staff can spend more time teaching. Include both new and returning workers. [Q1–Q9](#business-scope)
