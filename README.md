@@ -13,7 +13,7 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 
 ## What we deliver
 
-- **Gate 1, Monday 14 December 2026, 18:00 Kyiv:** a business statement and a technical solution overview. Current drafts: [`business-statement.md`](business-statement.md) and [`technical-solution-overview.md`](technical-solution-overview.md).
+- **Gate 1, Monday 14 December 2026, 18:00 Kyiv:** a business statement and a technical solution overview. Current drafts: [`business-statement.md`](business-statement.md) and [`technical-solution-overview.md`](technical-solution-overview.md), with [`appendices.md`](appendices.md).
 - **Final:** a live end-to-end demonstration.
 
 ## Finding your way
@@ -22,6 +22,7 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 | --- | --- |
 | [`business-statement.md`](business-statement.md) | Gate 1 business statement draft (Bench Guide v3.2). |
 | [`technical-solution-overview.md`](technical-solution-overview.md) | Gate 1 technical solution overview draft (Bench Guide v3.2). |
+| [`appendices.md`](appendices.md) | Appendices to both Gate 1 documents: where each figure comes from, blocking open questions, and every cited finding. |
 | [`knowledge/`](knowledge/README.md) | Findings, sessions, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. |
 | [`prototype/`](prototype/README.md) | The station-cards demo app ([`app/index.html`](prototype/app/index.html)), screen captures, data model (`domain-schema.sql`, `domain-schema.png`), priority 1 business requirements, and the unadopted 10 December Gate 1 pack. |
 | [`review/`](review/README.md) | Review rounds and audits of the Gate 1 material. |
