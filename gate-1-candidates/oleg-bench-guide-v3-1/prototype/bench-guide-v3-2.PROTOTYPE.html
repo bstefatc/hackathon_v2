@@ -1,0 +1,4122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bench Guide — Прототип карткового процесу</title>
+<style>
+  :root {
+    --bg: #f6f7f4;
+    --surface: #ffffff;
+    --surface-soft: #f2f4f0;
+    --ink: #1b2420;
+    --ink-muted: #55635c;
+    --border: #dce2dd;
+    --border-strong: #b6c2ba;
+
+    /* Accent: festive deep pine green */
+    --accent: #1b5e43;
+    --accent-hover: #144933;
+    --accent-soft: #eaf4ef;
+    --accent-border: #a7d0bc;
+
+    /* Status colours */
+    --ok-bg: #eaf6ef;
+    --ok-ink: #145c38;
+    --ok-border: #8fd1ad;
+
+    --stop-bg: #fef2f2;
+    --stop-ink: #b91c1c;
+    --stop-border: #fca5a5;
+    --stop-strong: #dc2626;
+
+    --warn-bg: #fffbeb;
+    --warn-ink: #92400e;
+    --warn-border: #fcd34d;
+
+    --neutral-bg: #f1f5f4;
+    --neutral-ink: #4b5a55;
+    --neutral-border: #cbd5d1;
+
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 3px rgba(20, 40, 30, 0.06);
+    --shadow-md: 0 6px 20px rgba(20, 40, 30, 0.08);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* Top bar */
+  .topbar {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 8px rgba(15, 45, 32, 0.14);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .proto-pill {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .top-link {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .top-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: #ffffff;
+    color: var(--accent);
+  }
+
+  /* Main container */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+  }
+
+  /* Generic buttons */
+  button, select, input, textarea {
+    font-family: inherit;
+    font-size: 15px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  }
+  .btn:hover {
+    background: var(--surface-soft);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-lg {
+    padding: 14px 26px;
+    font-size: 17px;
+    border-radius: 12px;
+  }
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  .btn-danger-soft {
+    background: var(--stop-bg);
+    border-color: var(--stop-border);
+    color: var(--stop-ink);
+  }
+  .btn-danger-soft:hover {
+    background: #fee2e2;
+  }
+  .link-btn {
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link-btn:hover {
+    color: var(--accent);
+  }
+
+  /* Cards & Panels */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Start screen */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--accent);
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+    padding: 32px 32px 28px;
+    margin-bottom: 22px;
+  }
+  .hero-kicker {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero-card h1 {
+    margin: 0 0 14px 0;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .hero-lead {
+    font-size: 17px;
+    color: var(--ink);
+    margin: 0 0 12px 0;
+    max-width: 78ch;
+  }
+  .hero-lead-muted {
+    font-size: 16px;
+    color: var(--ink-muted);
+    margin: 0 0 22px 0;
+    max-width: 78ch;
+  }
+
+  /* Visual Flow Diagram */
+  .flow-wrap {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    margin: 22px 0 26px;
+  }
+  .flow-label {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .flow-row + .flow-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .flow-node {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+  .flow-node.optional {
+    border-style: dashed;
+    background: #fafafa;
+    color: var(--ink-muted);
+  }
+  .flow-node.ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-ink);
+  }
+  .flow-node.stop {
+    background: var(--stop-bg);
+    border-color: var(--stop-border);
+    color: var(--stop-ink);
+  }
+  .flow-arrow {
+    color: var(--ink-muted);
+    font-weight: 800;
+    font-size: 16px;
+    user-select: none;
+  }
+  .flow-branch-tag {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--stop-ink);
+    background: var(--stop-bg);
+    border: 1px solid var(--stop-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-cta-hint {
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  /* Chapter progress bar */
+  .chapters-bar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 860px) {
+    .chapters-bar {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 520px) {
+    .chapters-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .chapter-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    border-radius: 12px;
+    padding: 10px 10px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .chapter-pill:hover {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .chapter-pill .ch-num {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+    margin-bottom: 2px;
+  }
+  .chapter-pill.done {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-ink);
+  }
+  .chapter-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(27, 94, 67, 0.22);
+  }
+
+  /* October banner */
+  .october-banner {
+    background: linear-gradient(135deg, #fff4e5, #fde6cc);
+    border: 2px solid #d97706;
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .october-banner strong {
+    font-size: 17px;
+    color: #9a3412;
+    display: block;
+  }
+  .october-banner span {
+    font-size: 14px;
+    color: #7c2d12;
+  }
+  .october-switch-pill {
+    background: #9a3412;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  /* Story step panel */
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .story-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .story-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .step-counter {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .role-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .role-chip.lead {
+    background: #eef2ff;
+    color: #3730a3;
+    border-color: #c7d2fe;
+  }
+  .role-chip.quality {
+    background: #f0fdf4;
+    color: #166534;
+    border-color: #bbf7d0;
+  }
+  .story-title {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  .story-happens {
+    margin: 0 0 16px 0;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  /* Highlighted "What changed" / Refusal / Open Question boxes */
+  .changed-box {
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    border: 1.5px solid var(--ok-border);
+    background: var(--ok-bg);
+  }
+  .changed-box.refusal {
+    border-color: var(--stop-border);
+    background: var(--stop-bg);
+  }
+  .changed-box.open-q {
+    border-color: var(--warn-border);
+    background: var(--warn-bg);
+  }
+  .changed-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 8px 0;
+    color: var(--ok-ink);
+  }
+  .changed-box.refusal .changed-box-title {
+    color: var(--stop-ink);
+  }
+  .changed-box.open-q .changed-box-title {
+    color: var(--warn-ink);
+  }
+  .changed-box ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .changed-box li {
+    margin-bottom: 4px;
+    font-size: 15.5px;
+  }
+  .changed-box li:last-child {
+    margin-bottom: 0;
+  }
+  .refusal-headline {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--stop-ink);
+    margin: 0 0 8px 0;
+  }
+  .open-q-headline {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--warn-ink);
+    margin: 0 0 8px 0;
+  }
+
+  /* Why box */
+  .why-box {
+    background: var(--surface-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 11px 15px;
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
+  .why-box strong {
+    color: var(--accent);
+  }
+  .why-source {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* Story nav */
+  .story-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .story-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .next-hint {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Wiki Moment */
+  .wiki-moment {
+    background: #fcfcfb;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .wiki-callout {
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+    color: var(--warn-ink);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-weight: 800;
+    font-size: 15.5px;
+    margin-bottom: 14px;
+  }
+  .wiki-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 720px) {
+    .wiki-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .wiki-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 13px;
+  }
+  .wiki-card.newest {
+    border: 2px solid #d97706;
+    background: #fffdf5;
+  }
+  .wiki-card-title {
+    font-weight: 800;
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+  .wiki-card-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .wiki-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .flag-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--neutral-bg);
+    color: var(--neutral-ink);
+    border: 1px solid var(--neutral-border);
+  }
+  .flag-pill.danger {
+    background: var(--stop-bg);
+    color: var(--stop-ink);
+    border-color: var(--stop-border);
+  }
+  .flag-pill.warn {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-color: var(--warn-border);
+  }
+  .wiki-snippet {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: var(--surface-soft);
+    padding: 7px 9px;
+    border-radius: 7px;
+    color: var(--ink);
+  }
+
+  /* Two-column Workspace: Hall + Physical Card */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .workspace-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Station Tiles */
+  .tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 560px) {
+    .tiles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .station-tile {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    padding: 14px 14px 12px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+  }
+  .station-tile:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+  }
+  .station-tile.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(27, 94, 67, 0.18);
+  }
+  .station-tile.just-changed {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .station-tile.just-changed.is-stop {
+    outline-color: var(--stop-strong);
+  }
+  .tile-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tile-name-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .tile-icon {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .tile-name {
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .tile-id {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .tile-status {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tile-status.unclassified {
+    background: var(--neutral-bg);
+    color: var(--neutral-ink);
+  }
+  .tile-status.draft {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border: 1px solid var(--warn-border);
+  }
+  .tile-status.verified {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    border: 1px solid var(--ok-border);
+  }
+  .tile-status.stop {
+    background: var(--stop-bg);
+    color: var(--stop-ink);
+    border: 1.5px solid var(--stop-border);
+  }
+  .tile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .safety-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e6f0ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+  }
+  .standard-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+  }
+  .drawer-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .drawer-badge.has-old {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border: 1px solid var(--warn-border);
+  }
+  .tile-alert {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--stop-ink);
+    background: var(--stop-bg);
+    border: 1px solid var(--stop-border);
+    border-radius: 7px;
+    padding: 3px 8px;
+  }
+  .tile-alert.open-q {
+    color: var(--warn-ink);
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+  }
+
+  /* Physical Laminated Card Preview */
+  .laminated-wrap {
+    background: linear-gradient(160deg, #e7ece9 0%, #f5f7f5 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 14px;
+    position: relative;
+  }
+  .hook-hole {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid #9aa8a0;
+    margin: 0 auto 10px;
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.14);
+  }
+  .paper-card {
+    background: #ffffff;
+    border: 2px solid #223029;
+    border-radius: 12px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .paper-card.stop-card {
+    background: #fff5f5;
+    border: 4px solid var(--stop-strong);
+  }
+  .paper-card.empty-card {
+    border: 2px dashed var(--border-strong);
+    background: #fafbf9;
+    box-shadow: none;
+  }
+  .paper-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #223029;
+  }
+  .paper-card.stop-card .paper-top {
+    border-bottom-color: var(--stop-strong);
+  }
+  .paper-kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .paper-station-name {
+    margin: 3px 0 0 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .paper-rev-stamp {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    white-space: nowrap;
+  }
+  .paper-rev-stamp.stop {
+    background: var(--stop-strong);
+    color: #ffffff;
+    border-color: var(--stop-strong);
+    font-size: 22px;
+  }
+  .paper-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 5px;
+  }
+  .paper-section {
+    margin-bottom: 12px;
+  }
+  .paper-section h4 {
+    margin: 0 0 4px 0;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+  .paper-section-body {
+    font-size: 14.5px;
+    color: #161d1a;
+  }
+  .paper-safety-box {
+    background: #f4f6f5;
+    border-left: 4px solid #223029;
+    padding: 9px 11px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .paper-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 2px solid #223029;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .stop-message {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--stop-ink);
+    margin: 12px 0;
+    line-height: 1.4;
+  }
+  .card-caption {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+  .orientation-mini {
+    margin-top: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .orientation-mini strong {
+    color: var(--accent);
+  }
+  .orientation-strip {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .orientation-strip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  /* Metrics ("What the hall sees") */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .metrics-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .metric-tile {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 13px;
+  }
+  .metric-val {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .metric-val.accent {
+    color: var(--accent);
+  }
+  .metric-val.stop {
+    color: var(--stop-ink);
+  }
+  .metric-lbl {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+  .council-note {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+
+  /* Collapsed Sandbox */
+  details.sandbox-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-top: 24px;
+  }
+  details.sandbox-box summary {
+    padding: 16px 22px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  details.sandbox-box summary::-webkit-details-marker {
+    display: none;
+  }
+  .sandbox-hint {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+  .sandbox-inner {
+    padding: 4px 22px 22px;
+    border-top: 1px solid var(--border);
+  }
+  .sb-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sb-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .sb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 780px) {
+    .sb-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .sb-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .sb-card h4 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .sb-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .sb-card input[type="text"],
+  .sb-card input[type="number"],
+  .sb-card select,
+  .sb-card textarea {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 7px 10px;
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .sb-card textarea {
+    width: 100%;
+    min-height: 62px;
+    resize: vertical;
+  }
+  .sb-log {
+    list-style: none;
+    margin: 10px 0 0 0;
+    padding: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+  }
+  .sb-log li {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .sb-log li:last-child {
+    border-bottom: none;
+  }
+  .sb-log li.refused {
+    background: var(--stop-bg);
+    color: var(--stop-ink);
+  }
+  .sb-log-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+  .muted { color: var(--ink-muted); }
+  .mono { font-family: var(--mono); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <button class="brand" id="brand-home-btn" type="button">
+        <span>🎄</span>
+        <span>Bench Guide</span>
+      </button>
+      <span class="proto-pill" id="proto-banner-text">ПРОТОТИП · синтетичні дані · без AI</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="top-link hidden" id="top-about-btn" type="button">Що це?</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="lang-ua" type="button" data-lang="ua">UA</button>
+        <button class="lang-btn" id="lang-en" type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Start screen ("Що це?") -->
+  <section id="start-view"></section>
+
+  <!-- Main Story Mode -->
+  <section id="story-view" class="hidden">
+    <nav class="chapters-bar" id="chapters-bar"></nav>
+    <div id="october-banner-slot"></div>
+    <div id="story-step-slot"></div>
+
+    <div class="workspace-grid">
+      <div>
+        <section class="card">
+          <div class="card-title">
+            <span id="hall-heading"></span>
+            <span class="muted" style="font-size:13.5px; font-weight:500;" id="hall-sub"></span>
+          </div>
+          <div class="tiles-grid" id="hall-tiles"></div>
+        </section>
+
+        <section class="card" id="metrics-card"></section>
+      </div>
+
+      <div>
+        <section class="card" id="paper-card-panel"></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsed Sandbox -->
+  <details class="sandbox-box" id="sandbox-details">
+    <summary id="sandbox-summary"></summary>
+    <div class="sandbox-inner" id="sandbox-body"></div>
+  </details>
+</main>
+
+<!-- ====================================================================== -->
+<!-- PURE LOGIC MODULE: NO DOM, NO NETWORK, NO AI, IN-MEMORY STATE MACHINE  -->
+<!-- ====================================================================== -->
+<script id="bench-guide-logic">
+const BenchGuideLogic = (() => {
+  const ROLES = {
+    TECHNICIAN: "TECHNICIAN",
+    SHIFT_LEAD: "SHIFT_LEAD",
+    QUALITY_TECH: "QUALITY_TECH"
+  };
+
+  const ROLE_LABELS = {
+    TECHNICIAN: "Qualified Technician",
+    SHIFT_LEAD: "Shift Lead",
+    QUALITY_TECH: "Quality + Technicians"
+  };
+
+  const STATION_CLASS = {
+    UNCLASSIFIED: "UNCLASSIFIED",
+    SAFETY: "SAFETY",
+    NON_SAFETY: "NON_SAFETY"
+  };
+
+  const STOP_CARD_TEXT =
+    "This station is not checked right now. Do not start it. Call the shift lead.";
+
+  const PAPER_FOOTER_TEXT =
+    "If something looks wrong, stop and call the shift lead.";
+
+  const PLACEHOLDER_PHRASES = [
+    "this page is being updated",
+    "todo",
+    "old page - do not use",
+    "see the newer page",
+    "contents moved to the team spreadsheet",
+    "ask your team lead"
+  ];
+
+  // Synthetic Hollow wiki pages taken from sample_data/hollow_page_texts.csv & hollow_page_index.csv.
+  // Note: HOL-90000, HOL-90001, HOL-90002 appear in hollow_page_texts.csv without rows in hollow_page_index.csv,
+  // so their space/owner/last_edited fields are synthetic metadata for this prototype.
+  const HOLLOW_PAGES = [
+    {
+      page_id: "HOL-90000",
+      title: "How to log a reject in FORGE",
+      space: "Electronics",
+      owner: "u53378",
+      last_edited: "2023-04-12",
+      text: "Open FORGE, go to Orders > Rejects, choose the reason code and press F9.",
+      metaNote: "Text from sample_data; synthetic index metadata"
+    },
+    {
+      page_id: "HOL-90001",
+      title: "How to log a reject in FORGE (old)",
+      space: "Electronics",
+      owner: "(deactivated user)",
+      last_edited: "2019-11-04",
+      text: "Rejects are logged on the paper sheet at the end of the line. The hall clerk types them into FORGE on Fridays.",
+      metaNote: "Text from sample_data; synthetic index metadata"
+    },
+    {
+      page_id: "HOL-90002",
+      title: "How to log a reject in FORGE v2",
+      space: "Electronics",
+      owner: "",
+      last_edited: "2025-10-08",
+      text: "Since 2021 rejects are logged in the hall spreadsheet, not FORGE.",
+      metaNote: "Text from sample_data; synthetic index metadata"
+    },
+    {
+      page_id: "HOL-01534",
+      title: "How to log a reject in FORGE",
+      space: "Electronics",
+      owner: "u73126",
+      last_edited: "2021-12-21",
+      text: "Rejects are logged on the paper sheet at the end of the line. The hall clerk types them into FORGE on Fridays.",
+      metaNote: "From sample_data index + texts"
+    },
+    {
+      page_id: "HOL-01034",
+      title: "a hub transfer: user guide",
+      space: "Electronics",
+      owner: "u59028",
+      last_edited: "2025-11-18",
+      text: "TODO",
+      metaNote: "From sample_data index + texts (newest date in sample)"
+    },
+    {
+      page_id: "HOL-01455",
+      title: "Station setup: Glowbot test jig A",
+      space: "Electronics",
+      owner: "u66157",
+      last_edited: "2023-11-08",
+      text: "This page is being updated.",
+      metaNote: "From sample_data index + texts"
+    },
+    {
+      page_id: "HOL-00970",
+      title: "Onboarding: The Hollow search",
+      space: "Electronics",
+      owner: "",
+      last_edited: "2022-10-24",
+      text: "Old page - do not use.",
+      metaNote: "From sample_data index + texts"
+    },
+    {
+      page_id: "HOL-05418",
+      title: "Rota 2014",
+      space: "IT",
+      owner: "(deactivated user)",
+      last_edited: "2025-06-16",
+      text: "See the newer page.",
+      metaNote: "From sample_data index + texts"
+    },
+    {
+      page_id: "HOL-03587",
+      title: "Policy: the soldering station",
+      space: "Letters Office",
+      owner: "",
+      last_edited: "2021-08-14",
+      text: "See Halvard.",
+      metaNote: "From sample_data index + texts"
+    },
+    {
+      page_id: "HOL-02691",
+      title: "Copy of How to order the soldering station",
+      space: "Books & Games",
+      owner: "u83852",
+      last_edited: "2019-06-29",
+      text: "Set the iron to 320C. Use the wet sponge.",
+      metaNote: "From sample_data index + texts"
+    },
+    {
+      page_id: "HOL-07675",
+      title: "Process: board revisions",
+      space: "Quality",
+      owner: "u73675",
+      last_edited: "2019-04-25",
+      text: "Glowbot boards: rev C has a blue dot, rev D has two dots.",
+      metaNote: "From sample_data index + texts"
+    }
+  ];
+
+  // Deterministic topic normalizer for "another version exists" flag (no AI)
+  function normalizeTopic(title) {
+    return title
+      .toLowerCase()
+      .replace(/^(copy of |policy: |process: |onboarding: |station setup: |draft |faq - )/g, "")
+      .replace(/(\s*\(old\)|\s+v\d+|\s+troubleshooting|\s*:\s*user guide|\s+checklist)$/g, "")
+      .replace(/^how to (order|clean|set up|check|find|reset) /, "")
+      .replace(/^the /, "")
+      .trim();
+  }
+
+  function computeHollowFlags(pages) {
+    const topicCounts = {};
+    let newestDate = "";
+    for (const p of pages) {
+      const topic = normalizeTopic(p.title);
+      topicCounts[topic] = (topicCounts[topic] || 0) + 1;
+      if (p.last_edited > newestDate) newestDate = p.last_edited;
+    }
+    return pages.map((p) => {
+      const textLower = p.text.trim().toLowerCase();
+      const isPlaceholder = PLACEHOLDER_PHRASES.some(
+        (phrase) => textLower === phrase || textLower.includes(phrase)
+      );
+      const ownerTrim = (p.owner || "").trim().toLowerCase();
+      const noOwner = ownerTrim === "" || ownerTrim === "(deactivated user)";
+      const topic = normalizeTopic(p.title);
+      const anotherVersionExists = topicCounts[topic] > 1;
+      const isNewestDate = p.last_edited === newestDate;
+      return {
+        ...p,
+        flags: {
+          placeholder: isPlaceholder,
+          noOwner,
+          anotherVersionExists,
+          isNewestDate
+        }
+      };
+    });
+  }
+
+  function createBaseStations() {
+    const defs = [
+      {
+        id: "ST-01",
+        name: "Soldering iron bench 1",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Fume extractor must be ON before heating. Never touch tip above 50C. Wear eye protection when clipping leads.",
+        whoToCallRole: "Shift lead (Electronics) or Qualified technician on duty"
+      },
+      {
+        id: "ST-02",
+        name: "Reflow oven line A",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Thermal gloves required near exit conveyor. Never open hood while zone temp exceeds 60C.",
+        whoToCallRole: "Shift lead (Electronics)"
+      },
+      {
+        id: "ST-03",
+        name: "Board inspection bench",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Keep ESD wrist strap clipped to ground plug. Do not probe live boards.",
+        whoToCallRole: "Qualified technician on duty"
+      },
+      {
+        id: "ST-04",
+        name: "Battery tray shelf",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Keep damaged or swollen cells in the metal quarantine bin. Never stack trays above marked line.",
+        whoToCallRole: "Shift lead (Electronics)"
+      },
+      {
+        id: "ST-05",
+        name: "Glowbot test jig A",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Confirm 5V supply limit before latching board. Unplug power before clearing a jam.",
+        whoToCallRole: "Shift lead (Electronics)"
+      },
+      {
+        id: "ST-06",
+        name: "Reject logging desk (FORGE)",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Keep reject bin clear of aisle markings. Handle sharp board edges with care.",
+        whoToCallRole: "Shift lead (Electronics)"
+      },
+      {
+        id: "ST-07",
+        name: "Component kitting bench",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Keep small-parts lids closed when carrying trays. Use ESD mat for bare ICs.",
+        whoToCallRole: "Shift lead (Electronics)"
+      },
+      {
+        id: "ST-08",
+        name: "Final packing bench",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Use guarded box cutter only; retract blade before setting down.",
+        whoToCallRole: "Shift lead (Electronics)"
+      },
+      {
+        id: "ST-09",
+        name: "Static-safe bag sealer",
+        fixedSafetyText:
+          "FIXED SAFETY (Quality): Keep fingers behind yellow guard bar during heat-seal cycle.",
+        whoToCallRole: "Shift lead (Electronics)"
+      }
+    ];
+
+    return defs.map((d) => ({
+      ...d,
+      stationClass: STATION_CLASS.UNCLASSIFIED,
+      draft: null,
+      editions: [], // verified editions only; Rev A, Rev B, ...
+      hook: {
+        status: "NONE", // NONE | ACTIVE | STOP_CARD
+        rev: null,
+        withdrawnRev: null
+      },
+      drawerSpares: {
+        rev: null,
+        count: 0
+      },
+      unrecoveredSpares: 0,
+      wrongCardFlagCount: 0
+    }));
+  }
+
+  function createInitialState() {
+    return {
+      role: ROLES.TECHNICIAN,
+      selectedStationId: "ST-01",
+      octoberMode: false,
+      currentDate: "2026-10-12",
+      currentSeason: "2026",
+      stations: createBaseStations(),
+      hollowPages: computeHollowFlags(HOLLOW_PAGES),
+      orientationPack: null,
+      lastResult: {
+        ok: true,
+        summary: "Initial state loaded. All 9 synthetic Electronics stations start UNCLASSIFIED.",
+        actionType: "INIT"
+      },
+      events: [
+        {
+          id: 1,
+          ok: true,
+          role: "SYSTEM",
+          stationId: null,
+          actionType: "INIT",
+          message: "Prototype initialised with 9 synthetic Electronics stations (all UNCLASSIFIED)."
+        }
+      ],
+      nextEventId: 2
+    };
+  }
+
+  function getStation(state, stationId) {
+    return state.stations.find((s) => s.id === stationId) || null;
+  }
+
+  function getCurrentVerified(station) {
+    if (!station || station.editions.length === 0) return null;
+    return station.editions[station.editions.length - 1];
+  }
+
+  function nextRevLetter(editionsCount) {
+    return String.fromCharCode(65 + editionsCount); // A, B, C, ...
+  }
+
+  function updateStation(stations, stationId, updater) {
+    return stations.map((s) => (s.id === stationId ? updater(s) : s));
+  }
+
+  function recordEvent(state, ok, actionType, stationId, message, extra = {}) {
+    const evt = {
+      id: state.nextEventId,
+      ok,
+      role: ROLE_LABELS[state.role] || state.role,
+      stationId: stationId || null,
+      actionType,
+      message
+    };
+    return {
+      ...state,
+      ...extra,
+      lastResult: { ok, summary: message, actionType },
+      events: [evt, ...state.events].slice(0, 60),
+      nextEventId: state.nextEventId + 1
+    };
+  }
+
+  function reject(state, actionType, stationId, reason) {
+    return recordEvent(state, false, actionType, stationId, "REFUSED: " + reason);
+  }
+
+  function reducer(state, action) {
+    switch (action.type) {
+      case "RESET": {
+        return createInitialState();
+      }
+
+      case "SET_ROLE": {
+        if (!ROLE_LABELS[action.role]) return state;
+        return recordEvent(
+          state,
+          true,
+          "SET_ROLE",
+          null,
+          "Active role switched to " + ROLE_LABELS[action.role] + ".",
+          { role: action.role }
+        );
+      }
+
+      case "SELECT_STATION": {
+        if (!getStation(state, action.stationId)) return state;
+        return {
+          ...state,
+          selectedStationId: action.stationId
+        };
+      }
+
+      case "TOGGLE_OCTOBER_MODE": {
+        const nextVal = typeof action.value === "boolean" ? action.value : !state.octoberMode;
+        return recordEvent(
+          state,
+          true,
+          "TOGGLE_OCTOBER_MODE",
+          null,
+          nextVal
+            ? "October mode ON (no qualified checker free): verification disabled; withdrawn SAFETY stations stay on STOP CARD; NON-SAFETY handling is an open decision (Bram + Quality)."
+            : "October mode OFF: qualified technician verification available again.",
+          { octoberMode: nextVal }
+        );
+      }
+
+      case "CLASSIFY_STATION": {
+        const st = getStation(state, action.stationId);
+        if (!st) return reject(state, action.type, action.stationId, "Station not found.");
+        if (state.role !== ROLES.QUALITY_TECH) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "Only Quality + Technicians together may classify a station (current role: " +
+              ROLE_LABELS[state.role] +
+              ")."
+          );
+        }
+        if (
+          action.stationClass !== STATION_CLASS.SAFETY &&
+          action.stationClass !== STATION_CLASS.NON_SAFETY
+        ) {
+          return reject(state, action.type, st.id, "Class must be SAFETY or NON_SAFETY.");
+        }
+        const stations = updateStation(state.stations, st.id, (s) => ({
+          ...s,
+          stationClass: action.stationClass
+        }));
+        return recordEvent(
+          state,
+          true,
+          action.type,
+          st.id,
+          st.id + " (" + st.name + ") classified as " + action.stationClass + " by Quality + Technicians.",
+          { stations }
+        );
+      }
+
+      case "SAVE_DRAFT": {
+        const st = getStation(state, action.stationId);
+        if (!st) return reject(state, action.type, action.stationId, "Station not found.");
+        if (state.role !== ROLES.TECHNICIAN) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "Only a Qualified Technician can draft station card text (current role: " +
+              ROLE_LABELS[state.role] +
+              ")."
+          );
+        }
+        const setupSteps = (action.setupSteps || "").trim();
+        const preSwitchChecks = (action.preSwitchChecks || "").trim();
+        if (!setupSteps) {
+          return reject(state, action.type, st.id, "Setup steps cannot be blank.");
+        }
+        const sourcePageId = action.sourcePageId || null;
+        const stations = updateStation(state.stations, st.id, (s) => ({
+          ...s,
+          draft: {
+            setupSteps,
+            preSwitchChecks: preSwitchChecks || "Check guards, power switch OFF, and work area clear.",
+            sourcePageId,
+            editedDate: state.currentDate
+          }
+        }));
+        const srcNote = sourcePageId
+          ? " (optional Hollow source: " + sourcePageId + ")"
+          : " (written from scratch — technician knowledge captured)";
+        return recordEvent(
+          state,
+          true,
+          action.type,
+          st.id,
+          "Draft saved for " + st.id + srcNote + ". Not current and not printable until verified at station.",
+          { stations }
+        );
+      }
+
+      case "VERIFY_EDITION": {
+        const st = getStation(state, action.stationId);
+        if (!st) return reject(state, action.type, action.stationId, "Station not found.");
+        if (state.role !== ROLES.TECHNICIAN) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            ROLE_LABELS[state.role] +
+              " cannot verify a card. Only a Qualified Technician who ran the station may verify."
+          );
+        }
+        if (state.octoberMode) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "October mode is ON (no qualified checker free). Station verification is impossible."
+          );
+        }
+        if (st.stationClass === STATION_CLASS.UNCLASSIFIED) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            st.id + " is UNCLASSIFIED. Quality + Technicians must classify the station first."
+          );
+        }
+        if (!st.draft) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "No draft waiting to be verified on " + st.id + ". Save a draft first."
+          );
+        }
+        const rev = nextRevLetter(st.editions.length);
+        const newEdition = {
+          rev,
+          setupSteps: st.draft.setupSteps,
+          preSwitchChecks: st.draft.preSwitchChecks,
+          sourcePageId: st.draft.sourcePageId,
+          verifiedDate: state.currentDate,
+          verifierRole: ROLE_LABELS.TECHNICIAN,
+          season: state.currentSeason
+        };
+        const stations = updateStation(state.stations, st.id, (s) => ({
+          ...s,
+          editions: [...s.editions, newEdition],
+          draft: null
+        }));
+        return recordEvent(
+          state,
+          true,
+          action.type,
+          st.id,
+          "Verified at station: " +
+            st.id +
+            " is now current at Rev " +
+            rev +
+            " (verified by " +
+            ROLE_LABELS.TECHNICIAN +
+            " on " +
+            state.currentDate +
+            "; no person name stored). History length: " +
+            (st.editions.length + 1) +
+            ".",
+          { stations }
+        );
+      }
+
+      case "PRINT_UNVERIFIED_ATTEMPT": {
+        const st = getStation(state, action.stationId);
+        const label = st ? st.id : "station";
+        if (st && st.stationClass === STATION_CLASS.UNCLASSIFIED) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            st.id + " is UNCLASSIFIED and the text is unverified. Unclassified or unverified cards can never be printed."
+          );
+        }
+        return reject(
+          state,
+          action.type,
+          st ? st.id : null,
+          "Cannot print unverified draft or wiki page for " +
+            label +
+            ". Newest edit date does not make a card current — a qualified technician must verify it at the station first."
+        );
+      }
+
+      case "PRINT_CARD": {
+        const st = getStation(state, action.stationId);
+        if (!st) return reject(state, action.type, action.stationId, "Station not found.");
+        if (state.role !== ROLES.TECHNICIAN && state.role !== ROLES.SHIFT_LEAD) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "Switch to Qualified Technician or Shift Lead to print cards."
+          );
+        }
+        if (st.stationClass === STATION_CLASS.UNCLASSIFIED) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            st.id + " is UNCLASSIFIED. UNCLASSIFIED stations cannot get a printed card."
+          );
+        }
+        const current = getCurrentVerified(st);
+        if (!current) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            st.id + " has no VERIFIED edition. Unverified drafts or wiki pages cannot be printed."
+          );
+        }
+        if (st.hook.status === "STOP_CARD") {
+          return reducer(state, {
+            type: "REHANG_CARD",
+            stationId: st.id,
+            spareCount: action.spareCount
+          });
+        }
+        const spareCount = Math.max(0, Math.min(10, Number(action.spareCount ?? 2)));
+        const carryOldSpares =
+          st.drawerSpares.rev && st.drawerSpares.rev !== current.rev ? st.drawerSpares.count : 0;
+
+        const stations = updateStation(state.stations, st.id, (s) => ({
+          ...s,
+          hook: { status: "ACTIVE", rev: current.rev, withdrawnRev: null },
+          drawerSpares: { rev: current.rev, count: spareCount },
+          unrecoveredSpares: s.unrecoveredSpares + carryOldSpares
+        }));
+        return recordEvent(
+          state,
+          true,
+          action.type,
+          st.id,
+          "Printed " +
+            st.id +
+            " Rev " +
+            current.rev +
+            ": 1 HOOK copy hung on station + " +
+            spareCount +
+            " SPARE copies placed in drawer.",
+          { stations }
+        );
+      }
+
+      case "WITHDRAW_CARD": {
+        const st = getStation(state, action.stationId);
+        if (!st) return reject(state, action.type, action.stationId, "Station not found.");
+        if (state.role !== ROLES.SHIFT_LEAD) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "Only the Shift Lead can withdraw a card from the hook (current role: " +
+              ROLE_LABELS[state.role] +
+              ")."
+          );
+        }
+        if (st.hook.status !== "ACTIVE") {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            st.id + " does not have an active card hanging on the hook."
+          );
+        }
+        const oldRev = st.hook.rev;
+        const movedSpares = st.drawerSpares.count;
+        const stations = updateStation(state.stations, st.id, (s) => ({
+          ...s,
+          hook: { status: "STOP_CARD", rev: null, withdrawnRev: oldRev },
+          drawerSpares: { rev: null, count: 0 },
+          unrecoveredSpares: s.unrecoveredSpares + movedSpares
+        }));
+        const nonSafetyOctNote =
+          state.octoberMode && st.stationClass === STATION_CLASS.NON_SAFETY
+            ? " [October mode NON-SAFETY: open decision (Bram + Quality).]"
+            : "";
+        return recordEvent(
+          state,
+          true,
+          action.type,
+          st.id,
+          "Shift Lead withdrew Rev " +
+            oldRev +
+            " on " +
+            st.id +
+            ". STOP CARD now hanging. " +
+            movedSpares +
+            " old spare(s) moved to unrecovered spare count." +
+            nonSafetyOctNote,
+          { stations }
+        );
+      }
+
+      case "REHANG_CARD": {
+        const st = getStation(state, action.stationId);
+        if (!st) return reject(state, action.type, action.stationId, "Station not found.");
+        if (st.hook.status !== "STOP_CARD") {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            st.id + " is not on STOP CARD (use Print verified card instead)."
+          );
+        }
+        if (st.stationClass === STATION_CLASS.SAFETY && state.role !== ROLES.TECHNICIAN) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "On SAFETY stations, only a Qualified Technician may re-hang a new edition after withdrawal."
+          );
+        }
+        if (
+          st.stationClass === STATION_CLASS.NON_SAFETY &&
+          state.role !== ROLES.TECHNICIAN &&
+          state.role !== ROLES.SHIFT_LEAD
+        ) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "On NON-SAFETY stations, a Shift Lead or Qualified Technician must re-hang the card."
+          );
+        }
+        const current = getCurrentVerified(st);
+        const hasNewerVerified = current && current.rev !== st.hook.withdrawnRev;
+        if (!hasNewerVerified) {
+          if (state.octoberMode && st.stationClass === STATION_CLASS.SAFETY) {
+            return reject(
+              state,
+              action.type,
+              st.id,
+              "October mode (no checker free): cannot verify a new edition and cannot re-hang withdrawn Rev " +
+                st.hook.withdrawnRev +
+                ". SAFETY station stays on STOP CARD."
+            );
+          }
+          if (state.octoberMode && st.stationClass === STATION_CLASS.NON_SAFETY) {
+            return reject(
+              state,
+              action.type,
+              st.id,
+              "October mode NON-SAFETY without a new verified edition is an OPEN DECISION (Bram + Quality) — prototype refuses to auto-decide."
+            );
+          }
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "Cannot re-hang withdrawn Rev " +
+              st.hook.withdrawnRev +
+              ". A technician must verify a new edition at the station first."
+          );
+        }
+
+        const spareCount = Math.max(0, Math.min(10, Number(action.spareCount ?? 2)));
+        const stations = updateStation(state.stations, st.id, (s) => ({
+          ...s,
+          hook: { status: "ACTIVE", rev: current.rev, withdrawnRev: null },
+          drawerSpares: { rev: current.rev, count: spareCount }
+          // unrecoveredSpares is intentionally NOT cleared and does NOT block re-hang
+        }));
+        return recordEvent(
+          state,
+          true,
+          action.type,
+          st.id,
+          "Re-hung Rev " +
+            current.rev +
+            " on " +
+            st.id +
+            " immediately (1 hook + " +
+            spareCount +
+            " new spares). Did NOT wait for " +
+            st.unrecoveredSpares +
+            " old unrecovered spare(s).",
+          { stations }
+        );
+      }
+
+      case "RETURN_SPARE": {
+        const st = getStation(state, action.stationId);
+        if (!st) return reject(state, action.type, action.stationId, "Station not found.");
+        if (state.role !== ROLES.TECHNICIAN && state.role !== ROLES.SHIFT_LEAD) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "Switch to Shift Lead or Qualified Technician to log a returned/destroyed spare."
+          );
+        }
+        if (st.unrecoveredSpares <= 0) {
+          return reject(state, action.type, st.id, st.id + " has no unrecovered spare copies.");
+        }
+        const stations = updateStation(state.stations, st.id, (s) => ({
+          ...s,
+          unrecoveredSpares: s.unrecoveredSpares - 1
+        }));
+        return recordEvent(
+          state,
+          true,
+          action.type,
+          st.id,
+          "1 old spare copy for " +
+            st.id +
+            " returned/destroyed. Unrecovered spares remaining on " +
+            st.id +
+            ": " +
+            (st.unrecoveredSpares - 1) +
+            ".",
+          { stations }
+        );
+      }
+
+      case "HANDOVER_CHECK": {
+        const st = getStation(state, action.stationId);
+        if (!st) return reject(state, action.type, action.stationId, "Station not found.");
+        if (state.role !== ROLES.SHIFT_LEAD) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            "Shift Lead performs handover checks (current role: " + ROLE_LABELS[state.role] + ")."
+          );
+        }
+        const current = getCurrentVerified(st);
+        if (!current) {
+          return reject(
+            state,
+            action.type,
+            st.id,
+            st.id + " has no verified current edition to compare against."
+          );
+        }
+        const foundRev = (action.foundRev || "").trim().toUpperCase();
+        if (!foundRev) {
+          return reject(state, action.type, st.id, "Select which revision was found hanging.");
+        }
+        if (foundRev === current.rev) {
+          return recordEvent(
+            state,
+            true,
+            action.type,
+            st.id,
+            "Handover check on " + st.id + ": Rev " + foundRev + " matches current Rev " + current.rev + ". All clear."
+          );
+        }
+        // Old revision found hanging -> swap immediately; on SAFETY station also raise stop-condition flag
+        const isSafety = st.stationClass === STATION_CLASS.SAFETY;
+        const stations = updateStation(state.stations, st.id, (s) => ({
+          ...s,
+          hook: { status: "ACTIVE", rev: current.rev, withdrawnRev: null },
+          wrongCardFlagCount: isSafety ? s.wrongCardFlagCount + 1 : s.wrongCardFlagCount
+        }));
+        const msg = isSafety
+          ? "Handover check on " +
+            st.id +
+            " (SAFETY): old Rev " +
+            foundRev +
+            " found hanging instead of Rev " +
+            current.rev +
+            ". Swapped to Rev " +
+            current.rev +
+            " AND logged WRONG CARD FOUND (SAFETY stop-condition flag)."
+          : "Handover check on " +
+            st.id +
+            " (NON-SAFETY): old Rev " +
+            foundRev +
+            " found hanging instead of Rev " +
+            current.rev +
+            ". Swapped to Rev " +
+            current.rev +
+            " (not a pilot stop).";
+        return recordEvent(state, true, action.type, st.id, msg, { stations });
+      }
+
+      case "PRINT_ORIENTATION_PACK": {
+        if (state.role !== ROLES.SHIFT_LEAD && state.role !== ROLES.TECHNICIAN) {
+          return reject(
+            state,
+            action.type,
+            null,
+            "Switch to Shift Lead or Qualified Technician to print the Orientation Pack."
+          );
+        }
+        const stripRows = state.stations.map((s) => {
+          const cur = getCurrentVerified(s);
+          const newThisSeason = Boolean(cur && cur.season === state.currentSeason);
+          let statusLabel = "UNCHECKED";
+          if (s.hook.status === "STOP_CARD") {
+            statusLabel = "STOP CARD";
+          } else if (cur) {
+            statusLabel = "Rev " + cur.rev + (newThisSeason ? " (NEW THIS SEASON)" : "");
+          } else if (s.stationClass === STATION_CLASS.UNCLASSIFIED) {
+            statusLabel = "UNCLASSIFIED";
+          }
+          return {
+            id: s.id,
+            name: s.name,
+            stationClass: s.stationClass,
+            statusLabel,
+            newThisSeason
+          };
+        });
+        const pack = {
+          printedDate: state.currentDate,
+          season: state.currentSeason,
+          stripRows
+        };
+        return recordEvent(
+          state,
+          true,
+          action.type,
+          null,
+          "Printed First-Hour Walk + What-changed strip for everyone. No recipient list recorded (Works Council rule).",
+          { orientationPack: pack }
+        );
+      }
+
+      case "LOAD_SCENARIO": {
+        let base = createInitialState();
+        const name = action.scenario;
+        if (name === "A") {
+          base = recordEvent(
+            base,
+            true,
+            "LOAD_SCENARIO",
+            null,
+            "Scenario A (Happy Path) ready: all stations start UNCLASSIFIED."
+          );
+          return base;
+        }
+        if (name === "B") {
+          // ST-01 SAFETY, Rev A verified and hanging with 2 spares
+          base = { ...base, role: ROLES.QUALITY_TECH, selectedStationId: "ST-01" };
+          base = reducer(base, { type: "CLASSIFY_STATION", stationId: "ST-01", stationClass: STATION_CLASS.SAFETY });
+          base = { ...base, role: ROLES.TECHNICIAN };
+          base = reducer(base, {
+            type: "SAVE_DRAFT",
+            stationId: "ST-01",
+            setupSteps: "Set iron to 320C. Wet sponge before tinning tip.",
+            preSwitchChecks: "Verify fume extractor ON and tip seated tight.",
+            sourcePageId: "HOL-02691"
+          });
+          base = reducer(base, { type: "VERIFY_EDITION", stationId: "ST-01" });
+          base = reducer(base, { type: "PRINT_CARD", stationId: "ST-01", spareCount: 2 });
+          base = { ...base, role: ROLES.SHIFT_LEAD };
+          return recordEvent(
+            base,
+            true,
+            "LOAD_SCENARIO",
+            "ST-01",
+            "Scenario B (Correction) ready: ST-01 (SAFETY) has Rev A on hook + 2 spares in drawer."
+          );
+        }
+        if (name === "C") {
+          // ST-01 SAFETY Rev A on hook, ST-05 NON_SAFETY Rev A on hook
+          base = { ...base, role: ROLES.QUALITY_TECH, selectedStationId: "ST-01" };
+          base = reducer(base, { type: "CLASSIFY_STATION", stationId: "ST-01", stationClass: STATION_CLASS.SAFETY });
+          base = reducer(base, { type: "CLASSIFY_STATION", stationId: "ST-05", stationClass: STATION_CLASS.NON_SAFETY });
+          base = { ...base, role: ROLES.TECHNICIAN };
+          base = reducer(base, {
+            type: "SAVE_DRAFT",
+            stationId: "ST-01",
+            setupSteps: "Set iron to 320C. Use lead-free solder reel B.",
+            preSwitchChecks: "Fume extractor ON, sponge damp."
+          });
+          base = reducer(base, { type: "VERIFY_EDITION", stationId: "ST-01" });
+          base = reducer(base, { type: "PRINT_CARD", stationId: "ST-01", spareCount: 2 });
+          base = reducer(base, {
+            type: "SAVE_DRAFT",
+            stationId: "ST-05",
+            setupSteps: "Seat Glowbot board on pins, close latch, press Green test.",
+            preSwitchChecks: "Confirm 5V supply limit set."
+          });
+          base = reducer(base, { type: "VERIFY_EDITION", stationId: "ST-05" });
+          base = reducer(base, { type: "PRINT_CARD", stationId: "ST-05", spareCount: 1 });
+          return recordEvent(
+            base,
+            true,
+            "LOAD_SCENARIO",
+            "ST-01",
+            "Scenario C (October) ready: ST-01 (SAFETY) and ST-05 (NON-SAFETY) both have Rev A on hook."
+          );
+        }
+        if (name === "D") {
+          // ST-03 stays UNCLASSIFIED; ST-01 is SAFETY with an unverified draft
+          base = { ...base, role: ROLES.QUALITY_TECH, selectedStationId: "ST-03" };
+          base = reducer(base, { type: "CLASSIFY_STATION", stationId: "ST-01", stationClass: STATION_CLASS.SAFETY });
+          base = { ...base, role: ROLES.TECHNICIAN };
+          base = reducer(base, {
+            type: "SAVE_DRAFT",
+            stationId: "ST-01",
+            setupSteps: "Unverified draft text for ST-01.",
+            preSwitchChecks: "Fume extractor ON."
+          });
+          return recordEvent(
+            base,
+            true,
+            "LOAD_SCENARIO",
+            "ST-03",
+            "Scenario D (Illegal attempts) ready: ST-03 is UNCLASSIFIED; ST-01 has an unverified draft."
+          );
+        }
+        if (name === "E") {
+          // ST-01 (SAFETY) and ST-05 (NON_SAFETY) both have Rev A and Rev B verified; Rev B is current
+          base = { ...base, role: ROLES.QUALITY_TECH, selectedStationId: "ST-01" };
+          base = reducer(base, { type: "CLASSIFY_STATION", stationId: "ST-01", stationClass: STATION_CLASS.SAFETY });
+          base = reducer(base, { type: "CLASSIFY_STATION", stationId: "ST-05", stationClass: STATION_CLASS.NON_SAFETY });
+          base = { ...base, role: ROLES.TECHNICIAN };
+          base = reducer(base, {
+            type: "SAVE_DRAFT",
+            stationId: "ST-01",
+            setupSteps: "Old Rev A setup: 310C.",
+            preSwitchChecks: "Fume extractor ON."
+          });
+          base = reducer(base, { type: "VERIFY_EDITION", stationId: "ST-01" });
+          base = reducer(base, {
+            type: "SAVE_DRAFT",
+            stationId: "ST-01",
+            setupSteps: "Updated Rev B setup: 320C lead-free solder, brass wool cleaner.",
+            preSwitchChecks: "Fume extractor ON, eye protection on."
+          });
+          base = reducer(base, { type: "VERIFY_EDITION", stationId: "ST-01" });
+          base = reducer(base, { type: "PRINT_CARD", stationId: "ST-01", spareCount: 2 });
+
+          base = reducer(base, {
+            type: "SAVE_DRAFT",
+            stationId: "ST-05",
+            setupSteps: "Old Rev A jig step.",
+            preSwitchChecks: "5V check."
+          });
+          base = reducer(base, { type: "VERIFY_EDITION", stationId: "ST-05" });
+          base = reducer(base, {
+            type: "SAVE_DRAFT",
+            stationId: "ST-05",
+            setupSteps: "Updated Rev B jig step: check blue dot on rev C board.",
+            preSwitchChecks: "5V limit check."
+          });
+          base = reducer(base, { type: "VERIFY_EDITION", stationId: "ST-05" });
+          base = reducer(base, { type: "PRINT_CARD", stationId: "ST-05", spareCount: 1 });
+          base = { ...base, role: ROLES.SHIFT_LEAD };
+          return recordEvent(
+            base,
+            true,
+            "LOAD_SCENARIO",
+            "ST-01",
+            "Scenario E (Handover) ready: ST-01 (SAFETY) and ST-05 (NON-SAFETY) are both current at Rev B (with Rev A in history)."
+          );
+        }
+        return base;
+      }
+
+      default:
+        return state;
+    }
+  }
+
+  // Works Council masking rule: counts 1..4 are shown as "<5 (hidden)"; 0 shown as "0"; >=5 shown as exact integer.
+  function formatCouncilCount(n) {
+    if (n === 0) return "0";
+    if (n < 5) return "<5 (hidden)";
+    return String(n);
+  }
+
+  function computeMetrics(state) {
+    const total = state.stations.length;
+    const inScope = state.stations.filter((s) => s.stationClass !== STATION_CLASS.UNCLASSIFIED);
+    const verifiedCurrent = inScope.filter(
+      (s) => s.editions.length > 0 && s.hook.status !== "STOP_CARD"
+    );
+    const stopCards = state.stations.filter((s) => s.hook.status === "STOP_CARD");
+    const unchecked = state.stations.filter(
+      (s) => s.stationClass === STATION_CLASS.UNCLASSIFIED || s.editions.length === 0
+    );
+    const withHistory = inScope.filter((s) => s.editions.length > 0);
+    const totalUnrecoveredSpares = state.stations.reduce((acc, s) => acc + s.unrecoveredSpares, 0);
+    const wrongCardFlags = state.stations.reduce((acc, s) => acc + s.wrongCardFlagCount, 0);
+
+    const verifiedSharePct =
+      inScope.length === 0 ? null : Math.round((verifiedCurrent.length / inScope.length) * 100);
+    const historySharePct =
+      inScope.length === 0 ? null : Math.round((withHistory.length / inScope.length) * 100);
+
+    return {
+      totalStationsDisplay: formatCouncilCount(total),
+      inScopeDisplay: formatCouncilCount(inScope.length),
+      verifiedShareDisplay:
+        verifiedSharePct === null ? "No stations in scope yet" : verifiedSharePct + "%",
+      verifiedCountDisplay: formatCouncilCount(verifiedCurrent.length),
+      stopCardDisplay: formatCouncilCount(stopCards.length),
+      uncheckedDisplay: formatCouncilCount(unchecked.length),
+      unrecoveredSparesDisplay: formatCouncilCount(totalUnrecoveredSpares),
+      historyShareDisplay:
+        historySharePct === null ? "No stations in scope yet" : historySharePct + "%",
+      historyCountDisplay: formatCouncilCount(withHistory.length),
+      wrongCardFlagActive: wrongCardFlags > 0,
+      wrongCardFlagDisplay: formatCouncilCount(wrongCardFlags)
+    };
+  }
+
+  // Pure story definition (linear 16-step walkthrough across 6 chapters)
+  const STORY_CHAPTERS = [
+    { id: "prep", num: 1, ua: "Підготовка", en: "Preparation" },
+    { id: "first", num: 2, ua: "Перша картка", en: "First card" },
+    { id: "fix", num: 3, ua: "Картку виправили", en: "Card fixed" },
+    { id: "october", num: 4, ua: "Жовтень", en: "October" },
+    { id: "handover", num: 5, ua: "Передача зміни", en: "Shift handover" },
+    { id: "forbidden", num: 6, ua: "Що не дозволено", en: "Not allowed" }
+  ];
+
+  const STORY_STEPS = [
+    {
+      id: "S-01",
+      chapterId: "prep",
+      role: ROLES.QUALITY_TECH,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01", "ST-05"],
+      actions: [
+        { type: "SET_ROLE", role: ROLES.QUALITY_TECH },
+        { type: "SELECT_STATION", stationId: "ST-01" },
+        { type: "CLASSIFY_STATION", stationId: "ST-01", stationClass: STATION_CLASS.SAFETY },
+        { type: "CLASSIFY_STATION", stationId: "ST-05", stationClass: STATION_CLASS.NON_SAFETY }
+      ],
+      ua: {
+        title: "Класифікація станцій перед сезоном",
+        happens: "Quality разом із техніками позначають Паяльну станцію 1 як безпекову, а Тестовий стенд Glowbot A — як звичайну.",
+        changed: [
+          "ST-01 отримала позначку «🛡 безпекова» — для неї діють найсуворіші правила.",
+          "ST-05 позначена як «звичайна» станція.",
+          "Інші станції (наприклад, ST-03) залишаються «Не класифіковано» — друкувати для них картки заборонено."
+        ],
+        why: "Які станції є небезпечними, визначають спільно техніки та Quality, а не одна людина на власний розсуд.",
+        source: "Bram: техніки та Quality разом класифікують станції (BRA-44)"
+      },
+      en: {
+        title: "Classify stations before the season",
+        happens: "Quality and technicians together mark Soldering iron bench 1 as a safety station and Glowbot test jig A as a standard station.",
+        changed: [
+          "ST-01 now carries the '🛡 safety' badge — strict rules apply here.",
+          "ST-05 is marked as a standard (non-safety) station.",
+          "Other stations (such as ST-03) stay 'Unclassified' and cannot get printed cards."
+        ],
+        why: "Technicians and Quality decide together which stations are safety-critical.",
+        source: "Bram: technicians and Quality classify stations together (BRA-44)"
+      }
+    },
+    {
+      id: "S-02",
+      chapterId: "prep",
+      role: ROLES.TECHNICIAN,
+      focusStationId: "ST-01",
+      changedStationIds: [],
+      showWikiMoment: "FORGE_AND_TODO",
+      actions: [
+        { type: "SET_ROLE", role: ROLES.TECHNICIAN },
+        { type: "SELECT_STATION", stationId: "ST-01" }
+      ],
+      ua: {
+        title: "Зазираємо у вікі The Hollow",
+        happens: "Технік відкриває внутрішню вікі як необов'язкову підказку й бачить три різні версії про FORGE та найновішу сторінку з текстом «TODO».",
+        changed: [
+          "На ту саму тему у вікі є три суперечливі сторінки — деякі без власника.",
+          "Найсвіжіша за датою сторінка (2025-11-18) — це порожня заглушка «TODO».",
+          "У Bench Guide вікі — лише чернеткова підказка, а не актуальна картка."
+        ],
+        why: "У внутрішній вікі може правити будь-хто, тому там накопичилися дублікати й заглушки.",
+        source: "Внутрішня вікі The Hollow: суперечливі копії та заглушки (PIP-27, DAT-18)"
+      },
+      en: {
+        title: "A look inside The Hollow wiki",
+        happens: "The technician checks the internal wiki as an optional reference and finds three conflicting FORGE pages plus a newest page that just says 'TODO'.",
+        changed: [
+          "Three conflicting pages cover the same FORGE task — some with no owner.",
+          "The page with the newest date (2025-11-18) is an empty 'TODO' placeholder.",
+          "In Bench Guide, the wiki is only an optional reference — never a live card."
+        ],
+        why: "Anyone can edit the wiki, so conflicting copies and placeholders pile up over time.",
+        source: "The Hollow wiki: open editing, conflicting copies, placeholders (PIP-27, DAT-18)"
+      }
+    },
+    {
+      id: "S-03",
+      chapterId: "first",
+      role: ROLES.TECHNICIAN,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      actions: [
+        { type: "SET_ROLE", role: ROLES.TECHNICIAN },
+        { type: "SELECT_STATION", stationId: "ST-01" },
+        {
+          type: "SAVE_DRAFT",
+          stationId: "ST-01",
+          setupSteps: "Set soldering iron to 320C. Tin tip on damp sponge. Use lead-free reel B.",
+          preSwitchChecks: "Confirm fume extractor ON, tip tight, and eye protection ready.",
+          sourcePageId: "HOL-02691"
+        }
+      ],
+      ua: {
+        title: "Технік пише чернетку картки",
+        happens: "Технік записує кроки налаштування для ST-01 у чернетку (стара нотатка з вікі — лише підказка).",
+        changed: [
+          "ST-01 отримала жовтий статус «Чернетка, не перевірено».",
+          "Текст безпеки від Quality підставляється автоматично й не редагується.",
+          "Поки чернетка не перевірена на станції, її не можна надрукувати."
+        ],
+        why: "Написаний в офісі текст ще не означає, що станція реально так працює.",
+        source: "Halvard: «Я запускаю станцію, перш ніж довіряти картці» (HAL-62)"
+      },
+      en: {
+        title: "Technician drafts the card",
+        happens: "The technician writes setup steps for ST-01 as a draft (using an old wiki note only as an optional hint).",
+        changed: [
+          "ST-01 turns amber: 'Draft, not checked'.",
+          "Fixed safety text from Quality is locked in automatically.",
+          "The draft cannot be printed until it is verified at the station."
+        ],
+        why: "Text typed at a desk is not trusted until someone tests it on the real equipment.",
+        source: "Halvard: 'I run the station before I trust the card' (HAL-62)"
+      }
+    },
+    {
+      id: "S-04",
+      chapterId: "first",
+      role: ROLES.TECHNICIAN,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      actions: [
+        { type: "VERIFY_EDITION", stationId: "ST-01" }
+      ],
+      ua: {
+        title: "Перевірка запуском станції → Rev A",
+        happens: "Технік підходить до Паяльної станції 1, запускає її за чернеткою та підтверджує — створюється редакція Rev A.",
+        changed: [
+          "ST-01 має першу перевірену редакцію — Rev A.",
+          "У картці зберігається лише роль «Технік» і дата, без імені конкретної людини.",
+          "Знання техніка зафіксовані в історії станції — тепер картку можна друкувати."
+        ],
+        why: "Єдиний спосіб зробити картку актуальною — особисто прогнати кроки на станції.",
+        source: "Halvard: «Я запускаю станцію, перш ніж довіряти картці» (HAL-62)"
+      },
+      en: {
+        title: "Verify by running the station → Rev A",
+        happens: "The technician runs Soldering iron bench 1 step by step and confirms the card — creating Rev A.",
+        changed: [
+          "ST-01 now has its first verified edition: Rev A.",
+          "Only the verifier role and date are recorded — never a person's name.",
+          "The technician's know-how is kept in station history and ready to print."
+        ],
+        why: "Running the station in person is what turns a draft into a trusted card.",
+        source: "Halvard: 'I run the station before I trust the card' (HAL-62)"
+      }
+    },
+    {
+      id: "S-05",
+      chapterId: "first",
+      role: ROLES.TECHNICIAN,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01", "ST-05"],
+      showOrientationPack: true,
+      actions: [
+        { type: "PRINT_CARD", stationId: "ST-01", spareCount: 2 },
+        {
+          type: "SAVE_DRAFT",
+          stationId: "ST-05",
+          setupSteps: "Seat Glowbot board on pins, close latch, press Green test.",
+          preSwitchChecks: "Confirm 5V supply limit set."
+        },
+        { type: "VERIFY_EDITION", stationId: "ST-05" },
+        { type: "PRINT_CARD", stationId: "ST-05", spareCount: 1 },
+        { type: "SELECT_STATION", stationId: "ST-01" },
+        { type: "PRINT_ORIENTATION_PACK" }
+      ],
+      ua: {
+        title: "Друк Rev A на гачок та пам'ятка для новачків",
+        happens: "Ламіновану Rev A вішають на гачок ST-01 (+2 запасні у шухляду), так само готують ST-05 і друкують пам'ятку першої години для всіх.",
+        changed: [
+          "ST-01 та ST-05 світяться зеленим: «✓ Rev A перевірено» — можна працювати.",
+          "Унизу картки велике правило: «Якщо щось не так — зупинись і поклич лідера зміни».",
+          "Пам'ятку першої години друкують для всіх без списку імен (правило Works Council)."
+        ],
+        why: "Нові сезонні ельфи не зривають картки самі — їм потрібна проста інструкція зупинитись і покликати лідера.",
+        source: "Новачки зупиняються й кличуть лідера (HAL-60); без імен і з приховуванням <5 (EIR-05)"
+      },
+      en: {
+        title: "Print Rev A for the hook & orientation pack",
+        happens: "Laminated Rev A hangs on ST-01 (+2 spares in the drawer), ST-05 gets Rev A too, and a first-hour walk sheet is printed for everyone.",
+        changed: [
+          "ST-01 and ST-05 turn green: '✓ Rev A verified' and active on their hooks.",
+          "The card footer reminds newcomers: 'If something looks wrong, stop and call the shift lead.'",
+          "The orientation strip has no recipient names (Works Council privacy rule)."
+        ],
+        why: "New seasonal elves will not pull a suspect card themselves — they stop and call the shift lead.",
+        source: "Newcomers stop and call (HAL-60); hide counts under 5, no per-elf data (EIR-05)"
+      }
+    },
+    {
+      id: "S-06",
+      chapterId: "fix",
+      role: ROLES.SHIFT_LEAD,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      actions: [
+        { type: "SELECT_STATION", stationId: "ST-01" },
+        { type: "SET_ROLE", role: ROLES.SHIFT_LEAD },
+        { type: "WITHDRAW_CARD", stationId: "ST-01" }
+      ],
+      ua: {
+        title: "Помилка на картці: лідер вішає STOP",
+        happens: "Новачок помітив невідповідність температури й покликав лідера зміни — лідер знімає Rev A з гачка ST-01 і вішає червону картку STOP.",
+        changed: [
+          "На гачку ST-01 тепер червона картка «⛔ STOP» — станцію не запускають.",
+          "2 старі запасні копії з шухляди перейшли в лічильник неповернутих (🗄️ 2).",
+          "Станція чекає, поки технік перевірить оновлені кроки."
+        ],
+        why: "Новачок не знімає картку сам — це робить лідер зміни, одразу замінюючи її на помітну картку STOP.",
+        source: "Новачки не знімають картку самі, а зупиняються й кличуть лідера (HAL-60)"
+      },
+      en: {
+        title: "Card is wrong: shift lead hangs STOP",
+        happens: "A newcomer spots a mismatch and calls the shift lead, who pulls Rev A off ST-01 and hangs the red STOP card.",
+        changed: [
+          "ST-01 now shows the red '⛔ STOP' card — nobody starts the station.",
+          "The 2 old spare copies from the drawer move to the unrecovered count (🗄️ 2).",
+          "The station waits for a technician to verify an updated card."
+        ],
+        why: "Newcomers stop and call; the shift lead pulls the bad card and leaves an unmistakable STOP notice.",
+        source: "Newcomers stop and call rather than pulling cards themselves (HAL-60)"
+      }
+    },
+    {
+      id: "S-07",
+      chapterId: "fix",
+      role: ROLES.TECHNICIAN,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      actions: [
+        { type: "SET_ROLE", role: ROLES.TECHNICIAN },
+        {
+          type: "SAVE_DRAFT",
+          stationId: "ST-01",
+          setupSteps: "Set iron to 325C for new lead-free alloy. Clean tip with brass wool.",
+          preSwitchChecks: "Confirm fume extractor ON, brass wool cup clean, eye protection on."
+        },
+        { type: "VERIFY_EDITION", stationId: "ST-01" }
+      ],
+      ua: {
+        title: "Технік виправляє й перевіряє → Rev B",
+        happens: "Технік оновлює кроки під новий припій (325°C, латунна стружка), перевіряє станцію запуском і затверджує Rev B.",
+        changed: [
+          "Створено нову перевірену редакцію Rev B (історія зберігає і Rev A, і Rev B).",
+          "На гачку ще висить STOP — залишилося надрукувати й повісити Rev B."
+        ],
+        why: "Навіть невелике виправлення проходить живу перевірку на станції.",
+        source: "Halvard: перевірка означає запустити станцію (HAL-62)"
+      },
+      en: {
+        title: "Technician fixes and verifies → Rev B",
+        happens: "The technician updates the steps for the new solder alloy (325C, brass wool), runs the station, and verifies Rev B.",
+        changed: [
+          "New verified edition Rev B is created (station history keeps both Rev A and Rev B).",
+          "STOP still hangs on the hook until Rev B is printed and hung."
+        ],
+        why: "Even a small fix is verified by actually running the station first.",
+        source: "Halvard: verification means running the station (HAL-62)"
+      }
+    },
+    {
+      id: "S-08",
+      chapterId: "fix",
+      role: ROLES.TECHNICIAN,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      actions: [
+        { type: "REHANG_CARD", stationId: "ST-01", spareCount: 2 }
+      ],
+      ua: {
+        title: "Нову Rev B вішають одразу — не чекаючи старих копій",
+        happens: "Технік одразу вішає ламіновану Rev B на гачок ST-01, хоча 2 старі запасні копії Rev A ще не знайшли.",
+        changed: [
+          "ST-01 знову зелена: «✓ Rev B перевірено» — станція працює без простою.",
+          "Лічильник 🗄️ 2 старі копії залишився окремо — пошук старих папірців не блокує цех."
+        ],
+        why: "Спершу повертаємо правильну картку на гачок, а старі запасні збираємо паралельно.",
+        source: "Halvard: вішай виправлену картку одразу, не чекай на старі копії (HAL-57)"
+      },
+      en: {
+        title: "Hang Rev B at once — don't wait for old spares",
+        happens: "The technician hangs laminated Rev B on ST-01 right away even though 2 old Rev A spare copies are still missing.",
+        changed: [
+          "ST-01 is green again: '✓ Rev B verified' — production resumes immediately.",
+          "The 🗄️ 2 unrecovered old copies stay tracked separately without blocking the hook."
+        ],
+        why: "Getting the right card onto the hook comes first; hunting down old spares happens in parallel.",
+        source: "Halvard: hang the corrected card at once, do not wait for old copies (HAL-57)"
+      }
+    },
+    {
+      id: "S-09",
+      chapterId: "fix",
+      role: ROLES.SHIFT_LEAD,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      actions: [
+        { type: "SET_ROLE", role: ROLES.SHIFT_LEAD },
+        { type: "RETURN_SPARE", stationId: "ST-01" }
+      ],
+      ua: {
+        title: "Одну стару копію знайшли й знищили",
+        happens: "Лідер зміни знаходить одну стару копію Rev A в шухляді, знищує її та позначає повернення.",
+        changed: [
+          "Неповернутих старих копій на ST-01 стало менше: було 2 → залишилась 1.",
+          "Ця 1 загублена копія ще нагадає про себе на передачі зміни!"
+        ],
+        why: "Облік старих копій іде окремо від гачка — щоб бачити, чи десь гуляє застарілий папір.",
+        source: "Halvard: старі копії збирають окремо від заміни картки (HAL-57)"
+      },
+      en: {
+        title: "One old spare copy found and destroyed",
+        happens: "The shift lead finds one old Rev A spare copy, destroys it, and logs the return.",
+        changed: [
+          "Unrecovered old spares on ST-01 drop from 2 → 1.",
+          "That 1 remaining missing copy will come back to haunt us at shift handover!"
+        ],
+        why: "Tracking old spares separately keeps the floor moving while showing if stale paper is still out there.",
+        source: "Halvard: track old copies separately from re-hanging (HAL-57)"
+      }
+    },
+    {
+      id: "S-10",
+      chapterId: "october",
+      role: ROLES.SHIFT_LEAD,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      actions: [
+        { type: "TOGGLE_OCTOBER_MODE", value: true },
+        { type: "SELECT_STATION", stationId: "ST-01" },
+        { type: "SET_ROLE", role: ROLES.SHIFT_LEAD },
+        { type: "WITHDRAW_CARD", stationId: "ST-01" }
+      ],
+      ua: {
+        title: "Жовтень: вільного техніка немає — ST-01 під STOP",
+        happens: "Почався піковий сезон (жовтень–грудень): усі техніки зайняті, а на безпековій ST-01 знайшли нову помилку — лідер знімає Rev B і вішає STOP.",
+        changed: [
+          "Увімкнувся режим «🍂 Жовтень: вільного техніка немає».",
+          "Безпекова ST-01 стоїть під червоною карткою STOP.",
+          "Вільного техніка для перевірки нової редакції зараз немає."
+        ],
+        why: "З жовтня по грудень у досвідчених техніків немає зайвого часу на додаткову роботу.",
+        source: "Жовтень–грудень: немає вільного часу ветеранів (BRA-24); безпекова станція без перевірки не працює (SAN-17)"
+      },
+      en: {
+        title: "October: no technician free — ST-01 goes to STOP",
+        happens: "Peak season arrives (October–December) with no technician free to check; a problem appears on safety station ST-01, so the shift lead withdraws Rev B.",
+        changed: [
+          "Banner activates: '🍂 October: no technician is free'.",
+          "Safety station ST-01 is placed under the red STOP card.",
+          "No qualified technician is available to verify a replacement right now."
+        ],
+        why: "From October through December, experienced technicians have no extra time.",
+        source: "Oct–Dec no extra veteran time (BRA-24); safety stations never run on an unchecked card (SAN-17)"
+      }
+    },
+    {
+      id: "S-11",
+      chapterId: "october",
+      role: ROLES.TECHNICIAN,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      isRefusalStep: true,
+      actions: [
+        { type: "SET_ROLE", role: ROLES.TECHNICIAN },
+        {
+          type: "SAVE_DRAFT",
+          stationId: "ST-01",
+          setupSteps: "Attempted October fix without checker.",
+          preSwitchChecks: "Fume extractor ON."
+        },
+        { type: "VERIFY_EDITION", stationId: "ST-01", expectRefusal: true },
+        { type: "PRINT_UNVERIFIED_ATTEMPT", stationId: "ST-01", expectRefusal: true }
+      ],
+      ua: {
+        title: "Спроба надрукувати неперевірене у жовтні → Відмова",
+        happens: "Хтось намагається швидко «проштовхнути» правку для безпекової ST-01 без перевірки на станції — система блокує і перевірку, і друк.",
+        refusalHeadline: "Система не друкує неперевірене. Станція стоїть під STOP.",
+        changed: [
+          "Перевірка заблокована, бо в жовтні немає вільного техніка.",
+          "Друк неперевіреної чернетки заборонено — безпекова ST-01 лишається під STOP.",
+          "Краще покликати людину, ніж повісити неперевірену картку на небезпечну станцію."
+        ],
+        why: "Для безпекових станцій краще зупинка й жива людина поруч, ніж неперевірена паперова інструкція.",
+        source: "На безпекових станціях — жива людина замість неперевіреної картки (SAN-17; BRA-24)"
+      },
+      en: {
+        title: "Trying to print unchecked in October → Refused",
+        happens: "Someone tries to push through a quick fix for safety station ST-01 without running the station — both verification and printing are refused.",
+        refusalHeadline: "The system will not print unverified cards. The station stays under STOP.",
+        changed: [
+          "Verification is blocked because no qualified technician is free in October.",
+          "Printing an unverified draft is blocked — safety station ST-01 stays on STOP.",
+          "Better a live person or a stopped bench than an unchecked safety card."
+        ],
+        why: "On safety stations, a person must step in rather than hanging an unchecked card.",
+        source: "Safety stations: a person rather than an unchecked card (SAN-17; BRA-24)"
+      }
+    },
+    {
+      id: "S-12",
+      chapterId: "october",
+      role: ROLES.SHIFT_LEAD,
+      focusStationId: "ST-05",
+      changedStationIds: ["ST-05"],
+      showOpenQuestion: true,
+      actions: [
+        { type: "SELECT_STATION", stationId: "ST-05" },
+        { type: "SET_ROLE", role: ROLES.SHIFT_LEAD },
+        { type: "WITHDRAW_CARD", stationId: "ST-05" }
+      ],
+      ua: {
+        title: "А що зі звичайною станцією ST-05 у жовтні?",
+        happens: "Лідер зміни знімає картку на небезпековій ST-05 у жовтні — прототип чесно показує відкрите питання, а не вигадує правило сам.",
+        openQuestionHeadline: "Відкрите питання для Bram і Quality",
+        changed: [
+          "Для звичайної (небезпекової) станції в жовтні ще не узгоджено, чи має вона стояти під STOP.",
+          "Прототип не приймає це рішення автоматично — його мають узгодити Bram і Quality."
+        ],
+        why: "Чесний прототип показує, де правило вже є, а де ще потрібне рішення керівників.",
+        source: "Правило для небезпекових станцій мають визначити разом із Quality (BRA-44)"
+      },
+      en: {
+        title: "What about non-safety station ST-05 in October?",
+        happens: "The shift lead withdraws the card on standard station ST-05 during October — the prototype flags an open question instead of guessing.",
+        openQuestionHeadline: "Open question for Bram & Quality",
+        changed: [
+          "For a non-safety station in October, the hall has not yet decided whether it stays stopped.",
+          "The prototype refuses to auto-decide — Bram and Quality need to agree on this rule."
+        ],
+        why: "An honest prototype highlights open policy questions instead of hiding them.",
+        source: "Station rules are set with Quality and technicians (BRA-44)"
+      }
+    },
+    {
+      id: "S-13",
+      chapterId: "handover",
+      role: ROLES.SHIFT_LEAD,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      actions: [
+        { type: "TOGGLE_OCTOBER_MODE", value: false },
+        { type: "SET_ROLE", role: ROLES.TECHNICIAN },
+        {
+          type: "SAVE_DRAFT",
+          stationId: "ST-01",
+          setupSteps: "Set iron to 325C for lead-free alloy. Clean tip with brass wool. Check stand clip.",
+          preSwitchChecks: "Confirm fume extractor ON, brass wool cup clean, eye protection on."
+        },
+        { type: "VERIFY_EDITION", stationId: "ST-01" },
+        { type: "REHANG_CARD", stationId: "ST-01", spareCount: 2 },
+        {
+          type: "SAVE_DRAFT",
+          stationId: "ST-05",
+          setupSteps: "Seat Glowbot board on pins (blue dot = rev C), close latch, press Green test.",
+          preSwitchChecks: "Confirm 5V supply limit set."
+        },
+        { type: "VERIFY_EDITION", stationId: "ST-05" },
+        { type: "REHANG_CARD", stationId: "ST-05", spareCount: 1 },
+        { type: "SELECT_STATION", stationId: "ST-01" },
+        { type: "SET_ROLE", role: ROLES.SHIFT_LEAD },
+        { type: "HANDOVER_CHECK", stationId: "ST-01", foundRev: "A" }
+      ],
+      ua: {
+        title: "Передача зміни: знайшли стару Rev A на безпековій ST-01",
+        happens: "Коли станції знову працюють (ST-01 на Rev C, ST-05 на Rev B), лідер на перезмінці помічає на ST-01 загублену стару Rev A — і миттєво міняє її на актуальну.",
+        changed: [
+          "Стару Rev A одразу замінили на актуальну Rev C — увесь цех НЕ зупиняють.",
+          "Оскільки ST-01 безпекова, система зафіксувала сигнал «⚠️ Була стара картка» для розбору.",
+          "Велика літера редакції в кутку дозволяє помітити підміну за секунду."
+        ],
+        why: "Знайшов стару картку на перезмінці — міняй одразу, не зупиняй усю лінію; але на безпековій станції випадок фіксується.",
+        source: "Стара картка на перезмінці: замінити, не зупиняти цех (BRA-22; HAL (14 Dec chat))"
+      },
+      en: {
+        title: "Handover check: old Rev A found on safety ST-01",
+        happens: "With stations back up (ST-01 at Rev C, ST-05 at Rev B), the shift lead spots that stray old Rev A hanging on ST-01 and swaps it at once.",
+        changed: [
+          "Old Rev A is swapped straight back to current Rev C — the floor does NOT stop.",
+          "Because ST-01 is a safety station, a '⚠️ Wrong card found' flag is logged for follow-up.",
+          "The huge revision letter in the corner makes an outdated card easy to catch in one second."
+        ],
+        why: "An old card spotted at handover is swapped on the spot without stopping the whole hall; on safety stations it also raises a flag.",
+        source: "Old card at handover: swap it, don't stop the floor (BRA-22; HAL (14 Dec chat))"
+      }
+    },
+    {
+      id: "S-14",
+      chapterId: "handover",
+      role: ROLES.SHIFT_LEAD,
+      focusStationId: "ST-05",
+      changedStationIds: ["ST-05"],
+      actions: [
+        { type: "SELECT_STATION", stationId: "ST-05" },
+        { type: "SET_ROLE", role: ROLES.SHIFT_LEAD },
+        { type: "HANDOVER_CHECK", stationId: "ST-05", foundRev: "A" }
+      ],
+      ua: {
+        title: "Порівняння: стара Rev A на звичайній ST-05",
+        happens: "На звичайній станції ST-05 лідер теж помічає стару Rev A замість Rev B — просто міняє картку без сигналу тривоги.",
+        changed: [
+          "ST-05 одразу отримала актуальну Rev B на гачок.",
+          "Сигнал безпекової зупинки пілота не спрацював — бо станція небезпекова."
+        ],
+        why: "Спокійна заміна без зайвої паніки там, де немає ризику для безпеки.",
+        source: "Стара картка на перезмінці: замінити, не зупиняти цех (BRA-22; HAL (14 Dec chat))"
+      },
+      en: {
+        title: "Contrast: old Rev A on standard ST-05",
+        happens: "On non-safety station ST-05, the shift lead also spots old Rev A instead of Rev B and swaps it without raising a safety alarm.",
+        changed: [
+          "ST-05 immediately gets current Rev B back on the hook.",
+          "No safety stop-condition flag is triggered because ST-05 is a non-safety station."
+        ],
+        why: "Swap it calmly and keep moving where there is no safety hazard.",
+        source: "Old card at handover: swap it, don't stop the floor (BRA-22; HAL (14 Dec chat))"
+      }
+    },
+    {
+      id: "S-15",
+      chapterId: "forbidden",
+      role: ROLES.TECHNICIAN,
+      focusStationId: "ST-03",
+      changedStationIds: ["ST-03"],
+      isRefusalStep: true,
+      actions: [
+        { type: "SELECT_STATION", stationId: "ST-03" },
+        { type: "SET_ROLE", role: ROLES.TECHNICIAN },
+        { type: "PRINT_CARD", stationId: "ST-03", spareCount: 2, expectRefusal: true }
+      ],
+      ua: {
+        title: "Що не дозволено: друк для некласифікованої станції",
+        happens: "Технік намагається надрукувати картку для ST-03 («Стіл огляду плат»), яку ще не класифікували — система відмовляє.",
+        refusalHeadline: "Система не друкує картку для некласифікованої станції.",
+        changed: [
+          "ST-03 залишилась сірою «Не класифіковано» — на гачку порожньо.",
+          "Спочатку техніки та Quality мають вирішити, чи є станція безпековою."
+        ],
+        why: "Жодна картка не потрапляє в цех в обхід класифікації безпеки.",
+        source: "Станції класифікують техніки разом із Quality (BRA-44)"
+      },
+      en: {
+        title: "Not allowed: printing an unclassified station",
+        happens: "A technician tries to print a card for ST-03 (Board inspection bench), which has never been classified — the system refuses.",
+        refusalHeadline: "The system will not print a card for an unclassified station.",
+        changed: [
+          "ST-03 remains grey 'Unclassified' with nothing on its hook.",
+          "Technicians and Quality must classify it first."
+        ],
+        why: "No station card reaches the floor without safety classification.",
+        source: "Technicians and Quality classify stations together (BRA-44)"
+      }
+    },
+    {
+      id: "S-16",
+      chapterId: "forbidden",
+      role: ROLES.SHIFT_LEAD,
+      focusStationId: "ST-01",
+      changedStationIds: ["ST-01"],
+      isRefusalStep: true,
+      showWikiMoment: "TODO_ONLY",
+      actions: [
+        { type: "SELECT_STATION", stationId: "ST-01" },
+        { type: "SET_ROLE", role: ROLES.TECHNICIAN },
+        {
+          type: "SAVE_DRAFT",
+          stationId: "ST-01",
+          setupSteps: "TODO",
+          preSwitchChecks: "None",
+          sourcePageId: "HOL-01034"
+        },
+        { type: "SET_ROLE", role: ROLES.SHIFT_LEAD },
+        { type: "VERIFY_EDITION", stationId: "ST-01", expectRefusal: true },
+        { type: "SET_ROLE", role: ROLES.TECHNICIAN },
+        { type: "PRINT_UNVERIFIED_ATTEMPT", stationId: "ST-01", expectRefusal: true }
+      ],
+      ua: {
+        title: "Що не дозволено: чужа перевірка та друк «TODO» із вікі",
+        happens: "Із вікі беруть найновішу сторінку «TODO», лідер зміни намагається сам її «перевірити», а потім надрукувати неперевіреною — обидві спроби заблоковані.",
+        refusalHeadline: "Обидві спроби заблоковано: перевіряє лише технік, а неперевірене з вікі не друкується.",
+        changed: [
+          "Лідер зміни не може підписати перевірку — це право лише кваліфікованого техніка.",
+          "Найновіша сторінка «TODO» з вікі не стала актуальною і не пішла на друк.",
+          "На гачку ST-01 спокійно залишилась перевірена Rev C."
+        ],
+        why: "Найновіша дата у вікі не робить текст правильним; довіряємо лише перевірці техніка на станції.",
+        source: "Вікі із заглушками (PIP-27, DAT-18); перевірка = запуск станції техніком (HAL-62)"
+      },
+      en: {
+        title: "Not allowed: shift lead verifying & printing wiki 'TODO'",
+        happens: "Someone loads the newest wiki page ('TODO'), the shift lead tries to verify it, and then tries to print it unchecked — both are blocked.",
+        refusalHeadline: "Both attempts blocked: only a technician verifies, and unchecked wiki text never prints.",
+        changed: [
+          "The shift lead cannot verify a card — only a qualified technician who ran the station can.",
+          "The newest-dated 'TODO' wiki page cannot become current or be printed.",
+          "Verified Rev C stays safely on ST-01's hook."
+        ],
+        why: "The newest wiki date never makes a card current; only station verification by a technician does.",
+        source: "Wiki placeholders (PIP-27, DAT-18); verification = running the station (HAL-62)"
+      }
+    }
+  ];
+
+  function runStoryUpTo(stepIndex) {
+    let st = createInitialState();
+    const clamped = Math.max(0, Math.min(STORY_STEPS.length - 1, stepIndex));
+    const stepReports = [];
+    for (let i = 0; i <= clamped; i++) {
+      const step = STORY_STEPS[i];
+      const actionResults = [];
+      for (const act of step.actions) {
+        const { expectRefusal, ...cleanAction } = act;
+        st = reducer(st, cleanAction);
+        const expectedOk = !expectRefusal;
+        const ok = cleanAction.type === "SELECT_STATION" ? true : st.lastResult.ok;
+        actionResults.push({
+          type: cleanAction.type,
+          ok,
+          expectedOk,
+          matched: ok === expectedOk,
+          summary: st.lastResult.summary
+        });
+      }
+      stepReports.push({
+        stepId: step.id,
+        actionResults
+      });
+    }
+    return { state: st, stepReports };
+  }
+
+  return {
+    ROLES,
+    ROLE_LABELS,
+    STATION_CLASS,
+    STOP_CARD_TEXT,
+    PAPER_FOOTER_TEXT,
+    STORY_CHAPTERS,
+    STORY_STEPS,
+    createInitialState,
+    reducer,
+    getStation,
+    getCurrentVerified,
+    computeMetrics,
+    formatCouncilCount,
+    runStoryUpTo
+  };
+})();
+</script>
+
+<!-- ====================================================================== -->
+<!-- UI SHELL: STORY-FIRST BILINGUAL (UA/EN) INTERFACE + COLLAPSED SANDBOX  -->
+<!-- ====================================================================== -->
+<script id="bench-guide-ui">
+(() => {
+  const L = BenchGuideLogic;
+
+  const STATION_META = {
+    "ST-01": { icon: "🔌", ua: "Паяльна станція 1", en: "Soldering iron bench 1" },
+    "ST-02": { icon: "♨️", ua: "Піч оплавлення A", en: "Reflow oven line A" },
+    "ST-03": { icon: "🔍", ua: "Стіл огляду плат", en: "Board inspection bench" },
+    "ST-04": { icon: "🔋", ua: "Полиця батарей", en: "Battery tray shelf" },
+    "ST-05": { icon: "🎛️", ua: "Тестовий стенд Glowbot A", en: "Glowbot test jig A" },
+    "ST-06": { icon: "📋", ua: "Стіл обліку браку (FORGE)", en: "Reject logging desk (FORGE)" },
+    "ST-07": { icon: "📦", ua: "Стіл комплектації", en: "Component kitting bench" },
+    "ST-08": { icon: "🎁", ua: "Фінальне пакування", en: "Final packing bench" },
+    "ST-09": { icon: "🗜️", ua: "Запаювач антистатичних пакетів", en: "Static-safe bag sealer" }
+  };
+
+  const STORY_STATION_IDS = ["ST-01", "ST-02", "ST-03", "ST-04", "ST-05", "ST-06"];
+
+  const T = {
+    ua: {
+      pageTitle: "Bench Guide — Прототип карткового процесу",
+      protoBanner: "ПРОТОТИП · синтетичні дані · без AI",
+      topAbout: "Що це?",
+      startKicker: "Що це? · North Pole Enterprises · Цех Електроніки",
+      startTitle: "Bench Guide — прості перевірені картки на кожній станції",
+      startP1:
+        "Нові сезонні ельфи налаштовують станції за ламінованою паперовою карткою, що висить прямо на гачку. Раніше картки застарівали, у вікі лежали суперечливі версії, техніки щодня відповідали на ті самі питання, а їхні знання зникали, коли вони йшли.",
+      startP2:
+        "Bench Guide — невеликий офісний додаток (без AI). Технік пише картку, особисто перевіряє її запуском станції та друкує з великою літерою редакції (Rev A, Rev B). Неперевірене не друкується. Якщо картка хибна — лідер зміни знімає її і вішає червону картку STOP.",
+      startP3:
+        "У жовтні, коли немає вільного техніка, безпекові станції залишаються під STOP замість неперевіреної картки. Цех бачить лише загальні цифри по станціях, ніколи — дані про окремих ельфів (числа менші за 5 приховані).",
+      flowLabel: "Як це працює — одним поглядом",
+      flowWiki: "📚 Вікі (необов'язково)",
+      flowWrite: "✏️ Технік пише картку",
+      flowVerify: "🔧 Перевіряє на станції",
+      flowPrint: "🖨️ Друкує Rev A",
+      flowHook: "🪝 Картка на гачку",
+      flowProblem: "Якщо знайдено помилку",
+      flowWithdraw: "📋 Лідер зміни знімає",
+      flowStop: "⛔ Картка STOP",
+      flowRevB: "✅ Нова Rev B",
+      startBtn: "Почати історію →",
+      startHint: "6 коротких розділів · близько 2 хвилин",
+      chapterPrefix: "Розділ",
+      stepCounter: (n, total) => `Крок ${n} з ${total}`,
+      restartLink: "Почати спочатку",
+      backBtn: "← Назад",
+      nextBtn: "Далі →",
+      finishBtn: "Почати спочатку ↺",
+      openSandboxBtn: "Відкрити пісочницю 🧪",
+      nextPreview: (title) => `Далі: ${title}`,
+      whatChanged: "✨ Що змінилось",
+      refusedBox: "⛔ Система не дозволила",
+      openQBox: "❓ Відкрите питання",
+      whyLabel: "Чому так:",
+      octoberTitle: "🍂 Жовтень: вільного техніка немає",
+      octoberSub: "Перевірка нових карток вимкнена. Безпекові станції без перевіреної картки залишаються під STOP.",
+      octoberOn: "Увімкнено",
+      wikiCallout: "Найновіша дата ≠ правильна. Актуальна лише перевірена техніком картка.",
+      wikiHeader: "Уривок із внутрішньої вікі The Hollow (синтетичні дані)",
+      flagPlaceholder: "Заглушка",
+      flagNoOwner: "Без власника",
+      flagAnother: "Є інша версія",
+      flagNewest: (d) => `Найновіша дата: ${d}`,
+      wikiEdited: "Змінено:",
+      wikiOwner: "Власник:",
+      wikiNoOwnerText: "немає",
+      hallTitle: "Цех Електроніки",
+      hallSubStory: "6 станцій в історії · натисніть на плитку, щоб подивитися її картку",
+      hallSubSandbox: "Усі 9 станцій (режим пісочниці) · натисніть на плитку для вибору",
+      statusUnclassified: "Не класифіковано",
+      statusClassifiedEmpty: "Класифіковано · без картки",
+      statusDraft: "Чернетка, не перевірено",
+      statusVerified: (rev) => `✓ Rev ${rev} перевірено`,
+      statusVerifiedReady: (rev) => `✓ Rev ${rev} перевірено (до друку)`,
+      statusStop: "⛔ STOP",
+      badgeSafety: "🛡 безпекова",
+      badgeStandard: "звичайна",
+      badgeDraftExtra: "+ чернетка",
+      drawerOld: (n) => `🗄️ ${n} старі`,
+      drawerZero: "🗄️ 0",
+      alertWrongCard: "⚠️ На перезмінці була стара картка",
+      alertOpenQ: "❓ Відкрите питання: Bram + Quality",
+      paperTitle: "Що висить на гачку станції",
+      paperCaptionActive:
+        "Так виглядає ламінована паперова картка на гачку станції. У цеху текст англійською — новий ельф бачить лише папір, без екранів.",
+      paperCaptionStop:
+        "Червона картка STOP на гачку: «Станцію зараз не перевірено. Не запускайте її. Покличте лідера зміни.»",
+      paperCaptionEmpty:
+        "На гачку цієї станції зараз порожньо: некласифіковану або неперевірену картку надрукувати неможливо.",
+      paperReadyNote: "Редакція перевірена в офісі — залишилося надрукувати й повісити на гачок.",
+      paperEmptyUnclassTitle: "Не класифіковано — картку не можна друкувати",
+      paperEmptyUnclassDesc: "Спочатку Quality разом із техніками мають визначити, чи є ця станція безпековою.",
+      paperEmptyDraftTitle: "Чернетка ще не перевірена на станції",
+      paperEmptyDraftDesc: "Технік має особисто прогнати кроки на станції, перш ніж картка стане доступною для друку.",
+      paperEmptyNoneTitle: "Перевіреної картки ще немає",
+      paperEmptyNoneDesc: "Напишіть чернетку й перевірте її запуском станції, щоб створити Rev A.",
+      orientationTitle: "📄 Пам'ятка першої години + стрічка змін",
+      orientationDesc: "Роздається всім новачкам без списку отримувачів: підказує актуальну редакцію на кожній станції.",
+      metricsTitle: "Що бачить цех",
+      metricVerified: "Станцій із перевіреною карткою",
+      metricStop: "Станцій під STOP",
+      metricSpares: "Старих копій не повернуто",
+      metricsCouncilNote:
+        "Числа менші за 5 приховані — правило Works Council (EIR-05); даних про окремих ельфів немає.",
+      councilHidden: "<5 (приховано)",
+      noInScope: "Ще немає",
+      roles: {
+        TECHNICIAN: "🔧 Технік",
+        SHIFT_LEAD: "📋 Лідер зміни",
+        QUALITY_TECH: "✅ Quality + Техніки"
+      },
+      sandboxTitle: "🧪 Пісочниця (для допитливих)",
+      sandboxHint: "Вільна гра: ролі, усі 9 станцій, жовтень та журнал подій",
+      sbRole: "Хто діє:",
+      sbStation: "Станція:",
+      sbOctoberOn: "🍂 Жовтень: УВІМК",
+      sbOctoberOff: "🍂 Жовтень: вимк",
+      sbReset: "Скинути все",
+      sbClassifyTitle: "1. Класифікувати станцію (Quality + Техніки)",
+      sbMarkSafety: "Позначити як 🛡 безпекову",
+      sbMarkStandard: "Позначити як звичайну",
+      sbDraftTitle: "2. Написати та перевірити картку (Технік)",
+      sbStepsPh: "Кроки налаштування станції...",
+      sbChecksPh: "Перевірки перед увімкненням...",
+      sbSaveDraft: "Зберегти чернетку",
+      sbVerify: "Перевірити на станції",
+      sbTryUnverified: "Спробувати друк без перевірки",
+      sbPrintTitle: "3. Гачок, картка STOP та запасні копії",
+      sbSparesLbl: "Запасних у шухляду:",
+      sbPrintCard: "Надрукувати перевірену картку",
+      sbWithdraw: "Зняти картку → STOP (Лідер)",
+      sbRehang: "Повісити нову редакцію",
+      sbReturnSpare: "Повернули стару копію (-1)",
+      sbHandoverTitle: "4. Передача зміни та пам'ятка",
+      sbFoundRev: "Знайдено на гачку:",
+      sbRunHandover: "Перевірити на перезмінці (Лідер)",
+      sbOrientation: "Надрукувати пам'ятку для всіх",
+      sbWikiTitle: "5. Вікі The Hollow (необов'язкова підказка)",
+      sbUseWiki: "Скопіювати в чернетку",
+      sbLogTitle: "Журнал дій (найновіші зверху)",
+      sbLastOk: "Що щойно сталося",
+      sbLastRefused: "Система відмовила",
+      sbBackToStory: "Повернутися до історії"
+    },
+    en: {
+      pageTitle: "Bench Guide — Station Card Prototype",
+      protoBanner: "PROTOTYPE · synthetic data · no AI",
+      topAbout: "What is this?",
+      startKicker: "What is this? · North Pole Enterprises · Electronics Hall",
+      startTitle: "Bench Guide — trusted laminated cards at every station",
+      startP1:
+        "New seasonal elves set up stations using a laminated paper card hanging right on the hook. Today cards go stale, the internal wiki has conflicting copies, technicians answer the same questions all day, and their know-how walks out the door when they retire.",
+      startP2:
+        "Bench Guide is a small office app (no AI). A technician writes a station card, verifies it by actually running the station, and prints it with a big revision letter (Rev A, Rev B). Unverified cards cannot be printed. If a card is wrong, the shift lead pulls it and hangs a red STOP card.",
+      startP3:
+        "In October, when no technician is free to check, safety stations stay under STOP instead of getting an unchecked card. The hall only sees station-level totals, never data about individual elves (counts under 5 are hidden).",
+      flowLabel: "How it works at a glance",
+      flowWiki: "📚 Wiki (optional source)",
+      flowWrite: "✏️ Technician writes card",
+      flowVerify: "🔧 Verifies at station",
+      flowPrint: "🖨️ Prints Rev A",
+      flowHook: "🪝 Card on station hook",
+      flowProblem: "If a problem is found",
+      flowWithdraw: "📋 Shift lead withdraws",
+      flowStop: "⛔ STOP card",
+      flowRevB: "✅ New Rev B",
+      startBtn: "Start the story →",
+      startHint: "6 short chapters · about 2 minutes",
+      chapterPrefix: "Chapter",
+      stepCounter: (n, total) => `Step ${n} of ${total}`,
+      restartLink: "Start over",
+      backBtn: "← Back",
+      nextBtn: "Next →",
+      finishBtn: "Start over ↺",
+      openSandboxBtn: "Open Sandbox 🧪",
+      nextPreview: (title) => `Next: ${title}`,
+      whatChanged: "✨ What changed",
+      refusedBox: "⛔ Action refused",
+      openQBox: "❓ Open question",
+      whyLabel: "Why:",
+      octoberTitle: "🍂 October: no technician is free",
+      octoberSub: "Verification is disabled. Withdrawn safety stations stay under STOP instead of getting an unchecked card.",
+      octoberOn: "Active",
+      wikiCallout: "Newest date ≠ correct. Only a technician-verified card is current.",
+      wikiHeader: "Sample from The Hollow internal wiki (synthetic data)",
+      flagPlaceholder: "Placeholder",
+      flagNoOwner: "No owner",
+      flagAnother: "Another version",
+      flagNewest: (d) => `Newest date: ${d}`,
+      wikiEdited: "Edited:",
+      wikiOwner: "Owner:",
+      wikiNoOwnerText: "none",
+      hallTitle: "Electronics Hall",
+      hallSubStory: "6 story stations · click any tile to inspect its hanging card",
+      hallSubSandbox: "All 9 stations (sandbox open) · click any tile to select",
+      statusUnclassified: "Unclassified",
+      statusClassifiedEmpty: "Classified · no card yet",
+      statusDraft: "Draft, not checked",
+      statusVerified: (rev) => `✓ Rev ${rev} verified`,
+      statusVerifiedReady: (rev) => `✓ Rev ${rev} verified (ready to print)`,
+      statusStop: "⛔ STOP",
+      badgeSafety: "🛡 safety",
+      badgeStandard: "standard",
+      badgeDraftExtra: "+ draft",
+      drawerOld: (n) => `🗄️ ${n} old`,
+      drawerZero: "🗄️ 0",
+      alertWrongCard: "⚠️ Wrong card caught at handover",
+      alertOpenQ: "❓ Open question: Bram + Quality",
+      paperTitle: "What hangs on the station hook",
+      paperCaptionActive:
+        "This laminated paper card hangs on the hook at the station. New seasonal elves only ever see paper on the floor — no screens.",
+      paperCaptionStop:
+        "Red STOP card on the hook: nobody starts this station until a checked card replaces it.",
+      paperCaptionEmpty:
+        "Nothing hangs on this hook yet: unclassified or unverified cards cannot be printed.",
+      paperReadyNote: "Verified in the office — ready to print and hang on the hook.",
+      paperEmptyUnclassTitle: "Unclassified — cannot print a card",
+      paperEmptyUnclassDesc: "Quality and technicians must classify this station as safety or standard first.",
+      paperEmptyDraftTitle: "Draft is not verified at the station yet",
+      paperEmptyDraftDesc: "A qualified technician must run the station before this draft can be printed.",
+      paperEmptyNoneTitle: "No verified card yet",
+      paperEmptyNoneDesc: "Write a draft and verify it by running the station to create Rev A.",
+      orientationTitle: "📄 First-Hour Walk + What-changed strip",
+      orientationDesc: "Handed to everyone with no recipient list: shows the current revision at each station.",
+      metricsTitle: "What the hall sees",
+      metricVerified: "Stations with a checked card",
+      metricStop: "Stations under STOP",
+      metricSpares: "Old copies not returned",
+      metricsCouncilNote:
+        "Counts under 5 are hidden — Works Council rule (EIR-05); no data about individual elves.",
+      councilHidden: "<5 (hidden)",
+      noInScope: "None yet",
+      roles: {
+        TECHNICIAN: "🔧 Technician",
+        SHIFT_LEAD: "📋 Shift Lead",
+        QUALITY_TECH: "✅ Quality + Technicians"
+      },
+      sandboxTitle: "🧪 Sandbox (for the curious)",
+      sandboxHint: "Free play: roles, all 9 stations, October toggle & plain event log",
+      sbRole: "Acting as:",
+      sbStation: "Station:",
+      sbOctoberOn: "🍂 October: ON",
+      sbOctoberOff: "🍂 October: off",
+      sbReset: "Reset all",
+      sbClassifyTitle: "1. Classify station (Quality + Technicians)",
+      sbMarkSafety: "Mark as 🛡 safety",
+      sbMarkStandard: "Mark as standard",
+      sbDraftTitle: "2. Write & verify card (Technician)",
+      sbStepsPh: "Station setup steps...",
+      sbChecksPh: "Pre-switch-on checks...",
+      sbSaveDraft: "Save draft",
+      sbVerify: "Verify at station",
+      sbTryUnverified: "Try printing unverified",
+      sbPrintTitle: "3. Hook, STOP card & spare copies",
+      sbSparesLbl: "Spares for drawer:",
+      sbPrintCard: "Print verified card",
+      sbWithdraw: "Withdraw → STOP (Lead)",
+      sbRehang: "Re-hang verified edition",
+      sbReturnSpare: "Old spare returned (-1)",
+      sbHandoverTitle: "4. Shift handover & orientation",
+      sbFoundRev: "Found on hook:",
+      sbRunHandover: "Run handover check (Lead)",
+      sbOrientation: "Print orientation pack",
+      sbWikiTitle: "5. The Hollow wiki (optional reference)",
+      sbUseWiki: "Copy to draft",
+      sbLogTitle: "Event log (newest first)",
+      sbLastOk: "What just happened",
+      sbLastRefused: "Action refused",
+      sbBackToStory: "Return to story"
+    }
+  };
+
+  let lang = "ua";
+  let screen = "start"; // "start" | "story"
+  let storyIndex = 0;
+  let state = L.createInitialState();
+  let changedTiles = [];
+  let sandboxDirty = false;
+  let draftForm = { setupSteps: "", preSwitchChecks: "", sourcePageId: "" };
+  let spareInput = 2;
+  let handoverRevInput = "A";
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function t() {
+    return T[lang];
+  }
+
+  function stationName(st) {
+    const m = STATION_META[st.id];
+    return m ? m[lang] : st.name;
+  }
+
+  function stationIcon(st) {
+    const m = STATION_META[st.id];
+    return m ? m.icon : "⚙️";
+  }
+
+  function localizeCouncilValue(val) {
+    if (val === "<5 (hidden)") return t().councilHidden;
+    if (val === "No stations in scope yet") return t().noInScope;
+    return val;
+  }
+
+  function roleChipClass(role) {
+    if (role === L.ROLES.SHIFT_LEAD) return "role-chip lead";
+    if (role === L.ROLES.QUALITY_TECH) return "role-chip quality";
+    return "role-chip";
+  }
+
+  function loadStoryStep(idx) {
+    const clamped = Math.max(0, Math.min(L.STORY_STEPS.length - 1, idx));
+    storyIndex = clamped;
+    screen = "story";
+    sandboxDirty = false;
+    const res = L.runStoryUpTo(clamped);
+    state = res.state;
+    const step = L.STORY_STEPS[clamped];
+    changedTiles = step.changedStationIds || [];
+    if (step.focusStationId) {
+      state = L.reducer(state, { type: "SELECT_STATION", stationId: step.focusStationId });
+    }
+    syncDraftForm();
+    render();
+  }
+
+  function goToChapter(chapterId) {
+    const idx = L.STORY_STEPS.findIndex((s) => s.chapterId === chapterId);
+    if (idx >= 0) loadStoryStep(idx);
+  }
+
+  function dispatchSandbox(action) {
+    const prevStationId = action.stationId || null;
+    state = L.reducer(state, action);
+    sandboxDirty = true;
+    changedTiles = prevStationId ? [prevStationId] : [];
+    syncDraftForm();
+    render();
+  }
+
+  function syncDraftForm() {
+    const st = L.getStation(state, state.selectedStationId);
+    if (st && st.draft) {
+      draftForm.setupSteps = st.draft.setupSteps;
+      draftForm.preSwitchChecks = st.draft.preSwitchChecks;
+      draftForm.sourcePageId = st.draft.sourcePageId || "";
+    }
+  }
+
+  function renderTopBar() {
+    document.documentElement.lang = lang === "ua" ? "uk" : "en";
+    document.title = t().pageTitle;
+    document.getElementById("proto-banner-text").textContent = t().protoBanner;
+    const aboutBtn = document.getElementById("top-about-btn");
+    aboutBtn.textContent = t().topAbout;
+    aboutBtn.classList.toggle("hidden", screen === "start");
+    document.getElementById("lang-ua").classList.toggle("active", lang === "ua");
+    document.getElementById("lang-en").classList.toggle("active", lang === "en");
+  }
+
+  function renderStartScreen() {
+    const el = document.getElementById("start-view");
+    const s = t();
+    el.classList.toggle("hidden", screen !== "start");
+    if (screen !== "start") return;
+
+    el.innerHTML = `
+      <div class="hero-card">
+        <span class="hero-kicker">${esc(s.startKicker)}</span>
+        <h1>${esc(s.startTitle)}</h1>
+        <p class="hero-lead">${esc(s.startP1)}</p>
+        <p class="hero-lead">${esc(s.startP2)}</p>
+        <p class="hero-lead-muted">${esc(s.startP3)}</p>
+
+        <div class="flow-wrap">
+          <div class="flow-label">${esc(s.flowLabel)}</div>
+          <div class="flow-row">
+            <span class="flow-node optional">${esc(s.flowWiki)}</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node">${esc(s.flowWrite)}</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node">${esc(s.flowVerify)}</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node ok">${esc(s.flowPrint)}</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node ok">${esc(s.flowHook)}</span>
+          </div>
+          <div class="flow-row">
+            <span class="flow-branch-tag">${esc(s.flowProblem)}</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node">${esc(s.flowWithdraw)}</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node stop">${esc(s.flowStop)}</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node ok">${esc(s.flowRevB)}</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-primary btn-lg" id="start-story-btn" type="button">${esc(s.startBtn)}</button>
+          <span class="hero-cta-hint">${esc(s.startHint)}</span>
+        </div>
+      </div>
+    `;
+
+    el.querySelector("#start-story-btn").addEventListener("click", () => {
+      loadStoryStep(0);
+    });
+  }
+
+  function renderChaptersBar() {
+    const el = document.getElementById("chapters-bar");
+    const curStep = L.STORY_STEPS[storyIndex];
+    const curChapterIdx = L.STORY_CHAPTERS.findIndex((c) => c.id === curStep.chapterId);
+
+    el.innerHTML = L.STORY_CHAPTERS.map((ch, idx) => {
+      const cls =
+        idx === curChapterIdx
+          ? "chapter-pill active"
+          : idx < curChapterIdx
+          ? "chapter-pill done"
+          : "chapter-pill";
+      const prefix = idx < curChapterIdx ? "✓ " : "";
+      return `
+        <button class="${cls}" type="button" data-ch="${ch.id}">
+          <span class="ch-num">${prefix}${esc(t().chapterPrefix)} ${ch.num}</span>
+          <span>${esc(ch[lang])}</span>
+        </button>
+      `;
+    }).join("");
+
+    el.querySelectorAll("button[data-ch]").forEach((btn) => {
+      btn.addEventListener("click", () => goToChapter(btn.dataset.ch));
+    });
+  }
+
+  function renderOctoberBanner() {
+    const el = document.getElementById("october-banner-slot");
+    if (!state.octoberMode) {
+      el.innerHTML = "";
+      return;
+    }
+    const s = t();
+    el.innerHTML = `
+      <div class="october-banner">
+        <div>
+          <strong>${esc(s.octoberTitle)}</strong>
+          <span>${esc(s.octoberSub)}</span>
+        </div>
+        <span class="october-switch-pill">${esc(s.octoberOn)}</span>
+      </div>
+    `;
+  }
+
+  function renderWikiMomentHtml(mode) {
+    const s = t();
+    const targetIds =
+      mode === "TODO_ONLY"
+        ? ["HOL-01034", "HOL-90000"]
+        : ["HOL-90000", "HOL-90001", "HOL-90002", "HOL-01034"];
+    const pages = targetIds
+      .map((id) => state.hollowPages.find((p) => p.page_id === id))
+      .filter(Boolean);
+
+    const cards = pages
+      .map((p) => {
+        const flags = [];
+        if (p.flags.placeholder) {
+          flags.push(`<span class="flag-pill danger">${esc(s.flagPlaceholder)}</span>`);
+        }
+        if (p.flags.noOwner) {
+          flags.push(`<span class="flag-pill warn">${esc(s.flagNoOwner)}</span>`);
+        }
+        if (p.flags.anotherVersionExists) {
+          flags.push(`<span class="flag-pill">${esc(s.flagAnother)}</span>`);
+        }
+        if (p.flags.isNewestDate) {
+          flags.push(`<span class="flag-pill danger">${esc(s.flagNewest(p.last_edited))}</span>`);
+        }
+        const ownerDisplay = p.flags.noOwner ? s.wikiNoOwnerText : p.owner;
+        return `
+          <div class="wiki-card ${p.flags.isNewestDate ? "newest" : ""}">
+            <div class="wiki-card-title">${esc(p.title)}</div>
+            <div class="wiki-card-meta">
+              <span class="mono">${esc(p.page_id)}</span> · ${esc(s.wikiEdited)} <strong>${esc(p.last_edited)}</strong> · ${esc(s.wikiOwner)} ${esc(ownerDisplay)}
+            </div>
+            <div class="wiki-flags">${flags.join("")}</div>
+            <div class="wiki-snippet">${esc(p.text)}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="wiki-moment">
+        <div class="wiki-callout">⚠️ ${esc(s.wikiCallout)}</div>
+        <div class="muted" style="font-size:13px; margin-bottom:10px;">${esc(s.wikiHeader)}</div>
+        <div class="wiki-grid">${cards}</div>
+      </div>
+    `;
+  }
+
+  function renderStoryStep() {
+    const el = document.getElementById("story-step-slot");
+    const step = L.STORY_STEPS[storyIndex];
+    const copy = step[lang];
+    const s = t();
+    const isLast = storyIndex === L.STORY_STEPS.length - 1;
+    const nextStep = !isLast ? L.STORY_STEPS[storyIndex + 1] : null;
+
+    let resultBoxClass = "changed-box";
+    let resultBoxTitle = s.whatChanged;
+    let extraHeadline = "";
+    if (step.isRefusalStep) {
+      resultBoxClass = "changed-box refusal";
+      resultBoxTitle = s.refusedBox;
+      if (copy.refusalHeadline) {
+        extraHeadline = `<div class="refusal-headline">${esc(copy.refusalHeadline)}</div>`;
+      }
+    } else if (step.showOpenQuestion) {
+      resultBoxClass = "changed-box open-q";
+      resultBoxTitle = s.openQBox;
+      if (copy.openQuestionHeadline) {
+        extraHeadline = `<div class="open-q-headline">${esc(copy.openQuestionHeadline)}</div>`;
+      }
+    }
+
+    const bulletsHtml = copy.changed.map((line) => `<li>${esc(line)}</li>`).join("");
+    const wikiHtml = step.showWikiMoment ? renderWikiMomentHtml(step.showWikiMoment) : "";
+
+    const sandboxNotice = sandboxDirty
+      ? `<div class="changed-box open-q" style="margin-bottom:14px;">
+           <div class="changed-box-title">🧪 ${esc(s.sandboxTitle)}</div>
+           <div>${esc(state.lastResult.summary)}</div>
+           <div style="margin-top:8px;">
+             <button class="btn btn-sm" id="resync-story-btn" type="button">${esc(s.sbBackToStory)}</button>
+           </div>
+         </div>`
+      : "";
+
+    el.innerHTML = `
+      <div class="story-card">
+        <div class="story-meta">
+          <div class="story-meta-left">
+            <span class="step-counter">${esc(s.stepCounter(storyIndex + 1, L.STORY_STEPS.length))}</span>
+            <span class="${roleChipClass(step.role)}">${esc(s.roles[step.role])}</span>
+          </div>
+          <button class="link-btn" id="restart-story-link" type="button">${esc(s.restartLink)}</button>
+        </div>
+
+        <h2 class="story-title">${esc(copy.title)}</h2>
+        <p class="story-happens">${esc(copy.happens)}</p>
+
+        ${sandboxNotice}
+
+        <div class="${resultBoxClass}">
+          <div class="changed-box-title">${esc(resultBoxTitle)}</div>
+          ${extraHeadline}
+          <ul>${bulletsHtml}</ul>
+        </div>
+
+        ${wikiHtml}
+
+        <div class="why-box">
+          <strong>${esc(s.whyLabel)}</strong> ${esc(copy.why)}
+          <span class="why-source">${esc(copy.source)}</span>
+        </div>
+
+        <div class="story-nav">
+          <button class="btn" id="prev-step-btn" type="button">${esc(s.backBtn)}</button>
+          <div class="story-nav-right">
+            ${nextStep ? `<span class="next-hint">${esc(s.nextPreview(nextStep[lang].title))}</span>` : ""}
+            ${
+              isLast
+                ? `<button class="btn" id="open-sandbox-from-end" type="button">${esc(s.openSandboxBtn)}</button>
+                   <button class="btn btn-primary btn-lg" id="next-step-btn" type="button">${esc(s.finishBtn)}</button>`
+                : `<button class="btn btn-primary btn-lg" id="next-step-btn" type="button">${esc(s.nextBtn)}</button>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.querySelector("#restart-story-link").addEventListener("click", () => loadStoryStep(0));
+    el.querySelector("#prev-step-btn").addEventListener("click", () => {
+      if (storyIndex === 0) {
+        screen = "start";
+        render();
+      } else {
+        loadStoryStep(storyIndex - 1);
+      }
+    });
+    el.querySelector("#next-step-btn").addEventListener("click", () => {
+      if (isLast) {
+        loadStoryStep(0);
+      } else {
+        loadStoryStep(storyIndex + 1);
+      }
+    });
+    const openSbBtn = el.querySelector("#open-sandbox-from-end");
+    if (openSbBtn) {
+      openSbBtn.addEventListener("click", () => {
+        const det = document.getElementById("sandbox-details");
+        det.open = true;
+        render();
+        det.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    const resyncBtn = el.querySelector("#resync-story-btn");
+    if (resyncBtn) {
+      resyncBtn.addEventListener("click", () => loadStoryStep(storyIndex));
+    }
+  }
+
+  function renderHallTiles() {
+    const s = t();
+    const sandboxOpen = document.getElementById("sandbox-details").open;
+    document.getElementById("hall-heading").textContent = s.hallTitle;
+    document.getElementById("hall-sub").textContent = sandboxOpen ? s.hallSubSandbox : s.hallSubStory;
+
+    const visibleStations = sandboxOpen
+      ? state.stations
+      : state.stations.filter((st) => STORY_STATION_IDS.includes(st.id));
+
+    const el = document.getElementById("hall-tiles");
+    el.innerHTML = visibleStations
+      .map((st) => {
+        const cur = L.getCurrentVerified(st);
+        const isSelected = st.id === state.selectedStationId;
+        const isChanged = changedTiles.includes(st.id);
+
+        let statusClass = "unclassified";
+        let statusText = s.statusUnclassified;
+
+        if (st.hook.status === "STOP_CARD") {
+          statusClass = "stop";
+          statusText = s.statusStop;
+        } else if (st.hook.status === "ACTIVE" && cur) {
+          statusClass = "verified";
+          statusText = s.statusVerified(st.hook.rev);
+        } else if (cur) {
+          statusClass = "verified";
+          statusText = s.statusVerifiedReady(cur.rev);
+        } else if (st.draft) {
+          statusClass = "draft";
+          statusText = s.statusDraft;
+        } else if (st.stationClass !== L.STATION_CLASS.UNCLASSIFIED) {
+          statusClass = "unclassified";
+          statusText = s.statusClassifiedEmpty;
+        }
+
+        const classBadge =
+          st.stationClass === L.STATION_CLASS.SAFETY
+            ? `<span class="safety-badge">${esc(s.badgeSafety)}</span>`
+            : st.stationClass === L.STATION_CLASS.NON_SAFETY
+            ? `<span class="standard-badge">${esc(s.badgeStandard)}</span>`
+            : "";
+
+        const extraDraft =
+          cur && st.draft ? `<span class="standard-badge">${esc(s.badgeDraftExtra)}</span>` : "";
+
+        const drawerHtml =
+          st.unrecoveredSpares > 0
+            ? `<span class="drawer-badge has-old">${esc(s.drawerOld(st.unrecoveredSpares))}</span>`
+            : `<span class="drawer-badge">${esc(s.drawerZero)}</span>`;
+
+        const alertHtml =
+          st.wrongCardFlagCount > 0
+            ? `<div class="tile-alert">${esc(s.alertWrongCard)}</div>`
+            : state.octoberMode &&
+              st.hook.status === "STOP_CARD" &&
+              st.stationClass === L.STATION_CLASS.NON_SAFETY
+            ? `<div class="tile-alert open-q">${esc(s.alertOpenQ)}</div>`
+            : "";
+
+        const tileCls = [
+          "station-tile",
+          isSelected ? "selected" : "",
+          isChanged ? "just-changed" : "",
+          st.hook.status === "STOP_CARD" ? "is-stop" : ""
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        return `
+          <button class="${tileCls}" type="button" data-tile="${st.id}">
+            <div class="tile-top">
+              <div class="tile-name-wrap">
+                <span class="tile-icon">${stationIcon(st)}</span>
+                <div>
+                  <div class="tile-name">${esc(stationName(st))}</div>
+                  <div class="tile-id">${esc(st.id)}</div>
+                </div>
+              </div>
+            </div>
+            <div class="tile-status ${statusClass}">${esc(statusText)}</div>
+            <div class="tile-footer">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">${classBadge}${extraDraft}</div>
+              ${drawerHtml}
+            </div>
+            ${alertHtml}
+          </button>
+        `;
+      })
+      .join("");
+
+    el.querySelectorAll("button[data-tile]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state = L.reducer(state, { type: "SELECT_STATION", stationId: btn.dataset.tile });
+        syncDraftForm();
+        renderHallTiles();
+        renderPaperCard();
+        renderSandbox();
+      });
+    });
+  }
+
+  function renderPaperCard() {
+    const el = document.getElementById("paper-card-panel");
+    const st = L.getStation(state, state.selectedStationId);
+    const cur = L.getCurrentVerified(st);
+    const s = t();
+
+    let innerCard = "";
+    let caption = s.paperCaptionEmpty;
+
+    if (st.hook.status === "STOP_CARD") {
+      caption = s.paperCaptionStop;
+      const octExtra =
+        state.octoberMode && st.stationClass === L.STATION_CLASS.NON_SAFETY
+          ? `<div class="tile-alert open-q" style="margin-top:10px;">${esc(s.alertOpenQ)}</div>`
+          : state.octoberMode && st.stationClass === L.STATION_CLASS.SAFETY
+          ? `<div class="tile-alert" style="margin-top:10px;">${esc(s.octoberTitle)}</div>`
+          : "";
+      innerCard = `
+        <div class="paper-card stop-card">
+          <div class="paper-top">
+            <div>
+              <div class="paper-kicker">${esc(st.id)} · ${esc(st.stationClass)}</div>
+              <div class="paper-station-name">${esc(st.name)}</div>
+            </div>
+            <div class="paper-rev-stamp stop">⛔ STOP</div>
+          </div>
+          <div class="stop-message">${esc(L.STOP_CARD_TEXT)}</div>
+          <div class="paper-meta">
+            Withdrawn: Rev ${esc(st.hook.withdrawnRev)} · Unrecovered old spares: <strong>${st.unrecoveredSpares}</strong>
+          </div>
+          ${octExtra}
+        </div>
+      `;
+    } else if (cur) {
+      caption = s.paperCaptionActive;
+      const historyLine = st.editions.map((e) => `Rev ${e.rev}`).join(" → ");
+      const notYetHungBanner =
+        st.hook.status !== "ACTIVE"
+          ? `<div class="tile-alert open-q" style="margin-bottom:10px;">${esc(s.paperReadyNote)}</div>`
+          : "";
+      innerCard = `
+        ${notYetHungBanner}
+        <div class="paper-card">
+          <div class="paper-top">
+            <div>
+              <div class="paper-kicker">${esc(st.id)} · ${esc(st.stationClass)} · Electronics Hall</div>
+              <div class="paper-station-name">${esc(st.name)}</div>
+              <div class="paper-meta">
+                Verified: <strong>${esc(cur.verifiedDate)}</strong> · By: <strong>${esc(cur.verifierRole)}</strong>
+              </div>
+            </div>
+            <div class="paper-rev-stamp">Rev ${esc(cur.rev)}</div>
+          </div>
+
+          <div class="paper-section">
+            <h4>Setup steps</h4>
+            <div class="paper-section-body">${esc(cur.setupSteps)}</div>
+          </div>
+
+          <div class="paper-section">
+            <h4>Pre-switch-on checks</h4>
+            <div class="paper-section-body">${esc(cur.preSwitchChecks)}</div>
+          </div>
+
+          <div class="paper-section">
+            <h4>Fixed safety (Quality)</h4>
+            <div class="paper-safety-box">${esc(st.fixedSafetyText)}</div>
+          </div>
+
+          <div class="paper-section">
+            <h4>Who to call</h4>
+            <div class="paper-section-body">${esc(st.whoToCallRole)}</div>
+          </div>
+
+          <div class="paper-footer">${esc(L.PAPER_FOOTER_TEXT)}</div>
+          <div class="paper-meta" style="margin-top:8px;">History kept: ${esc(historyLine)}</div>
+        </div>
+      `;
+    } else if (st.stationClass === L.STATION_CLASS.UNCLASSIFIED) {
+      innerCard = `
+        <div class="paper-card empty-card">
+          <div class="paper-kicker">${esc(st.id)} · ${esc(st.name)}</div>
+          <p style="font-weight:800; margin:10px 0 6px;">${esc(s.paperEmptyUnclassTitle)}</p>
+          <p class="muted" style="margin:0; font-size:14.5px;">${esc(s.paperEmptyUnclassDesc)}</p>
+        </div>
+      `;
+    } else if (st.draft) {
+      innerCard = `
+        <div class="paper-card empty-card">
+          <div class="paper-kicker">${esc(st.id)} · ${esc(st.stationClass)} · ${esc(st.name)}</div>
+          <p style="font-weight:800; margin:10px 0 6px; color:var(--warn-ink);">${esc(s.paperEmptyDraftTitle)}</p>
+          <p class="muted" style="margin:0 0 10px; font-size:14.5px;">${esc(s.paperEmptyDraftDesc)}</p>
+          <div class="wiki-snippet">${esc(st.draft.setupSteps)}</div>
+        </div>
+      `;
+    } else {
+      innerCard = `
+        <div class="paper-card empty-card">
+          <div class="paper-kicker">${esc(st.id)} · ${esc(st.stationClass)} · ${esc(st.name)}</div>
+          <p style="font-weight:800; margin:10px 0 6px;">${esc(s.paperEmptyNoneTitle)}</p>
+          <p class="muted" style="margin:0; font-size:14.5px;">${esc(s.paperEmptyNoneDesc)}</p>
+        </div>
+      `;
+    }
+
+    let orientHtml = "";
+    if (state.orientationPack) {
+      const activeRows = state.orientationPack.stripRows
+        .filter((r) => STORY_STATION_IDS.includes(r.id))
+        .slice(0, 6)
+        .map(
+          (r) =>
+            `<div class="orientation-strip-row"><span><strong>${esc(r.id)}</strong> ${esc(
+              STATION_META[r.id] ? STATION_META[r.id][lang] : r.name
+            )}</span><span class="mono"><strong>${esc(r.statusLabel)}</strong></span></div>`
+        )
+        .join("");
+      orientHtml = `
+        <div class="orientation-mini">
+          <strong>${esc(s.orientationTitle)}</strong>
+          <div style="font-size:13.5px; margin-top:4px;">${esc(s.orientationDesc)}</div>
+          <div class="orientation-strip">${activeRows}</div>
+        </div>
+      `;
+    }
+
+    el.innerHTML = `
+      <div class="card-title">
+        <span>${esc(s.paperTitle)}</span>
+        <span class="mono muted" style="font-size:13px;">${esc(st.id)}</span>
+      </div>
+      <div class="laminated-wrap">
+        <div class="hook-hole" aria-hidden="true"></div>
+        ${innerCard}
+      </div>
+      <div class="card-caption">${esc(caption)}</div>
+      ${orientHtml}
+    `;
+  }
+
+  function renderMetrics() {
+    const el = document.getElementById("metrics-card");
+    const m = L.computeMetrics(state);
+    const s = t();
+
+    el.innerHTML = `
+      <div class="card-title">
+        <span>📊 ${esc(s.metricsTitle)}</span>
+      </div>
+      <div class="metrics-row">
+        <div class="metric-tile">
+          <div class="metric-val accent">${esc(localizeCouncilValue(m.verifiedShareDisplay))}</div>
+          <div class="metric-lbl">${esc(s.metricVerified)}</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-val ${m.stopCardDisplay !== "0" ? "stop" : ""}">${esc(
+      localizeCouncilValue(m.stopCardDisplay)
+    )}</div>
+          <div class="metric-lbl">${esc(s.metricStop)}</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-val">${esc(localizeCouncilValue(m.unrecoveredSparesDisplay))}</div>
+          <div class="metric-lbl">${esc(s.metricSpares)}</div>
+        </div>
+      </div>
+      <div class="council-note">🔒 ${esc(s.metricsCouncilNote)}</div>
+    `;
+  }
+
+  function renderSandbox() {
+    const s = t();
+    document.getElementById("sandbox-summary").innerHTML = `
+      <span>${esc(s.sandboxTitle)}</span>
+      <span class="sandbox-hint">${esc(s.sandboxHint)}</span>
+    `;
+
+    const det = document.getElementById("sandbox-details");
+    const body = document.getElementById("sandbox-body");
+    if (!det.open) return;
+
+    const st = L.getStation(state, state.selectedStationId);
+    const cur = L.getCurrentVerified(st);
+
+    const roleBtns = Object.keys(L.ROLES)
+      .map((r) => {
+        const cls = state.role === r ? "btn btn-sm btn-primary" : "btn btn-sm";
+        return `<button class="${cls}" type="button" data-sb-role="${r}">${esc(s.roles[r])}</button>`;
+      })
+      .join("");
+
+    const stationOpts = state.stations
+      .map(
+        (x) =>
+          `<option value="${x.id}" ${x.id === st.id ? "selected" : ""}>${x.id} — ${esc(stationName(x))}</option>`
+      )
+      .join("");
+
+    const revOpts =
+      st.editions.length > 0
+        ? st.editions
+            .map(
+              (ed) =>
+                `<option value="${ed.rev}" ${handoverRevInput === ed.rev ? "selected" : ""}>Rev ${ed.rev}${
+                  ed.rev === cur.rev ? " (current)" : ""
+                }</option>`
+            )
+            .join("")
+        : `<option value="A">Rev A</option>`;
+
+    const wikiMini = state.hollowPages
+      .slice(0, 6)
+      .map(
+        (p) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--border); font-size:13.5px;">
+            <div>
+              <strong>${esc(p.title)}</strong>
+              <span class="muted"> (${esc(p.last_edited)})</span>
+              ${p.flags.placeholder ? `<span class="flag-pill danger">${esc(s.flagPlaceholder)}</span>` : ""}
+            </div>
+            <button class="btn btn-sm" type="button" data-sb-wiki="${p.page_id}">${esc(s.sbUseWiki)}</button>
+          </div>
+        `
+      )
+      .join("");
+
+    const lr = state.lastResult;
+    const logItems = state.events
+      .slice(0, 20)
+      .map(
+        (ev) => `
+          <li class="${ev.ok ? "" : "refused"}">
+            <div class="sb-log-meta">#${ev.id} · ${esc(ev.role)}${ev.stationId ? " · " + esc(ev.stationId) : ""}</div>
+            <div>${esc(ev.message)}</div>
+          </li>
+        `
+      )
+      .join("");
+
+    body.innerHTML = `
+      <div class="sb-toolbar">
+        <span class="sb-label">${esc(s.sbRole)}</span>
+        ${roleBtns}
+        <span class="sb-label" style="margin-left:8px;">${esc(s.sbStation)}</span>
+        <select id="sb-station-select">${stationOpts}</select>
+        <button class="btn btn-sm ${state.octoberMode ? "btn-danger-soft" : ""}" id="sb-oct-btn" type="button">
+          ${esc(state.octoberMode ? s.sbOctoberOn : s.sbOctoberOff)}
+        </button>
+        <button class="btn btn-sm" id="sb-reset-btn" type="button">${esc(s.sbReset)}</button>
+      </div>
+
+      <div class="changed-box ${lr.ok ? "" : "refusal"}" style="margin-bottom:16px;">
+        <div class="changed-box-title">${esc(lr.ok ? s.sbLastOk : s.sbLastRefused)}</div>
+        <div>${esc(lr.summary)}</div>
+      </div>
+
+      <div class="sb-grid">
+        <div class="sb-card">
+          <h4>${esc(s.sbClassifyTitle)}</h4>
+          <div class="sb-row">
+            <button class="btn btn-sm" id="sb-safety-btn" type="button">${esc(s.sbMarkSafety)}</button>
+            <button class="btn btn-sm" id="sb-standard-btn" type="button">${esc(s.sbMarkStandard)}</button>
+          </div>
+        </div>
+
+        <div class="sb-card">
+          <h4>${esc(s.sbPrintTitle)}</h4>
+          <div class="sb-row">
+            <label for="sb-spares" style="font-size:13.5px;">${esc(s.sbSparesLbl)}</label>
+            <input id="sb-spares" type="number" min="0" max="10" value="${spareInput}" style="width:66px;">
+            <button class="btn btn-sm btn-primary" id="sb-print-btn" type="button">${esc(s.sbPrintCard)}</button>
+          </div>
+          <div class="sb-row">
+            <button class="btn btn-sm btn-danger-soft" id="sb-withdraw-btn" type="button">${esc(s.sbWithdraw)}</button>
+            <button class="btn btn-sm" id="sb-rehang-btn" type="button">${esc(s.sbRehang)}</button>
+            <button class="btn btn-sm" id="sb-return-spare-btn" type="button">${esc(s.sbReturnSpare)}</button>
+          </div>
+        </div>
+
+        <div class="sb-card">
+          <h4>${esc(s.sbDraftTitle)}</h4>
+          <textarea id="sb-draft-steps" placeholder="${esc(s.sbStepsPh)}">${esc(draftForm.setupSteps)}</textarea>
+          <input id="sb-draft-checks" type="text" style="width:100%; margin-top:6px;" value="${esc(
+            draftForm.preSwitchChecks
+          )}" placeholder="${esc(s.sbChecksPh)}">
+          <div class="sb-row">
+            <button class="btn btn-sm" id="sb-save-draft-btn" type="button">${esc(s.sbSaveDraft)}</button>
+            <button class="btn btn-sm btn-primary" id="sb-verify-btn" type="button">${esc(s.sbVerify)}</button>
+            <button class="btn btn-sm btn-danger-soft" id="sb-unverified-btn" type="button">${esc(
+              s.sbTryUnverified
+            )}</button>
+          </div>
+        </div>
+
+        <div class="sb-card">
+          <h4>${esc(s.sbHandoverTitle)}</h4>
+          <div class="sb-row">
+            <label for="sb-handover-rev" style="font-size:13.5px;">${esc(s.sbFoundRev)}</label>
+            <select id="sb-handover-rev">${revOpts}</select>
+            <button class="btn btn-sm" id="sb-handover-btn" type="button">${esc(s.sbRunHandover)}</button>
+          </div>
+          <div class="sb-row" style="margin-top:12px;">
+            <button class="btn btn-sm" id="sb-orient-btn" type="button">${esc(s.sbOrientation)}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-card" style="margin-bottom:16px;">
+        <h4>${esc(s.sbWikiTitle)}</h4>
+        ${wikiMini}
+      </div>
+
+      <div>
+        <div class="sb-label">${esc(s.sbLogTitle)}</div>
+        <ul class="sb-log">${logItems}</ul>
+      </div>
+    `;
+
+    body.querySelectorAll("button[data-sb-role]").forEach((btn) => {
+      btn.addEventListener("click", () => dispatchSandbox({ type: "SET_ROLE", role: btn.dataset.sbRole }));
+    });
+    body.querySelector("#sb-station-select").addEventListener("change", (e) => {
+      draftForm = { setupSteps: "", preSwitchChecks: "", sourcePageId: "" };
+      dispatchSandbox({ type: "SELECT_STATION", stationId: e.target.value });
+    });
+    body.querySelector("#sb-oct-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "TOGGLE_OCTOBER_MODE" });
+    });
+    body.querySelector("#sb-reset-btn").addEventListener("click", () => {
+      draftForm = { setupSteps: "", preSwitchChecks: "", sourcePageId: "" };
+      dispatchSandbox({ type: "RESET" });
+    });
+    body.querySelector("#sb-safety-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "CLASSIFY_STATION", stationId: st.id, stationClass: L.STATION_CLASS.SAFETY });
+    });
+    body.querySelector("#sb-standard-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "CLASSIFY_STATION", stationId: st.id, stationClass: L.STATION_CLASS.NON_SAFETY });
+    });
+    body.querySelector("#sb-draft-steps").addEventListener("input", (e) => {
+      draftForm.setupSteps = e.target.value;
+    });
+    body.querySelector("#sb-draft-checks").addEventListener("input", (e) => {
+      draftForm.preSwitchChecks = e.target.value;
+    });
+    body.querySelector("#sb-save-draft-btn").addEventListener("click", () => {
+      dispatchSandbox({
+        type: "SAVE_DRAFT",
+        stationId: st.id,
+        setupSteps: draftForm.setupSteps,
+        preSwitchChecks: draftForm.preSwitchChecks,
+        sourcePageId: draftForm.sourcePageId || null
+      });
+    });
+    body.querySelector("#sb-verify-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "VERIFY_EDITION", stationId: st.id });
+    });
+    body.querySelector("#sb-unverified-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "PRINT_UNVERIFIED_ATTEMPT", stationId: st.id });
+    });
+    body.querySelector("#sb-spares").addEventListener("change", (e) => {
+      spareInput = Number(e.target.value) || 0;
+    });
+    body.querySelector("#sb-print-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "PRINT_CARD", stationId: st.id, spareCount: spareInput });
+    });
+    body.querySelector("#sb-withdraw-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "WITHDRAW_CARD", stationId: st.id });
+    });
+    body.querySelector("#sb-rehang-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "REHANG_CARD", stationId: st.id, spareCount: spareInput });
+    });
+    body.querySelector("#sb-return-spare-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "RETURN_SPARE", stationId: st.id });
+    });
+    body.querySelector("#sb-handover-rev").addEventListener("change", (e) => {
+      handoverRevInput = e.target.value;
+    });
+    body.querySelector("#sb-handover-btn").addEventListener("click", () => {
+      const rev = body.querySelector("#sb-handover-rev").value;
+      dispatchSandbox({ type: "HANDOVER_CHECK", stationId: st.id, foundRev: rev });
+    });
+    body.querySelector("#sb-orient-btn").addEventListener("click", () => {
+      dispatchSandbox({ type: "PRINT_ORIENTATION_PACK" });
+    });
+    body.querySelectorAll("button[data-sb-wiki]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const page = state.hollowPages.find((p) => p.page_id === btn.dataset.sbWiki);
+        if (!page) return;
+        draftForm.setupSteps = page.text;
+        draftForm.sourcePageId = page.page_id;
+        if (!draftForm.preSwitchChecks) {
+          draftForm.preSwitchChecks = "Verify guards and power state before switching on.";
+        }
+        renderSandbox();
+      });
+    });
+  }
+
+  function render() {
+    renderTopBar();
+    renderStartScreen();
+    const storyView = document.getElementById("story-view");
+    storyView.classList.toggle("hidden", screen !== "story");
+    if (screen === "story") {
+      renderChaptersBar();
+      renderOctoberBanner();
+      renderStoryStep();
+      renderHallTiles();
+      renderPaperCard();
+      renderMetrics();
+    }
+    renderSandbox();
+  }
+
+  // Global listeners
+  document.getElementById("lang-ua").addEventListener("click", () => {
+    lang = "ua";
+    render();
+  });
+  document.getElementById("lang-en").addEventListener("click", () => {
+    lang = "en";
+    render();
+  });
+  document.getElementById("brand-home-btn").addEventListener("click", () => {
+    screen = "start";
+    render();
+  });
+  document.getElementById("top-about-btn").addEventListener("click", () => {
+    screen = "start";
+    render();
+  });
+  document.getElementById("sandbox-details").addEventListener("toggle", () => {
+    const det = document.getElementById("sandbox-details");
+    if (det.open && screen === "start") {
+      screen = "story";
+      loadStoryStep(0);
+      return;
+    }
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
