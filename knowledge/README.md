@@ -86,7 +86,7 @@ Sessions up to `ROUND-3`, and the seventeen sessions from 12:36 on 11 December (
 
 On 11 December the 44 rows citing `ROUND-2` and `ROUND-3` were checked against the transcripts: 41 were corrected and 19 statements nobody had recorded were added. Rows from the earlier sessions (`before-round-1.md` and `ROUND-1`) had a lighter check the same day: every answer was checked for coverage, which added 19 rows, and every direct quote was matched to its answer, but the paraphrased rows were not re-audited one by one. Rows from the 21 sessions without a transcript cannot be checked in Git at all.
 
-The 19 solo follow-ups on 12–13 December have transcripts, including the [five evening checks](../sources/transcripts/13-december-evening-checks.md).
+The 22 solo follow-ups on 12–14 December have transcripts, including the [five evening checks](../sources/transcripts/13-december-evening-checks.md) and the [three Bench Guide v3.1 checks](../sources/transcripts/14-december-bench-guide-v31-checks.md).
 
 The five `DATA-*` sessions are not conversations. Their source is the dataset itself, named in the Transcript cell, and every `DAT` row can be re-checked by running the script.
 
