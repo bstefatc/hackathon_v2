@@ -6,6 +6,10 @@ Review rounds on the proposals in [`../monday-14-docs/`](../monday-14-docs/READM
 
 [`gate-1-candidates-14-december.md`](gate-1-candidates-14-december.md) rates the seven recent versions of the Gate 1 material and lists verified gaps in each: the hub with its two documents, the three proposal drafts, pull requests 17 and 18 with the prototype captures of pull request 20, and the solution-neutral business statement. It starts with the gaps most versions share and ends with decisions for the team's call. Written by AI agents on 14 December 2026; not reviewed by the team; it names no winner.
 
+## Priority of the fifteen problems against the Gate 1 documents (14 December)
+
+[`gate-1-priority-coverage.md`](gate-1-priority-coverage.md) proposes a severity order of `P-01` to `P-15` and checks how the two files in `gate-1/` cover it, judging only what those files say. It finds `P-05` covered thoroughly, `P-06` typed "Not addressed" although the demo withdraws a stale card, `P-04` and `P-10` given one thin row each, no reason given for choosing `P-05` first, and Santa's target quoted without its returner and retirement parts. Written by a Claude agent on 14 December 2026; not reviewed by the team.
+
 ## The review rounds
 
 | File | What it is |
