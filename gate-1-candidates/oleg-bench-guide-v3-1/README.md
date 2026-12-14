@@ -10,6 +10,7 @@ Bench Guide v3.2 is a zero-AI, hall-office local app (Python + SQLite, loopback 
 | --- | --- |
 | [Business statement](business-statement.md) | Who needs help, the four problems with honest promise levels, the one-solution hypothesis, metrics, conditions, and Year-2 money (`brief §10`). |
 | [Technical solution overview](technical-solution-overview.md) | The 6-step demo journey, hall-office architecture, schema delta, deterministic source-label rules, roles/security (G2), and AI-first delivery with G3 testing. |
+| [Appendices](appendices.md) | Where each figure comes from, the open questions that block the pilot, and every cited finding with the sentence it records. Shared by both documents. |
 
 ## Before submission (humans)
 
