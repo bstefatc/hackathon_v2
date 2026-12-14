@@ -30,5 +30,4 @@ The three 11 December files were made from the page text by script, and each con
 ## What is missing
 
 - Twenty short sessions of 10 December (evening) and the morning of 11 December have no transcript here. Their exact wording is in the signed-in team history at <https://stakeholder-chat.vercel.app/chat>. Until someone captures them into `transcripts/`, the rows in `knowledge/findings.csv` are the only record in Git.
-- The organisers' slides with the Gate 1 deadline, submission route and judging weights are not in the repo. `process/deliverables.md` marks every fact that rests on them.
-- The transcription of Halvard Pine's question tally, promised in `brief §6`, has not been received (`HST-02`). The five synthetic datasets arrived on 13 December and are in [`../sample_data/`](../sample_data/).
+- The transcription of Halvard Pine's question tally, promised in `brief §6`, has not been received (`HST-02`). The organisers' slides arrived and are in the repo root as `AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf` (commit `08562fc`); the five synthetic datasets arrived on 13 December 2026 as six CSV files in [`../sample_data/`](../sample_data/) (commit `69ea075`). Neither is in this folder.

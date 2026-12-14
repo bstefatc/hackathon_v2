@@ -2,7 +2,7 @@
 
 Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North Pole Enterprises (NPE). The team interviews simulated stakeholders in a web chat, then submits a business statement and a technical solution overview, then demos a working solution. This file tells an agent or a teammate where things are and how to change them.
 
-**No solution has been chosen.** The team has merged its evidence, formulated the problems and profiled the stakeholders. Everything under `proposals/` is an unreviewed draft, and the two Gate 1 documents have not been written yet.
+**No solution has been chosen.** The team has merged its evidence, formulated the problems and profiled the stakeholders. Everything under `proposals/` is an unreviewed draft. The two Gate 1 documents in `gate-1/` are AI drafts of 13 December 2026, written from one of those proposals; the team has not reviewed or signed them off.
 
 ## Where things are
 
@@ -12,7 +12,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | [`knowledge/`](knowledge/README.md) | What the team knows: the findings table, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. | Yes, by the rules in its README. |
 | [`proposals/`](proposals/README.md) | What the team might propose: budget tiers, one proposal per stakeholder, a teammate's Station Coverage Hub proposal, a digest of earlier ideas. None adopted by the team. | Yes. |
 | [`gate-1-candidates/`](gate-1-candidates/README.md) | Full Gate 1 packages (business statement + technical overview) proposed by individual teammates, one folder each. None is a team decision. | Yes, your own folder only. |
-| `gate-1/` | Not there yet. The two documents due Monday 14 December 2026, 18:00 Kyiv, go here once the team has chosen a proposal. | Create it from `proposals/` when the team decides. |
+| `gate-1/` | Drafts of the two documents due Monday 14 December 2026, 18:00 Kyiv: the business statement and the technical solution overview. AI agents wrote them on 13 December 2026 from [`proposals/gate-1-hub-proposal.md`](proposals/gate-1-hub-proposal.md). The team has not reviewed or signed them off. | Yes. When the team decides, record the decision in `proposals/README.md` and replace the status line of both documents. |
 | [`process/`](process/interviewing.md) | How the team works: how to run a chat interview and record it, how agents post approved questions, what must be delivered and when. Also the two scripts: `check.py` checks every cited ID and every link, and `chat_to_transcript.py` turns raw chat captures into a transcript file. | Yes. |
 
 ## Read this first, by task
@@ -28,6 +28,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | Record a new answer | [`process/interviewing.md`](process/interviewing.md#5-how-to-record-an-answer) and the checklist in [`knowledge/README.md`](knowledge/README.md#changing-this-folder). |
 | Know what is due and when | [`process/deliverables.md`](process/deliverables.md). |
 | Use the Claude Code skills to analyse inputs or draft documents | [`process/claude-skills.md`](process/claude-skills.md). |
+| Continue the app build or the demo from a new session | [`process/prompts/README.md`](process/prompts/README.md): prompts to paste into Claude Code. Read [`review/gate-1-priority-coverage.md`](review/gate-1-priority-coverage.md) first. |
 
 ## Rules
 
@@ -51,6 +52,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | `P-07` | A problem. The number is a position along a seasonal elf's path, not a priority. | `knowledge/problems.md` |
 | `OQ-12` | An open question. | `knowledge/open-questions.md` |
 | `brief §7`, `company §6` | A section of an organisers' document. | `sources/organisers/` |
+| `SD-07` | A figure computed from the organisers' sample data, cited by the Gate 1 proposals. The findings from the same files are the `DAT` rows; `knowledge/numbers.md` maps each `DAT` row to its `SD` rows. Which of the two registers the team keeps is not decided. | `knowledge/numbers.md` |
 
 IDs are never reused. A finding merged into another keeps its old ID in the kept row's `Absorbed IDs` cell; cite the kept ID.
 
