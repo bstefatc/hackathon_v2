@@ -2,6 +2,28 @@ Written by AI agents (Claude Opus, workflow gate1-review) on 14 December 2026 at
 
 # Gate 1 versions: gaps and ratings, 14 December 2026
 
+## The short version
+
+**Monday needs two documents, not software.** Gate 1 is a business statement and a technical solution overview, pushed by 18:00 Kyiv (slides p.8). Nothing has to be built for it. The demo is on Thursday 17 December.
+
+**The scores in section 5 are not a grade for Gate 1.** They forecast Thursday's demo on the four judging criteria: 5 means strong on stage with nothing important missing, 3 means workable with visible gaps. The scorers were told to score what is written and what exists, not intentions. No version has its app built, which holds "Working solution" at 3 or below. The other criteria lose points for a missing baseline, unsigned human checks and AI behaviour nobody has tested. So the five versions with a total land between 2 and 3. A low score means work is left before Thursday. It does not mean a version fails Gate 1.
+
+**For Monday, read section 2.** It checks each version against what the two documents must contain. In brief:
+
+| | What it is | For Monday |
+| --- | --- | --- |
+| **H** | A hall-office app that prints a bench card only after a person confirms the answer, with a stated answer for each of the fifteen problems | Both documents exist. All three scorers would submit them after small fixes. |
+| **S** | A staff tool that turns conflicting wiki pages into owner-checked cards, shown in prototype captures | Both documents exist. Two scorers would submit them after small fixes; one would not, because they carry internal-gate banners and cite an evidence register that is not submitted. |
+| **A** | Bench Guide: a hall-office app with no AI at run time that keeps one current paper edition per station | A proposal. The two documents are still to be written from it. |
+| **B** | Station Coach: a tool that helps a technician teach one station; a model drafts, a person checks | A proposal. The two documents are still to be written from it. |
+| **C** | Change Control: a hall-office app that keeps bench cards right in one hall, with one AI matching task | A proposal. The two documents are still to be written from it. |
+| **R** | A business statement proposing a tally review, an off-floor test and a 2027 pilot, with no software yet | One of the two documents. |
+| **V** | A business statement that names no solution | One of the two documents. |
+
+**Whichever version is submitted still needs a person to read it and the team's decision recorded.** That is the team's own rule (AGENTS.md rule 7); the slide asks only for "finalised" documents. No version has it yet (section 1). A, B, C, R and V would also need documents written first.
+
+**The gap lists in section 3 are mostly about Thursday.** A gap marked "blocks Gate 1 today" matters for Monday; the rest are work for the build days.
+
 ## How to read this
 
 - **H** Hub with Conflict Desk: two documents and proposal. [gate-1/business-statement.md](../gate-1/business-statement.md), [gate-1/technical-solution-overview.md](../gate-1/technical-solution-overview.md), [proposals/gate-1-hub-proposal.md](../proposals/gate-1-hub-proposal.md) (pull request 21, this branch).
@@ -183,6 +205,8 @@ The five columns count problems shown working in the demo (planned, not built, e
 
 ## 5. Ratings for Thursday
 
+These scores forecast the demo on 17 December; the scorers were told to score what is written and what exists, not intentions. They are not a grade for Gate 1, which asks for two documents (see the short version). The scale runs from 1 to 5: 5 is strong on stage with nothing important missing, 3 is workable with visible gaps, 1 would be marked down hard.
+
 Cells read judge / engineer / sponsor → mean (spread); spread is highest minus lowest.
 
 | Version | Business outcome | Working solution | Engineering quality | AI-first execution | Total of four |
@@ -222,7 +246,7 @@ On A's AI use, the sponsor gave 3 for its keep-or-drop rule; the others saw no n
 - Per version: one digest, three gap finders with different lenses (the jury; NPE's people and the evidence rules; the engineer who has to build it) and one refuter.
 - 163 gaps were raised; the refuters merged duplicates and kept at most twelve per version, 84 in all; 30 were dropped as not confirmed; the remaining 49 were duplicates merged into a kept gap or fell outside the twelve.
 - Three scorers; a script computed means and spreads.
-- The writing and checking were run twice, because the first text was too compressed to read. Section 1 was then rewritten by hand in full sentences, by the session that drafted H; one more read-only reader checked it, and its corrections are applied.
+- The writing and checking were run twice, because the first text was too compressed to read. Section 1 was then rewritten by hand in full sentences, by the session that drafted H; one more read-only reader checked it, and its corrections are applied. The short version at the top was added by hand afterwards, by the same session, when a teammate found the file hard to read; it restates sections 2 and 5 and nobody has re-read it.
 - No person has read this.
 - The prototype's source was unavailable, so that it runs is taken from its README.
 - The statements about S and R were checked against snapshots of pull requests 17, 18 and 20, not this branch, when the gaps were refuted and once more after writing.
