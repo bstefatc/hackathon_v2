@@ -4,6 +4,7 @@ Drafts of what the team might propose to North Pole Enterprises. **Nothing in th
 
 | File | What it is |
 | --- | --- |
+| [`gap-to-4-13-december.md`](gap-to-4-13-december.md) | Cross-checked gap-to-4 synthesis across options A, B, C and hybrid D: analyst vs. cross-checked ceilings, what a ≥4 trimmed build of A would contain, per-option gaps, reusable tactics from D, up to three unasked chat questions, and decisions needed from the team. Unreviewed input for the team. |
 | [`option-scoring-13-december.md`](option-scoring-13-december.md) | Three independent evaluations of the current Gate 1 candidates, with score spread, gate and stakeholder disagreements, hybrid proposals and evidence that could change the ranking. Unreviewed input for the team. |
 | [`gate-1-bench-guide-zero-runtime-ai.md`](gate-1-bench-guide-zero-runtime-ai.md) | Bench Guide v3 candidate (13 December): zero-runtime-AI deterministic hall app + bounded offline pre-season AI prep (`tools/offline_prep/`) + live L3 AI-first CI guardrails (`python -m process.ci`). |
 | [`gate-1-station-coach.md`](gate-1-station-coach.md) | Alternative Gate 1 draft for 13 December discussion. Station Coach helps a trainer prepare and deliver the first station walk, with a mock-bench comparison against ordinary teaching and a manual template. |
