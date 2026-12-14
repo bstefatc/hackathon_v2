@@ -1,4 +1,4 @@
-> **Status.** Independent blind multi-model adversarial review of [`../proposals/gate-1-bench-guide-zero-runtime-ai.md`](../proposals/gate-1-bench-guide-zero-runtime-ai.md) (at commit `690477c`), authored by GPT-6.3 Astra Ultra with zero prior synthesis context · 13 December 2026. All 33 semantic catches and 8 surgical patches were subsequently addressed in the tightened revision and logged in [`../process/ai-usage-log.md`](../process/ai-usage-log.md).
+> **Status.** Independent blind multi-model adversarial review of [`../proposals/gate-1-bench-guide-zero-runtime-ai.md`](../proposals/gate-1-bench-guide-zero-runtime-ai.md) (at commit `690477c`), 13 December 2026. All 33 semantic catches and 8 surgical patches were subsequently addressed in the tightened revision and logged in [`../process/ai-usage-log.md`](../process/ai-usage-log.md).
 
 # Blind Adversarial Grilling & Semantic Audit — Bench Guide (at `690477c`)
 

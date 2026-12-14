@@ -31,7 +31,6 @@ Written by AI agents (Claude Opus, workflow gate1-review) on 14 December 2026 at
 - **B** Station Coach: one proposal file. [proposals/gate-1-station-coach.md](../proposals/gate-1-station-coach.md) (this branch, revised 13 December).
 - **C** Station Knowledge and Change Control: one proposal file. [proposals/gate-1-decision-proposal.md](../proposals/gate-1-decision-proposal.md) (this branch, revised 13 December).
 - **S** Starter Kit Studio, shown as ElfHub: two documents and prototype captures. opus-review-2/deliverables/01-business-statement.md and 02-technical-solution-overview.md (pull request 18), prototypes/ and prototypes_v2/ (pull request 20).
-- **R** Astra review business statement: statement and briefing. astra-review-2/deliverables/01-business-statement.md and astra-review-2/BRIEFING.md (pull request 17).
 - **V** Solution-neutral business statement v0.6: a statement naming no solution. [monday-14-docs/deliverables/01-business-statement.md](../monday-14-docs/deliverables/01-business-statement.md) (this branch).
 
 S and R are not on this branch. A, B and C are the drafts that [proposals/option-scoring-13-december.md](../proposals/option-scoring-13-december.md) rated before their revision of 13 December; this file rates them as revised.
@@ -152,7 +151,7 @@ H and S are complete pairs, both needing fixes. R and V are one business stateme
 
 **Also verified.** Model untested; outcome rests on leads judging elves; prototype shows internal-only banners; translated card loses scope; no hours; no human-check record; figures differ from SD-39; October upkeep.
 
-### R, Astra review business statement
+### R, Review business statement
 
 **What it is.** A statement and briefing proposing no software yet: a tally review, an off-floor test and a 2027 pilot.
 

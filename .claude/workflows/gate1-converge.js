@@ -308,12 +308,12 @@ const FAMILIES = [
   },
   {
     key: 'bench-answers-reviews',
-    files: 'review/README.md; review/review-round-1.md; review/review-round-2.md; review/pr-11-astra-ultra-review.md; and under monday-14-docs/discovery/: critique-business-statement.md, critique-technical-solution-overview.md, revision-log-business-statement.md, revision-log-technical-solution-overview.md, consistency-check.md, evidence-audit.md, self-check-business-statement.md',
+    files: 'review/README.md; review/review-round-1.md; review/review-round-2.md; and under monday-14-docs/discovery/: critique-business-statement.md, critique-technical-solution-overview.md, revision-log-business-statement.md, revision-log-technical-solution-overview.md, consistency-check.md, evidence-audit.md, self-check-business-statement.md',
     note: 'These are reviews, not proposals. Use one proposal entry named "Bench Answers (as reviewed)" and put the weight on open_review_findings: every finding still open, in one line each, with its ID. Then say which findings are about Bench Answers only and which would hit ANY proposal the team writes (metric baselines, approvals, GitLab route, evidence with no transcript).',
   },
   {
     key: 'bench-guide',
-    files: 'proposals/gate-1-bench-guide-zero-runtime-ai.md; proposals/bench-guide-schema.sql; tools/offline_prep/prep_contract.py; tests/ai_failures/test_ai_failures.py; process/guard-spec.md; process/guard.py (skim for what it enforces); process/ci.py; process/grill-protocol.md; process/ai-usage-log.md; review/bench-guide-blind-grilling.md; review/option-c-astra-cross-critique.md',
+    files: 'proposals/gate-1-bench-guide-zero-runtime-ai.md; proposals/bench-guide-schema.sql; tools/offline_prep/prep_contract.py; tests/ai_failures/test_ai_failures.py; process/guard-spec.md; process/guard.py (skim for what it enforces); process/ci.py; process/grill-protocol.md; process/ai-usage-log.md; review/bench-guide-blind-grilling.md',
     note: 'This family already has running code: a guard, a CI entry point and AI-failure tests. Say exactly what runs today (try: python -m process.ci, read-only) and what of it any final proposal could keep as evidence of engineering quality and AI-first execution.',
   },
   {
