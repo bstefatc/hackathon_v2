@@ -8,12 +8,13 @@ Seasonal elf, fourth season (brief §4): three seasons in Woodcraft, then moved 
 | --- | --- |
 | Owns or decides | Nothing at NPE. She speaks for her own four seasons in two halls, not for other returners or first-timers, and says so (`MIR-01`, `MIR-26`). |
 | Reports to | Not given in company §4. On the floor, what happens to a seasonal elf "is up to the hall or team lead" (brief §3). |
-| Heard in | Five sessions alone (`MIR-1` and `MIR-5` with transcripts; `MIR-2` to `MIR-4`, rows only), `MIX-1` (a shared conversation; she answered before Bram joined), three group rounds (`ROUND-1` to `ROUND-3`) and `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
+| Heard in | Eight sessions alone (`MIR-1`, `MIR-5` to `MIR-8` with transcripts; `MIR-2` to `MIR-4`, rows only), `MIX-1` (a shared conversation; she answered before Bram joined), three group rounds (`ROUND-1` to `ROUND-3`) and `MIX-2` and `MIX-3` (group). See [sessions.csv](../sessions.csv). |
 | Standing as a source | One of the seven people who can be interviewed (`HST-04`), and the only seasonal elf among them. |
 | Part in approving a proposal | None stated. |
 
 ## What she sees going wrong
 
+- Mira learns of changes from neighbours, sometimes after a mistake. Laminated cards can be stale. Her account covers Assembly & Wrapping and Woodcraft, with no evidence specific to Electronics or nights (`MIR-36`, `MIR-37`).
 - She was moved to a new hall, remembers nobody asking her, and learned it from the roster PDF after the classroom week. She recalls no chance to state a preference and no contact from NPE between 23 December and the next contract (`MIR-01`, `MIR-25`, group). In `MIX-3` she said again, unasked, that ElfHR "still put me in a different hall" (`MIR-01`). → P-03
 - As she saw it, the new hall knew only that someone was coming, and she got the first-timer welcome (`MIR-22`, group; `MIR-14`, group). In her account nothing before the first shift told her about the hall, "the machines, or who to ask" (`MIR-25`, group). She arrives early because the PDF does not say where to stand (`MIR-16`). → P-04
 - She has sat the classroom days four times. Only the safety video was worth hearing again, and nothing told her where things are kept in her hall (`MIR-05`, `MIR-13`, group). "The first time my hands met the work was the first shift" (`MIR-27`). → P-02
@@ -57,10 +58,10 @@ Nothing she controls; she is the only account of a returner's first morning and 
 
 ## Where her account is weak or conflicts
 
-- How the roster reached her, both alone. In `MIR-2`, after a question offering email as one of three options: by email, read on her phone (`MIR-17`). In `MIR-3`, asked openly: she did not remember (`MIR-18`). Shared: it is a PDF (`MIR-01`). Asked alone a third time, she said elves learn their hall "mostly through the roster PDF", which gives hall or team and shift and nothing else, and did not say how it reaches them (`MIR-29`). Saga could not say how elves are told (`SAG-32`), so the email has no second source.
+- How the roster reached her, both alone. In `MIR-2`, after a question offering email as one of three options: by email, read on her phone (`MIR-17`). In `MIR-3`, asked openly: she did not remember (`MIR-18`). Shared: it is a PDF (`MIR-01`). Asked alone a third time, she said elves learn their hall "mostly through the roster PDF", which gives hall or team and shift and nothing else, and did not say how it reaches them (`MIR-29`). Saga could not say how elves are told (`SAG-32`), so the email has no second source. On 12 December she said she finds out where she is placed "when I turn up" (`MIR-6` T03); asked alone and openly on 13 December, she placed it at the roster PDF in the first week of October, after the classroom days, and again did not say how the PDF reached her (`MIR-35`).
 - Telling the new hall about her seasons. In group rounds she first did not say it (`MIR-22`, group), then "had to keep saying" it (`MIR-14`, group). Asked alone, she settled it: the hall finds out "only if I tell them"; once she said it people were nicer, "but nothing official changed" (`MIR-28`).
 - Returners messaging. Alone she said some returners message each other before the season (`MIR-04`). In `ROUND-2`, where the question asserted returner group chats, she knew of none (`MIR-12`, group). Messages between friends and organised chats may both be true.
-- Eleven of her 25 rows come only from group rounds. In `MIR-25` the question invited her wish list.
+- Nine of her 35 rows come only from group rounds. In `MIR-25` the question invited her wish list.
 
 ## How to ask her
 

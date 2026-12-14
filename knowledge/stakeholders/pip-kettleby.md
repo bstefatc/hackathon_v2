@@ -14,14 +14,14 @@ Head of IT (brief §4). He runs The Hollow, owns IT security and co-signs the se
 
 ## What they see going wrong
 
-- His 2025 audit of about 9,000 wiki pages found 61% unedited in three years and about 1,400 without an owner; old pages rank high in search (`PIP-01`, `PIP-02`). He described no process for settling conflicting pages; wrong-page reports sit with IT when a page has no owner, and he knows of no offboarding step that reassigns a leaver's pages (`PIP-05`, `PIP-12`). → P-06
+- His 2025 audit of about 9,000 wiki pages found 61% unedited in three years and about 1,400 without an owner; old pages rank high in search (`PIP-01`, `PIP-02`). The organisers' synthetic Hollow sample has 1,421 pages without a live owner, and its age share depends on the cutoff (`DAT-16`, `DAT-17`). He described no process for settling conflicting pages; wrong-page reports sit with IT when a page has no owner, and he knows of no offboarding step that reassigns a leaver's pages (`PIP-05`, `PIP-12`). → P-06
 - He is asked to "fix search", usually with nobody lined up to fix the content: "better search on top of 1,400 ownerless pages just finds the stale ones faster" (`PIP-23`). → P-06
 - He had read low views as elves not looking. Learning that the floor has no terminals and phones stay in lockers changed that reading (`PIP-04`). → P-05
 - LISTA, Henrik Dahl and other single-person knowledge; see the last part of this profile. → P-15
 
 ## What they know first-hand, and where it stops
 
-He can vouch for metadata: page counts, age, ownership, views, and what the index holds (`PIP-01`, `PIP-03`). The audit did not test whether any page is correct (`PIP-01`). He does not know how the 200 full-text pages in the sample were chosen (`PIP-03`), and by his account the sample has no field for station, revision, authority, language or permissions (`PIP-07`).
+He can vouch for metadata: page counts, age, ownership, views, and what the index holds (`PIP-01`, `PIP-03`). The audit did not test whether any page is correct (`PIP-01`). He does not know how the 200 full-text pages in the sample were chosen (`PIP-03`), and by his account the sample has no field for station, revision, authority, language or permissions (`PIP-07`). The sample received on 13 December matches that: eight index columns, none of those, and 203 texts, three for pages missing from the index (`DAT-16`, `DAT-18`).
 
 His side is systems and the data centre (`PIP-13`). He does not know:
 
@@ -58,6 +58,8 @@ All of these are his statements, not written rules, except where the company con
 | `ROUND-2`, group | New tools run in the data centre unless she approves otherwise, "so hosting is her call as much as mine" | `PIP-20` |
 | `ROUND-3`, group | Needed "if family data is anywhere near it" | `PIP-14` |
 | `PIP-3`, alone | Anything sent to an external service needs her written approval | `PIP-17` |
+| `PIP-7`, alone | Sending anything to an external service, even with no names or family data, needs her written approval | `PIP-31` |
+| `PIP-8`, alone | Asked where that rule is written: the Charter, owned by Helga; new use of family data, including sending it outside, needs her written approval; he "couldn't point you to a page" | `PIP-35` |
 
 Helga described her remit as family data: elf records sit with Elf People and the Council (`HEL-01`, `HEL-03`, group). Asked alone, she said our description would not trigger her written approval for family data, but because the Charter keeps data in the data centre unless she approves, she would want to see anything that leaves and then say whether it is hers (`HEL-02`). The host then said she is not one of the seven interviewees, which weakens her answer (`HST-04`). Company §6 puts the data-centre sentence inside the Charter's paragraph, so both readings have some footing (company §6).
 
@@ -74,7 +76,7 @@ Three earlier designs, each answered under Conditions above: a read-only page be
 ## Where their account is weak or conflicts
 
 - The brief's IT quote "It's all in The Hollow. Nobody looks" (brief §3) is the reading he later gave up for the floor (`PIP-04`).
-- His account of Helga's role widened across sessions (table above), and `PIP-16` and `PIP-17` read differently on the freeze.
+- His account of Helga's role widened across sessions (table above), and `PIP-16` and `PIP-17` read differently on the freeze. Asked alone on 13 December where the rule is written, he described it as covering new use of family data and could not name a written source (`PIP-35`, against `PIP-31`). He did not say text without family data is exempt, so `PIP-31` stays unresolved for such text until Helga answers.
 - Some group answers agreed with what the question put to him: Juno's point on identifiers (`PIP-11`) and the four seasonal staff, which he later gave himself (`PIP-22`, `PIP-14`). Henrik's retirement and the missing plan were in the `ROUND-1` question, but he had volunteered both alone first (`PIP-06`, `PIP-21`).
 - `PIP-2` and `PIP-3` have no transcript in Git.
 

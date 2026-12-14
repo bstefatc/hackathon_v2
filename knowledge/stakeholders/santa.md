@@ -83,6 +83,7 @@ Evidence he said he would look at: what elves and veterans tell him when asked, 
 - The `SAN-14` questions were written for Edwin and put to Santa after the host refused Edwin (`HST-07`).
 - His knowledge-transfer test has the expert confirm that a successor did it right (`SAN-03`). Eira calls a veteran declaring a successor ready "an individual assessment" (`EIR-15`, group), and Halvard does not want his readiness judgment written where the hall reads it (`HAL-28`, group). Santa did not say the confirmation must be written down. In `SAN-07` he says the veteran "will know".
 - He would want to watch a transfer done (`SAN-03`), yet wants nobody "ranked or watched along the way" (`SAN-11`). He was not asked how the two fit.
+- Who looks after a small tool in its second season. On 12 December he said he would "leave to Mrs. Claus" who looks after it (`SAN-18`). Asked alone on 13 December who decides, he said he does not know, that it is for his heads of department, and named Mrs. Claus, Bram and, for IT, Pip as the people to ask (`SAN-19`). Neither answer names an owner.
 - The brief's target is numeric: "half the time" (brief §9). In conversation he would not say how to measure it (`SAN-10`). The brief itself leaves deciding the measure to the team (brief §9).
 
 ## How to ask him

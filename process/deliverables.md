@@ -4,7 +4,7 @@ What the team must hand in, and when. This file covers rules and logistics only.
 
 ## Where these facts come from
 
-Only one rule here is in an organisers' document kept in Git: what Gate 1 must cover (brief §10). The rest comes from organiser slides shared on 10 December 2026 that are not in the repo: "The Monday deadline", "Start here: interview the North Pole" and the *AI Hackathon vol 2* slide "How we judge". The team's earlier notes recorded what those slides said; facts that rest on them are marked "(slides)". [`../sources/README.md`](../sources/README.md) lists them among what is missing from the repo. Anyone who still has the slides should check the facts below against them and add a copy to `sources/organisers/`.
+Two organisers' documents kept in Git carry the rules here. What Gate 1 must cover is in brief §10. The rest is in the organisers' slides, in the repo root as `AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf` (commit `08562fc`), cited as "slides p.N": the week's timeline, with Gate 1 on Monday 14 December and on Thursday 17 December a release candidate, an evidence pack and a 5-minute demo with 3 minutes of questions (slides p.7); the Monday deadline, what each Gate 1 document must contain and the push to the pod's GitLab repository over the VPN (slides p.8); and the judging criteria, their weights and the three ways a project cannot win (slides p.11). Facts below marked "(slides)" were written from the team's notes before the PDF was in the repo and do not yet give a page. The slides do not give the address of the pod's GitLab repository, or whether the demo needs a deck or a video. "Presentation logistics" below was written before the PDF was in the repo and has not been updated from it.
 
 ## Gate 1 submission
 
@@ -15,7 +15,7 @@ Only one rule here is in an organisers' document kept in Git: what Gate 1 must c
 
 The brief's target outcome and constraints bound what either document can promise: by next October a new seasonal elf works without a veteran at their elbow in half today's time, and a returner from their first day, without taking more of the veterans' December; and nothing may track or rank individual elves (brief §7, §9). Today nobody measures time to work alone, and deciding how to measure it within the Works Council agreement is part of the job (brief §9).
 
-Neither document is written yet. They will be written in `gate-1/` from [`../proposals/`](../proposals/README.md) once the team settles a proposal. Two drafts that AI agents wrote for an earlier idea, the First-Morning Pack, were never reviewed by the team and were removed on 11 December 2026; they are in Git (`git show 1c5ad16:gate-1/business-statement.md`, `git show 1c5ad16:gate-1/technical-solution-overview.md`), and [`../proposals/earlier-options.md`](../proposals/earlier-options.md) digests them.
+AI agents drafted both on 13 December 2026 in [`../gate-1/`](../gate-1/business-statement.md), from [`../proposals/gate-1-hub-proposal.md`](../proposals/gate-1-hub-proposal.md). The team has not reviewed or signed them off, and no decision is recorded in [`../proposals/README.md`](../proposals/README.md). Two drafts that AI agents wrote for an earlier idea, the First-Morning Pack, were never reviewed by the team and were removed on 11 December 2026; they are in Git (`git show 1c5ad16:gate-1/business-statement.md`, `git show 1c5ad16:gate-1/technical-solution-overview.md`), and [`../proposals/earlier-options.md`](../proposals/earlier-options.md) digests them.
 
 ## Final demonstration and judging
 

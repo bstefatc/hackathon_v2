@@ -1,5 +1,7 @@
 # monday-14-docs: Gate 1 package for 14 December ("Bench Answers")
 
+> **Earlier proposal, not the team's choice.** "Bench Answers" is one of several candidate designs. The team has not chosen a solution ([`../proposals/README.md`](../proposals/README.md) records no decision). The business statement was made solution-neutral in draft v0.6 (13 December 2026); the technical solution overview, ADRs, C4 diagrams, discovery and review files below still describe Bench Answers and its H1, M1–M4, K1–K5 and D1–D5, which are not team decisions.
+
 Everything behind the two documents due **Monday 14 December 2026, 18:00 Kyiv**: the Business Statement and the Technical Solution Overview. Produced by an AI-augmented pod workflow (Claude agents under human review) from this team's own evidence. **It is a proposal for team review. It does not replace `../gate-1/`, and nothing here is approved**: the Gate A and Gate B approver and date fields are blank on purpose and only a named teammate may fill them. Reviews of this package are in [`../review/`](../review/README.md).
 
 ## Start here

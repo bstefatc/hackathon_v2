@@ -2,6 +2,10 @@
 
 Review rounds on the proposals in [`../monday-14-docs/`](../monday-14-docs/README.md), so the team can review both the proposals and the findings against them.
 
+## All Gate 1 versions side by side (14 December)
+
+[`gate-1-candidates-14-december.md`](gate-1-candidates-14-december.md) rates the seven recent versions of the Gate 1 material and lists verified gaps in each: the hub with its two documents, the three proposal drafts, pull requests 17 and 18 with the prototype captures of pull request 20, and the solution-neutral business statement. It starts with the gaps most versions share and ends with decisions for the team's call. Written by AI agents on 14 December 2026; not reviewed by the team; it names no winner.
+
 ## The review rounds
 
 | File | What it is |

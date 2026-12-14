@@ -1,3 +1,5 @@
+> Superseded for the current candidates by the [13 December option scoring](../../proposals/option-scoring-13-december.md).
+
 # Option Assessment: Challenge F, Elf onboarding and knowledge
 
 > **Status.** Independent AI draft (lead-strategist agent), 12 Dec 2026. **Not approved.** This is a recommendation; the human team decides. It is input to GATE A (`deliverables/01-business-statement.md`), not the gate itself. Approver: _pending_ · Date: _pending_.

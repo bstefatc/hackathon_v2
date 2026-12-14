@@ -4,7 +4,7 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 
 ## Where we are
 
-- **Evidence: merged.** 66 chat sessions with 13 people are in one table of findings (293 rows), each with its source and its limit. The rows from the two late group rounds were re-checked against the transcripts on 11 December, and 11 solo follow-up sessions from 12–13 December are captured verbatim. [Knowledge base](knowledge/README.md)
+- **Evidence: merged.** 74 chat sessions with 13 people, and the team's counts from the organisers' five synthetic datasets (`DAT-01` to `DAT-18`, received 13 December), are in one table of findings (330 rows), each with its source and its limit. The rows from the two late group rounds were re-checked against the transcripts on 11 December, and 19 solo follow-up sessions from 12–13 December are captured verbatim. [Knowledge base](knowledge/README.md)
 - **Problems: formulated.** Fifteen problems, `P-01` to `P-15`, each with how strong its evidence is. [Problems](knowledge/problems.md)
 - **Stakeholders: profiled.** One profile per person, and a list of the people nobody has heard. [Profiles](knowledge/stakeholders/README.md)
 - **Proposal: not chosen.** There are drafts for three budget bands and one per stakeholder. The team has reviewed none of them. [Proposals](proposals/README.md)
@@ -12,7 +12,7 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 
 ## What we deliver
 
-- **Gate 1, Monday 14 December 2026, 18:00 Kyiv:** a business statement and a technical solution overview. Neither is written yet. They will go in `gate-1/` once the team has chosen a proposal; the drafts made for an earlier idea were removed and are in Git at commit `1c5ad16`.
+- **Gate 1, Monday 14 December 2026, 18:00 Kyiv:** a business statement and a technical solution overview. AI drafts of both, written on 13 December 2026 from `proposals/gate-1-hub-proposal.md`, are in `gate-1/`; the team has not reviewed or signed them off. The drafts made for an earlier idea were removed and are in Git at commit `1c5ad16`.
 - **Final:** a live end-to-end demonstration.
 
 Details, rules and the checklist are in [process/deliverables.md](process/deliverables.md).
