@@ -11,6 +11,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | [`sources/`](sources/README.md) | The organisers' documents and the interview transcripts, verbatim. | No. Add new captures; never change one. |
 | [`knowledge/`](knowledge/README.md) | What the team knows: the findings table, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. | Yes, by the rules in its README. |
 | [`proposals/`](proposals/README.md) | What the team might propose: budget tiers, one proposal per stakeholder, a teammate's Station Coverage Hub proposal, a digest of earlier ideas. None adopted by the team. | Yes. |
+| [`gate-1-candidates/`](gate-1-candidates/README.md) | Full Gate 1 packages (business statement + technical overview) proposed by individual teammates, one folder each. None is a team decision. | Yes, your own folder only. |
 | `gate-1/` | Not there yet. The two documents due Monday 14 December 2026, 18:00 Kyiv, go here once the team has chosen a proposal. | Create it from `proposals/` when the team decides. |
 | [`process/`](process/interviewing.md) | How the team works: how to run a chat interview and record it, how agents post approved questions, what must be delivered and when. Also the two scripts: `check.py` checks every cited ID and every link, and `chat_to_transcript.py` turns raw chat captures into a transcript file. | Yes. |
 
