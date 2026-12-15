@@ -7,6 +7,7 @@
 <!--
   Working prototype of the card-replacement flow drawn in the team's mockups.
   Status: draft by Claude Code, 14 December 2026. Not reviewed by the team. All data is invented.
+  Station guide for repeat interruptions (problem 2): draft by Bohdan with Claude Code, 15 December 2026, not reviewed by the team.
   Data model: prototype/domain-schema.sql. State lives in localStorage; "Скинути демо" restores the seed.
 -->
 <style>
@@ -129,6 +130,12 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
 .haz{display:inline-block;margin:0 0 8px;padding:2px 8px;border-radius:6px;background:var(--amber-soft);color:var(--amber);font-size:13px;font-weight:700}
 .n-urg{background:var(--berry-soft);border:2px solid var(--berry);border-left-width:6px}
 .n-urg .btn{margin-top:8px}
+.qa{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.qa-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.qa-a{margin-top:6px}
+.qa-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.qa-group{margin:14px 0 6px;color:var(--pine)}
+.guide-link{display:inline-block;margin-top:6px;font-weight:600}
 #print-area{display:none}
 @media print{
   header,footer,.wrap{display:none!important}
@@ -140,6 +147,11 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
   #print-area .interim ol{font-size:20pt}
   #print-area ol{font-size:16pt;padding-left:20pt}
   #print-area .foot{margin-top:12pt;font-size:11pt;border-top:1px solid #000;padding-top:6pt}
+  #print-area .pb{break-before:page}
+  #print-area .sheet h1{font-size:24pt}
+  #print-area .sheet .ln{margin:10pt 0;font-size:16pt}
+  #print-area .sheet .ln small,#print-area .idx small{font-size:11pt}
+  #print-area .idx h2{font-size:15pt;margin:12pt 0 4pt}
 }
 </style>
 </head>
@@ -162,7 +174,7 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
 
 <script>
 "use strict";
-const KEY = "npe-cardflow-v4";
+const KEY = "npe-cardflow-v5";
 const REVIEW_MONTHS = 6; // the demo's guess; NPE sets how often a card is reviewed (R1-31)
 const DEMO_NOW = "2026-12-14 09:00";
 const LANGS = [["uk","Українська"],["en","English"],["pl","Polski"]];
@@ -264,6 +276,7 @@ function seed(){
   note("Куди нести брак","2026-12","Лоток для браку переставили. Картка показує старе місце, плату мало не віднесли в добрі.");
   note("Захисний кожух","2026-11","Кожух закривається не так, як на картці, треба тиснути до клацання.");
   note("Розмітка заготовки","2026-10","Розмітка на картці під старий диск. Помітили до різу.",true);
+  seedGuide(s);
   return s;
 }
 function stepsFor(code,b,t){
@@ -340,6 +353,7 @@ function viewHall(id){
       ${interimMissing(s.id)?`<p class="urgent">Повісити тимчасову зараз: ${interimMissing(s.id)}</p>`:""}
       ${overdueOf(s.id)?`<p class="due">Перегляд прострочено: ${overdueOf(s.id)}</p>`:""}
       ${openNotes(s.id).length?`<a class="notes-link" href="#/station/${s.id}/notes">Записки про майже-випадки: ${openNotes(s.id).length}</a>`:""}
+      <div><a class="guide-link" href="#/station/${s.id}/guide">Інструкція станції: аркушів ${qaCount(s.id,"printed")}${qaCount(s.id,"open")?` · відкритих питань ${qaCount(s.id,"open")}`:""}</a></div>
     </div>`).join("")}</div>
     <div class="legend">Червоний дзвіночок на станції — картки, які треба оновити або замінити</div>`;
 }
@@ -477,8 +491,243 @@ function viewReport(){
     return `<tr><td>${esc(h.name)}</td><td>${sts.filter(x=>x.resp).length} з ${sts.length}</td><td>${sts.reduce((n,x)=>n+overdueOf(x.id),0)}</td><td>${noRole}</td><td>${avg===null?"—":avg+" (запитів: "+done.length+")"}</td>${months.map(m=>`<td>${S.notes.filter(n=>n.month===m&&hallOf(n.card).hall===h.id).length}</td>`).join("")}</tr>`; };
   return crumbs([["Звіт по холах"]]) + `
     <div class="note n-info"><b>Лише хол і місяць</b>Жодного числа на посаду, зміну чи ельфа. Хто підтвердив картку чи залишив записку, не зберігається. Мінімальний розмір групи ще не встановлено: це вирішує Рада.</div>
-    <div class="panel"><h3>Холи</h3><table><thead><tr><th>Хол</th><th>Станцій з роллю</th><th>Перегляд прострочено</th><th>Відкриті запити без ролі</th><th>Днів від запиту до заміни паперу, середнє</th>${months.map(m=>`<th>Записок ${m}</th>`).join("")}</tr></thead><tbody>${S.halls.map(row).join("")}</tbody></table></div>`;
+    <div class="panel"><h3>Холи</h3><table><thead><tr><th>Хол</th><th>Станцій з роллю</th><th>Перегляд прострочено</th><th>Відкриті запити без ролі</th><th>Днів від запиту до заміни паперу, середнє</th>${months.map(m=>`<th>Записок ${m}</th>`).join("")}</tr></thead><tbody>${S.halls.map(row).join("")}</tbody></table></div>
+    ${guideReportHTML()}`;
 }
+/* ------------------------------------------------------------------ station guide (problem 2, repeat interruptions)
+   Each station has one binder of questions and answers. A question is open (no answer), closed (answered, not printed)
+   or printed (in the binder). The hall's responsible searches it when a newcomer asks; a found printed question counts
+   as "already in the binder", a new one as "new". Counts are kept per hall and month only: no asker, shift, time or place.
+   Translation into the station's languages happens at print; in the prototype it is a fixed table (TR). */
+const QA_STATE = {
+  open:{label:"Відкрите: немає відповіді",cls:"b-upd"},
+  closed:{label:"Закрите: є відповідь",cls:"b-rep"},
+  printed:{label:"Надруковане: у теці",cls:"b-ok"}
+};
+const HANDS = "Це показує ветеран біля станції. Покличте його.";
+const ROLES = ["технік налагодження","технік ремонту","технік якості","технік приймання","керівник зміни"];
+const TOPICS = ["Місця й матеріали","Порядок роботи","Коли щось не так"];
+// Simulated machine translation. A text missing here prints with "переклад буде".
+const TR = {
+  "Місця й матеріали":["Places and materials","Miejsca i materiały"],
+  "Порядок роботи":["How the work goes","Kolejność pracy"],
+  "Коли щось не так":["When something is wrong","Gdy coś jest nie tak"],
+  [HANDS]:["A veteran shows this at the station. Call them.","To pokazuje weteran przy stanowisku. Zawołaj go."],
+  "Де лежать запасні кабелі програматора?":["Where are the spare programmer cables?","Gdzie leżą zapasowe kable programatora?"],
+  "У сірій шухляді під столом програматора, ліва секція.":["In the grey drawer under the programmer table, left section.","W szarej szufladzie pod stołem programatora, lewa przegroda."],
+  "Що робити, якщо програматор не бачить плату?":["What do I do if the programmer does not see the board?","Co zrobić, gdy programator nie widzi płytki?"],
+  "Від'єднай кабель, зачекай п'ять секунд і під'єднай знову. Не допомогло двічі — клич відповідального холу.":["Unplug the cable, wait five seconds and plug it in again. If that fails twice, call the hall's responsible.","Odłącz kabel, odczekaj pięć sekund i podłącz ponownie. Jeśli dwa razy nie pomoże, zawołaj odpowiedzialnego hali."],
+  "Чи можна самому змінити версію прошивки?":["May I change the firmware version myself?","Czy mogę sam zmienić wersję oprogramowania?"],
+  "Ні. Версію задає картка твого робочого місця. Якщо на екрані інша — клич відповідального холу.":["No. The card at your workplace sets the version. If the screen shows another one, call the hall's responsible.","Nie. Wersję określa karta twojego stanowiska. Jeśli na ekranie jest inna, zawołaj odpowiedzialnego hali."],
+  "Як зрозуміти, що контакти програматора зношені?":["How can I tell the programmer contacts are worn?","Jak poznać, że styki programatora są zużyte?"],
+  "Куди дівати плату, яка не прошилась?":["Where does a board that failed to flash go?","Gdzie odłożyć płytkę, której nie udało się zaprogramować?"],
+  "Поклади в червоний лоток «Повтор» праворуч. Вдруге сам не прошивай.":["Put it in the red «Повтор» tray on the right. Do not flash it a second time yourself.","Połóż ją na czerwonej tacy «Повтор» po prawej. Nie programuj jej drugi raz sam."],
+  "Чи треба вимикати програматор на перерві?":["Should the programmer be switched off during a break?","Czy trzeba wyłączać programator na przerwie?"],
+  "Куди класти плату після прошивки?":["Where do I put the board after flashing?","Gdzie odłożyć płytkę po zaprogramowaniu?"],
+  "Прошиту плату клади в лоток «П» праворуч від програматора.":["Put the flashed board in tray «П» to the right of the programmer.","Zaprogramowaną płytkę połóż na tacy «П» po prawej od programatora."]
+};
+function tr(text, lang){
+  if(lang==="uk") return text;
+  const k = String(text).trim(), row = TR[k] || TR[k+"."] || TR[k.replace(/\.$/,"")];
+  return row ? row[lang==="en"?0:1] : null;
+}
+function seedGuide(s){
+  s.qa = []; s.nextQa = 1; s.asks = {}; s.talks = [];
+  s.stations.forEach(st=>{ st.topics = TOPICS.slice(); st.langs = LANGS.map(([k])=>k); });
+  const fl = s.stations.find(x=>x.hall===1 && x.name==="Прошивання");
+  const qa = (topic,q,a,state,at)=>s.qa.push({id:s.nextQa++,station:fl.id,topic,q,a:a||"",state,checkedBy:a?"технік налагодження":null,checkedAt:a?at:null});
+  qa("Місця й матеріали","Де лежать запасні кабелі програматора?","У сірій шухляді під столом програматора, ліва секція.","printed","2026-10-06");
+  qa("Коли щось не так","Що робити, якщо програматор не бачить плату?","Від'єднай кабель, зачекай п'ять секунд і під'єднай знову. Не допомогло двічі — клич відповідального холу.","printed","2026-10-14");
+  qa("Порядок роботи","Чи можна самому змінити версію прошивки?","Ні. Версію задає картка твого робочого місця. Якщо на екрані інша — клич відповідального холу.","printed","2026-10-21");
+  qa("Коли щось не так","Як зрозуміти, що контакти програматора зношені?",HANDS,"printed","2026-11-03");
+  qa("Коли щось не так","Куди дівати плату, яка не прошилась?","Поклади в червоний лоток «Повтор» праворуч. Вдруге сам не прошивай.","closed","2026-12-12");
+  qa("Порядок роботи","Чи треба вимикати програматор на перерві?","","open");
+  // Invented hall-level counts of newcomers' questions to the hall's responsible.
+  s.asks = {"1|2026-10":{new:14,repeat:5},"1|2026-11":{new:7,repeat:16},"1|2026-12":{new:2,repeat:9}};
+}
+const qaOf = stId=>S.qa.filter(x=>x.station===stId);
+const qaCount = (stId,state)=>qaOf(stId).filter(x=>x.state===state).length;
+const askKey = hId=>`${hId}|${today().slice(0,7)}`;
+function bump(hId, kind){ const k=askKey(hId); S.asks[k] = S.asks[k]||{new:0,repeat:0}; S.asks[k][kind]++; }
+const langName = k=>(LANGS.find(([x])=>x===k)||[k,k])[1];
+// Free text must name a kind of question, never a person, a shift or a time (EIR-07, EIR-26).
+const PRIVACY = /\d{1,2}[:.]\d{2}|нічн|вечірн|(денн|ранков)\S*\s+змін|на\s+змін[іу]|новачок\s+[А-ЯІЇЄҐ]|новенька?\s+[А-ЯІЇЄҐ]/;
+let gFlash = null, gDraft = null, gRemove = null;
+
+function viewGuide(stId, err){
+  tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
+  const list = qaOf(stId), f = gDraft||{}, flash = gFlash; gFlash = null;
+  const row = x=>`<div class="qa" data-text="${esc((x.q+" "+x.a).toLowerCase())}">
+      <div class="qa-h"><b>${esc(x.q)}</b><span class="badge ${QA_STATE[x.state].cls}">${QA_STATE[x.state].label}</span></div>
+      <div class="muted">${esc(x.topic)}${x.checkedBy?` · перевірив ${esc(x.checkedBy)}, ${esc(x.checkedAt)}`:""}</div>
+      ${x.a?`<div class="qa-a">${esc(x.a)}</div>`:""}
+      <div class="qa-act">
+        ${x.state==="printed"?`<button class="btn pri" type="button" data-repeat="${x.id}">Вже в теці: показати аркуш</button>`:""}
+        ${x.state==="closed"?`<button class="btn pri" type="button" data-print-qa="${x.id}">Друкувати аркуш і зміст</button>`:""}
+        <a class="btn" href="#/station/${stId}/guide/${x.id}">${x.state==="open"?"Внести відповідь ветерана":"Змінити відповідь"}</a>
+      </div></div>`;
+  const group = (st,title)=>{ const l = list.filter(x=>x.state===st); return `<h4 class="qa-group" data-group>${title} (${l.length})</h4>${l.length?l.map(row).join(""):'<p class="muted">Немає.</p>'}`; };
+  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Інструкція станції"]]) + `
+    <div class="note n-info"><b>Тека «Інструкція станції» — одна на станцію</b>Веде відповідальний холу (одна людина на зміну). Новачок спершу дивиться в теку, потім іде до відповідального. Відповідальний шукає питання тут. Нового питання немає в теці — записує його й несе ветерану в пачці наприкінці зміни, або одразу, якщо новачок стоїть без роботи. Хто питав, коли і на якій зміні, не записується. Мови станції: ${s.langs.map(langName).join(", ")}.</div>
+    ${flash?`<div class="note n-info" role="status">${flash}</div>`:""}
+    <div class="panel"><h3>Знайти питання</h3>
+      <label class="field"><span>Що питає новачок (слова з питання чи відповіді)</span><input type="text" id="qa-search" autocomplete="off" value="${esc(f.search||"")}"></label>
+      <p class="muted" id="qa-none" hidden>У теці такого немає. Запишіть нове питання нижче.</p>
+      ${group("open","Відкриті: чекають ветерана")}
+      ${group("closed","Закриті: є відповідь, треба надрукувати")}
+      ${group("printed","Надруковані: у теці")}
+    </div>
+    <form class="panel" id="qa-new" novalidate><h3>Нове питання</h3>
+      <label class="field"><span>Тема</span><select name="topic">${s.topics.map(t=>`<option ${f.topic===t?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
+      <label class="field"><span>Питання (без імені, зміни й часу)</span><textarea name="q" style="min-height:70px">${esc(f.q||"")}</textarea></label>
+      ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
+      <button class="btn pri" type="submit">Записати питання</button>
+    </form>
+    <div class="actions"><a class="btn" href="#/station/${stId}/guide/review">Січневий розбір теки</a><button class="btn" type="button" id="print-binder" ${qaCount(stId,"printed")+qaCount(stId,"closed")?"":"disabled"}>Друкувати всю теку</button></div>`;
+}
+
+function viewQa(stId, qid, err){
+  tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
+  const x = S.qa.find(q=>q.id===qid && q.station===stId); if(!x) return notFound();
+  const f = gDraft||{};
+  const a = f.a!==undefined ? f.a : x.a;
+  const role = f.role || x.checkedBy || (s.resp?s.resp.role:ROLES[0]);
+  const others = s.langs.filter(k=>k!=="uk");
+  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/station/"+stId+"/guide"],["Відповідь"]]) + `
+    <div class="panel"><div class="qa-h"><h3 style="margin:0">${esc(x.q)}</h3><span class="badge ${QA_STATE[x.state].cls}">${QA_STATE[x.state].label}</span></div>
+      <p class="muted">${esc(x.topic)}</p>
+      ${x.state==="printed"?`<div class="note n-rep"><b>Аркуш уже в теці</b>Змінена відповідь поверне питання в «Закрите». Аркуш треба передрукувати й замінити в теці.</div>`:""}
+      <form id="qa-answer" novalidate>
+        <label class="field"><span>Відповідь ветерана (українською; на мови станції перекладеться під час друку)</span><textarea name="a" id="qa-a">${esc(a)}</textarea></label>
+        <button class="btn" type="button" id="qa-hands">Це показує ветеран</button>
+        <p class="muted" style="margin:6px 0 14px">Для того, що треба показати руками, оцінити або що може поранити: на аркуші буде лише «${esc(HANDS)}»</p>
+        <label class="field"><span>Хто з ветеранів перевірив (роль, без імені)</span><select name="role">${ROLES.map(r=>`<option ${r===role?"selected":""}>${esc(r)}</option>`).join("")}</select></label>
+        <label class="ck"><input type="checkbox" name="ok"> Я зачитав відповідь ветерану, і він її підтвердив</label>
+        ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
+        <div class="actions"><button class="btn pri" type="submit">Зберегти відповідь</button><a class="btn" href="#/station/${stId}/guide">Скасувати</a></div>
+      </form></div>
+    ${x.a?`<div class="panel"><h3>Як аркуш виглядатиме іншими мовами</h3><p class="muted">Автоматичний переклад під час друку. У прототипі його імітовано.</p>${others.map(k=>`<p><b>${langName(k)}.</b> ${esc(tr(x.q,k)||"переклад буде")}<br>${esc(tr(x.a,k)||"переклад буде")}</p>`).join("")}</div>`:""}`;
+}
+
+function viewReview(stId, err){
+  tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
+  const season = String(+today().slice(0,4) - (today().slice(5,7)<"09"?1:0));
+  const talk = S.talks.find(t=>t.station===stId && t.season===season) || {};
+  const flash = gFlash; gFlash = null;
+  const list = qaOf(stId).filter(x=>x.state!=="open");
+  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/station/"+stId+"/guide"],["Січневий розбір"]]) + `
+    <div class="note n-info"><b>Січень: два дні біля станції</b>Відповідальний читає теку вголос, ветеран каже, що правда. Ветеран нічого не пише. Кожен аркуш або підтверджено, або виправлено, або прибрано. Потім теку друкують заново.</div>
+    ${flash?`<div class="note n-info" role="status">${flash}</div>`:""}
+    <form class="panel" id="talk-form" novalidate><h3>Розмова з ветераном, сезон ${season}</h3>
+      <p class="muted" style="margin:0 0 10px">Відповідальний записує зі слів ветерана. Без імен людей.</p>
+      <label class="field"><span>Що цього сезону змінилося на станції?</span><textarea name="changed" style="min-height:70px">${esc(talk.changed||"")}</textarea></label>
+      <label class="field"><span>Чого бракувало в теці?</span><textarea name="missing" style="min-height:70px">${esc(talk.missing||"")}</textarea></label>
+      <label class="field"><span>Що в теці вже неправда?</span><textarea name="wrong" style="min-height:70px">${esc(talk.wrong||"")}</textarea></label>
+      ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
+      <button class="btn pri" type="submit">Зберегти розмову</button></form>
+    <div class="panel"><h3>Аркуші теки</h3>
+      <table><thead><tr><th>Питання</th><th>Перевірено</th><th>Дія</th></tr></thead><tbody>
+      ${list.map(x=>`<tr><td><b>${esc(x.q)}</b><br><span class="muted">${esc(x.topic)} · ${QA_STATE[x.state].label}</span></td><td>${esc(x.checkedAt||"—")}</td><td><div class="qa-act" style="margin:0">
+        ${gRemove===x.id?`<button class="btn warn" type="button" data-remove-yes="${x.id}">Прибрати остаточно</button><button class="btn" type="button" data-remove-no>Ні</button>`:
+        `<button class="btn" type="button" data-confirm="${x.id}">Підтверджено</button><a class="btn" href="#/station/${stId}/guide/${x.id}">Виправити</a><button class="btn" type="button" data-remove="${x.id}">Прибрати</button>`}</div></td></tr>`).join("")||'<tr><td colspan="3" class="muted">У теці нічого немає.</td></tr>'}
+      </tbody></table>
+      <div class="actions"><button class="btn pri" type="button" id="print-binder" ${list.length?"":"disabled"}>Друкувати всю теку</button></div></div>`;
+}
+
+function sheetHTML(x, s){
+  return `<div class="pc sheet pb"><div>${esc(s.name)} · ${esc(x.topic)}</div><h1>${esc(x.q)}</h1>${s.langs.map(k=>{
+    const q = k==="uk" ? null : tr(x.q,k), a = tr(x.a,k);
+    return `<div class="ln"><b>${esc(q||"")}</b>${q?"<br>":""}${esc(a||"Переклад буде.")}${k==="uk"?"":` <small>(${langName(k)}, автоматичний переклад)</small>`}</div>`;}).join("")}
+    <div class="foot">Перевірив: ${esc(x.checkedBy||"—")}, ${esc(x.checkedAt||"—")}. Надруковано ${esc(now())}. Вкладіть замість попереднього аркуша з цим питанням.</div></div>`;
+}
+function indexHTML(s, items){
+  return `<div class="pc idx"><h1>Інструкція станції «${esc(s.name)}»</h1><div>Зміст. Спершу шукай тут, потім іди до відповідального холу.</div>${s.topics.map(t=>{
+    const l = items.filter(x=>x.topic===t); if(!l.length) return "";
+    return `<h2>${esc(t)}${s.langs.filter(k=>k!=="uk").map(k=>tr(t,k)?` <small>/ ${esc(tr(t,k))}</small>`:"").join("")}</h2><ol>${l.map(x=>`<li>${esc(x.q)}${s.langs.filter(k=>k!=="uk").map(k=>tr(x.q,k)?`<br><small>${esc(tr(x.q,k))}</small>`:"").join("")}</li>`).join("")}</ol>`;}).join("")}
+    <div class="foot">Зміст надруковано ${esc(now())}. Замініть попередній зміст.</div></div>`;
+}
+function printGuide(stId, ids){
+  const s = station(stId);
+  ids.forEach(id=>{ S.qa.find(x=>x.id===id).state = "printed"; });
+  const inBinder = qaOf(stId).filter(x=>x.state==="printed");
+  document.getElementById("print-area").innerHTML = indexHTML(s, inBinder) + ids.map(id=>sheetHTML(S.qa.find(x=>x.id===id), s)).join("");
+  save(); window.print();
+}
+
+function bindGuide(parts){
+  const stId = +parts[1];
+  const search = document.getElementById("qa-search");
+  if(search){
+    const filter = ()=>{
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      document.querySelectorAll(".qa").forEach(el=>{ const ok = words.every(w=>el.dataset.text.includes(w)); el.hidden = !ok; if(ok) shown++; });
+      document.getElementById("qa-none").hidden = !(words.length && !shown);
+      const q = document.querySelector("#qa-new textarea[name=q]");
+      if(words.length && !shown && (!q.value || q.dataset.auto)){ q.value = search.value; q.dataset.auto = "1"; }
+    };
+    search.oninput = filter; filter();
+  }
+  document.querySelectorAll("[data-repeat]").forEach(b=>b.onclick=()=>{
+    const x = S.qa.find(q=>q.id===+b.dataset.repeat); bump(station(stId).hall,"repeat"); save();
+    gFlash = `Зараховано як «вже було в теці». Покажіть новачкові аркуш «${esc(x.q)}» у темі «${esc(x.topic)}».`; gDraft = null; route();
+  });
+  document.querySelectorAll("[data-print-qa]").forEach(b=>b.onclick=()=>{ printGuide(stId,[+b.dataset.printQa]); gFlash = "Аркуш і новий зміст надруковано. Вкладіть їх у теку станції замість старих."; route(); });
+  const pb = document.getElementById("print-binder");
+  if(pb) pb.onclick=()=>{ printGuide(stId, qaOf(stId).filter(x=>x.state!=="open").map(x=>x.id)); gFlash = "Усю теку надруковано: зміст і всі аркуші. Замініть стару теку."; route(); };
+  const nf = document.getElementById("qa-new");
+  if(nf) nf.onsubmit=e=>{
+    e.preventDefault(); const q = nf.q.value.trim(), topic = nf.topic.value;
+    gDraft = {q, topic, search: (document.getElementById("qa-search")||{}).value||""};
+    if(q.length<8) return route("Опишіть питання (хоча б кілька слів).");
+    if(PRIVACY.test(q)) return route("Приберіть ім'я, зміну чи час: записуємо лише саме питання.");
+    if(qaOf(stId).some(x=>x.q.toLowerCase()===q.toLowerCase())) return route("Таке питання вже є. Знайдіть його пошуком.");
+    S.qa.push({id:S.nextQa++,station:stId,topic,q,a:"",state:"open",checkedBy:null,checkedAt:null});
+    bump(station(stId).hall,"new"); save(); gDraft = null;
+    gFlash = "Записано. Питання чекає ветерана: віднесіть його в пачці наприкінці зміни, або одразу разом із новачком, якщо той стоїть без роботи."; route();
+  };
+  const af = document.getElementById("qa-answer");
+  if(af){
+    document.getElementById("qa-hands").onclick=()=>{ document.getElementById("qa-a").value = HANDS; };
+    af.onsubmit=e=>{
+      e.preventDefault(); const x = S.qa.find(q=>q.id===+parts[3]); const a = af.a.value.trim();
+      gDraft = {a, role: af.role.value};
+      if(a.length<5) return route("Впишіть відповідь ветерана.");
+      if(PRIVACY.test(a)) return route("Приберіть ім'я, зміну чи час із відповіді.");
+      if(!af.ok.checked) return route("Поставте позначку, що відповідь зачитано ветерану і він її підтвердив.");
+      x.a = a; x.checkedBy = af.role.value; x.checkedAt = today(); x.state = "closed"; save(); gDraft = null;
+      gFlash = `Відповідь збережено. Питання «${esc(x.q)}» закрите: надрукуйте аркуш і новий зміст.`;
+      location.hash = `#/station/${stId}/guide`;
+    };
+  }
+  const tf = document.getElementById("talk-form");
+  if(tf) tf.onsubmit=e=>{
+    e.preventDefault();
+    const season = String(+today().slice(0,4) - (today().slice(5,7)<"09"?1:0));
+    const t = {station:stId, season, changed:tf.changed.value.trim(), missing:tf.missing.value.trim(), wrong:tf.wrong.value.trim()};
+    if(!t.changed && !t.missing && !t.wrong) return route("Запишіть хоча б одну відповідь ветерана.");
+    if([t.changed,t.missing,t.wrong].some(v=>PRIVACY.test(v))) return route("Приберіть імена, зміни й час: записуємо лише станцію.");
+    S.talks = S.talks.filter(x=>!(x.station===stId && x.season===season)); S.talks.push(t); save();
+    gFlash = "Розмову збережено."; route();
+  };
+  document.querySelectorAll("[data-confirm]").forEach(b=>b.onclick=()=>{ const x = S.qa.find(q=>q.id===+b.dataset.confirm); x.checkedAt = today(); save(); gFlash = `«${esc(x.q)}»: підтверджено, нова дата перевірки ${today()}.`; route(); });
+  document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{ gRemove = +b.dataset.remove; route(); });
+  document.querySelectorAll("[data-remove-no]").forEach(b=>b.onclick=()=>{ gRemove = null; route(); });
+  document.querySelectorAll("[data-remove-yes]").forEach(b=>b.onclick=()=>{ const x = S.qa.find(q=>q.id===+b.dataset.removeYes); S.qa = S.qa.filter(q=>q!==x); gRemove = null; save(); gFlash = `«${esc(x.q)}» прибрано з теки. У наступному друці його не буде.`; route(); });
+}
+
+function guideReportHTML(){
+  const months = [...new Set(Object.keys(S.asks).map(k=>k.split("|")[1]))].sort();
+  const rows = S.halls.map(h=>{
+    const sts = S.stations.filter(x=>x.hall===h.id).map(x=>x.id);
+    const n = st=>S.qa.filter(x=>sts.includes(x.station)&&x.state===st).length;
+    return `<tr><td>${esc(h.name)}</td>${months.map(m=>{ const c = S.asks[`${h.id}|${m}`]; return `<td>${c?c.new:0}</td><td>${c?c.repeat:0}</td>`; }).join("")}<td>${n("printed")}</td><td>${n("open")}</td></tr>`; }).join("");
+  return `<div class="panel"><h3>Питання новачків до відповідального холу</h3>
+    <p class="muted" style="margin:0 0 10px">«Нове» — питання не було в теці, його записано. «Вже було» — відповідь лежала в теці, відповідальний показав аркуш. Лише хол і місяць. Дані вигадано для показу.</p>
+    <table><thead><tr><th rowspan="2">Хол</th>${months.map(m=>`<th colspan="2">${m}</th>`).join("")}<th rowspan="2">Аркушів у теках</th><th rowspan="2">Відкритих питань</th></tr><tr>${months.map(()=>"<th>Нове</th><th>Вже було</th>").join("")}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="muted" style="margin:10px 0 0"><b>Межа.</b> Рахуються лише питання до відповідального, не ті, що поставили ветерану напряму. Менше нових питань — ще не успіх: новачки можуть просто не наважуватись питати.</p></div>`;
+}
+
 function notFound(){ return crumbs([["Не знайдено"]]) + `<p><a href="#/halls">До холів</a></p>`; }
 
 /* ------------------------------------------------------------------ router */
@@ -490,6 +739,9 @@ function route(err, form){
   else if(parts[0]==="hall") html = viewHall(+parts[1]);
   else if(parts[0]==="station" && parts[2]==="positions") html = viewPositions(+parts[1]);
   else if(parts[0]==="station" && parts[2]==="notes") html = viewNotes(+parts[1]);
+  else if(parts[0]==="station" && parts[2]==="guide" && parts[3]==="review") html = viewReview(+parts[1], err);
+  else if(parts[0]==="station" && parts[2]==="guide" && parts[3]) html = viewQa(+parts[1], +parts[3], err);
+  else if(parts[0]==="station" && parts[2]==="guide") html = viewGuide(+parts[1], err);
   else if(parts[0]==="report") html = viewReport();
   else if(parts[0]==="station" && parts[2]==="cards") { html = viewCards(+parts[1], parts[3], parts[4]||nmMode, err); nmMode = null; }
   else if(parts[0]==="todo") html = viewTodo();
@@ -498,6 +750,7 @@ function route(err, form){
   const app = document.getElementById("app");
   app.innerHTML = html;
   bind(parts);
+  if(parts[0]==="station" && parts[2]==="guide") bindGuide(parts);
 }
 function bind(parts){
   document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;route();});
@@ -568,7 +821,7 @@ function printCard(c){
   window.print();
 }
 document.getElementById("reset").onclick=()=>{ S=seed(); save(); location.hash="#/halls"; route(); };
-window.addEventListener("hashchange",()=>{ route(); document.getElementById("app").focus({preventScroll:true}); window.scrollTo(0,0); });
+window.addEventListener("hashchange",()=>{ if(!gFlash) gDraft = null; gRemove = null; route(); document.getElementById("app").focus({preventScroll:true}); window.scrollTo(0,0); });
 load(); route();
 </script>
 </body>

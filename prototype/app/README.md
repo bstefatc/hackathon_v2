@@ -73,3 +73,30 @@ All counts are by hall and by month and describe cards, not elves (`EIR-14`). No
 | Santa's own check: did anyone get it wrong because a card had stopped being true? | Asking a few elves and the veteran in December (`SAN-08`) | Not asked yet |
 
 We will **stop** if no role gets rostered hours to confirm cards (`BRA-23`): the flow cannot run without one. We will also **not claim** that elves learn faster. Santa asked for honesty about what can and cannot be shown (`SAN-10`), and he has set no bar for evidence (`SAN-14`).
+
+## Station guide: repeat interruptions
+
+> **Status:** draft by Bohdan with Claude Code, 15 December 2026. Not reviewed by the team. Requirements, reasons and the demo script are in [`../repeat_interruptions/business_requirements.md`](../repeat_interruptions/business_requirements.md).
+
+| Route | Screen |
+|---|---|
+| `#/station/<id>/guide` | The station guide: search, the questions by state (open, closed, printed), the new-question form, print the whole guide. |
+| `#/station/<id>/guide/<questionId>` | Enter or change the veteran's answer, with the read-back tick and a preview of the translations. |
+| `#/station/<id>/guide/review` | The January review: the three-question talk with the veteran, then confirm, correct or remove each sheet. |
+
+**Changes to the existing app:**
+- Each station tile on a hall page links to its guide, with the number of printed sheets and open questions.
+- The **Звіт** tab has a second table: new questions and questions already in the guide, per hall and month.
+- The `localStorage` key is now `npe-cardflow-v5`, so a browser holding the old state starts from the new seed.
+
+**State added:** `qa` (station, topic, question, answer, state, checking role, check date), `asks` (counts keyed by hall and month only), `talks` (the January talk per station and season), and `topics` and `langs` on each station. Nothing records who asked, when, or on which shift.
+
+**Demo data:** Прошивання in Electronics has six questions (four printed, one closed, one open) and invented counts for October to December 2026. Every other station's guide is empty. Translation is a fixed table for the demo questions; any other text prints "Переклад буде."
+
+**What was checked, in the in-app browser on 15 December 2026:**
+- Searching «кабел» left two sheets. "Already in the guide" named the sheet and raised the Electronics count for December from 9 to 10.
+- Searching «після прошивки» found nothing, said so, and copied the text into the new-question form. Recording the question made it open and raised the "new" count from 2 to 3.
+- Saving the answer without the read-back tick was refused and kept the text. With the tick the question became closed, with the role and date.
+- Printing produced a contents page grouped by topic and the sheet in three languages, and the question became printed. A second question that was closed stayed closed.
+- The report showed the new table with the limit. In the January review, "confirmed" set a new check date, and "removed" took two presses and deleted the question.
+- The browser pane served the file without `localStorage`, so state lived in memory; saving across a reload was not checked. `window.print` was replaced by a counter, so nothing was printed on paper. Phone widths were not checked.

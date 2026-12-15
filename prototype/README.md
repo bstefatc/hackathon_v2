@@ -14,6 +14,8 @@ A business proposal in the Gate 1 business statement format, built on the 10 Dec
 
 Priority 1 business requirements (36 requirements, each marked done, partly or not built in the prototype, checked against the 10 December Gate 1 pack, [`gate-1-pack.md`](gate-1-pack.md), kept in this folder and not adopted by the team): [`priority_1/business_requirements.md`](priority_1/business_requirements.md).
 
+Problem 2 of the business statement, repeat interruptions, is answered by the **station guide**: a printed binder of questions and answers at each station, kept by the hall's responsible, with a January review. Requirements, reasons and demo script: [`repeat_interruptions/business_requirements.md`](repeat_interruptions/business_requirements.md). Draft by Bohdan with Claude Code, 15 December 2026, not reviewed by the team. The guide is not yet in `domain-schema.sql`.
+
 The data model is [`domain-schema.sql`](domain-schema.sql) (SQLite), drawn in [`domain-schema.png`](domain-schema.png): hall → station → position, and station → board → card → responsible.
 
 ## The flow
