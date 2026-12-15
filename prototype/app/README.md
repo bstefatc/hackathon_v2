@@ -33,8 +33,8 @@ Nobody has counted how often a stale card is followed, or how many stations a re
 ## Our hypothesis
 
 If every board change opens a visible request, the following should happen:
-- the request marks every card for that board out of date;
-- on a hazardous station, an interim "do not guess, ask" card replaces the old card at once;
+- the mechanic who changes the board takes the old card down at once and hangs a STOP card from a ready stack at every position;
+- the request marks that board's cards at that station out of date;
 - printing those cards is blocked;
 - a bell stays on the station and the hall until a named role confirms that the paper at the station has been replaced.
 
@@ -44,14 +44,13 @@ Then a card should stay wrong for days rather than until someone follows it, and
 
 | What we heard | What the demo does |
 |---|---|
-| No revision notice reaches the hall (`HAL-35`, `BRA-15`) | **Запити** tab. A change request for a board flags every card for that board, on every station. |
+| No revision notice reaches the hall (`HAL-35`, `BRA-15`) | **Запити** tab. A change request names the hall, the station and the board, and flags that board's cards at that station. |
 | The old card and the whiteboard disagree until a new card is printed (`HAL-02`). An out-of-date card is found only when it is followed (`HAL-39`) | A card whose board changed is marked "Потрібне оновлення", and its print button is disabled. |
-| "Between me flagging and that person walking over, a wrong card stays up." An empty hook sends the elf back to the veteran (`HAL-51`, alone, a reaction) | On a hazardous station, the old card comes down at once and an interim card goes up: "Не вгадуй. Не вмикай і не продовжуй сам. Спитай: <role>". It is confirmed by hand, and a red line stays on the station and hall until it is. |
+| "Between me flagging and that person walking over, a wrong card stays up." An empty hook sends the elf back to the veteran (`HAL-51`, alone, a reaction) | On every station, the mechanic who changes the board takes the old card down at once and hangs a STOP card from a ready stack. The **Плату замінено** button appears only after a large tick that the STOP cards hang. Halvard spoke of soldering stations; every station and the mechanic are our design. |
 | Nobody checks a corrected card (`HAL-24`, `BRA-41`) | The new revision has to be saved before the replacement can be confirmed. Confirming needs a tick that the old card was removed from every position. |
 | Bram learns of wrong cards when an elf gets something wrong (`BRA-20`) | Bells on the hall and the station, and a **Картки** tab listing every card waiting for action. |
 | Cards are equipment, not elves, if the owner is a role (`EIR-14`). A name kept behind a screen is still a name (`EIR-31`) | Each station shows a role. No names are stored, and nothing records who did what. |
 | An owner must have stood at the station and be told of revisions (`HAL-29`) | The request reaches the station's role, and the card's history shows each step with its revision and request. |
-| Nobody checks a card before it goes up, and cards are not always dated (`HAL-24`, `HAL-44`) | Every card has a review date. When it passes, the station's role checks the card at the station and confirms, or writes a new revision. |
 | No near-miss form exists that anyone asked has seen (`HAL-24`, `BRA-15`). Near-miss notes must not identify anyone by shift and station (`EIR-14`) | An anonymous note under each card keeps only the card, the month and the text. Only the station's role reads it, and the **Звіт** tab counts notes by hall and month. |
 | About 30% of new elves have another first language (`SAG-07`) | Each card has Ukrainian, English and Polish versions, and every language must have the same steps. |
 
@@ -87,11 +86,44 @@ We will **stop** if no role gets rostered hours to confirm cards (`BRA-23`): the
 **Changes to the existing app:**
 - Each station tile on a hall page links to its guide, with the number of printed sheets and open questions.
 - The **Звіт** tab has a second table: new questions and questions already in the guide, per hall and month.
-- The `localStorage` key is now `npe-cardflow-v5`, so a browser holding the old state starts from the new seed.
+- The `localStorage` key is now `npe-cardflow-v9`, so a browser holding the old state starts from the new seed.
 
 **State added:** `qa` (station, topic, question, answer, state, checking role, check date), `asks` (counts keyed by hall and month only), `talks` (the January talk per station and season), and `topics` and `langs` on each station. Nothing records who asked, when, or on which shift.
 
-**Demo data:** Прошивання in Electronics has six questions (four printed, one closed, one open) and invented counts for October to December 2026. Every other station's guide is empty. Translation is a fixed table for the demo questions; any other text prints "Переклад буде."
+**Demo data:** every Electronics station has a guide, 26 questions in all: Прошивання six (four printed, one closed, one open), and the other eight stations one to five each (see below). The hall counts for October to December 2026 are invented. Guides outside Electronics are empty. Translation is a fixed table for the demo questions; any other text prints "Переклад буде."
+
+### Electronics guides from the sample data
+
+> **Status:** added by Bohdan with Claude Code, 15 December 2026. Not reviewed by the team.
+
+The questions for the eight stations other than Прошивання were chosen from the organisers' synthetic sample data: each is a question the data shows coming up at that kind of station. **The answers are invented**, like Прошивання's: no veteran gave them. Where the sample data itself gives conflicting or no answer, the question is left open, so the demo shows the guide waiting for the veteran rather than copying The Hollow. Things that can hurt someone get the fixed "the veteran shows this" answer (`MIR-20`, `HAL-52`).
+
+The incident counts below are Electronics rows of `workplace_incident_log.csv` (44 after the hall mapping in `DAT-11`), split by description and counted for this table on 15 December 2026. They are not a `DAT` row. They count reported incidents in a synthetic sample, not NPE's records, and give no rate.
+
+| Station | Question | State | Why it is in the guide |
+|---|---|---|---|
+| Приймання плат | Як розпізнати ревізію плати? | printed | "Which board revision is which" is missing for 89 exit-survey respondents (`DAT-09`). The Hollow says rev D has two dots on three pages and is no longer used on four (`DAT-18`). The answer points to the card, which holds the marking. |
+| Приймання плат | Кого питати, коли ветеран зайнятий? | printed | "Who to ask when the veteran is busy" is missing for 83 exit-survey respondents (counted as `DAT-09` counts). Two Electronics incidents have "Veteran was with another new elf". |
+| Приймання плат | Що робити, якщо в партії плати іншої ревізії, ніж на картці? | closed | The same conflicting revision pages (`DAT-18`). What a revision means stays off paper (`HAL-37`). |
+| Монтаж компонентів | Де брати компоненти, коли лоток порожній? | printed | "How to use my station" (84) and "where things are kept" (54) in the exit survey (`DAT-09`). |
+| Монтаж компонентів | Що робити, якщо деталь не збігається з карткою? | printed | The same "how to use my station" answers. |
+| Монтаж компонентів | Я знаю роботу, але не цей хол. З чого почати? | closed | "I know the job, but not this hall": 123, almost all returners (`DAT-09`). Eight Electronics incidents involve an elf marked as usually in another hall or new to this one (`DAT-13` counts returners new to a hall across all halls). |
+| Паяння | Коли вмикати витяжку? | printed | 8 incidents "Fume exposure, extractor not switched on", one serious. |
+| Паяння | Куди класти паяльник, коли не паяєш? | printed | 2 incidents "Burn - iron left out of holder", one serious. |
+| Паяння | Як міняти плату, щоб не торкнутися жала? | printed, shown by the veteran | 12 incidents "Touched hot tip while changing board", the largest single kind in Electronics; 9 more "Burn to fingers from iron tip". |
+| Паяння | Яку температуру ставити на паяльнику? | closed | Four soldering-station pages say only "See Halvard."; HOL-02691, last edited 2019 with no views, gives a temperature (`DAT-18`). The answer points to the card. |
+| Паяння | Куди повідомляти про опік чи випадок, що мало не став опіком? | open | The course sends incident reports to Building 2, with the trainer's note "Building 2 closed in 2023? Check" (`DAT-15`). Three of 190 incidents record a near miss (`DAT-11`). |
+| Збірка модулів | Що робити, якщо батарея нагрілася? | printed | 4 incidents "Battery got hot" at the battery charger. |
+| Збірка модулів | Де лежать запасні лотки для батарей? | open | "Where things are kept (battery trays!)": 54 (`DAT-09`). The Hollow gives two places: the stores cage since 2023 (HOL-02079) and cupboard E-14 (HOL-05569). |
+| Калібрування | Чи можна калібрувати за сторінкою Hollow про тестовий стенд Glowbot? | printed | 447 index pages have "Glowbot test jig" in the title. The 14 whose text is in the sample are placeholders: "Information correct as of 2016" to "2023", "Old page - do not use", "Ask your team lead", generic login steps (`DAT-18` classes). |
+| Калібрування | Що робити, якщо показ не сходиться з еталоном? | closed, shown by the veteran | None of those pages gives a procedure. Judging a reading needs a person (`HAL-23`). |
+| Тестування | Як не отримати удару від тестового щупа? | printed, shown by the veteran | 3 incidents "Minor electric shock from test lead". |
+| Тестування | Як записати брак у FORGE? | open | Three Hollow pages give three ways (`DAT-18`), and 84 exit-survey respondents miss it (`DAT-09`). |
+| Ремонт плат | Як тримати руки, коли працює паяльний фен? | printed, shown by the veteran | 6 incidents "Burn to wrist" at hot air rework. |
+| Ремонт плат | Де стояти, коли дивлюся, як працює ветеран? | printed | 3 of those 6 were new elves shadowing. |
+| Фінальний огляд | Чи можна закрити коробку без відмітки якості? | printed | Course slide day 2, 47: no gift leaves the Depot without a Quality release (`DAT-14` describes the deck). |
+
+The station names, trays, racks and the shelf are the demo's. Which station in the real hall has a battery charger or a test bench is not in the data; the demo puts the charger at Збірка модулів and the test bench at Тестування.
 
 **What was checked, in the in-app browser on 15 December 2026:**
 - Searching «кабел» left two sheets. "Already in the guide" named the sheet and raised the Electronics count for December from 9 to 10.
