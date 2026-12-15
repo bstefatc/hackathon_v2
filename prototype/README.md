@@ -20,28 +20,26 @@ The data model is [`domain-schema.sql`](domain-schema.sql) (SQLite), drawn in [`
 
 ## The flow
 
-A card's status is the whole flow:
+A card has three statuses, and they are the whole flow. Simplified on 15 December 2026 by Bohdan with Claude Code, not reviewed by the team: the separate interim-card step for hazardous stations was folded into step 1, and a STOP card now goes up on every station.
 
 | Step | What happens | Card status | Bell |
 |---|---|---|---|
-| 1. Request | Someone sends a change request for a board on the **Запити** tab. Every card for that board, on every station, goes out of date. Printing it is blocked. | Потрібне оновлення | On the station and the hall |
-| 1a. Interim card, hazardous stations only | The old card comes down **at once**. An interim card goes up at every position: "Не вгадуй. Не вмикай і не продовжуй сам. Спитай: <role>". Someone ticks "old card removed, interim card up" and confirms. It is never an empty hook. Until then the station and hall show "Повісити тимчасову зараз" in red. | Потрібне оновлення, interim up | Still on |
+| 1. Board changed, STOP card | The mechanic keeps a stack of ready STOP cards. Whoever changes a board takes the old card down from every position and hangs a STOP card in its place at once. It is never an empty hook. On the **Запити** tab the mechanic picks the hall, then one of its stations, then one of the boards that station has cards for (three dependent lists), says what changed and ticks a large box, "STOP-картку повішено на всіх посадах". The **Плату замінено** button appears only after that tick. That board's cards at that station only go out of date, and each card's page says "Відбулись зміни: на посадах висить STOP-картка… Оновіть картку, щоб замінити STOP-картку новою". Printing it is blocked. | Потрібне оновлення | On the station and the hall |
 | 2. Update | The responsible opens the card and saves a new revision, in every language, with the same number of steps. | Замініть паперову | Still on |
-| 3. Replace | The new card is printed and hung at every position, replacing the old card, or the interim card on a hazardous station. Someone ticks that it is done and confirms. | Чинна | Gone once every card is current |
+| 3. Replace | The new card is printed and hung at every position in place of the STOP card. Someone ticks that it is done and confirms. | Чинна | Gone once every card is current |
 
-The six hazardous stations in the demo data are Паяння, Ремонт плат, Розкрій, Токарний верстат, Палітурка and Пакування: stations with hot tools, blades or machines. The interim step answers Halvard's first failure mode: "between me flagging and that person walking over, a wrong card stays up. On a soldering station that's the time somebody gets hurt" (`HAL-51`). He said it alone, reacting to a described design. It is not an approval.
+The STOP card answers Halvard's first failure mode: "between me flagging and that person walking over, a wrong card stays up. On a soldering station that's the time somebody gets hurt" (`HAL-51`). He said it alone, reacting to a described design. It is not an approval. He spoke of soldering stations; hanging a STOP card on every station, and having the mechanic hang it, is our design, not something a stakeholder asked for.
 
 - The bell on a **hall** counts its open change requests.
-- The bell on a **station** counts its cards that are not current. A red line counts the cards on a hazardous station still without an interim card.
+- The bell on a **station** counts its cards that are not current: under a STOP card, or with new paper to hang.
 - A request closes by itself once all its cards are current.
 - Every step is written to the card's change history (**Історія змін**).
 
-Two things sit beside the flow:
+One thing sits beside the flow. Review dates ("Перегляд до", "Перегляд прострочено", "Переглянуто, без змін") were removed on 15 December 2026 at Bohdan's request, so the UI shows only the three statuses.
 
-- **Review dates.** Every card shows "Перегляд до <date>". When the date has passed, the station's role checks the card at the station. If nothing is wrong, they tick and press "Переглянуто, без змін": the date moves six months on and the revision stays. If something is wrong, they edit the card, and the new revision gets a new date too. The station tile shows "Перегляд прострочено: N", and the **Картки** tab lists those cards. Six months is the demo's guess.
 - **Near-miss notes.** Under every card, anyone can leave a note on what went wrong or nearly did. It keeps only the card, the month and the text: no name, no shift and no time of day. A note that names a time or a shift is refused. The station tile links to the notes, and only the station's role reads them, to fix the card. On a station with no role the page says that nobody reads them.
 
-The **Звіт** tab gives counts by hall and month only: stations with a role, cards past review, open requests with no role, the average days from a request to the paper replaced, and near-miss notes per month. The demo data has one closed request, R-4 on Woodcraft's saw board (2.1 days), so that column is not empty.
+The **Звіт** tab gives counts by hall and month only: stations with a role, open requests with no role, the average days from a request to the paper replaced, and near-miss notes per month. The demo data has one closed request, R-4 on Woodcraft's saw board (2.1 days), so that column is not empty.
 
 ## Screens
 
@@ -49,28 +47,26 @@ All captures are 1280 px wide. Six screens also have a 390 px phone capture.
 
 | Screen | What it shows | Image |
 |---|---|---|
-| Halls | Six halls in two rows. Electronics carries a bell with 3 open requests. | [01-halls.png](screens/01-halls.png), [phone](screens/01-halls--mobile.png) |
-| Stations | Electronics: nine stations, each with its positions, its cards and the role that answers for it. Three stations carry bells: 2, 1 and 3. The two hazardous ones are marked, each with one card still waiting for an interim card. | [02-stations.png](screens/02-stations.png), [phone](screens/02-stations--mobile.png) |
+| Halls | Six halls in two rows. Electronics carries a bell with 3 open requests (4 since 15 December, when R-1 was split by station into R-1 and R-5). | [01-halls.png](screens/01-halls.png), [phone](screens/01-halls--mobile.png) |
+| Stations | Electronics: nine stations, each with its positions, its cards and the role that answers for it. Three stations carry bells: 2, 1 and 3. Captured before 15 December: it still shows the hazardous marks and interim-card lines that were removed. | [02-stations.png](screens/02-stations.png), [phone](screens/02-stations--mobile.png) |
 | Card, current | Паяння › K-014: boards and their cards on the left, a current card with its steps in three languages and a sample on the right. | [03-card-current.png](screens/03-card-current.png) |
-| Card, out of date | Прошивання › K-116 after request R-1, on a station that is not hazardous. The request is shown, and printing is blocked with the reason. | [04-card-needs-update.png](screens/04-card-needs-update.png), [phone](screens/04-card-needs-update--mobile.png) |
+| Card, out of date | Прошивання › K-116 after request R-1. The request is shown, and printing is blocked with the reason. Captured before 15 December: the box does not yet say that a STOP card hangs. | [04-card-needs-update.png](screens/04-card-needs-update.png), [phone](screens/04-card-needs-update--mobile.png) |
 | Card, editing | The responsible role writes revision 2 of K-116 in all three languages. | [05-card-edit.png](screens/05-card-edit.png) |
-| Card, paper to replace | K-015 at revision 2. An interim card already hangs. Print the new card, then confirm the replacement with the tick box. | [06-card-needs-replacement.png](screens/06-card-needs-replacement.png) |
+| Card, paper to replace | K-015 at revision 2. Print the new card, then confirm with the tick box that it replaced the STOP card. Captured before 15 December, with the old interim-card wording. | [06-card-needs-replacement.png](screens/06-card-needs-replacement.png) |
 | Change history | K-014 from revision 1 to revision 2, linked to request R-1. | [07-card-history.png](screens/07-card-history.png) |
 | Positions | Паяння's three positions and which paper cards to swap at each. | [08-positions.png](screens/08-positions.png) |
 | Cards tab | Every card waiting for action across the factory, split into "update" and "replace paper". | [09-todo.png](screens/09-todo.png) |
-| Requests tab | A form for a new request, and each request with its progress, including how many interim cards are up on hazardous stations. | [10-requests.png](screens/10-requests.png), [phone](screens/10-requests--mobile.png) |
-| Interim card needed | Паяння › K-021 after R-2: a red box says to take the old card down now, print the interim card, and confirm that it hangs. | [11-card-interim-needed.png](screens/11-card-interim-needed.png), [phone](screens/11-card-interim-needed--mobile.png) |
-| Interim card, printed | The interim card in print layout: a thick dashed border, "ТИМЧАСОВА КАРТКА", three lines, and the role to ask. | [12-interim-card-print.png](screens/12-interim-card-print.png) |
-| Interim card up | Ремонт плат › K-137: an interim card hangs while the role writes the new revision. | [13-card-interim-up.png](screens/13-card-interim-up.png) |
-| Review due | Тестування › K-136, past its review date: the role checks it at the station and confirms with a tick. Below, the anonymous near-miss form. | [14-card-review-due.png](screens/14-card-review-due.png) |
+| Requests tab | A form for a new request, and each request with its progress. Captured before 15 December: it still shows the interim-card count and lacks the STOP-card tick. | [10-requests.png](screens/10-requests.png), [phone](screens/10-requests--mobile.png) |
+| Interim card needed (removed) | The separate interim-card step of 14 December, no longer in the app. | [11-card-interim-needed.png](screens/11-card-interim-needed.png), [phone](screens/11-card-interim-needed--mobile.png) |
+| Interim card, printed (removed) | The 14 December print layout. The app no longer prints STOP cards: the mechanic keeps a stack of them. | [12-interim-card-print.png](screens/12-interim-card-print.png) |
+| Interim card up (removed) | The 14 December interim-card note, no longer in the app. | [13-card-interim-up.png](screens/13-card-interim-up.png) |
+| Review due (removed) | The 14 December review-date step, no longer in the app. Below it, the anonymous near-miss form, which remains. | [14-card-review-due.png](screens/14-card-review-due.png) |
 | Near-miss notes | Тестування's notes, as only its role would see them: the month, the card and the text, with a button to mark one as dealt with. | [15-near-miss-notes.png](screens/15-near-miss-notes.png) |
 | Report | Counts by hall and month only, with the Council's group size still to be set. | [16-report.png](screens/16-report.png), [phone](screens/16-report--mobile.png) |
 
 ![Halls](screens/01-halls.png)
 
 ![Stations in Electronics](screens/02-stations.png)
-
-![Interim card needed on a hazardous station](screens/11-card-interim-needed.png)
 
 ![Card with paper to replace](screens/06-card-needs-replacement.png)
 
@@ -84,21 +80,19 @@ All captures are 1280 px wide. Six screens also have a 390 px phone capture.
   - Confirming with the tick made K-021 current, closed R-2, and dropped the Electronics bell to 2 and the Паяння bell to 1.
   - An empty request was refused. A new request for EL-06 flagged its cards and raised the hall bell.
   - The history read: revision 1 current, revision 1 out of date, revision 2 replace paper, revision 2 current.
-- **The interim card, in the browser.** At the start, Паяння and Ремонт плат each showed one card still waiting for an interim card, and Electronics showed 2.
-  - K-021 showed the red box. Confirming without the tick was refused.
-  - With the tick, the interim card was recorded as up and the hall count dropped to 1. The station bell stayed on, because the card itself was still out of date.
-  - After the new revision was saved, the confirmation read "Тимчасову картку знято з усіх посад, нова висить". Confirming cleared the interim flag.
-  - The history read, newest first: current, replace paper, interim up, out of date, current. It stays in order when steps fall in the same minute.
-  - A new request for the Woodcraft lathe board raised "without interim card: 2" on Woodcraft and showed "Тимчасові 0/2" on the request.
-  - The interim card printed in Ukrainian with the R-2 reference and the station's role.
-- **Review dates and near-miss notes, in the browser.** At the start, Калібрування showed one card past review and Тестування two, and Паяння, Тестування and Токарний верстат each linked to one open note.
-  - On K-136, confirming the review without the tick was refused. With the tick, the date moved to 14 June 2027, the revision stayed at 1, and the history added "Переглянуто, без змін".
-  - Saving a new revision of K-116 also set its review date to 14 June 2027.
+- **The STOP card, in the browser, 15 December.** The interim-card checks of 14 December no longer apply; these replaced them.
+  - K-116 under R-1 read "Потрібне оновлення" with "Відбулись зміни: на посадах висить STOP-картка", the board, the request and "Оновіть картку, щоб замінити STOP-картку новою". It has no button to print a STOP card.
+  - After revision 2 was saved, the confirmation read "STOP-картку знято з усіх посад, нова висить". Confirming made the card "Чинна".
+  - The history read, newest first: current, replace paper, "Плату змінено, висить STOP-картка", current.
+  - **Requests by station, 15 December.** Choosing Electronics listed its nine stations, and choosing Тестування listed its two boards, EL-05 and EL-06, with 3 cards each. A request for EL-05 at Тестування flagged those 3 cards only: EL-05 cards at Приймання плат, Монтаж компонентів and Калібрування stayed current. The requests table now has a "Де" column (hall › station).
+  - On the **Запити** tab the **Плату замінено** button was hidden, appeared after the STOP-card tick, and hid again when the tick was removed. A request for TX-02 with the tick was saved, and its progress read "1. Плату змінено, STOP-картки · 2. Оновлено 0/1 · 3. Папір замінено 0/1".
+  - The large tick box was checked in code only; no screenshot of it was looked at.
+- **Near-miss notes, in the browser, 14 December.** Паяння, Тестування and Токарний верстат each linked to one open note. (The review-date checks of that day no longer apply: review dates were removed on 15 December.)
   - A note of a few letters was refused. A note naming "14:30" and the night shift was refused, and the text stayed in the box. A plain note was saved with the card and "2026-12" only.
   - The notes page for Тестування then showed two notes, and marking one as dealt with greyed it out.
-  - The **Звіт** tab showed Electronics with 2 cards past review after one was reviewed, and Woodcraft with 2.1 days for R-4.
+  - The **Звіт** tab showed Woodcraft with 2.1 days for R-4.
 - **Layout.** No horizontal overflow at 375 px on the halls, card and positions screens. The two tables on the Cards and Requests tabs scroll inside their panel on a phone.
-- **Not tested:** real printing (the card and interim-card print layouts exist but were not printed on paper), a screen reader, Safari or Firefox, a touch device, and anyone from NPE using it.
+- **Not tested:** real printing (the card print layout exists but was not printed on paper), a screen reader, Safari or Firefox, a touch device, and anyone from NPE using it.
 
 ## Open points for the team
 
@@ -106,11 +100,11 @@ All captures are 1280 px wide. Six screens also have a 390 px phone capture.
 2. **The "ельфи" and "анкети" tabs** on two of the mockups were not built. A list of individual elves runs into the rule that nothing tracks or ranks individual elves (company §6). Eira's first answer to storing which station each elf worked was no (`EIR-23`).
 3. **Positions.** Every paper card of a station is assumed to hang at every one of its positions. If cards hang at particular positions, the schema needs a card-to-position link.
 4. **No owner, no flow.** Two stations outside Electronics show "Відповідального не призначено". Nobody asked could name an owner of station cards today (`P-06`). The prototype shows the gap, but it cannot fill it.
-5. **Which stations count as hazardous** is the demo's guess. NPE would set it per station, for example with the setup technician and Quality.
-6. **The interim card on paper.** Interim cards have to be at hand in the hall office before a change arrives, and the night shift has to see them (`HAL-57`). The prototype prints them on demand and has no night view.
-7. **Review dates follow the real clock.** The demo dates were set around 14 December 2026. After 20 March 2027, every card in the demo data shows as past review until **Скинути демо** is pressed on a later seed.
+5. **A STOP card on every station.** Since 15 December the demo hangs a STOP card on every station, not only on hazardous ones, so the demo no longer marks which stations are hazardous. Whether a STOP card on a harmless station is worth the stopped work is not asked of anyone yet.
+6. **The STOP card on paper.** The demo assumes mechanics keep a stack of generic STOP cards, so a STOP card names no station's role to ask. STOP cards have to be at hand before a change arrives, and the night shift has to see them (`HAL-57`). The prototype has no night view.
 8. **Notes on small stations.** On a station with one or two benches, even a month and a card may point to one elf. Whether near-miss notes are acceptable there is the Council's call (`EIR-14`, `EIR-21`). The report shows small counts as they are, because no minimum group size is set (`EIR-05`).
-9. **Where change requests come from.** Nobody asked could describe a notice of a board revision reaching the hall (`P-06`). The prototype assumes someone files a request. Who that is, Workshops, Quality or the hall, is not decided.
+9. **Where change requests come from.** Nobody asked could describe a notice of a board revision reaching the hall (`P-06`). Since 15 December the prototype assumes the mechanic who changes the board files it and hangs the STOP cards. Nobody at NPE has said mechanics would do this, and the team has not decided it.
+10. **One request, one station.** Since 15 December a request flags a board's cards at one station only, at Bohdan's request. If the same board is used at other stations, their cards stay \"Чинна\" until someone files a request there too. Nothing in the demo warns about those stations, and nobody can count how many stations a revision touches (`HAL-17`).
 
 ## How the captures were made
 

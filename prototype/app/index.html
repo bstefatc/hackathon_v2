@@ -92,6 +92,8 @@ ol.steps li span{padding:10px 12px}
 .err{color:var(--berry);font-size:14px;margin-top:6px}
 label.ck{display:flex;gap:10px;align-items:center;margin:8px 0}
 label.ck input{width:22px;height:22px}
+label.stop-ck{display:flex;gap:16px;align-items:center;margin:16px 0;padding:16px 18px;border:3px solid var(--berry);border-radius:10px;background:var(--berry-soft);font-size:20px;font-weight:800;color:var(--berry);cursor:pointer}
+label.stop-ck input{width:40px;height:40px;flex:none;accent-color:var(--berry);cursor:pointer}
 textarea,select,input[type=text]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--pine);border-radius:8px;background:#fff}
 textarea{min-height:110px}
 .field{margin-bottom:14px}
@@ -121,15 +123,10 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
   .ctitle h2{font-size:23px}
   table{font-size:14px}
 }
-.due{color:var(--amber);font-weight:700;margin:6px 0 0;font-size:15px}
 .notes-link{display:inline-block;margin-top:6px;font-weight:600;color:var(--pine)}
 .nm{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;background:#fff}
 .nm.done{opacity:.6}
 .nm .muted{font-size:13px}
-.urgent{color:var(--berry);font-weight:700;margin:6px 0 0;font-size:15px}
-.haz{display:inline-block;margin:0 0 8px;padding:2px 8px;border-radius:6px;background:var(--amber-soft);color:var(--amber);font-size:13px;font-weight:700}
-.n-urg{background:var(--berry-soft);border:2px solid var(--berry);border-left-width:6px}
-.n-urg .btn{margin-top:8px}
 .qa{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;background:#fff}
 .qa-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
 .qa-a{margin-top:6px}
@@ -142,9 +139,6 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
   #print-area{display:block;font:14pt/1.4 system-ui,sans-serif;color:#000}
   #print-area .pc{border:3px solid #000;padding:16pt;max-width:15cm}
   #print-area h1{font-size:22pt;margin:0 0 4pt}
-  #print-area .interim{border:6px dashed #000}
-  #print-area .interim h1{font-size:30pt}
-  #print-area .interim ol{font-size:20pt}
   #print-area ol{font-size:16pt;padding-left:20pt}
   #print-area .foot{margin-top:12pt;font-size:11pt;border-top:1px solid #000;padding-top:6pt}
   #print-area .pb{break-before:page}
@@ -174,8 +168,7 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
 
 <script>
 "use strict";
-const KEY = "npe-cardflow-v5";
-const REVIEW_MONTHS = 6; // the demo's guess; NPE sets how often a card is reviewed (R1-31)
+const KEY = "npe-cardflow-v9";
 const DEMO_NOW = "2026-12-14 09:00";
 const LANGS = [["uk","Українська"],["en","English"],["pl","Polski"]];
 const STATUS = {
@@ -218,17 +211,15 @@ function seed(){
     6:[["Приймання",2,"технік ремонту",[["RR-01",[T("Опис несправності","Describe the fault","Opis usterki")]]]],["Ремонт",3,"технік ремонту",[["RR-01",[T("Розбирання іграшки","Take the toy apart","Demontaż")]]]],["Перевірка",2,"технік якості",[["RR-01",[T("Перевірка після ремонту","Check after repair","Kontrola po naprawie")]]]]]
   };
   const boardBy = code => s.boards.find(b=>b.code===code);
-  // Stations with hot tools, blades or machines (brief §8). A board change there needs an interim card at once (HAL-51).
-  const HAZARD = new Set(["Паяння","Ремонт плат","Розкрій","Токарний верстат","Палітурка","Пакування"]);
   const addStation = (hallId,def)=>{
     const [name,posCount,resp,groups] = def;
-    const st = {id:s.stations.length+1,hall:hallId,name,hazard:HAZARD.has(name),resp:resp?{role:resp}:null};
+    const st = {id:s.stations.length+1,hall:hallId,name,resp:resp?{role:resp}:null};
     s.stations.push(st);
     for(let p=1;p<=posCount;p++) s.positions.push({id:s.positions.length+1,station:st.id,name:"Посада "+p});
     groups.forEach(([bcode,titles])=>titles.forEach(t=>{
       const b = boardBy(bcode);
       const title = t.t||t, code = t.code||("K-"+(s.nextCard++));
-      s.cards.push({id:s.cards.length+1,code,station:st.id,board:b.id,title,revision:1,status:"current",interimUp:false,reviewDue:"2027-03-20",steps:stepsFor(code,b,title)});
+      s.cards.push({id:s.cards.length+1,code,station:st.id,board:b.id,title,revision:1,status:"current",steps:stepsFor(code,b,title)});
     }));
   };
   E.forEach(d=>addStation(1,d));
@@ -236,40 +227,33 @@ function seed(){
   s.cards.forEach(c=>log(s,c,"current",null,"2026-09-20 10:00"));
 
   const card = code=>s.cards.find(c=>c.code===code);
-  const flashCard = s.cards.find(c=>c.board===boardBy("EL-01").id && c.code!=="K-014" && c.code!=="K-015");
-  const reqs = [
-    {code:"EL-01",reason:"Нова ревізія контролера: rev D, роз'єм повернуто на 90°.",at:"2026-12-10 08:30"},
-    {code:"EL-02",reason:"Інша клема живлення від постачальника, кріплення зверху.",at:"2026-12-12 14:10"},
-    {code:"EL-04",reason:"Новий радіомодуль RM-2: інша антена і точка тесту.",at:"2026-12-13 11:45"}
-  ];
-  reqs.forEach((r,i)=>{
-    const b = boardBy(r.code);
-    const affected = s.cards.filter(c=>c.board===b.id).map(c=>c.id);
-    s.requests.push({id:i+1,code:"R-"+(i+1),board:b.id,reason:r.reason,at:r.at,cards:affected});
-    affected.forEach(id=>{const c=s.cards.find(x=>x.id===id);c.status="needs_update";log(s,c,"needs_update",i+1,r.at);});
-  });
-  // Паяння is hazardous. K-014: interim card hung, updated, replaced. K-015: interim hung, updated, paper still to replace.
-  // K-021: interim card NOT hung yet (the urgent case). Ремонт плат: two of three interim cards hung.
-  const k14=card("K-014"); log(s,k14,"interim_up",1,"2026-12-10 08:45"); k14.revision=2; log(s,k14,"needs_replacement",1,"2026-12-11 09:15"); k14.status="current"; log(s,k14,"current",1,"2026-12-11 13:40");
-  const k15=card("K-015"); k15.interimUp=true; log(s,k15,"interim_up",1,"2026-12-10 08:50"); k15.revision=2; k15.status="needs_replacement"; log(s,k15,"needs_replacement",1,"2026-12-12 10:05");
-  s.cards.filter(c=>c.board===boardBy("EL-04").id).slice(0,2).forEach(c=>{c.interimUp=true; log(s,c,"interim_up",3,"2026-12-13 12:05");});
+  // A request is for one board at one station: the mechanic changed it there and hung the STOP cards there.
+  const stBy = name=>s.stations.find(x=>x.name===name);
+  const addReq = (id,bcode,stName,reason,at)=>{
+    const b = boardBy(bcode), st = stBy(stName);
+    const affected = s.cards.filter(c=>c.board===b.id && c.station===st.id).map(c=>c.id);
+    s.requests.push({id,code:"R-"+id,board:b.id,station:st.id,reason,at,cards:affected});
+    return affected.map(cid=>s.cards.find(x=>x.id===cid));
+  };
+  [[1,"EL-01","Паяння","Нова ревізія контролера: rev D, роз'єм повернуто на 90°.","2026-12-10 08:30"],
+   [5,"EL-01","Прошивання","Нова ревізія контролера: rev D, інший роз'єм програматора.","2026-12-10 08:40"],
+   [2,"EL-02","Паяння","Інша клема живлення від постачальника, кріплення зверху.","2026-12-12 14:10"],
+   [3,"EL-04","Ремонт плат","Новий радіомодуль RM-2: інша антена і точка тесту.","2026-12-13 11:45"]
+  ].forEach(([id,bc,st,reason,at])=>addReq(id,bc,st,reason,at).forEach(c=>{c.status="needs_update";log(s,c,"needs_update",id,at);}));
+  // A request means the mechanic changed the board and hung a STOP card in place of each old card.
+  // K-014: updated and replaced. K-015: updated, paper still to replace. The rest of R-1 to R-3 wait for an update.
+  const k14=card("K-014"); k14.revision=2; log(s,k14,"needs_replacement",1,"2026-12-11 09:15"); k14.status="current"; log(s,k14,"current",1,"2026-12-11 13:40");
+  const k15=card("K-015"); k15.revision=2; k15.status="needs_replacement"; log(s,k15,"needs_replacement",1,"2026-12-12 10:05");
   k14.steps.uk=["Звір маркування плати: rev D має дві крапки","Перевір орієнтацію роз'єму: ключ ліворуч","Звір результат зі зразком"];
   k14.steps.en=["Check the board marking: rev D has two dots","Check the connector orientation: key on the left","Compare the result with the sample"];
   k14.steps.pl=["Sprawdź oznaczenie płytki: rev D ma dwie kropki","Sprawdź orientację złącza: klucz po lewej","Porównaj wynik ze wzorem"];
-  void flashCard;
-  // Review dates (R1-31). New revisions are due again six months later. Three cards are past their review.
-  k14.reviewDue = addMonths("2026-12-11", REVIEW_MONTHS);
-  ["Куди нести брак","Тест звуку","Нуль датчика"].forEach(t=>{ s.cards.find(c=>c.title.uk===t).reviewDue = t==="Нуль датчика"?"2026-12-01":"2026-11-25"; });
-  // An older request, closed: Woodcraft's saw board. Розкрій is hazardous, so an interim card went up first.
-  const wc = boardBy("WC-01"), wcCards = s.cards.filter(c=>c.board===wc.id);
-  s.requests.push({id:4,code:"R-4",board:wc.id,reason:"Новий диск пилки, інший кожух.",at:"2026-11-17 08:00",cards:wcCards.map(c=>c.id)});
-  wcCards.forEach(c=>{
+  // An older request, closed: Woodcraft's saw board at Розкрій.
+  addReq(4,"WC-01","Розкрій","Новий диск пилки, інший кожух.","2026-11-17 08:00").forEach(c=>{
     log(s,c,"needs_update",4,"2026-11-17 08:00");
-    if(station(c.station,s).hazard) log(s,c,"interim_up",4,"2026-11-17 08:25");
     c.revision=2; log(s,c,"needs_replacement",4,"2026-11-18 15:00");
-    log(s,c,"current",4,"2026-11-19 10:30"); c.reviewDue = addMonths("2026-11-18", REVIEW_MONTHS);
+    log(s,c,"current",4,"2026-11-19 10:30");
   });
-  s.nextReq = 5;
+  s.nextReq = 6;
   // Near-miss notes (R1-32): card, month and text only. No name, no shift, no time of day.
   const note = (t,month,text,done)=>s.notes.push({id:s.nextNote++,card:s.cards.find(c=>c.title.uk===t).id,month,text,done:!!done});
   note("Чистка жала","2026-11","Жало на станції вже інше, ніж на картці. Чистили не тією губкою.");
@@ -286,7 +270,6 @@ function stepsFor(code,b,t){
     pl:[`Sprawdź oznaczenie ${b.code}`,`${t.pl}: zgodnie ze wzorem`,"Porównaj wynik ze wzorem. Jeśli się różni, wezwij odpowiedzialnego"]
   };
 }
-function addMonths(d,n){ const [y,m,day]=d.slice(0,10).split("-").map(Number); const t=new Date(Date.UTC(y,m-1+n,day)); return t.toISOString().slice(0,10); }
 function log(s,c,status,req,at){ s.history.push({card:c.id,revision:c.revision,status,req:req||null,at:at||now()}); }
 function now(){ const d=new Date(); const p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 
@@ -304,13 +287,7 @@ const cardsOf = stId=>S.cards.filter(c=>c.station===stId);
 const stationBell = stId=>cardsOf(stId).filter(c=>c.status!=="current").length;
 const reqOpen = r=>r.cards.some(id=>S.cards.find(c=>c.id===id).status!=="current");
 const hallBell = hId=>S.requests.filter(r=>reqOpen(r) && r.cards.some(id=>station(S.cards.find(c=>c.id===id).station).hall===hId)).length;
-const needsInterim = c=>station(c.station).hazard && c.status==="needs_update" && !c.interimUp;
-const interimMissing = stId=>cardsOf(stId).filter(needsInterim).length;
-const hallInterimMissing = hId=>S.stations.filter(x=>x.hall===hId).reduce((n,x)=>n+interimMissing(x.id),0);
-const askRole = s=>s.resp?s.resp.role:"керівник зміни";
 const today = ()=>now().slice(0,10);
-const reviewOverdue = c=>c.status==="current" && c.reviewDue < today();
-const overdueOf = stId=>cardsOf(stId).filter(reviewOverdue).length;
 const openNotes = stId=>S.notes.filter(n=>!n.done && S.cards.find(c=>c.id===n.card).station===stId);
 const openReqFor = c=>S.requests.filter(r=>r.cards.includes(c.id)&&reqOpen(r)).pop();
 
@@ -339,7 +316,7 @@ function crumbs(parts){ return `<div class="crumbs">${parts.map(([l,h])=>h?`<a h
 function viewHalls(){
   tabs("halls");
   return crumbs([["Холи"]]) + `<div class="grid g3">${S.halls.map(h=>`
-    <a class="tile hall" href="#/hall/${h.id}">${bellHTML(hallBell(h.id))}${ICON[h.icon]}<h2>${esc(h.name)}</h2><p>${esc(h.sub)} · станцій: ${S.stations.filter(s=>s.hall===h.id).length}</p>${hallInterimMissing(h.id)?`<p class="urgent">Без тимчасової картки: ${hallInterimMissing(h.id)}</p>`:""}</a>`).join("")}</div>
+    <a class="tile hall" href="#/hall/${h.id}">${bellHTML(hallBell(h.id))}${ICON[h.icon]}<h2>${esc(h.name)}</h2><p>${esc(h.sub)} · станцій: ${S.stations.filter(s=>s.hall===h.id).length}</p></a>`).join("")}</div>
     <div class="legend">Червоний дзвіночок на холі — відкриті запити на зміну плати</div>`;
 }
 
@@ -347,15 +324,13 @@ function viewHall(id){
   tabs("halls"); const h = hall(id); if(!h) return notFound();
   const sts = S.stations.filter(s=>s.hall===id);
   return crumbs([["Холи","#/halls"],[h.name],["Станції"]]) + `<div class="grid g3">${sts.map(s=>`
-    <div class="tile st">${bellHTML(stationBell(s.id))}<h2>${esc(s.name)}</h2>${s.hazard?'<span class="haz">Небезпечна станція</span>':""}
+    <div class="tile st">${bellHTML(stationBell(s.id))}<h2>${esc(s.name)}</h2>
       <div class="links"><a href="#/station/${s.id}/positions">Посади: ${S.positions.filter(p=>p.station===s.id).length}</a><a href="#/station/${s.id}/cards">Картки: ${cardsOf(s.id).length}</a></div>
       <div class="who">${s.resp?`Відповідає: ${esc(s.resp.role)}`:`<span class="vacant">Відповідального не призначено</span>`}</div>
-      ${interimMissing(s.id)?`<p class="urgent">Повісити тимчасову зараз: ${interimMissing(s.id)}</p>`:""}
-      ${overdueOf(s.id)?`<p class="due">Перегляд прострочено: ${overdueOf(s.id)}</p>`:""}
       ${openNotes(s.id).length?`<a class="notes-link" href="#/station/${s.id}/notes">Записки про майже-випадки: ${openNotes(s.id).length}</a>`:""}
       <div><a class="guide-link" href="#/station/${s.id}/guide">Інструкція станції: аркушів ${qaCount(s.id,"printed")}${qaCount(s.id,"open")?` · відкритих питань ${qaCount(s.id,"open")}`:""}</a></div>
     </div>`).join("")}</div>
-    <div class="legend">Червоний дзвіночок на станції — картки, які треба оновити або замінити</div>`;
+    <div class="legend">Червоний дзвіночок на станції — картки під STOP-карткою або з паперовою на заміну</div>`;
 }
 
 function viewPositions(stId){
@@ -366,8 +341,8 @@ function viewPositions(stId){
   return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name],["Посади"]]) + `
     <div class="panel"><h3>Посади станції «${esc(s.name)}»</h3>
     <p class="muted">На кожній посаді висить повний набір паперових карток станції (${cardsOf(stId).length}).</p>
-    <table><thead><tr><th>Посада</th><th>Карток висить</th><th>Замінити папір</th><th>Застарілі, ще без нової редакції</th><th>Повісити тимчасову зараз</th></tr></thead><tbody>
-    ${pos.map(p=>`<tr><td>${esc(p.name)}</td><td>${cardsOf(stId).length}</td><td>${rep.length?rep.map(c=>`<a href="#/station/${stId}/cards/${c.code}">${c.code}</a>`).join(", "):"—"}</td><td>${upd.length?upd.map(c=>`<a href="#/station/${stId}/cards/${c.code}">${c.code}</a>`).join(", "):"—"}</td><td>${(()=>{const m=cardsOf(stId).filter(needsInterim);return m.length?`<b class="vacant">${m.map(c=>c.code).join(", ")}</b>`:"—";})()}</td></tr>`).join("")}
+    <table><thead><tr><th>Посада</th><th>Карток висить</th><th>Висить STOP-картка, чекає оновлення</th><th>Замінити STOP-картку на нову</th></tr></thead><tbody>
+    ${pos.map(p=>`<tr><td>${esc(p.name)}</td><td>${cardsOf(stId).length}</td><td>${upd.length?upd.map(c=>`<a href="#/station/${stId}/cards/${c.code}">${c.code}</a>`).join(", "):"—"}</td><td>${rep.length?rep.map(c=>`<a href="#/station/${stId}/cards/${c.code}">${c.code}</a>`).join(", "):"—"}</td></tr>`).join("")}
     </tbody></table></div>
     <a class="btn" href="#/station/${stId}/cards">До карток станції</a>`;
 }
@@ -384,16 +359,8 @@ function viewCards(stId, code, mode, err){
   const b = board(c.board), st = STATUS[c.status], r = openReqFor(c);
   let note = "";
   const nPos = S.positions.filter(p=>p.station===stId).length;
-  if(needsInterim(c)) note += `<form id="interim-form" novalidate class="note n-urg"><b>Небезпечна станція: зніміть стару картку зараз</b>Не чекайте на нову редакцію. Повісьте на кожну посаду (${nPos}) тимчасову картку «Не вгадуй — спитай: ${esc(askRole(s))}». Порожнього гачка не лишайте.
-    <div><button class="btn" type="button" id="print-interim">Друкувати тимчасову картку</button></div>
-    <label class="ck"><input type="checkbox" name="ok"> Стару картку знято з усіх посад, тимчасова висить</label>${err&&mode!=="edit"&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}
-    <button class="btn warn" type="submit">Тимчасова висить</button></form>`;
-  else if(c.interimUp && c.status!=="current") note += `<div class="note n-info"><b>На станції висить тимчасова картка</b>Вона висить з ${esc((S.history.filter(x=>x.card===c.id&&x.status==="interim_up").pop()||{}).at||"")}, доки на посадах не з'явиться нова редакція.</div>`;
-  if(c.status==="needs_update") note += `<div class="note n-upd"><b>Запит ${r?r.code:""} на зміну плати ${esc(b.code)}</b>${r?esc(r.reason):""}<br>${s.resp?esc(cap(s.resp.role)):"Відповідальний"} має оновити цифрову картку. Друк заблоковано, поки картка застаріла.</div>`;
-  if(reviewOverdue(c)) note += `<form id="review-form" novalidate class="note n-rep"><b>Термін перегляду минув ${esc(c.reviewDue)}</b>${s.resp?esc(cap(s.resp.role)):"Відповідальний"} звіряє картку зі станцією. Якщо все збігається, підтвердьте: новий термін — через ${REVIEW_MONTHS} місяців, редакція не змінюється. Якщо ні — «Редагувати» і нова редакція.
-    <label class="ck"><input type="checkbox" name="ok"> Звірено на станції: картка відповідає тому, що на посадах</label>${err&&mode!=="edit"&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}
-    <button class="btn warn" type="submit">Переглянуто, без змін</button></form>`;
-  if(c.status==="needs_replacement") note += `<div class="note n-rep"><b>Надрукуйте редакцію ${c.revision} і замініть паперову картку</b>На станції ${S.positions.filter(p=>p.station===stId).length} посади. Коли стару картку знято з кожної посади, підтвердьте заміну нижче.</div>`;
+  if(c.status==="needs_update") note += `<div class="note n-upd"><b>Відбулись зміни: на посадах висить STOP-картка</b>Плата ${esc(b.code)}${r?`, запит ${r.code}: ${esc(r.reason)}`:""}<br>Оновіть картку, щоб замінити STOP-картку новою.</div>`;
+  if(c.status==="needs_replacement") note += `<div class="note n-rep"><b>Надрукуйте редакцію ${c.revision} і замініть паперову картку</b>На станції ${nPos} посади. Коли на кожній посаді замість STOP-картки висить нова, підтвердьте заміну нижче.</div>`;
   let body;
   if(mode==="edit"){
     body = `<form id="edit-form" novalidate><p class="muted">Нова редакція: ${c.revision+1}. Один крок — один рядок.</p>
@@ -405,7 +372,7 @@ function viewCards(stId, code, mode, err){
       <h3 style="margin:0 0 8px">Інструкція</h3>
       <div class="instr"><ol class="steps">${c.steps[lang].map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol>
       <div class="sample">${ICON.pcb}<div><b>Зразок</b></div></div></div>
-      ${c.status==="needs_replacement"?`<form id="confirm-form" novalidate class="note n-rep" style="margin-top:16px"><label class="ck"><input type="checkbox" name="ok"> ${c.interimUp?"Тимчасову картку знято з усіх посад, нова висить":"Стару паперову картку знято з усіх посад, нова висить"}</label>${err&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}<button class="btn warn" type="submit">Підтвердити заміну</button></form>`:""}
+      ${c.status==="needs_replacement"?`<form id="confirm-form" novalidate class="note n-rep" style="margin-top:16px"><label class="ck"><input type="checkbox" name="ok"> STOP-картку знято з усіх посад, нова висить</label>${err&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}<button class="btn warn" type="submit">Підтвердити заміну</button></form>`:""}
       <div class="actions">
         <button class="btn pri" type="button" id="print" ${c.status==="needs_update"?"disabled aria-describedby=pr-why":""}>Друкувати картку</button>
         <a class="btn" href="#/station/${stId}/cards/${c.code}/edit">${c.status==="needs_update"?"Оновити картку":"Редагувати"}</a>
@@ -422,51 +389,54 @@ function viewCards(stId, code, mode, err){
   return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Картки"]]) + `
     <div class="split">${side}<div class="main">
       <div class="ctitle"><h2>${esc(c.title.uk)}</h2><span class="badge ${st.cls}">${st.label}</span></div>
-      <div class="meta">${c.code} · ${esc(b.code)} ${esc(b.name)} · Редакція ${c.revision} · Перегляд до ${esc(c.reviewDue)}</div>
+      <div class="meta">${c.code} · ${esc(b.code)} ${esc(b.name)} · Редакція ${c.revision}</div>
       ${note}${body}
     </div></div>`;
 }
 function historyHTML(c){
   const rows = S.history.map((x,i)=>({...x,i})).filter(x=>x.card===c.id).sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:b.i-a.i);
   return `<div class="panel" style="margin-top:16px"><h3>Історія змін ${c.code}</h3><table><thead><tr><th>Коли</th><th>Редакція</th><th>Подія</th><th>Запит</th></tr></thead><tbody>${
-    rows.map(x=>`<tr><td>${esc(x.at)}</td><td>${x.revision}</td><td>${{current:"Чинна (папір на місці)",needs_update:"Плату змінено — картка застаріла",needs_replacement:"Нова редакція, чекає заміни паперу",interim_up:"Стару знято, висить тимчасова",reviewed:"Переглянуто, без змін"}[x.status]}</td><td>${x.req?S.requests.find(r=>r.id===x.req).code:"—"}</td></tr>`).join("")}</tbody></table></div>`;
+    rows.map(x=>`<tr><td>${esc(x.at)}</td><td>${x.revision}</td><td>${{current:"Чинна (папір на місці)",needs_update:"Плату змінено, висить STOP-картка",needs_replacement:"Нова редакція, чекає заміни паперу"}[x.status]}</td><td>${x.req?S.requests.find(r=>r.id===x.req).code:"—"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function viewTodo(){
   tabs("todo");
   const row = c=>{const s=station(c.station),h=hall(s.hall),b=board(c.board);return `<tr><td><a href="#/station/${s.id}/cards/${c.code}">${c.code} · ${esc(c.title.uk)}</a></td><td>${esc(b.code)}</td><td>${esc(h.name)} › ${esc(s.name)}</td><td>${s.resp?esc(s.resp.role):'<span class="vacant">не призначено</span>'}</td><td>${c.revision}</td></tr>`;};
-  const urg = S.cards.filter(needsInterim);
-  const due = S.cards.filter(reviewOverdue);
   const upd = S.cards.filter(c=>c.status==="needs_update"), rep = S.cards.filter(c=>c.status==="needs_replacement");
   const tbl = (l,t)=>l.length?`<table><thead><tr><th>Картка</th><th>Плата</th><th>Де</th><th>Відповідає</th><th>Редакція</th></tr></thead><tbody>${l.map(row).join("")}</tbody></table>`:`<p class="muted">${t}</p>`;
   return crumbs([["Картки, що чекають дії"]]) +
-    `<div class="panel" style="border-color:var(--berry)"><h3 style="color:var(--berry)">Зараз: небезпечні станції без тимчасової картки (${urg.length})</h3>${tbl(urg,"На кожній небезпечній станції зі зміненою платою висить тимчасова картка.")}</div>
-     <div class="panel"><h3>1. Оновити цифрову картку (${upd.length})</h3>${tbl(upd,"Усі цифрові картки відповідають платам.")}</div>
-     <div class="panel"><h3>2. Надрукувати й замінити паперову (${rep.length})</h3>${tbl(rep,"Жодна паперова картка не чекає заміни.")}</div>
-     <div class="panel"><h3>3. Переглянути: термін минув (${due.length})</h3>${tbl(due,"Усі чинні картки в межах терміну перегляду.")}</div>`;
+    `<div class="panel"><h3>1. Оновити цифрову картку: висить STOP-картка (${upd.length})</h3>${tbl(upd,"Усі цифрові картки відповідають платам.")}</div>
+     <div class="panel"><h3>2. Надрукувати й замінити STOP-картку на паперову (${rep.length})</h3>${tbl(rep,"Жодна паперова картка не чекає заміни.")}</div>`;
 }
 
 function viewRequests(err, form){
   tabs("requests");
   const f = form||{};
-  const opts = S.halls.map(h=>`<optgroup label="${esc(h.name)}">${S.boards.filter(b=>b.hall===h.id).map(b=>`<option value="${b.id}" ${String(f.board)===String(b.id)?"selected":""}>${esc(b.code)} · ${esc(b.name)}</option>`).join("")}</optgroup>`).join("");
+  const sel = (v,x)=>String(v)===String(x)?"selected":"";
+  const hallOpts = S.halls.map(h=>`<option value="${h.id}" ${sel(f.hall,h.id)}>${esc(h.name)}</option>`).join("");
+  const stOpts = f.hall ? S.stations.filter(x=>x.hall===+f.hall).map(x=>`<option value="${x.id}" ${sel(f.station,x.id)}>${esc(x.name)}</option>`).join("") : "";
+  const stBoards = f.station ? [...new Set(cardsOf(+f.station).map(c=>c.board))].map(board) : [];
+  const boardOpts = stBoards.map(b=>`<option value="${b.id}" ${sel(f.board,b.id)}>${esc(b.code)} · ${esc(b.name)} (карток: ${cardsOf(+f.station).filter(c=>c.board===b.id).length})</option>`).join("");
   const rows = S.requests.slice().sort((a,b)=>a.at<b.at?1:-1).map(r=>{
     const cs = r.cards.map(id=>S.cards.find(c=>c.id===id)), n = cs.length;
     const updated = cs.filter(c=>c.status!=="needs_update").length, replaced = cs.filter(c=>c.status==="current").length;
-    const b = board(r.board);
-    return `<tr><td><b>${r.code}</b><br><span class="muted">${esc(r.at)}</span></td><td>${esc(b.code)} · ${esc(b.name)}<br><span class="muted">${esc(r.reason)}</span></td>
-      <td><div class="flow"><span class="f-done">1. Запит</span>${(()=>{const hz=cs.filter(c=>station(c.station).hazard);if(!hz.length)return "";const up=hz.filter(c=>!needsInterim(c)).length;return `<span class="${up===hz.length?"f-done":"f-wait"}">Тимчасові ${up}/${hz.length}</span>`;})()}<span class="${updated===n?"f-done":"f-wait"}">2. Оновлено ${updated}/${n}</span><span class="${replaced===n?"f-done":"f-wait"}">3. Папір замінено ${replaced}/${n}</span></div>
+    const b = board(r.board), rs = station(r.station);
+    return `<tr><td><b>${r.code}</b><br><span class="muted">${esc(r.at)}</span></td><td>${esc(hall(rs.hall).name)} › ${esc(rs.name)}</td><td>${esc(b.code)} · ${esc(b.name)}<br><span class="muted">${esc(r.reason)}</span></td>
+      <td><div class="flow"><span class="f-done">1. Плату змінено, STOP-картки</span><span class="${updated===n?"f-done":"f-wait"}">2. Оновлено ${updated}/${n}</span><span class="${replaced===n?"f-done":"f-wait"}">3. Папір замінено ${replaced}/${n}</span></div>
       <div style="margin-top:6px">${cs.map(c=>`<a href="#/station/${c.station}/cards/${c.code}">${c.code}</a>`).join(", ")}</div></td>
       <td>${reqOpen(r)?'<span class="badge b-rep">Відкритий</span>':'<span class="badge b-ok">Закрито</span>'}</td></tr>`;}).join("");
   return crumbs([["Запити на зміну плати"]]) + `
-    <form class="panel" id="req-form" novalidate><h3>Новий запит</h3>
-      <label class="field"><span>Плата або виріб</span><select name="board"><option value="">— оберіть —</option>${opts}</select></label>
+    <form class="panel" id="req-form" novalidate><h3>Механік змінив плату</h3>
+      <label class="field"><span>Хол</span><select name="hall"><option value="">— оберіть хол —</option>${hallOpts}</select></label>
+      <label class="field"><span>Станція</span><select name="station" ${f.hall?"":"disabled"}><option value="">${f.hall?"— оберіть станцію —":"спершу оберіть хол"}</option>${stOpts}</select></label>
+      <label class="field"><span>Плата</span><select name="board" ${f.station?"":"disabled"}><option value="">${f.station?"— оберіть плату —":"спершу оберіть станцію"}</option>${boardOpts}</select></label>
       <label class="field"><span>Що змінилось</span><input type="text" name="reason" value="${esc(f.reason||"")}" placeholder="Напр.: нова ревізія rev E, інший роз'єм"></label>
+      <label class="stop-ck"><input type="checkbox" name="stop" ${f.stop?"checked":""}> STOP-картку повішено на всіх посадах</label>
       ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
-      <button class="btn pri" type="submit">Надіслати запит</button>
-      <p class="muted" style="margin:10px 0 0">Усі картки цієї плати на всіх станціях стануть «Потрібне оновлення», а на їхніх станціях і холі з'явиться дзвіночок. На небезпечних станціях стару картку треба зняти одразу й повісити тимчасову.</p>
+      <button class="btn pri" type="submit" id="req-submit" ${f.stop?"":"hidden"}>Плату замінено</button>
+      <p class="muted" style="margin:10px 0 0">STOP-картки лежать у механіка напоготові: змінивши плату, він одразу вішає STOP-картку замість кожної її картки. Кнопка «Плату замінено» з'явиться після галочки. Картки цієї плати на обраній станції стануть «Потрібне оновлення», а на станції й холі з'явиться дзвіночок.</p>
     </form>
-    <div class="panel"><h3>Усі запити</h3><table><thead><tr><th>Запит</th><th>Плата</th><th>Хід заміни</th><th>Стан</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="panel"><h3>Усі запити</h3><table><thead><tr><th>Запит</th><th>Де</th><th>Плата</th><th>Хід заміни</th><th>Стан</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function viewNotes(stId){
   tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
@@ -488,10 +458,10 @@ function viewReport(){
     const done = S.requests.map(r=>({r,c:closedAt(r,h.id)})).filter(x=>x.c);
     const avg = done.length?(done.reduce((n,x)=>n+days(x.r.at,x.c),0)/done.length).toFixed(1):null;
     const noRole = S.requests.filter(r=>reqOpen(r)&&r.cards.some(id=>{const st=hallOf(id);return st.hall===h.id&&!st.resp;})).length;
-    return `<tr><td>${esc(h.name)}</td><td>${sts.filter(x=>x.resp).length} з ${sts.length}</td><td>${sts.reduce((n,x)=>n+overdueOf(x.id),0)}</td><td>${noRole}</td><td>${avg===null?"—":avg+" (запитів: "+done.length+")"}</td>${months.map(m=>`<td>${S.notes.filter(n=>n.month===m&&hallOf(n.card).hall===h.id).length}</td>`).join("")}</tr>`; };
+    return `<tr><td>${esc(h.name)}</td><td>${sts.filter(x=>x.resp).length} з ${sts.length}</td><td>${noRole}</td><td>${avg===null?"—":avg+" (запитів: "+done.length+")"}</td>${months.map(m=>`<td>${S.notes.filter(n=>n.month===m&&hallOf(n.card).hall===h.id).length}</td>`).join("")}</tr>`; };
   return crumbs([["Звіт по холах"]]) + `
     <div class="note n-info"><b>Лише хол і місяць</b>Жодного числа на посаду, зміну чи ельфа. Хто підтвердив картку чи залишив записку, не зберігається. Мінімальний розмір групи ще не встановлено: це вирішує Рада.</div>
-    <div class="panel"><h3>Холи</h3><table><thead><tr><th>Хол</th><th>Станцій з роллю</th><th>Перегляд прострочено</th><th>Відкриті запити без ролі</th><th>Днів від запиту до заміни паперу, середнє</th>${months.map(m=>`<th>Записок ${m}</th>`).join("")}</tr></thead><tbody>${S.halls.map(row).join("")}</tbody></table></div>
+    <div class="panel"><h3>Холи</h3><table><thead><tr><th>Хол</th><th>Станцій з роллю</th><th>Відкриті запити без ролі</th><th>Днів від запиту до заміни паперу, середнє</th>${months.map(m=>`<th>Записок ${m}</th>`).join("")}</tr></thead><tbody>${S.halls.map(row).join("")}</tbody></table></div>
     ${guideReportHTML()}`;
 }
 /* ------------------------------------------------------------------ station guide (problem 2, repeat interruptions)
@@ -524,7 +494,40 @@ const TR = {
   "Поклади в червоний лоток «Повтор» праворуч. Вдруге сам не прошивай.":["Put it in the red «Повтор» tray on the right. Do not flash it a second time yourself.","Połóż ją na czerwonej tacy «Повтор» po prawej. Nie programuj jej drugi raz sam."],
   "Чи треба вимикати програматор на перерві?":["Should the programmer be switched off during a break?","Czy trzeba wyłączać programator na przerwie?"],
   "Куди класти плату після прошивки?":["Where do I put the board after flashing?","Gdzie odłożyć płytkę po zaprogramowaniu?"],
-  "Прошиту плату клади в лоток «П» праворуч від програматора.":["Put the flashed board in tray «П» to the right of the programmer.","Zaprogramowaną płytkę połóż na tacy «П» po prawej od programatora."]
+  "Прошиту плату клади в лоток «П» праворуч від програматора.":["Put the flashed board in tray «П» to the right of the programmer.","Zaprogramowaną płytkę połóż na tacy «П» po prawej od programatora."],
+  "Як розпізнати ревізію плати?":["How do I tell which revision a board is?","Jak rozpoznać rewizję płytki?"],
+  "Маркування ревізії дивись на картці свого робочого місця. Сторінки Hollow про ревізії суперечать одна одній, за ними не звіряй. Плата не схожа на картку — відклади лоток і клич відповідального холу.":["Check the revision marking on the card at your workplace. The Hollow pages on revisions contradict each other, so do not go by them. If the board does not look like the card, set the tray aside and call the hall's responsible.","Oznaczenie rewizji sprawdź na karcie swojego stanowiska. Strony Hollow o rewizjach są ze sobą sprzeczne, nie kieruj się nimi. Jeśli płytka nie wygląda jak na karcie, odłóż tacę i zawołaj odpowiedzialnego hali."],
+  "Кого питати, коли ветеран зайнятий?":["Who do I ask when the veteran is busy?","Kogo pytać, gdy weteran jest zajęty?"],
+  "Спершу подивись у цю теку. Немає відповіді — йди до відповідального холу, не до ветерана.":["Look in this binder first. If the answer is not here, go to the hall's responsible, not to the veteran.","Najpierw zajrzyj do tej teczki. Jeśli nie ma tu odpowiedzi, idź do odpowiedzialnego hali, nie do weterana."],
+  "Що робити, якщо в партії плати іншої ревізії, ніж на картці?":["What if a batch has boards of a different revision from the card?","Co zrobić, gdy w partii są płytki innej rewizji niż na karcie?"],
+  "Партію не приймай. Відклади лоток окремо і клич відповідального холу. Що означає нова ревізія, пояснює ветеран.":["Do not accept the batch. Set the tray apart and call the hall's responsible. The veteran explains what a new revision means.","Nie przyjmuj partii. Odłóż tacę osobno i zawołaj odpowiedzialnego hali. Co oznacza nowa rewizja, wyjaśnia weteran."],
+  "Де брати компоненти, коли лоток порожній?":["Where do I get components when the tray is empty?","Skąd brać elementy, gdy taca jest pusta?"],
+  "На стелажі «Компоненти» в кінці ряду, коробки підписані кодом плати. З сусідньої станції не бери.":["From the «Компоненти» rack at the end of the row; the boxes are labelled with the board code. Do not take them from the next station.","Z regału «Компоненти» na końcu rzędu; pudełka są podpisane kodem płytki. Nie bierz ich z sąsiedniego stanowiska."],
+  "Що робити, якщо деталь не збігається з карткою?":["What if a part does not match the card?","Co zrobić, gdy element nie zgadza się z kartą?"],
+  "Не встановлюй її. Відклади плату вбік і клич відповідального холу.":["Do not fit it. Put the board aside and call the hall's responsible.","Nie montuj go. Odłóż płytkę na bok i zawołaj odpowiedzialnego hali."],
+  "Я знаю роботу, але не цей хол. З чого почати?":["I know the job, but not this hall. Where do I start?","Znam tę pracę, ale nie tę halę. Od czego zacząć?"],
+  "З карток свого робочого місця і цієї теки, навіть якщо робота знайома. Перший день працюй поруч із ветераном: тут поруч гарячий інструмент.":["With the cards at your workplace and this binder, even if the work is familiar. Work next to the veteran on your first day: there are hot tools close by.","Od kart swojego stanowiska i tej teczki, nawet jeśli praca jest znajoma. Pierwszy dzień pracuj obok weterana: obok są gorące narzędzia."],
+  "Коли вмикати витяжку?":["When do I switch on the extractor?","Kiedy włączać wyciąg?"],
+  "До того, як вмикаєш паяльник. Не чути, що витяжка тягне, — не паяй і клич відповідального холу.":["Before you switch on the iron. If you cannot hear the extractor pulling, do not solder and call the hall's responsible.","Zanim włączysz lutownicę. Jeśli nie słychać, że wyciąg ciągnie, nie lutuj i zawołaj odpowiedzialnego hali."],
+  "Куди класти паяльник, коли не паяєш?":["Where does the iron go when I am not soldering?","Gdzie odkładać lutownicę, gdy nie lutuję?"],
+  "Тільки в підставку, навіть на кілька секунд. На столі не лишай.":["Only in its holder, even for a few seconds. Never leave it on the bench.","Tylko do podstawki, nawet na kilka sekund. Nigdy nie zostawiaj jej na stole."],
+  "Як міняти плату, щоб не торкнутися жала?":["How do I change the board without touching the tip?","Jak wymienić płytkę, nie dotykając grotu?"],
+  "Яку температуру ставити на паяльнику?":["What temperature do I set on the iron?","Jaką temperaturę ustawić na lutownicy?"],
+  "Ту, що на картці твого робочого місця. Не став з пам'яті і не за старими сторінками Hollow.":["The one on the card at your workplace. Do not set it from memory or from old Hollow pages.","Tę z karty twojego stanowiska. Nie ustawiaj jej z pamięci ani według starych stron Hollow."],
+  "Куди повідомляти про опік чи випадок, що мало не став опіком?":["Where do I report a burn, or a burn that nearly happened?","Gdzie zgłosić oparzenie albo sytuację, w której prawie do niego doszło?"],
+  "Що робити, якщо батарея нагрілася?":["What do I do if a battery gets hot?","Co zrobić, gdy bateria się nagrzała?"],
+  "Не тримай її в руці і не став у модуль. Відійди і клич відповідального холу. Як поводитися з гарячою батареєю, показує ветеран.":["Do not hold it and do not fit it into the module. Step back and call the hall's responsible. The veteran shows how to handle a hot battery.","Nie trzymaj jej w ręce i nie wkładaj do modułu. Odsuń się i zawołaj odpowiedzialnego hali. Jak postępować z gorącą baterią, pokazuje weteran."],
+  "Де лежать запасні лотки для батарей?":["Where are the spare battery trays?","Gdzie są zapasowe tace na baterie?"],
+  "Чи можна калібрувати за сторінкою Hollow про тестовий стенд Glowbot?":["May I calibrate from the Hollow page about the Glowbot test jig?","Czy mogę kalibrować według strony Hollow o stanowisku testowym Glowbot?"],
+  "Ні. Таких сторінок у Hollow сотні, а ті, що ми відкривали, порожні або застарілі. Калібруй за карткою свого робочого місця.":["No. The Hollow has hundreds of such pages, and the ones we opened were empty or out of date. Calibrate from the card at your workplace.","Nie. W Hollow są setki takich stron, a te, które otwieraliśmy, były puste albo nieaktualne. Kalibruj według karty swojego stanowiska."],
+  "Що робити, якщо показ не сходиться з еталоном?":["What if the reading does not match the reference?","Co zrobić, gdy odczyt nie zgadza się ze wzorcem?"],
+  "Як не отримати удару від тестового щупа?":["How do I avoid a shock from the test lead?","Jak uniknąć porażenia przewodem pomiarowym?"],
+  "Як записати брак у FORGE?":["How do I log a reject in FORGE?","Jak zapisać brak w FORGE?"],
+  "Як тримати руки, коли працює паяльний фен?":["Where do I keep my hands while the hot-air tool is on?","Gdzie trzymać ręce, gdy działa lutownica na gorące powietrze?"],
+  "Де стояти, коли дивлюся, як працює ветеран?":["Where do I stand when I watch the veteran work?","Gdzie stać, gdy patrzę, jak pracuje weteran?"],
+  "Збоку, не над платою, на відстані витягнутої руки. Руки тримай при собі, поки фен не в підставці.":["To the side, not over the board, an arm's length away. Keep your hands to yourself until the hot-air tool is back in its holder.","Z boku, nie nad płytką, na długość ręki. Trzymaj ręce przy sobie, dopóki narzędzie nie wróci do podstawki."],
+  "Чи можна закрити коробку без відмітки якості?":["May I close a box without the Quality mark?","Czy mogę zamknąć pudełko bez znaku jakości?"],
+  "Ні. Без відмітки техніка якості партію не пакуй.":["No. Do not pack the batch without the quality technician's mark.","Nie. Bez znaku technika jakości nie pakuj partii."]
 };
 function tr(text, lang){
   if(lang==="uk") return text;
@@ -534,14 +537,47 @@ function tr(text, lang){
 function seedGuide(s){
   s.qa = []; s.nextQa = 1; s.asks = {}; s.talks = [];
   s.stations.forEach(st=>{ st.topics = TOPICS.slice(); st.langs = LANGS.map(([k])=>k); });
-  const fl = s.stations.find(x=>x.hall===1 && x.name==="Прошивання");
-  const qa = (topic,q,a,state,at)=>s.qa.push({id:s.nextQa++,station:fl.id,topic,q,a:a||"",state,checkedBy:a?"технік налагодження":null,checkedAt:a?at:null});
+  let st = null;
+  const at = name=>{ st = s.stations.find(x=>x.hall===1 && x.name===name); };
+  const qa = (topic,q,a,state,when)=>s.qa.push({id:s.nextQa++,station:st.id,topic,q,a:a||"",state,checkedBy:a?(st.resp?st.resp.role:"технік налагодження"):null,checkedAt:a?when:null});
+  at("Прошивання");
   qa("Місця й матеріали","Де лежать запасні кабелі програматора?","У сірій шухляді під столом програматора, ліва секція.","printed","2026-10-06");
   qa("Коли щось не так","Що робити, якщо програматор не бачить плату?","Від'єднай кабель, зачекай п'ять секунд і під'єднай знову. Не допомогло двічі — клич відповідального холу.","printed","2026-10-14");
   qa("Порядок роботи","Чи можна самому змінити версію прошивки?","Ні. Версію задає картка твого робочого місця. Якщо на екрані інша — клич відповідального холу.","printed","2026-10-21");
   qa("Коли щось не так","Як зрозуміти, що контакти програматора зношені?",HANDS,"printed","2026-11-03");
   qa("Коли щось не так","Куди дівати плату, яка не прошилась?","Поклади в червоний лоток «Повтор» праворуч. Вдруге сам не прошивай.","closed","2026-12-12");
   qa("Порядок роботи","Чи треба вимикати програматор на перерві?","","open");
+  // The other Electronics stations. Each question is one the organisers' sample data shows coming up
+  // (incident log, exit survey, Hollow pages, course slides); the answers are invented, as above.
+  // Sources per question: prototype/app/README.md, "Electronics guides from the sample data".
+  at("Приймання плат");
+  qa("Порядок роботи","Як розпізнати ревізію плати?","Маркування ревізії дивись на картці свого робочого місця. Сторінки Hollow про ревізії суперечать одна одній, за ними не звіряй. Плата не схожа на картку — відклади лоток і клич відповідального холу.","printed","2026-10-08");
+  qa("Місця й матеріали","Кого питати, коли ветеран зайнятий?","Спершу подивись у цю теку. Немає відповіді — йди до відповідального холу, не до ветерана.","printed","2026-10-08");
+  qa("Коли щось не так","Що робити, якщо в партії плати іншої ревізії, ніж на картці?","Партію не приймай. Відклади лоток окремо і клич відповідального холу. Що означає нова ревізія, пояснює ветеран.","closed","2026-12-11");
+  at("Монтаж компонентів");
+  qa("Місця й матеріали","Де брати компоненти, коли лоток порожній?","На стелажі «Компоненти» в кінці ряду, коробки підписані кодом плати. З сусідньої станції не бери.","printed","2026-10-09");
+  qa("Коли щось не так","Що робити, якщо деталь не збігається з карткою?","Не встановлюй її. Відклади плату вбік і клич відповідального холу.","printed","2026-10-20");
+  qa("Порядок роботи","Я знаю роботу, але не цей хол. З чого почати?","З карток свого робочого місця і цієї теки, навіть якщо робота знайома. Перший день працюй поруч із ветераном: тут поруч гарячий інструмент.","closed","2026-11-24");
+  at("Паяння");
+  qa("Порядок роботи","Коли вмикати витяжку?","До того, як вмикаєш паяльник. Не чути, що витяжка тягне, — не паяй і клич відповідального холу.","printed","2026-10-07");
+  qa("Порядок роботи","Куди класти паяльник, коли не паяєш?","Тільки в підставку, навіть на кілька секунд. На столі не лишай.","printed","2026-10-07");
+  qa("Коли щось не так","Як міняти плату, щоб не торкнутися жала?",HANDS,"printed","2026-10-13");
+  qa("Порядок роботи","Яку температуру ставити на паяльнику?","Ту, що на картці твого робочого місця. Не став з пам'яті і не за старими сторінками Hollow.","closed","2026-12-09");
+  qa("Коли щось не так","Куди повідомляти про опік чи випадок, що мало не став опіком?","","open");
+  at("Збірка модулів");
+  qa("Коли щось не так","Що робити, якщо батарея нагрілася?","Не тримай її в руці і не став у модуль. Відійди і клич відповідального холу. Як поводитися з гарячою батареєю, показує ветеран.","printed","2026-10-23");
+  qa("Місця й матеріали","Де лежать запасні лотки для батарей?","","open");
+  at("Калібрування");
+  qa("Порядок роботи","Чи можна калібрувати за сторінкою Hollow про тестовий стенд Glowbot?","Ні. Таких сторінок у Hollow сотні, а ті, що ми відкривали, порожні або застарілі. Калібруй за карткою свого робочого місця.","printed","2026-10-15");
+  qa("Коли щось не так","Що робити, якщо показ не сходиться з еталоном?",HANDS,"closed","2026-12-02");
+  at("Тестування");
+  qa("Коли щось не так","Як не отримати удару від тестового щупа?",HANDS,"printed","2026-10-20");
+  qa("Порядок роботи","Як записати брак у FORGE?","","open");
+  at("Ремонт плат");
+  qa("Порядок роботи","Як тримати руки, коли працює паяльний фен?",HANDS,"printed","2026-10-09");
+  qa("Порядок роботи","Де стояти, коли дивлюся, як працює ветеран?","Збоку, не над платою, на відстані витягнутої руки. Руки тримай при собі, поки фен не в підставці.","printed","2026-10-22");
+  at("Фінальний огляд");
+  qa("Порядок роботи","Чи можна закрити коробку без відмітки якості?","Ні. Без відмітки техніка якості партію не пакуй.","printed","2026-10-12");
   // Invented hall-level counts of newcomers' questions to the hall's responsible.
   s.asks = {"1|2026-10":{new:14,repeat:5},"1|2026-11":{new:7,repeat:16},"1|2026-12":{new:2,repeat:9}};
 }
@@ -762,22 +798,8 @@ function bind(parts){
     const steps = {}; for(const [k] of LANGS){ steps[k]=String(fd.get(k)).split("\n").map(x=>x.trim()).filter(Boolean); }
     if(!steps.uk.length) return route("Українська інструкція не може бути порожньою.");
     if(LANGS.some(([k])=>steps[k].length!==steps.uk.length)) return route("У кожній мові має бути стільки ж кроків, скільки українською ("+steps.uk.length+").");
-    c.steps=steps; c.revision+=1; c.status="needs_replacement"; c.reviewDue=addMonths(today(),REVIEW_MONTHS); log(S,c,"needs_replacement",(openReqFor(c)||{}).id);
+    c.steps=steps; c.revision+=1; c.status="needs_replacement"; log(S,c,"needs_replacement",(openReqFor(c)||{}).id);
     save(); location.hash = `#/station/${c.station}/cards/${c.code}`;
-  };
-  const pi = document.getElementById("print-interim");
-  if(pi) pi.onclick=()=>{ renderInterim(cardByCode(parts[3])); window.print(); };
-  const inf = document.getElementById("interim-form");
-  if(inf) inf.onsubmit=e=>{
-    e.preventDefault(); const c = cardByCode(parts[3]);
-    if(!inf.ok.checked) return route("Поставте позначку, що стару картку знято й тимчасова висить.");
-    c.interimUp=true; log(S,c,"interim_up",(openReqFor(c)||{}).id); save(); route();
-  };
-  const rv = document.getElementById("review-form");
-  if(rv) rv.onsubmit=e=>{
-    e.preventDefault(); const c = cardByCode(parts[3]);
-    if(!rv.ok.checked) return route("Поставте позначку, що картку звірено на станції.");
-    c.reviewDue=addMonths(today(),REVIEW_MONTHS); log(S,c,"reviewed",null); save(); route();
   };
   const nm = document.getElementById("nm-form");
   if(nm) nm.onsubmit=e=>{
@@ -791,28 +813,26 @@ function bind(parts){
   const cf = document.getElementById("confirm-form");
   if(cf) cf.onsubmit=e=>{
     e.preventDefault(); const c = cardByCode(parts[3]);
-    if(!cf.ok.checked) return route("Поставте позначку, що стару картку знято з усіх посад.");
-    c.status="current"; c.interimUp=false; log(S,c,"current",(S.requests.filter(r=>r.cards.includes(c.id)).pop()||{}).id); save(); route();
+    if(!cf.ok.checked) return route("Поставте позначку, що STOP-картку знято з усіх посад і нова висить.");
+    c.status="current"; log(S,c,"current",(S.requests.filter(r=>r.cards.includes(c.id)).pop()||{}).id); save(); route();
   };
   const rf = document.getElementById("req-form");
+  const rfState = ()=>({hall:rf.hall.value, station:rf.station.value, board:rf.board.value, reason:rf.reason.value.trim(), stop:rf.stop.checked});
+  if(rf) rf.stop.onchange=()=>{ document.getElementById("req-submit").hidden = !rf.stop.checked; };
+  if(rf) rf.hall.onchange=()=>{ route(null, {...rfState(), station:"", board:""}); document.querySelector("#req-form [name=station]").focus(); };
+  if(rf) rf.station.onchange=()=>{ route(null, {...rfState(), board:""}); document.querySelector("#req-form [name=board]").focus(); };
   if(rf) rf.onsubmit=e=>{
-    e.preventDefault(); const f = {board:rf.board.value, reason:rf.reason.value.trim()};
+    e.preventDefault(); const f = rfState();
+    if(!f.hall) return route("Оберіть хол.", f);
+    if(!f.station) return route("Оберіть станцію.", f);
     if(!f.board) return route("Оберіть плату.", f);
     if(f.reason.length<5) return route("Опишіть, що змінилось (хоча б кілька слів).", f);
-    const affected = S.cards.filter(c=>c.board===+f.board);
-    if(!affected.length) return route("Для цієї плати ще немає карток.", f);
-    const r = {id:S.nextReq,code:"R-"+S.nextReq,board:+f.board,reason:f.reason,at:now(),cards:affected.map(c=>c.id)}; S.nextReq++;
+    const affected = S.cards.filter(c=>c.board===+f.board && c.station===+f.station);
+    if(!affected.length) return route("На цій станції немає карток для цієї плати.", f);
+    if(!f.stop) return route("Поставте позначку, що на кожній посаді замість старої картки висить STOP-картка.", f);
+    const r = {id:S.nextReq,code:"R-"+S.nextReq,board:+f.board,station:+f.station,reason:f.reason,at:now(),cards:affected.map(c=>c.id)}; S.nextReq++;
     S.requests.push(r); affected.forEach(c=>{c.status="needs_update";log(S,c,"needs_update",r.id);}); save(); route();
   };
-}
-const INTERIM = {
-  uk:["ТИМЧАСОВА КАРТКА",(b,r)=>`Плату ${b} змінено (${r}). Стара інструкція більше не чинна.`,"Не вгадуй. Не вмикай і не продовжуй сам.",a=>`Спитай: ${a}.`],
-  en:["TEMPORARY CARD",(b,r)=>`Board ${b} has changed (${r}). The old instruction no longer applies.`,"Do not guess. Do not switch on or carry on alone.",a=>`Ask: ${a}.`],
-  pl:["KARTA TYMCZASOWA",(b,r)=>`Płytka ${b} została zmieniona (${r}). Stara instrukcja już nie obowiązuje.`,"Nie zgaduj. Nie włączaj i nie kontynuuj sam.",a=>`Zapytaj: ${a}.`]
-};
-function renderInterim(c){
-  const s=station(c.station), b=board(c.board), r=openReqFor(c), t=INTERIM[lang];
-  document.getElementById("print-area").innerHTML = `<div class="pc interim"><h1>${t[0]}</h1><div>${c.code} · ${esc(c.title[lang])} · ${esc(s.name)}</div><ol><li>${esc(t[1](b.code,r?r.code:"—"))}</li><li>${esc(t[2])}</li><li><b>${esc(t[3](askRole(s)))}</b></li></ol><div class="foot">Надруковано ${esc(now())}. Висить, доки не з'явиться нова редакція картки ${c.code}.</div></div>`;
 }
 function printCard(c){
   if(!c || c.status==="needs_update") return;
