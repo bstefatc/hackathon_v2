@@ -3,3 +3,6 @@ _bmad-output/
 _bmad/custom/*.user.toml
 .DS_Store
 .idea/
+__pycache__/
+*.pyc
+node_modules/
