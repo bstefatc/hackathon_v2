@@ -12,7 +12,7 @@
 
 ## 2. Line-by-line fact and claim audit
 
-The restored document places constraints at **L133–146**, asks at **L148–163**, and the register at **L165–187**. Line numbers below follow [`../prototype/gate-1-pack.md`](../prototype/gate-1-pack.md).
+The restored document places constraints at **L133–146**, asks at **L148–163**, and the register at **L165–187**. Line numbers below follow the 10 December text, `git show 15161b1:prototype/gate-1-pack.md`; the file in `prototype/` was rewritten on 15 December 2026.
 
 | Line(s) | Claim in pack | Verdict | Canonical evidence and truth | Required fix |
 | --- | --- | --- | --- | --- |
