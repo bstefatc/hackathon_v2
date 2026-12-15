@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Картки станцій · NPE</title>
+<title>Station cards · NPE</title>
 <!--
   Working prototype of the card-replacement flow drawn in the team's mockups.
   Status: draft by Claude Code, 14 December 2026. Not reviewed by the team. All data is invented.
   Station guide for repeat interruptions (problem 2): draft by Bohdan with Claude Code, 15 December 2026, not reviewed by the team.
-  Data model: prototype/domain-schema.sql. State lives in localStorage; "Скинути демо" restores the seed.
+  English as the working language, with Polish and Ukrainian as card translations: Claude Code, 15 December 2026, not reviewed by the team.
+  Data model: prototype/domain-schema.sql. State lives in localStorage; "Reset demo" restores the seed.
 -->
 <style>
 :root{--pine:#1f5130;--pine-2:#2e6b43;--pine-soft:#e3efe3;--cream:#fbf6ea;--paper:#fffdf7;--gold:#b8923a;--berry:#b3261e;--berry-soft:#fbe7e4;--amber:#8a5a00;--amber-soft:#fdf0d5;--ink:#1d2a22;--muted:#5b6b60;--line:#cfd9cf;--r:10px}
@@ -123,6 +124,11 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
   .ctitle h2{font-size:23px}
   table{font-size:14px}
 }
+.as{margin-left:auto;padding-bottom:10px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.as label{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.as select{font:inherit;font-size:16px;font-weight:600;color:var(--pine);background:var(--paper);border:2px solid var(--pine);border-radius:8px;padding:6px 10px}
+.as small{color:var(--muted);font-size:13px}
+@media (max-width:760px){.as{margin-left:0;align-items:flex-start}.as label{align-items:flex-start}}
 .notes-link{display:inline-block;margin-top:6px;font-weight:600;color:var(--pine)}
 .nm{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;background:#fff}
 .nm.done{opacity:.6}
@@ -152,70 +158,72 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
 <body>
 <header>
   <div class="hd">
-    <a class="brand" href="#/halls" aria-label="На головну: холи">
+    <a class="brand" href="#/halls" aria-label="Home: halls">
       <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 10 22h6L8 32h8L6 42h36L32 32h8l-8-10h6z" fill="#1f5130"/><rect x="21" y="42" width="6" height="4" fill="#7a4b22"/><circle cx="24" cy="5" r="3" fill="#b8923a"/><circle cx="18" cy="26" r="1.8" fill="#b3261e"/><circle cx="30" cy="34" r="1.8" fill="#b8923a"/><circle cx="27" cy="20" r="1.6" fill="#fff"/></svg>
-      <span><b>Картки станцій</b><small>Ельфійська різдвяна фабрика</small></span>
+      <span><b>Station cards</b><small>North Pole Enterprises · Workshops</small></span>
     </a>
     <nav class="tabs" id="tabs"></nav>
+    <div class="as" id="as"></div>
   </div>
 </header>
 <div class="wrap" id="app" tabindex="-1"></div>
 <footer>
-  <span>Прототип. Усі дані вигадані. Модель даних: prototype/domain-schema.sql.</span>
-  <button type="button" id="reset">Скинути демо</button>
+  <span>Prototype. All data is invented. Data model: prototype/domain-schema.sql.</span>
+  <button type="button" id="reset">Reset demo</button>
 </footer>
 <div id="print-area"></div>
 
 <script>
 "use strict";
-const KEY = "npe-cardflow-v9";
+const KEY = "npe-cardflow-v10";
 const DEMO_NOW = "2026-12-14 09:00";
-const LANGS = [["uk","Українська"],["en","English"],["pl","Polski"]];
+// English is the working language: cards and guide answers are written in it. Polish and Ukrainian are translations.
+const LANGS = [["en","English"],["pl","Polski"],["uk","Українська"]];
 const STATUS = {
-  current:{label:"Чинна",cls:"b-ok"},
-  needs_update:{label:"Потрібне оновлення",cls:"b-upd"},
-  needs_replacement:{label:"Замініть паперову",cls:"b-rep"}
+  current:{label:"Current",cls:"b-ok"},
+  needs_update:{label:"Needs update",cls:"b-upd"},
+  needs_replacement:{label:"Replace the paper card",cls:"b-rep"}
 };
 
 /* ------------------------------------------------------------------ seed */
 function seed(){
   const s = {halls:[],stations:[],positions:[],boards:[],cards:[],requests:[],history:[],notes:[],nextCard:100,nextReq:4,nextNote:1};
   const halls = [
-    ["Electronics","Електроніка","chip"],["Woodcraft","Деревообробка","saw"],["Textiles","Текстиль","sew"],
-    ["Books & Games","Книги та ігри","book"],["Assembly & Wrapping","Збирання та пакування","gift"],["Repair & Refurbish","Ремонт і відновлення","gear"]
+    ["Electronics","chip"],["Woodcraft","saw"],["Textiles","sew"],
+    ["Books & Games","book"],["Assembly & Wrapping","gift"],["Repair & Refurbish","gear"]
   ];
-  halls.forEach((h,i)=>s.halls.push({id:i+1,name:h[0],sub:h[1],icon:h[2]}));
+  halls.forEach((h,i)=>s.halls.push({id:i+1,name:h[0],icon:h[1]}));
   const boards = [
-    ["EL-01","Контролер",1],["EL-02","Живлення",1],["EL-03","Glowbot-панель",1],["EL-04","Радіомодуль",1],["EL-05","Сенсорна плата",1],["EL-06","Плата звуку",1],
-    ["WC-01","Дерев'яний потяг",2],["WC-02","Лялькова шафа",2],["TX-01","Плюшевий ведмідь",3],["TX-02","Шарф",3],
-    ["BG-01","Книжка-розкладка",4],["BG-02","Настільна гра",4],["AW-01","Подарунковий набір",5],["RR-01","Іграшка після ремонту",6]
+    ["EL-01","Controller",1],["EL-02","Power",1],["EL-03","Glowbot panel",1],["EL-04","Radio module",1],["EL-05","Sensor board",1],["EL-06","Sound board",1],
+    ["WC-01","Wooden train",2],["WC-02","Doll's wardrobe",2],["TX-01","Plush bear",3],["TX-02","Scarf",3],
+    ["BG-01","Pop-up book",4],["BG-02","Board game",4],["AW-01","Gift set",5],["RR-01","Repaired toy",6]
   ];
   boards.forEach((b,i)=>s.boards.push({id:i+1,code:b[0],name:b[1],hall:b[2]}));
-  const T = (uk,en,pl)=>({uk,en,pl});
+  const T = (en,pl,uk)=>({en,pl,uk});
   const E = [
-    ["Приймання плат",2,"технік приймання",[["EL-05",[T("Огляд упаковки","Check the packaging","Kontrola opakowania"),T("Звірка партії","Match the batch","Zgodność partii")]],["EL-06",[T("Огляд на пошкодження","Check for damage","Kontrola uszkodzeń"),T("Маркування лотка","Label the tray","Oznaczenie tacy")]]]],
-    ["Монтаж компонентів",4,"технік налагодження",[["EL-03",[T("Встановлення резисторів","Fit resistors","Montaż rezystorów"),T("Встановлення конденсаторів","Fit capacitors","Montaż kondensatorów"),T("Встановлення мікросхеми","Fit the chip","Montaż układu"),T("Полярність діодів","Diode polarity","Polaryzacja diod")]],["EL-05",[T("Встановлення роз'єму","Fit the connector","Montaż złącza"),T("Кріплення радіатора","Fix the heatsink","Mocowanie radiatora"),T("Встановлення кнопок","Fit buttons","Montaż przycisków"),T("Огляд після монтажу","Check after fitting","Kontrola po montażu")]]]],
-    ["Паяння",3,"технік налагодження",[["EL-01",[{code:"K-014",t:T("Паяння роз'єму","Solder the connector","Lutowanie złącza")},{code:"K-015",t:T("Огляд пайки","Inspect the joints","Kontrola lutów")}]],["EL-02",[{code:"K-021",t:T("Монтаж клеми","Fit the terminal","Montaż zacisku")}]],["EL-03",[T("Паяння світлодіодів","Solder the LEDs","Lutowanie diod LED"),T("Паяння дротів","Solder the wires","Lutowanie przewodów"),T("Чистка жала","Clean the tip","Czyszczenie grotu"),T("Перевірка перед увімкненням","Check before switch-on","Kontrola przed włączeniem")]]]],
-    ["Прошивання",2,"технік налагодження",[["EL-01",[T("Прошивка контролера","Flash the controller","Programowanie kontrolera")]],["EL-03",[T("Підключення програматора","Connect the programmer","Podłączenie programatora"),T("Вибір версії прошивки","Pick the firmware version","Wybór wersji"),T("Перевірка контрольної суми","Check the checksum","Suma kontrolna"),T("Маркування прошитої плати","Mark the flashed board","Oznaczenie płytki")]]]],
-    ["Збірка модулів",3,"керівник зміни",[["EL-03",[T("Збірка корпусу","Assemble the case","Montaż obudowy"),T("Підключення шлейфу","Connect the ribbon","Podłączenie taśmy"),T("Кріплення гвинтами","Fix with screws","Przykręcenie")]],["EL-06",[T("Встановлення батареї","Fit the battery","Montaż baterii"),T("Наклейка серійного номера","Serial number label","Naklejka numeru"),T("Огляд модуля","Check the module","Kontrola modułu")]]]],
-    ["Калібрування",2,"технік налагодження",[["EL-03",[T("Яскравість панелі","Panel brightness","Jasność panelu"),T("Перевірка еталоном","Check against the reference","Sprawdzenie wzorcem")]],["EL-05",[T("Нуль датчика","Zero the sensor","Zerowanie czujnika"),T("Запис калібрування","Record the calibration","Zapis kalibracji")]]]],
-    ["Тестування",3,"технік якості",[["EL-05",[T("Тест живлення","Power test","Test zasilania"),T("Тест кнопок","Button test","Test przycisków"),T("Тест батареї","Battery test","Test baterii")]],["EL-06",[T("Тест світла","Light test","Test światła"),T("Тест звуку","Sound test","Test dźwięku"),T("Куди нести брак","Where rejects go","Gdzie odkładać braki")]]]],
-    ["Ремонт плат",2,"технік ремонту",[["EL-04",[T("Заміна радіомодуля","Replace the radio module","Wymiana modułu radiowego"),T("Перепаювання антени","Re-solder the antenna","Lutowanie anteny"),T("Тест зв'язку","Link test","Test łączności")]],["EL-03",[T("Заміна світлодіода","Replace an LED","Wymiana diody"),T("Зняття припою","Remove solder","Usuwanie lutu")]]]],
-    ["Фінальний огляд",2,"керівник зміни",[["EL-06",[T("Зовнішній огляд","Visual check","Kontrola wizualna"),T("Пакування в коробку","Box it","Pakowanie"),T("Підпис партії","Sign off the batch","Podpis partii")]]]]
+    ["Board intake",2,"intake technician",[["EL-05",[T("Check the packaging","Kontrola opakowania","Огляд упаковки"),T("Match the batch","Zgodność partii","Звірка партії")]],["EL-06",[T("Check for damage","Kontrola uszkodzeń","Огляд на пошкодження"),T("Label the tray","Oznaczenie tacy","Маркування лотка")]]]],
+    ["Component fitting",4,"setup technician",[["EL-03",[T("Fit resistors","Montaż rezystorów","Встановлення резисторів"),T("Fit capacitors","Montaż kondensatorów","Встановлення конденсаторів"),T("Fit the chip","Montaż układu","Встановлення мікросхеми"),T("Diode polarity","Polaryzacja diod","Полярність діодів")]],["EL-05",[T("Fit the connector","Montaż złącza","Встановлення роз'єму"),T("Fix the heatsink","Mocowanie radiatora","Кріплення радіатора"),T("Fit buttons","Montaż przycisków","Встановлення кнопок"),T("Check after fitting","Kontrola po montażu","Огляд після монтажу")]]]],
+    ["Soldering",3,"setup technician",[["EL-01",[{code:"K-014",t:T("Solder the connector","Lutowanie złącza","Паяння роз'єму")},{code:"K-015",t:T("Inspect the joints","Kontrola lutów","Огляд пайки")}]],["EL-02",[{code:"K-021",t:T("Fit the terminal","Montaż zacisku","Монтаж клеми")}]],["EL-03",[T("Solder the LEDs","Lutowanie diod LED","Паяння світлодіодів"),T("Solder the wires","Lutowanie przewodów","Паяння дротів"),T("Clean the tip","Czyszczenie grotu","Чистка жала"),T("Check before switch-on","Kontrola przed włączeniem","Перевірка перед увімкненням")]]]],
+    ["Flashing",2,"setup technician",[["EL-01",[T("Flash the controller","Programowanie kontrolera","Прошивка контролера")]],["EL-03",[T("Connect the programmer","Podłączenie programatora","Підключення програматора"),T("Pick the firmware version","Wybór wersji","Вибір версії прошивки"),T("Check the checksum","Suma kontrolna","Перевірка контрольної суми"),T("Mark the flashed board","Oznaczenie płytki","Маркування прошитої плати")]]]],
+    ["Module assembly",3,"shift lead",[["EL-03",[T("Assemble the case","Montaż obudowy","Збірка корпусу"),T("Connect the ribbon","Podłączenie taśmy","Підключення шлейфу"),T("Fix with screws","Przykręcenie","Кріплення гвинтами")]],["EL-06",[T("Fit the battery","Montaż baterii","Встановлення батареї"),T("Serial number label","Naklejka numeru","Наклейка серійного номера"),T("Check the module","Kontrola modułu","Огляд модуля")]]]],
+    ["Calibration",2,"setup technician",[["EL-03",[T("Panel brightness","Jasność panelu","Яскравість панелі"),T("Check against the reference","Sprawdzenie wzorcem","Перевірка еталоном")]],["EL-05",[T("Zero the sensor","Zerowanie czujnika","Нуль датчика"),T("Record the calibration","Zapis kalibracji","Запис калібрування")]]]],
+    ["Testing",3,"quality technician",[["EL-05",[T("Power test","Test zasilania","Тест живлення"),T("Button test","Test przycisków","Тест кнопок"),T("Battery test","Test baterii","Тест батареї")]],["EL-06",[T("Light test","Test światła","Тест світла"),T("Sound test","Test dźwięku","Тест звуку"),T("Where rejects go","Gdzie odkładać braki","Куди нести брак")]]]],
+    ["Board repair",2,"repair technician",[["EL-04",[T("Replace the radio module","Wymiana modułu radiowego","Заміна радіомодуля"),T("Re-solder the antenna","Lutowanie anteny","Перепаювання антени"),T("Link test","Test łączności","Тест зв'язку")]],["EL-03",[T("Replace an LED","Wymiana diody","Заміна світлодіода"),T("Remove solder","Usuwanie lutu","Зняття припою")]]]],
+    ["Final check",2,"shift lead",[["EL-06",[T("Visual check","Kontrola wizualna","Зовнішній огляд"),T("Box it","Pakowanie","Пакування в коробку"),T("Sign off the batch","Podpis partii","Підпис партії")]]]]
   ];
   const other = {
-    2:[["Розкрій",2,"керівник зміни",[["WC-01",[T("Розмітка заготовки","Mark the blank","Trasowanie")]]]],["Токарний верстат",2,null,[["WC-02",[T("Захисний кожух","Guard check","Osłona"),T("Заміна різця","Change the cutter","Wymiana noża")]]]],["Шліфування",2,"технік налагодження",[["WC-01",[T("Зернистість паперу","Sandpaper grit","Ziarnistość")]]]]],
-    3:[["Розкрій тканини",2,"керівник зміни",[["TX-01",[T("Розкладка лекал","Lay the patterns","Układanie szablonów")]]]],["Шиття",3,"технік налагодження",[["TX-01",[T("Заправка нитки","Thread the machine","Nawlekanie")]],["TX-02",[T("Шов по краю","Edge seam","Szew brzegowy")]]]],["Набивка",2,null,[["TX-01",[T("Скільки набивки","How much filling","Ile wypełnienia")]]]]],
-    4:[["Друк",2,"технік налагодження",[["BG-01",[T("Заправка паперу","Load the paper","Ładowanie papieru")]]]],["Палітурка",2,"керівник зміни",[["BG-01",[T("Гільйотина: безпека","Guillotine safety","Gilotyna: bezpieczeństwo")]]]],["Пакування ігор",2,"керівник зміни",[["BG-02",[T("Комплектність гри","Check the game is complete","Kompletność gry")]]]]],
-    5:[["Збірка наборів",3,"керівник зміни",[["AW-01",[T("Склад набору","What goes in the set","Skład zestawu")]]]],["Пакування",4,"керівник зміни",[["AW-01",[T("Термоплівка","Shrink wrapper","Folia termokurczliwa")]]]],["Стрічки й банти",2,null,[["AW-01",[T("Бант за зразком","Bow to the sample","Kokarda według wzoru")]]]]],
-    6:[["Приймання",2,"технік ремонту",[["RR-01",[T("Опис несправності","Describe the fault","Opis usterki")]]]],["Ремонт",3,"технік ремонту",[["RR-01",[T("Розбирання іграшки","Take the toy apart","Demontaż")]]]],["Перевірка",2,"технік якості",[["RR-01",[T("Перевірка після ремонту","Check after repair","Kontrola po naprawie")]]]]]
+    2:[["Cutting",2,"shift lead",[["WC-01",[T("Mark the blank","Trasowanie","Розмітка заготовки")]]]],["Lathe",2,null,[["WC-02",[T("Guard check","Osłona","Захисний кожух"),T("Change the cutter","Wymiana noża","Заміна різця")]]]],["Sanding",2,"setup technician",[["WC-01",[T("Sandpaper grit","Ziarnistość","Зернистість паперу")]]]]],
+    3:[["Fabric cutting",2,"shift lead",[["TX-01",[T("Lay the patterns","Układanie szablonów","Розкладка лекал")]]]],["Sewing",3,"setup technician",[["TX-01",[T("Thread the machine","Nawlekanie","Заправка нитки")]],["TX-02",[T("Edge seam","Szew brzegowy","Шов по краю")]]]],["Stuffing",2,null,[["TX-01",[T("How much filling","Ile wypełnienia","Скільки набивки")]]]]],
+    4:[["Printing",2,"setup technician",[["BG-01",[T("Load the paper","Ładowanie papieru","Заправка паперу")]]]],["Binding",2,"shift lead",[["BG-01",[T("Guillotine safety","Gilotyna: bezpieczeństwo","Гільйотина: безпека")]]]],["Game packing",2,"shift lead",[["BG-02",[T("Check the game is complete","Kompletność gry","Комплектність гри")]]]]],
+    5:[["Set assembly",3,"shift lead",[["AW-01",[T("What goes in the set","Skład zestawu","Склад набору")]]]],["Wrapping",4,"shift lead",[["AW-01",[T("Shrink wrapper","Folia termokurczliwa","Термоплівка")]]]],["Ribbons and bows",2,null,[["AW-01",[T("Bow to the sample","Kokarda według wzoru","Бант за зразком")]]]]],
+    6:[["Intake",2,"repair technician",[["RR-01",[T("Describe the fault","Opis usterki","Опис несправності")]]]],["Repair",3,"repair technician",[["RR-01",[T("Take the toy apart","Demontaż","Розбирання іграшки")]]]],["Check",2,"quality technician",[["RR-01",[T("Check after repair","Kontrola po naprawie","Перевірка після ремонту")]]]]]
   };
   const boardBy = code => s.boards.find(b=>b.code===code);
   const addStation = (hallId,def)=>{
     const [name,posCount,resp,groups] = def;
     const st = {id:s.stations.length+1,hall:hallId,name,resp:resp?{role:resp}:null};
     s.stations.push(st);
-    for(let p=1;p<=posCount;p++) s.positions.push({id:s.positions.length+1,station:st.id,name:"Посада "+p});
+    for(let p=1;p<=posCount;p++) s.positions.push({id:s.positions.length+1,station:st.id,name:"Position "+p});
     groups.forEach(([bcode,titles])=>titles.forEach(t=>{
       const b = boardBy(bcode);
       const title = t.t||t, code = t.code||("K-"+(s.nextCard++));
@@ -235,39 +243,39 @@ function seed(){
     s.requests.push({id,code:"R-"+id,board:b.id,station:st.id,reason,at,cards:affected});
     return affected.map(cid=>s.cards.find(x=>x.id===cid));
   };
-  [[1,"EL-01","Паяння","Нова ревізія контролера: rev D, роз'єм повернуто на 90°.","2026-12-10 08:30"],
-   [5,"EL-01","Прошивання","Нова ревізія контролера: rev D, інший роз'єм програматора.","2026-12-10 08:40"],
-   [2,"EL-02","Паяння","Інша клема живлення від постачальника, кріплення зверху.","2026-12-12 14:10"],
-   [3,"EL-04","Ремонт плат","Новий радіомодуль RM-2: інша антена і точка тесту.","2026-12-13 11:45"]
+  [[1,"EL-01","Soldering","New controller revision: rev D, connector turned 90°.","2026-12-10 08:30"],
+   [5,"EL-01","Flashing","New controller revision: rev D, different programmer connector.","2026-12-10 08:40"],
+   [2,"EL-02","Soldering","Different power terminal from the supplier, fixed from the top.","2026-12-12 14:10"],
+   [3,"EL-04","Board repair","New radio module RM-2: different antenna and test point.","2026-12-13 11:45"]
   ].forEach(([id,bc,st,reason,at])=>addReq(id,bc,st,reason,at).forEach(c=>{c.status="needs_update";log(s,c,"needs_update",id,at);}));
   // A request means the mechanic changed the board and hung a STOP card in place of each old card.
   // K-014: updated and replaced. K-015: updated, paper still to replace. The rest of R-1 to R-3 wait for an update.
   const k14=card("K-014"); k14.revision=2; log(s,k14,"needs_replacement",1,"2026-12-11 09:15"); k14.status="current"; log(s,k14,"current",1,"2026-12-11 13:40");
   const k15=card("K-015"); k15.revision=2; k15.status="needs_replacement"; log(s,k15,"needs_replacement",1,"2026-12-12 10:05");
-  k14.steps.uk=["Звір маркування плати: rev D має дві крапки","Перевір орієнтацію роз'єму: ключ ліворуч","Звір результат зі зразком"];
   k14.steps.en=["Check the board marking: rev D has two dots","Check the connector orientation: key on the left","Compare the result with the sample"];
   k14.steps.pl=["Sprawdź oznaczenie płytki: rev D ma dwie kropki","Sprawdź orientację złącza: klucz po lewej","Porównaj wynik ze wzorem"];
-  // An older request, closed: Woodcraft's saw board at Розкрій.
-  addReq(4,"WC-01","Розкрій","Новий диск пилки, інший кожух.","2026-11-17 08:00").forEach(c=>{
+  k14.steps.uk=["Звір маркування плати: rev D має дві крапки","Перевір орієнтацію роз'єму: ключ ліворуч","Звір результат зі зразком"];
+  // An older request, closed: Woodcraft's saw board at Cutting.
+  addReq(4,"WC-01","Cutting","New saw blade, different guard.","2026-11-17 08:00").forEach(c=>{
     log(s,c,"needs_update",4,"2026-11-17 08:00");
     c.revision=2; log(s,c,"needs_replacement",4,"2026-11-18 15:00");
     log(s,c,"current",4,"2026-11-19 10:30");
   });
   s.nextReq = 6;
   // Near-miss notes (R1-32): card, month and text only. No name, no shift, no time of day.
-  const note = (t,month,text,done)=>s.notes.push({id:s.nextNote++,card:s.cards.find(c=>c.title.uk===t).id,month,text,done:!!done});
-  note("Чистка жала","2026-11","Жало на станції вже інше, ніж на картці. Чистили не тією губкою.");
-  note("Куди нести брак","2026-12","Лоток для браку переставили. Картка показує старе місце, плату мало не віднесли в добрі.");
-  note("Захисний кожух","2026-11","Кожух закривається не так, як на картці, треба тиснути до клацання.");
-  note("Розмітка заготовки","2026-10","Розмітка на картці під старий диск. Помітили до різу.",true);
+  const note = (t,month,text,done)=>s.notes.push({id:s.nextNote++,card:s.cards.find(c=>c.title.en===t).id,month,text,done:!!done});
+  note("Clean the tip","2026-11","The tip at the station is not the one on the card any more. It was cleaned with the wrong sponge.");
+  note("Where rejects go","2026-12","The reject tray was moved. The card shows the old place, and a board nearly went in with the good ones.");
+  note("Guard check","2026-11","The guard closes differently from the card: you have to press until it clicks.");
+  note("Mark the blank","2026-10","The marking on the card is for the old blade. Noticed before cutting.",true);
   seedGuide(s);
   return s;
 }
 function stepsFor(code,b,t){
   return {
-    uk:[`Звір маркування плати ${b.code} (${b.name})`,`${t.uk}: дій як на зразку`,"Звір результат зі зразком. Не збігається — клич відповідального"],
-    en:[`Check the ${b.code} marking`,`${t.en}: follow the sample`,"Compare the result with the sample. If it differs, call the responsible"],
-    pl:[`Sprawdź oznaczenie ${b.code}`,`${t.pl}: zgodnie ze wzorem`,"Porównaj wynik ze wzorem. Jeśli się różni, wezwij odpowiedzialnego"]
+    en:[`Check the ${b.code} (${b.name}) marking`,`${t.en}: follow the sample`,"Compare the result with the sample. If it differs, call the station's responsible"],
+    pl:[`Sprawdź oznaczenie ${b.code}`,`${t.pl}: zgodnie ze wzorem`,"Porównaj wynik ze wzorem. Jeśli się różni, wezwij odpowiedzialnego"],
+    uk:[`Звір маркування плати ${b.code}`,`${t.uk}: дій як на зразку`,"Звір результат зі зразком. Не збігається — клич відповідального"]
   };
 }
 function log(s,c,status,req,at){ s.history.push({card:c.id,revision:c.revision,status,req:req||null,at:at||now()}); }
@@ -290,6 +298,47 @@ const hallBell = hId=>S.requests.filter(r=>reqOpen(r) && r.cards.some(id=>statio
 const today = ()=>now().slice(0,10);
 const openNotes = stId=>S.notes.filter(n=>!n.done && S.cards.find(c=>c.id===n.card).station===stId);
 const openReqFor = c=>S.requests.filter(r=>r.cards.includes(c.id)&&reqOpen(r)).pop();
+const plural = (n,one,many)=>`${n} ${n===1?one:many}`;
+
+/* ------------------------------------------------------------------ who is working (demo switch, no sign-in)
+   The role decides which tabs show and which pages open. A working version would take it from the sign-in. */
+const VIEWERS = {
+  santa:{label:"Santa",can:"Superadmin: sees everything"},
+  setup:{label:"Setup technician",can:"Verifies and publishes cards"},
+  admin:{label:"Halls administrator",can:"Sees halls, cards and requests"},
+  hallresp:{label:"Hall responsible",can:"Sees only their hall and its requests"}
+};
+const VKEY = "npe-cardflow-viewer";
+let viewer = (()=>{ try{ const v = JSON.parse(localStorage.getItem(VKEY)); if(v && VIEWERS[v.role]) return v; }catch(e){} return {role:"setup",hall:1}; })();
+const saveViewer = ()=>{ try{ localStorage.setItem(VKEY, JSON.stringify(viewer)); }catch(e){} };
+const myHall = ()=>viewer.role==="hallresp" ? (hall(viewer.hall)?viewer.hall:S.halls[0].id) : null;
+const landing = ()=>myHall() ? "hall/"+myHall() : "halls";
+function canSee(parts){
+  const v = viewer.role;
+  if(v==="santa" || v==="setup") return true;
+  if(v==="admin") return parts[0]!=="report";
+  const h = myHall();
+  if(parts[0]==="requests") return true;
+  if(parts[0]==="hall") return +parts[1]===h;
+  if(parts[0]==="station"){ const st = station(+parts[1]); return !!st && st.hall===h; }
+  return false;
+}
+// Requests the current viewer sees: a hall responsible sees only those at their hall's stations.
+const myRequests = ()=>{ const h = myHall(); return h ? S.requests.filter(r=>station(r.station).hall===h) : S.requests; };
+function asHTML(){
+  const v = VIEWERS[viewer.role];
+  document.getElementById("as").innerHTML = `<label>Working as<select id="as-role">${Object.entries(VIEWERS).map(([k,x])=>`<option value="${k}" ${k===viewer.role?"selected":""}>${esc(x.label)}</option>`).join("")}</select></label>
+    ${viewer.role==="hallresp"?`<label>Hall<select id="as-hall">${S.halls.map(h=>`<option value="${h.id}" ${h.id===myHall()?"selected":""}>${esc(h.name)}</option>`).join("")}</select></label>`:""}
+    <small>${esc(v.can)}</small>`;
+  document.getElementById("as-role").onchange=e=>{ viewer.role=e.target.value; saveViewer(); asChanged(); };
+  const hs = document.getElementById("as-hall");
+  if(hs) hs.onchange=e=>{ viewer.hall=+e.target.value; saveViewer(); asChanged(); };
+}
+function asChanged(){
+  const parts = (location.hash.replace(/^#\/?/,"")||"halls").split("/");
+  const to = viewer.role==="hallresp" || !canSee(parts) ? "#/"+landing() : location.hash;
+  if(to!==location.hash) location.hash = to; else route();
+}
 
 /* ------------------------------------------------------------------ icons */
 const ICON = {
@@ -302,35 +351,38 @@ const ICON = {
   gear:'<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="5"><circle cx="48" cy="48" r="28"/><path d="M48 8v12M48 76v12M8 48h12M76 48h12M20 20l9 9M67 67l9 9M20 76l9-9M67 29l9-9"/><path d="M34 62l26-26M38 34l22 26"/></svg>',
   pcb:'<svg viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 40 110 10l90 40-90 100L20 90z"/><rect x="88" y="62" width="40" height="30" transform="rotate(-18 108 77)" stroke-width="3"/><path d="M128 30h40v24h-40z" transform="rotate(-18 148 42)"/><path d="M134 32v14M142 30v14M150 28v14M158 26v14"/><circle cx="40" cy="70" r="5"/><circle cx="180" cy="62" r="5"/><path d="M60 64h14M60 74h14M140 92h14M146 104h14"/></svg>'
 };
-const bellHTML = n => n ? `<span class="bell" aria-label="Чекають дії: ${n}">${ICON.bell}<i>${n}</i></span>` : "";
+const bellHTML = n => n ? `<span class="bell" aria-label="Waiting for action: ${n}">${ICON.bell}<i>${n}</i></span>` : "";
 
 /* ------------------------------------------------------------------ views */
 function tabs(active){
   const todo = S.cards.filter(c=>c.status!=="current").length;
-  const open = S.requests.filter(reqOpen).length;
-  const t = [["halls","Холи",""],["todo","Картки",todo?`<span class="cnt">(${todo})</span>`:""],["requests","Запити",open?`<span class="cnt">(${open})</span>`:""],["report","Звіт",""]];
+  const open = myRequests().filter(reqOpen).length;
+  const reqTab = ["requests","Requests",open?`<span class="cnt">(${open})</span>`:""];
+  const h = myHall();
+  let t = [["halls","Halls",""],["todo","Cards",todo?`<span class="cnt">(${todo})</span>`:""],reqTab,["report","Report",""]].filter(([k])=>canSee([k]));
+  if(h){ t = [["hall/"+h,esc(hall(h).name),""],reqTab]; if(active==="halls") active = "hall/"+h; }
   document.getElementById("tabs").innerHTML = t.map(([k,l,c])=>`<a href="#/${k}" class="${active===k?"on":""}" ${active===k?'aria-current="page"':""}>${l}${c}</a>`).join("");
 }
-function crumbs(parts){ return `<div class="crumbs">${parts.map(([l,h])=>h?`<a href="${h}">${esc(l)}</a>`:esc(l)).join('<span class="sep">›</span>')}</div>`; }
+function crumbs(parts){ return `<div class="crumbs">${parts.map(([l,h])=>h&&canSee(h.replace(/^#\/?/,"").split("/"))?`<a href="${h}">${esc(l)}</a>`:esc(l)).join('<span class="sep">›</span>')}</div>`; }
 
 function viewHalls(){
   tabs("halls");
-  return crumbs([["Холи"]]) + `<div class="grid g3">${S.halls.map(h=>`
-    <a class="tile hall" href="#/hall/${h.id}">${bellHTML(hallBell(h.id))}${ICON[h.icon]}<h2>${esc(h.name)}</h2><p>${esc(h.sub)} · станцій: ${S.stations.filter(s=>s.hall===h.id).length}</p></a>`).join("")}</div>
-    <div class="legend">Червоний дзвіночок на холі — відкриті запити на зміну плати</div>`;
+  return crumbs([["Halls"]]) + `<div class="grid g3">${S.halls.map(h=>`
+    <a class="tile hall" href="#/hall/${h.id}">${bellHTML(hallBell(h.id))}${ICON[h.icon]}<h2>${esc(h.name)}</h2><p>${plural(S.stations.filter(s=>s.hall===h.id).length,"station","stations")}</p></a>`).join("")}</div>
+    <div class="legend">A red bell on a hall: open board change requests</div>`;
 }
 
 function viewHall(id){
   tabs("halls"); const h = hall(id); if(!h) return notFound();
   const sts = S.stations.filter(s=>s.hall===id);
-  return crumbs([["Холи","#/halls"],[h.name],["Станції"]]) + `<div class="grid g3">${sts.map(s=>`
+  return crumbs([["Halls","#/halls"],[h.name],["Stations"]]) + `<div class="grid g3">${sts.map(s=>`
     <div class="tile st">${bellHTML(stationBell(s.id))}<h2>${esc(s.name)}</h2>
-      <div class="links"><a href="#/station/${s.id}/positions">Посади: ${S.positions.filter(p=>p.station===s.id).length}</a><a href="#/station/${s.id}/cards">Картки: ${cardsOf(s.id).length}</a></div>
-      <div class="who">${s.resp?`Відповідає: ${esc(s.resp.role)}`:`<span class="vacant">Відповідального не призначено</span>`}</div>
-      ${openNotes(s.id).length?`<a class="notes-link" href="#/station/${s.id}/notes">Записки про майже-випадки: ${openNotes(s.id).length}</a>`:""}
-      <div><a class="guide-link" href="#/station/${s.id}/guide">Інструкція станції: аркушів ${qaCount(s.id,"printed")}${qaCount(s.id,"open")?` · відкритих питань ${qaCount(s.id,"open")}`:""}</a></div>
+      <div class="links"><a href="#/station/${s.id}/positions">Positions: ${S.positions.filter(p=>p.station===s.id).length}</a><a href="#/station/${s.id}/cards">Cards: ${cardsOf(s.id).length}</a></div>
+      <div class="who">${s.resp?`Responsible: ${esc(s.resp.role)}`:`<span class="vacant">No responsible assigned</span>`}</div>
+      ${openNotes(s.id).length?`<a class="notes-link" href="#/station/${s.id}/notes">Near-miss notes: ${openNotes(s.id).length}</a>`:""}
+      <div><a class="guide-link" href="#/station/${s.id}/guide">Station guide: ${plural(qaCount(s.id,"printed"),"sheet","sheets")}${qaCount(s.id,"open")?` · ${plural(qaCount(s.id,"open"),"open question","open questions")}`:""}</a></div>
     </div>`).join("")}</div>
-    <div class="legend">Червоний дзвіночок на станції — картки під STOP-карткою або з паперовою на заміну</div>`;
+    <div class="legend">A red bell on a station: cards under a STOP card, or paper cards to replace</div>`;
 }
 
 function viewPositions(stId){
@@ -338,113 +390,114 @@ function viewPositions(stId){
   const pos = S.positions.filter(p=>p.station===stId);
   const rep = cardsOf(stId).filter(c=>c.status==="needs_replacement");
   const upd = cardsOf(stId).filter(c=>c.status==="needs_update");
-  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name],["Посади"]]) + `
-    <div class="panel"><h3>Посади станції «${esc(s.name)}»</h3>
-    <p class="muted">На кожній посаді висить повний набір паперових карток станції (${cardsOf(stId).length}).</p>
-    <table><thead><tr><th>Посада</th><th>Карток висить</th><th>Висить STOP-картка, чекає оновлення</th><th>Замінити STOP-картку на нову</th></tr></thead><tbody>
+  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name],["Positions"]]) + `
+    <div class="panel"><h3>Positions at ${esc(s.name)}</h3>
+    <p class="muted">Every position has the station's full set of paper cards (${cardsOf(stId).length}).</p>
+    <table><thead><tr><th>Position</th><th>Cards hanging</th><th>STOP card hangs, waiting for update</th><th>Replace the STOP card with the new card</th></tr></thead><tbody>
     ${pos.map(p=>`<tr><td>${esc(p.name)}</td><td>${cardsOf(stId).length}</td><td>${upd.length?upd.map(c=>`<a href="#/station/${stId}/cards/${c.code}">${c.code}</a>`).join(", "):"—"}</td><td>${rep.length?rep.map(c=>`<a href="#/station/${stId}/cards/${c.code}">${c.code}</a>`).join(", "):"—"}</td></tr>`).join("")}
     </tbody></table></div>
-    <a class="btn" href="#/station/${stId}/cards">До карток станції</a>`;
+    <a class="btn" href="#/station/${stId}/cards">To the station's cards</a>`;
 }
 
-let lang = "uk", nmDraft = "";
+let lang = "en", nmDraft = "";
 function viewCards(stId, code, mode, err){
   tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
   const list = cardsOf(stId);
   const c = code ? cardByCode(code) : list[0];
   if(!c || c.station!==stId) return notFound();
   const groups = [...new Set(list.map(x=>x.board))];
-  const side = `<div class="side"><h3>Плати й картки</h3>${groups.map(bid=>{const b=board(bid);return `<div class="bgroup"><div>${esc(b.code)} · ${esc(b.name)}</div>${
-      list.filter(x=>x.board===bid).map(x=>`<a class="citem ${x.id===c.id?"on":""}" href="#/station/${stId}/cards/${x.code}" ${x.id===c.id?'aria-current="true"':""}><span>${x.code} · ${esc(x.title.uk)}</span>${x.status!=="current"?`<span aria-label="${STATUS[x.status].label}">${ICON.bell}</span>`:""}</a>`).join("")}</div>`;}).join("")}</div>`;
+  const side = `<div class="side"><h3>Boards and cards</h3>${groups.map(bid=>{const b=board(bid);return `<div class="bgroup"><div>${esc(b.code)} · ${esc(b.name)}</div>${
+      list.filter(x=>x.board===bid).map(x=>`<a class="citem ${x.id===c.id?"on":""}" href="#/station/${stId}/cards/${x.code}" ${x.id===c.id?'aria-current="true"':""}><span>${x.code} · ${esc(x.title.en)}</span>${x.status!=="current"?`<span aria-label="${STATUS[x.status].label}">${ICON.bell}</span>`:""}</a>`).join("")}</div>`;}).join("")}</div>`;
   const b = board(c.board), st = STATUS[c.status], r = openReqFor(c);
   let note = "";
   const nPos = S.positions.filter(p=>p.station===stId).length;
-  if(c.status==="needs_update") note += `<div class="note n-upd"><b>Відбулись зміни: на посадах висить STOP-картка</b>Плата ${esc(b.code)}${r?`, запит ${r.code}: ${esc(r.reason)}`:""}<br>Оновіть картку, щоб замінити STOP-картку новою.</div>`;
-  if(c.status==="needs_replacement") note += `<div class="note n-rep"><b>Надрукуйте редакцію ${c.revision} і замініть паперову картку</b>На станції ${nPos} посади. Коли на кожній посаді замість STOP-картки висить нова, підтвердьте заміну нижче.</div>`;
+  if(c.status==="needs_update") note += `<div class="note n-upd"><b>The board changed: a STOP card hangs at the positions</b>Board ${esc(b.code)}${r?`, request ${r.code}: ${esc(r.reason)}`:""}<br>Update the card so the STOP card can be replaced with the new one.</div>`;
+  if(c.status==="needs_replacement") note += `<div class="note n-rep"><b>Print revision ${c.revision} and replace the paper card</b>The station has ${plural(nPos,"position","positions")}. When the new card hangs in place of the STOP card at every position, confirm the replacement below.</div>`;
   let body;
   if(mode==="edit"){
-    body = `<form id="edit-form" novalidate><p class="muted">Нова редакція: ${c.revision+1}. Один крок — один рядок.</p>
+    body = `<form id="edit-form" novalidate><p class="muted">New revision: ${c.revision+1}. One step per line.</p>
       ${LANGS.map(([k,l])=>`<label class="field"><span>${l}</span><textarea name="${k}">${esc(c.steps[k].join("\n"))}</textarea></label>`).join("")}
       ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
-      <div class="actions"><button class="btn pri" type="submit">Зберегти редакцію ${c.revision+1}</button><a class="btn" href="#/station/${stId}/cards/${c.code}">Скасувати</a></div></form>`;
+      <div class="actions"><button class="btn pri" type="submit">Save revision ${c.revision+1}</button><a class="btn" href="#/station/${stId}/cards/${c.code}">Cancel</a></div></form>`;
   } else {
     body = `<div class="langs" role="tablist">${LANGS.map(([k,l])=>`<button type="button" role="tab" aria-selected="${lang===k}" class="${lang===k?"on":""}" data-lang="${k}">${l}</button>`).join("")}</div>
-      <h3 style="margin:0 0 8px">Інструкція</h3>
+      <h3 style="margin:0 0 8px">Instruction</h3>
       <div class="instr"><ol class="steps">${c.steps[lang].map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol>
-      <div class="sample">${ICON.pcb}<div><b>Зразок</b></div></div></div>
-      ${c.status==="needs_replacement"?`<form id="confirm-form" novalidate class="note n-rep" style="margin-top:16px"><label class="ck"><input type="checkbox" name="ok"> STOP-картку знято з усіх посад, нова висить</label>${err&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}<button class="btn warn" type="submit">Підтвердити заміну</button></form>`:""}
+      <div class="sample">${ICON.pcb}<div><b>Sample</b></div></div></div>
+      ${c.status==="needs_replacement"?`<form id="confirm-form" novalidate class="note n-rep" style="margin-top:16px"><label class="ck"><input type="checkbox" name="ok"> STOP card taken down at every position, the new card hangs</label>${err&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}<button class="btn warn" type="submit">Confirm replacement</button></form>`:""}
       <div class="actions">
-        <button class="btn pri" type="button" id="print" ${c.status==="needs_update"?"disabled aria-describedby=pr-why":""}>Друкувати картку</button>
-        <a class="btn" href="#/station/${stId}/cards/${c.code}/edit">${c.status==="needs_update"?"Оновити картку":"Редагувати"}</a>
-        <a class="btn" href="#/station/${stId}/cards/${c.code}/history">Історія змін</a>
+        <button class="btn pri" type="button" id="print" ${c.status==="needs_update"?"disabled aria-describedby=pr-why":""}>Print card</button>
+        <a class="btn" href="#/station/${stId}/cards/${c.code}/edit">${c.status==="needs_update"?"Update card":"Edit"}</a>
+        <a class="btn" href="#/station/${stId}/cards/${c.code}/history">Change history</a>
       </div>
-      ${c.status==="needs_update"?`<p class="err" id="pr-why">Друк недоступний: спершу оновіть картку під нову плату.</p>`:""}
+      ${c.status==="needs_update"?`<p class="err" id="pr-why">Printing is not available: first update the card for the new board.</p>`:""}
       ${mode==="history"?historyHTML(c):""}
-      <form id="nm-form" novalidate class="panel" style="margin-top:16px"><h3>Майже-випадок з цією карткою</h3>
-        <p class="muted" style="margin:0 0 8px">Без імені. Записка зберігає тільки картку й місяць: ні зміни, ні часу, ні того, хто писав. Читає лише ${s.resp?esc(s.resp.role):"<b class=vacant>ніхто: відповідального не призначено</b>"}, щоб виправити картку.</p>
-        <label class="field"><span>Що сталося або мало не статися</span><textarea name="text" style="min-height:70px">${mode==="nm"?esc(nmDraft):""}</textarea></label>
-        ${mode==="nm"&&err?`<div class="err" role="alert">${esc(err)}</div>`:""}${mode==="nm-ok"?`<p class="muted" role="status">Записку залишено. Дякуємо.</p>`:""}
-        <button class="btn" type="submit">Залишити записку</button></form>`;
+      <form id="nm-form" novalidate class="panel" style="margin-top:16px"><h3>A near miss with this card</h3>
+        <p class="muted" style="margin:0 0 8px">No name. The note keeps only the card and the month: no shift, no time, nothing about who wrote it. Only the ${s.resp?esc(s.resp.role):"<b class=vacant>nobody: no responsible is assigned</b>"} reads it, to fix the card.</p>
+        <label class="field"><span>What happened, or nearly happened</span><textarea name="text" style="min-height:70px">${mode==="nm"?esc(nmDraft):""}</textarea></label>
+        ${mode==="nm"&&err?`<div class="err" role="alert">${esc(err)}</div>`:""}${mode==="nm-ok"?`<p class="muted" role="status">Note left. Thank you.</p>`:""}
+        <button class="btn" type="submit">Leave a note</button></form>`;
   }
-  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Картки"]]) + `
+  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Cards"]]) + `
     <div class="split">${side}<div class="main">
-      <div class="ctitle"><h2>${esc(c.title.uk)}</h2><span class="badge ${st.cls}">${st.label}</span></div>
-      <div class="meta">${c.code} · ${esc(b.code)} ${esc(b.name)} · Редакція ${c.revision}</div>
+      <div class="ctitle"><h2>${esc(c.title.en)}</h2><span class="badge ${st.cls}">${st.label}</span></div>
+      <div class="meta">${c.code} · ${esc(b.code)} ${esc(b.name)} · Revision ${c.revision}</div>
       ${note}${body}
     </div></div>`;
 }
 function historyHTML(c){
   const rows = S.history.map((x,i)=>({...x,i})).filter(x=>x.card===c.id).sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:b.i-a.i);
-  return `<div class="panel" style="margin-top:16px"><h3>Історія змін ${c.code}</h3><table><thead><tr><th>Коли</th><th>Редакція</th><th>Подія</th><th>Запит</th></tr></thead><tbody>${
-    rows.map(x=>`<tr><td>${esc(x.at)}</td><td>${x.revision}</td><td>${{current:"Чинна (папір на місці)",needs_update:"Плату змінено, висить STOP-картка",needs_replacement:"Нова редакція, чекає заміни паперу"}[x.status]}</td><td>${x.req?S.requests.find(r=>r.id===x.req).code:"—"}</td></tr>`).join("")}</tbody></table></div>`;
+  return `<div class="panel" style="margin-top:16px"><h3>Change history of ${c.code}</h3><table><thead><tr><th>When</th><th>Revision</th><th>Event</th><th>Request</th></tr></thead><tbody>${
+    rows.map(x=>`<tr><td>${esc(x.at)}</td><td>${x.revision}</td><td>${{current:"Current (paper in place)",needs_update:"Board changed, STOP card hangs",needs_replacement:"New revision, paper waiting to be replaced"}[x.status]}</td><td>${x.req?S.requests.find(r=>r.id===x.req).code:"—"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function viewTodo(){
   tabs("todo");
-  const row = c=>{const s=station(c.station),h=hall(s.hall),b=board(c.board);return `<tr><td><a href="#/station/${s.id}/cards/${c.code}">${c.code} · ${esc(c.title.uk)}</a></td><td>${esc(b.code)}</td><td>${esc(h.name)} › ${esc(s.name)}</td><td>${s.resp?esc(s.resp.role):'<span class="vacant">не призначено</span>'}</td><td>${c.revision}</td></tr>`;};
+  const row = c=>{const s=station(c.station),h=hall(s.hall),b=board(c.board);return `<tr><td><a href="#/station/${s.id}/cards/${c.code}">${c.code} · ${esc(c.title.en)}</a></td><td>${esc(b.code)}</td><td>${esc(h.name)} › ${esc(s.name)}</td><td>${s.resp?esc(s.resp.role):'<span class="vacant">not assigned</span>'}</td><td>${c.revision}</td></tr>`;};
   const upd = S.cards.filter(c=>c.status==="needs_update"), rep = S.cards.filter(c=>c.status==="needs_replacement");
-  const tbl = (l,t)=>l.length?`<table><thead><tr><th>Картка</th><th>Плата</th><th>Де</th><th>Відповідає</th><th>Редакція</th></tr></thead><tbody>${l.map(row).join("")}</tbody></table>`:`<p class="muted">${t}</p>`;
-  return crumbs([["Картки, що чекають дії"]]) +
-    `<div class="panel"><h3>1. Оновити цифрову картку: висить STOP-картка (${upd.length})</h3>${tbl(upd,"Усі цифрові картки відповідають платам.")}</div>
-     <div class="panel"><h3>2. Надрукувати й замінити STOP-картку на паперову (${rep.length})</h3>${tbl(rep,"Жодна паперова картка не чекає заміни.")}</div>`;
+  const tbl = (l,t)=>l.length?`<table><thead><tr><th>Card</th><th>Board</th><th>Where</th><th>Responsible</th><th>Revision</th></tr></thead><tbody>${l.map(row).join("")}</tbody></table>`:`<p class="muted">${t}</p>`;
+  return crumbs([["Cards waiting for action"]]) +
+    `<div class="panel"><h3>1. Update the digital card: a STOP card hangs (${upd.length})</h3>${tbl(upd,"Every digital card matches its board.")}</div>
+     <div class="panel"><h3>2. Print the paper card and hang it in place of the STOP card (${rep.length})</h3>${tbl(rep,"No paper card is waiting to be replaced.")}</div>`;
 }
 
 function viewRequests(err, form){
   tabs("requests");
   const f = form||{};
   const sel = (v,x)=>String(v)===String(x)?"selected":"";
-  const hallOpts = S.halls.map(h=>`<option value="${h.id}" ${sel(f.hall,h.id)}>${esc(h.name)}</option>`).join("");
+  if(myHall() && !f.hall) f.hall = String(myHall());
+  const hallOpts = S.halls.filter(h=>!myHall()||h.id===myHall()).map(h=>`<option value="${h.id}" ${sel(f.hall,h.id)}>${esc(h.name)}</option>`).join("");
   const stOpts = f.hall ? S.stations.filter(x=>x.hall===+f.hall).map(x=>`<option value="${x.id}" ${sel(f.station,x.id)}>${esc(x.name)}</option>`).join("") : "";
   const stBoards = f.station ? [...new Set(cardsOf(+f.station).map(c=>c.board))].map(board) : [];
-  const boardOpts = stBoards.map(b=>`<option value="${b.id}" ${sel(f.board,b.id)}>${esc(b.code)} · ${esc(b.name)} (карток: ${cardsOf(+f.station).filter(c=>c.board===b.id).length})</option>`).join("");
-  const rows = S.requests.slice().sort((a,b)=>a.at<b.at?1:-1).map(r=>{
+  const boardOpts = stBoards.map(b=>`<option value="${b.id}" ${sel(f.board,b.id)}>${esc(b.code)} · ${esc(b.name)} (${plural(cardsOf(+f.station).filter(c=>c.board===b.id).length,"card","cards")})</option>`).join("");
+  const rows = myRequests().slice().sort((a,b)=>a.at<b.at?1:-1).map(r=>{
     const cs = r.cards.map(id=>S.cards.find(c=>c.id===id)), n = cs.length;
     const updated = cs.filter(c=>c.status!=="needs_update").length, replaced = cs.filter(c=>c.status==="current").length;
     const b = board(r.board), rs = station(r.station);
     return `<tr><td><b>${r.code}</b><br><span class="muted">${esc(r.at)}</span></td><td>${esc(hall(rs.hall).name)} › ${esc(rs.name)}</td><td>${esc(b.code)} · ${esc(b.name)}<br><span class="muted">${esc(r.reason)}</span></td>
-      <td><div class="flow"><span class="f-done">1. Плату змінено, STOP-картки</span><span class="${updated===n?"f-done":"f-wait"}">2. Оновлено ${updated}/${n}</span><span class="${replaced===n?"f-done":"f-wait"}">3. Папір замінено ${replaced}/${n}</span></div>
+      <td><div class="flow"><span class="f-done">1. Board changed, STOP cards up</span><span class="${updated===n?"f-done":"f-wait"}">2. Updated ${updated}/${n}</span><span class="${replaced===n?"f-done":"f-wait"}">3. Paper replaced ${replaced}/${n}</span></div>
       <div style="margin-top:6px">${cs.map(c=>`<a href="#/station/${c.station}/cards/${c.code}">${c.code}</a>`).join(", ")}</div></td>
-      <td>${reqOpen(r)?'<span class="badge b-rep">Відкритий</span>':'<span class="badge b-ok">Закрито</span>'}</td></tr>`;}).join("");
-  return crumbs([["Запити на зміну плати"]]) + `
-    <form class="panel" id="req-form" novalidate><h3>Механік змінив плату</h3>
-      <label class="field"><span>Хол</span><select name="hall"><option value="">— оберіть хол —</option>${hallOpts}</select></label>
-      <label class="field"><span>Станція</span><select name="station" ${f.hall?"":"disabled"}><option value="">${f.hall?"— оберіть станцію —":"спершу оберіть хол"}</option>${stOpts}</select></label>
-      <label class="field"><span>Плата</span><select name="board" ${f.station?"":"disabled"}><option value="">${f.station?"— оберіть плату —":"спершу оберіть станцію"}</option>${boardOpts}</select></label>
-      <label class="field"><span>Що змінилось</span><input type="text" name="reason" value="${esc(f.reason||"")}" placeholder="Напр.: нова ревізія rev E, інший роз'єм"></label>
-      <label class="stop-ck"><input type="checkbox" name="stop" ${f.stop?"checked":""}> STOP-картку повішено на всіх посадах</label>
+      <td>${reqOpen(r)?'<span class="badge b-rep">Open</span>':'<span class="badge b-ok">Closed</span>'}</td></tr>`;}).join("");
+  return crumbs([["Board change requests"]]) + `
+    <form class="panel" id="req-form" novalidate><h3>The mechanic changed a board</h3>
+      <label class="field"><span>Hall</span><select name="hall"><option value="">— choose a hall —</option>${hallOpts}</select></label>
+      <label class="field"><span>Station</span><select name="station" ${f.hall?"":"disabled"}><option value="">${f.hall?"— choose a station —":"choose a hall first"}</option>${stOpts}</select></label>
+      <label class="field"><span>Board</span><select name="board" ${f.station?"":"disabled"}><option value="">${f.station?"— choose a board —":"choose a station first"}</option>${boardOpts}</select></label>
+      <label class="field"><span>What changed</span><input type="text" name="reason" value="${esc(f.reason||"")}" placeholder="E.g.: new board revision rev E, different connector"></label>
+      <label class="stop-ck"><input type="checkbox" name="stop" ${f.stop?"checked":""}> STOP card hung at every position</label>
       ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
-      <button class="btn pri" type="submit" id="req-submit" ${f.stop?"":"hidden"}>Плату замінено</button>
-      <p class="muted" style="margin:10px 0 0">STOP-картки лежать у механіка напоготові: змінивши плату, він одразу вішає STOP-картку замість кожної її картки. Кнопка «Плату замінено» з'явиться після галочки. Картки цієї плати на обраній станції стануть «Потрібне оновлення», а на станції й холі з'явиться дзвіночок.</p>
+      <button class="btn pri" type="submit" id="req-submit" ${f.stop?"":"hidden"}>Board replaced</button>
+      <p class="muted" style="margin:10px 0 0">The mechanic keeps a stack of STOP cards ready: after changing a board, they hang a STOP card in place of each of its cards at once. The "Board replaced" button appears after the tick. This board's cards at the chosen station become "Needs update", and a bell appears on the station and the hall.</p>
     </form>
-    <div class="panel"><h3>Усі запити</h3><table><thead><tr><th>Запит</th><th>Де</th><th>Плата</th><th>Хід заміни</th><th>Стан</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="panel"><h3>${myHall()?"Requests at "+esc(hall(myHall()).name):"All requests"}</h3><table><thead><tr><th>Request</th><th>Where</th><th>Board</th><th>Replacement progress</th><th>State</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function viewNotes(stId){
   tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
   const ns = S.notes.filter(n=>S.cards.find(c=>c.id===n.card).station===stId).sort((a,b)=>a.done-b.done||(a.month<b.month?1:-1));
-  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name],["Записки"]]) + `
-    <div class="note n-info"><b>Цю сторінку бачить лише ${s.resp?esc(s.resp.role):"відповідальний"}</b>У робочій версії вхід — за роллю. У прототипі входу немає. Записки служать тільки для того, щоб виправити картку. Вони не йдуть у звіт про інциденти й не показуються нікому з холу.</div>
-    ${s.resp?"":`<div class="note n-upd"><b>Відповідального не призначено</b>Ці записки ніхто не читає.</div>`}
-    <div class="panel"><h3>Майже-випадки на станції «${esc(s.name)}»</h3>${ns.length?ns.map(n=>{const c=S.cards.find(x=>x.id===n.card);return `<div class="nm ${n.done?"done":""}"><div class="muted">${esc(n.month)} · <a href="#/station/${stId}/cards/${c.code}">${c.code} · ${esc(c.title.uk)}</a>${n.done?" · розглянуто":""}</div><div>${esc(n.text)}</div>${n.done?"":`<button class="btn" type="button" data-note="${n.id}" style="margin-top:8px">Розглянуто</button>`}</div>`;}).join(""):'<p class="muted">Записок немає.</p>'}</div>`;
+  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name],["Notes"]]) + `
+    <div class="note n-info"><b>Only the ${s.resp?esc(s.resp.role):"station's responsible"} sees this page</b>In a working version access goes by role. The prototype has no sign-in. Notes are only for fixing the card. They do not go into the incident log and are shown to nobody in the hall.</div>
+    ${s.resp?"":`<div class="note n-upd"><b>No responsible assigned</b>Nobody reads these notes.</div>`}
+    <div class="panel"><h3>Near misses at ${esc(s.name)}</h3>${ns.length?ns.map(n=>{const c=S.cards.find(x=>x.id===n.card);return `<div class="nm ${n.done?"done":""}"><div class="muted">${esc(n.month)} · <a href="#/station/${stId}/cards/${c.code}">${c.code} · ${esc(c.title.en)}</a>${n.done?" · dealt with":""}</div><div>${esc(n.text)}</div>${n.done?"":`<button class="btn" type="button" data-note="${n.id}" style="margin-top:8px">Dealt with</button>`}</div>`;}).join(""):'<p class="muted">No notes.</p>'}</div>`;
 }
 function viewReport(){
   tabs("report");
@@ -458,126 +511,128 @@ function viewReport(){
     const done = S.requests.map(r=>({r,c:closedAt(r,h.id)})).filter(x=>x.c);
     const avg = done.length?(done.reduce((n,x)=>n+days(x.r.at,x.c),0)/done.length).toFixed(1):null;
     const noRole = S.requests.filter(r=>reqOpen(r)&&r.cards.some(id=>{const st=hallOf(id);return st.hall===h.id&&!st.resp;})).length;
-    return `<tr><td>${esc(h.name)}</td><td>${sts.filter(x=>x.resp).length} з ${sts.length}</td><td>${noRole}</td><td>${avg===null?"—":avg+" (запитів: "+done.length+")"}</td>${months.map(m=>`<td>${S.notes.filter(n=>n.month===m&&hallOf(n.card).hall===h.id).length}</td>`).join("")}</tr>`; };
-  return crumbs([["Звіт по холах"]]) + `
-    <div class="note n-info"><b>Лише хол і місяць</b>Жодного числа на посаду, зміну чи ельфа. Хто підтвердив картку чи залишив записку, не зберігається. Мінімальний розмір групи ще не встановлено: це вирішує Рада.</div>
-    <div class="panel"><h3>Холи</h3><table><thead><tr><th>Хол</th><th>Станцій з роллю</th><th>Відкриті запити без ролі</th><th>Днів від запиту до заміни паперу, середнє</th>${months.map(m=>`<th>Записок ${m}</th>`).join("")}</tr></thead><tbody>${S.halls.map(row).join("")}</tbody></table></div>
+    return `<tr><td>${esc(h.name)}</td><td>${sts.filter(x=>x.resp).length} of ${sts.length}</td><td>${noRole}</td><td>${avg===null?"—":avg+" ("+plural(done.length,"request","requests")+")"}</td>${months.map(m=>`<td>${S.notes.filter(n=>n.month===m&&hallOf(n.card).hall===h.id).length}</td>`).join("")}</tr>`; };
+  return crumbs([["Report by hall"]]) + `
+    <div class="note n-info"><b>Hall and month only</b>No figure per position, shift or elf. Who confirmed a card or left a note is not stored. No minimum group size is set yet: that is for the Elf Works Council to decide.</div>
+    <div class="panel"><h3>Halls</h3><table><thead><tr><th>Hall</th><th>Stations with a role</th><th>Open requests with no role</th><th>Days from request to paper replaced, average</th>${months.map(m=>`<th>Notes ${m}</th>`).join("")}</tr></thead><tbody>${S.halls.map(row).join("")}</tbody></table></div>
     ${guideReportHTML()}`;
 }
 /* ------------------------------------------------------------------ station guide (problem 2, repeat interruptions)
    Each station has one binder of questions and answers. A question is open (no answer), closed (answered, not printed)
    or printed (in the binder). The hall's responsible searches it when a newcomer asks; a found printed question counts
    as "already in the binder", a new one as "new". Counts are kept per hall and month only: no asker, shift, time or place.
-   Translation into the station's languages happens at print; in the prototype it is a fixed table (TR). */
+   Answers are written in English and translated into the station's languages at print; in the prototype the
+   translation is a fixed table (TR). */
 const QA_STATE = {
-  open:{label:"Відкрите: немає відповіді",cls:"b-upd"},
-  closed:{label:"Закрите: є відповідь",cls:"b-rep"},
-  printed:{label:"Надруковане: у теці",cls:"b-ok"}
+  open:{label:"Open: no answer",cls:"b-upd"},
+  closed:{label:"Closed: answered",cls:"b-rep"},
+  printed:{label:"Printed: in the binder",cls:"b-ok"}
 };
-const HANDS = "Це показує ветеран біля станції. Покличте його.";
-const ROLES = ["технік налагодження","технік ремонту","технік якості","технік приймання","керівник зміни"];
-const TOPICS = ["Місця й матеріали","Порядок роботи","Коли щось не так"];
-// Simulated machine translation. A text missing here prints with "переклад буде".
+const HANDS = "A veteran shows this at the station. Call them.";
+const ROLES = ["setup technician","repair technician","quality technician","intake technician","shift lead"];
+const TOPICS = ["Places and materials","How the work goes","When something is wrong"];
+// Simulated machine translation, English to [Polish, Ukrainian]. A text missing here prints with "translation to come".
 const TR = {
-  "Місця й матеріали":["Places and materials","Miejsca i materiały"],
-  "Порядок роботи":["How the work goes","Kolejność pracy"],
-  "Коли щось не так":["When something is wrong","Gdy coś jest nie tak"],
-  [HANDS]:["A veteran shows this at the station. Call them.","To pokazuje weteran przy stanowisku. Zawołaj go."],
-  "Де лежать запасні кабелі програматора?":["Where are the spare programmer cables?","Gdzie leżą zapasowe kable programatora?"],
-  "У сірій шухляді під столом програматора, ліва секція.":["In the grey drawer under the programmer table, left section.","W szarej szufladzie pod stołem programatora, lewa przegroda."],
-  "Що робити, якщо програматор не бачить плату?":["What do I do if the programmer does not see the board?","Co zrobić, gdy programator nie widzi płytki?"],
-  "Від'єднай кабель, зачекай п'ять секунд і під'єднай знову. Не допомогло двічі — клич відповідального холу.":["Unplug the cable, wait five seconds and plug it in again. If that fails twice, call the hall's responsible.","Odłącz kabel, odczekaj pięć sekund i podłącz ponownie. Jeśli dwa razy nie pomoże, zawołaj odpowiedzialnego hali."],
-  "Чи можна самому змінити версію прошивки?":["May I change the firmware version myself?","Czy mogę sam zmienić wersję oprogramowania?"],
-  "Ні. Версію задає картка твого робочого місця. Якщо на екрані інша — клич відповідального холу.":["No. The card at your workplace sets the version. If the screen shows another one, call the hall's responsible.","Nie. Wersję określa karta twojego stanowiska. Jeśli na ekranie jest inna, zawołaj odpowiedzialnego hali."],
-  "Як зрозуміти, що контакти програматора зношені?":["How can I tell the programmer contacts are worn?","Jak poznać, że styki programatora są zużyte?"],
-  "Куди дівати плату, яка не прошилась?":["Where does a board that failed to flash go?","Gdzie odłożyć płytkę, której nie udało się zaprogramować?"],
-  "Поклади в червоний лоток «Повтор» праворуч. Вдруге сам не прошивай.":["Put it in the red «Повтор» tray on the right. Do not flash it a second time yourself.","Połóż ją na czerwonej tacy «Повтор» po prawej. Nie programuj jej drugi raz sam."],
-  "Чи треба вимикати програматор на перерві?":["Should the programmer be switched off during a break?","Czy trzeba wyłączać programator na przerwie?"],
-  "Куди класти плату після прошивки?":["Where do I put the board after flashing?","Gdzie odłożyć płytkę po zaprogramowaniu?"],
-  "Прошиту плату клади в лоток «П» праворуч від програматора.":["Put the flashed board in tray «П» to the right of the programmer.","Zaprogramowaną płytkę połóż na tacy «П» po prawej od programatora."],
-  "Як розпізнати ревізію плати?":["How do I tell which revision a board is?","Jak rozpoznać rewizję płytki?"],
-  "Маркування ревізії дивись на картці свого робочого місця. Сторінки Hollow про ревізії суперечать одна одній, за ними не звіряй. Плата не схожа на картку — відклади лоток і клич відповідального холу.":["Check the revision marking on the card at your workplace. The Hollow pages on revisions contradict each other, so do not go by them. If the board does not look like the card, set the tray aside and call the hall's responsible.","Oznaczenie rewizji sprawdź na karcie swojego stanowiska. Strony Hollow o rewizjach są ze sobą sprzeczne, nie kieruj się nimi. Jeśli płytka nie wygląda jak na karcie, odłóż tacę i zawołaj odpowiedzialnego hali."],
-  "Кого питати, коли ветеран зайнятий?":["Who do I ask when the veteran is busy?","Kogo pytać, gdy weteran jest zajęty?"],
-  "Спершу подивись у цю теку. Немає відповіді — йди до відповідального холу, не до ветерана.":["Look in this binder first. If the answer is not here, go to the hall's responsible, not to the veteran.","Najpierw zajrzyj do tej teczki. Jeśli nie ma tu odpowiedzi, idź do odpowiedzialnego hali, nie do weterana."],
-  "Що робити, якщо в партії плати іншої ревізії, ніж на картці?":["What if a batch has boards of a different revision from the card?","Co zrobić, gdy w partii są płytki innej rewizji niż na karcie?"],
-  "Партію не приймай. Відклади лоток окремо і клич відповідального холу. Що означає нова ревізія, пояснює ветеран.":["Do not accept the batch. Set the tray apart and call the hall's responsible. The veteran explains what a new revision means.","Nie przyjmuj partii. Odłóż tacę osobno i zawołaj odpowiedzialnego hali. Co oznacza nowa rewizja, wyjaśnia weteran."],
-  "Де брати компоненти, коли лоток порожній?":["Where do I get components when the tray is empty?","Skąd brać elementy, gdy taca jest pusta?"],
-  "На стелажі «Компоненти» в кінці ряду, коробки підписані кодом плати. З сусідньої станції не бери.":["From the «Компоненти» rack at the end of the row; the boxes are labelled with the board code. Do not take them from the next station.","Z regału «Компоненти» na końcu rzędu; pudełka są podpisane kodem płytki. Nie bierz ich z sąsiedniego stanowiska."],
-  "Що робити, якщо деталь не збігається з карткою?":["What if a part does not match the card?","Co zrobić, gdy element nie zgadza się z kartą?"],
-  "Не встановлюй її. Відклади плату вбік і клич відповідального холу.":["Do not fit it. Put the board aside and call the hall's responsible.","Nie montuj go. Odłóż płytkę na bok i zawołaj odpowiedzialnego hali."],
-  "Я знаю роботу, але не цей хол. З чого почати?":["I know the job, but not this hall. Where do I start?","Znam tę pracę, ale nie tę halę. Od czego zacząć?"],
-  "З карток свого робочого місця і цієї теки, навіть якщо робота знайома. Перший день працюй поруч із ветераном: тут поруч гарячий інструмент.":["With the cards at your workplace and this binder, even if the work is familiar. Work next to the veteran on your first day: there are hot tools close by.","Od kart swojego stanowiska i tej teczki, nawet jeśli praca jest znajoma. Pierwszy dzień pracuj obok weterana: obok są gorące narzędzia."],
-  "Коли вмикати витяжку?":["When do I switch on the extractor?","Kiedy włączać wyciąg?"],
-  "До того, як вмикаєш паяльник. Не чути, що витяжка тягне, — не паяй і клич відповідального холу.":["Before you switch on the iron. If you cannot hear the extractor pulling, do not solder and call the hall's responsible.","Zanim włączysz lutownicę. Jeśli nie słychać, że wyciąg ciągnie, nie lutuj i zawołaj odpowiedzialnego hali."],
-  "Куди класти паяльник, коли не паяєш?":["Where does the iron go when I am not soldering?","Gdzie odkładać lutownicę, gdy nie lutuję?"],
-  "Тільки в підставку, навіть на кілька секунд. На столі не лишай.":["Only in its holder, even for a few seconds. Never leave it on the bench.","Tylko do podstawki, nawet na kilka sekund. Nigdy nie zostawiaj jej na stole."],
-  "Як міняти плату, щоб не торкнутися жала?":["How do I change the board without touching the tip?","Jak wymienić płytkę, nie dotykając grotu?"],
-  "Яку температуру ставити на паяльнику?":["What temperature do I set on the iron?","Jaką temperaturę ustawić na lutownicy?"],
-  "Ту, що на картці твого робочого місця. Не став з пам'яті і не за старими сторінками Hollow.":["The one on the card at your workplace. Do not set it from memory or from old Hollow pages.","Tę z karty twojego stanowiska. Nie ustawiaj jej z pamięci ani według starych stron Hollow."],
-  "Куди повідомляти про опік чи випадок, що мало не став опіком?":["Where do I report a burn, or a burn that nearly happened?","Gdzie zgłosić oparzenie albo sytuację, w której prawie do niego doszło?"],
-  "Що робити, якщо батарея нагрілася?":["What do I do if a battery gets hot?","Co zrobić, gdy bateria się nagrzała?"],
-  "Не тримай її в руці і не став у модуль. Відійди і клич відповідального холу. Як поводитися з гарячою батареєю, показує ветеран.":["Do not hold it and do not fit it into the module. Step back and call the hall's responsible. The veteran shows how to handle a hot battery.","Nie trzymaj jej w ręce i nie wkładaj do modułu. Odsuń się i zawołaj odpowiedzialnego hali. Jak postępować z gorącą baterią, pokazuje weteran."],
-  "Де лежать запасні лотки для батарей?":["Where are the spare battery trays?","Gdzie są zapasowe tace na baterie?"],
-  "Чи можна калібрувати за сторінкою Hollow про тестовий стенд Glowbot?":["May I calibrate from the Hollow page about the Glowbot test jig?","Czy mogę kalibrować według strony Hollow o stanowisku testowym Glowbot?"],
-  "Ні. Таких сторінок у Hollow сотні, а ті, що ми відкривали, порожні або застарілі. Калібруй за карткою свого робочого місця.":["No. The Hollow has hundreds of such pages, and the ones we opened were empty or out of date. Calibrate from the card at your workplace.","Nie. W Hollow są setki takich stron, a te, które otwieraliśmy, były puste albo nieaktualne. Kalibruj według karty swojego stanowiska."],
-  "Що робити, якщо показ не сходиться з еталоном?":["What if the reading does not match the reference?","Co zrobić, gdy odczyt nie zgadza się ze wzorcem?"],
-  "Як не отримати удару від тестового щупа?":["How do I avoid a shock from the test lead?","Jak uniknąć porażenia przewodem pomiarowym?"],
-  "Як записати брак у FORGE?":["How do I log a reject in FORGE?","Jak zapisać brak w FORGE?"],
-  "Як тримати руки, коли працює паяльний фен?":["Where do I keep my hands while the hot-air tool is on?","Gdzie trzymać ręce, gdy działa lutownica na gorące powietrze?"],
-  "Де стояти, коли дивлюся, як працює ветеран?":["Where do I stand when I watch the veteran work?","Gdzie stać, gdy patrzę, jak pracuje weteran?"],
-  "Збоку, не над платою, на відстані витягнутої руки. Руки тримай при собі, поки фен не в підставці.":["To the side, not over the board, an arm's length away. Keep your hands to yourself until the hot-air tool is back in its holder.","Z boku, nie nad płytką, na długość ręki. Trzymaj ręce przy sobie, dopóki narzędzie nie wróci do podstawki."],
-  "Чи можна закрити коробку без відмітки якості?":["May I close a box without the Quality mark?","Czy mogę zamknąć pudełko bez znaku jakości?"],
-  "Ні. Без відмітки техніка якості партію не пакуй.":["No. Do not pack the batch without the quality technician's mark.","Nie. Bez znaku technika jakości nie pakuj partii."]
+  "Places and materials":["Miejsca i materiały","Місця й матеріали"],
+  "How the work goes":["Kolejność pracy","Порядок роботи"],
+  "When something is wrong":["Gdy coś jest nie tak","Коли щось не так"],
+  [HANDS]:["To pokazuje weteran przy stanowisku. Zawołaj go.","Це показує ветеран біля станції. Покличте його."],
+  "Where are the spare programmer cables?":["Gdzie leżą zapasowe kable programatora?","Де лежать запасні кабелі програматора?"],
+  "In the grey drawer under the programmer table, left section.":["W szarej szufladzie pod stołem programatora, lewa przegroda.","У сірій шухляді під столом програматора, ліва секція."],
+  "What do I do if the programmer does not see the board?":["Co zrobić, gdy programator nie widzi płytki?","Що робити, якщо програматор не бачить плату?"],
+  "Unplug the cable, wait five seconds and plug it in again. If that fails twice, call the hall's responsible.":["Odłącz kabel, odczekaj pięć sekund i podłącz ponownie. Jeśli dwa razy nie pomoże, zawołaj odpowiedzialnego hali.","Від'єднай кабель, зачекай п'ять секунд і під'єднай знову. Не допомогло двічі — клич відповідального холу."],
+  "May I change the firmware version myself?":["Czy mogę sam zmienić wersję oprogramowania?","Чи можна самому змінити версію прошивки?"],
+  "No. The card at your workplace sets the version. If the screen shows another one, call the hall's responsible.":["Nie. Wersję określa karta twojego stanowiska. Jeśli na ekranie jest inna, zawołaj odpowiedzialnego hali.","Ні. Версію задає картка твого робочого місця. Якщо на екрані інша — клич відповідального холу."],
+  "How can I tell the programmer contacts are worn?":["Jak poznać, że styki programatora są zużyte?","Як зрозуміти, що контакти програматора зношені?"],
+  "Where does a board that failed to flash go?":["Gdzie odłożyć płytkę, której nie udało się zaprogramować?","Куди дівати плату, яка не прошилась?"],
+  "Put it in the red «Retry» tray on the right. Do not flash it a second time yourself.":["Połóż ją na czerwonej tacy «Retry» po prawej. Nie programuj jej drugi raz sam.","Поклади в червоний лоток «Retry» праворуч. Вдруге сам не прошивай."],
+  "Should the programmer be switched off during a break?":["Czy trzeba wyłączać programator na przerwie?","Чи треба вимикати програматор на перерві?"],
+  "Where do I put the board after flashing?":["Gdzie odłożyć płytkę po zaprogramowaniu?","Куди класти плату після прошивки?"],
+  "Put the flashed board in tray «F» to the right of the programmer.":["Zaprogramowaną płytkę połóż na tacy «F» po prawej od programatora.","Прошиту плату клади в лоток «F» праворуч від програматора."],
+  "How do I tell which revision a board is?":["Jak rozpoznać rewizję płytki?","Як розпізнати ревізію плати?"],
+  "Check the revision marking on the card at your workplace. The Hollow pages on revisions contradict each other, so do not go by them. If the board does not look like the card, set the tray aside and call the hall's responsible.":["Oznaczenie rewizji sprawdź na karcie swojego stanowiska. Strony Hollow o rewizjach są ze sobą sprzeczne, nie kieruj się nimi. Jeśli płytka nie wygląda jak na karcie, odłóż tacę i zawołaj odpowiedzialnego hali.","Маркування ревізії дивись на картці свого робочого місця. Сторінки Hollow про ревізії суперечать одна одній, за ними не звіряй. Плата не схожа на картку — відклади лоток і клич відповідального холу."],
+  "Who do I ask when the veteran is busy?":["Kogo pytać, gdy weteran jest zajęty?","Кого питати, коли ветеран зайнятий?"],
+  "Look in this binder first. If the answer is not here, go to the hall's responsible, not to the veteran.":["Najpierw zajrzyj do tej teczki. Jeśli nie ma tu odpowiedzi, idź do odpowiedzialnego hali, nie do weterana.","Спершу подивись у цю теку. Немає відповіді — йди до відповідального холу, не до ветерана."],
+  "What if a batch has boards of a different revision from the card?":["Co zrobić, gdy w partii są płytki innej rewizji niż na karcie?","Що робити, якщо в партії плати іншої ревізії, ніж на картці?"],
+  "Do not accept the batch. Set the tray apart and call the hall's responsible. The veteran explains what a new revision means.":["Nie przyjmuj partii. Odłóż tacę osobno i zawołaj odpowiedzialnego hali. Co oznacza nowa rewizja, wyjaśnia weteran.","Партію не приймай. Відклади лоток окремо і клич відповідального холу. Що означає нова ревізія, пояснює ветеран."],
+  "Where do I get components when the tray is empty?":["Skąd brać elementy, gdy taca jest pusta?","Де брати компоненти, коли лоток порожній?"],
+  "From the «Components» rack at the end of the row; the boxes are labelled with the board code. Do not take them from the next station.":["Z regału «Components» na końcu rzędu; pudełka są podpisane kodem płytki. Nie bierz ich z sąsiedniego stanowiska.","На стелажі «Components» в кінці ряду, коробки підписані кодом плати. З сусідньої станції не бери."],
+  "What if a part does not match the card?":["Co zrobić, gdy element nie zgadza się z kartą?","Що робити, якщо деталь не збігається з карткою?"],
+  "Do not fit it. Put the board aside and call the hall's responsible.":["Nie montuj go. Odłóż płytkę na bok i zawołaj odpowiedzialnego hali.","Не встановлюй її. Відклади плату вбік і клич відповідального холу."],
+  "I know the job, but not this hall. Where do I start?":["Znam tę pracę, ale nie tę halę. Od czego zacząć?","Я знаю роботу, але не цей хол. З чого почати?"],
+  "With the cards at your workplace and this binder, even if the work is familiar. Work next to the veteran on your first day: there are hot tools close by.":["Od kart swojego stanowiska i tej teczki, nawet jeśli praca jest znajoma. Pierwszy dzień pracuj obok weterana: obok są gorące narzędzia.","З карток свого робочого місця і цієї теки, навіть якщо робота знайома. Перший день працюй поруч із ветераном: тут поруч гарячий інструмент."],
+  "When do I switch on the extractor?":["Kiedy włączać wyciąg?","Коли вмикати витяжку?"],
+  "Before you switch on the iron. If you cannot hear the extractor pulling, do not solder and call the hall's responsible.":["Zanim włączysz lutownicę. Jeśli nie słychać, że wyciąg ciągnie, nie lutuj i zawołaj odpowiedzialnego hali.","До того, як вмикаєш паяльник. Не чути, що витяжка тягне, — не паяй і клич відповідального холу."],
+  "Where does the iron go when I am not soldering?":["Gdzie odkładać lutownicę, gdy nie lutuję?","Куди класти паяльник, коли не паяєш?"],
+  "Only in its holder, even for a few seconds. Never leave it on the bench.":["Tylko do podstawki, nawet na kilka sekund. Nigdy nie zostawiaj jej na stole.","Тільки в підставку, навіть на кілька секунд. На столі не лишай."],
+  "How do I change the board without touching the tip?":["Jak wymienić płytkę, nie dotykając grotu?","Як міняти плату, щоб не торкнутися жала?"],
+  "What temperature do I set on the iron?":["Jaką temperaturę ustawić na lutownicy?","Яку температуру ставити на паяльнику?"],
+  "The one on the card at your workplace. Do not set it from memory or from old Hollow pages.":["Tę z karty twojego stanowiska. Nie ustawiaj jej z pamięci ani według starych stron Hollow.","Ту, що на картці твого робочого місця. Не став з пам'яті і не за старими сторінками Hollow."],
+  "Where do I report a burn, or a burn that nearly happened?":["Gdzie zgłosić oparzenie albo sytuację, w której prawie do niego doszło?","Куди повідомляти про опік чи випадок, що мало не став опіком?"],
+  "What do I do if a battery gets hot?":["Co zrobić, gdy bateria się nagrzała?","Що робити, якщо батарея нагрілася?"],
+  "Do not hold it and do not fit it into the module. Step back and call the hall's responsible. The veteran shows how to handle a hot battery.":["Nie trzymaj jej w ręce i nie wkładaj do modułu. Odsuń się i zawołaj odpowiedzialnego hali. Jak postępować z gorącą baterią, pokazuje weteran.","Не тримай її в руці і не став у модуль. Відійди і клич відповідального холу. Як поводитися з гарячою батареєю, показує ветеран."],
+  "Where are the spare battery trays?":["Gdzie są zapasowe tace na baterie?","Де лежать запасні лотки для батарей?"],
+  "May I calibrate from the Hollow page about the Glowbot test jig?":["Czy mogę kalibrować według strony Hollow o stanowisku testowym Glowbot?","Чи можна калібрувати за сторінкою Hollow про тестовий стенд Glowbot?"],
+  "No. The Hollow has hundreds of such pages, and the ones we opened were empty or out of date. Calibrate from the card at your workplace.":["Nie. W Hollow są setki takich stron, a te, które otwieraliśmy, były puste albo nieaktualne. Kalibruj według karty swojego stanowiska.","Ні. Таких сторінок у Hollow сотні, а ті, що ми відкривали, порожні або застарілі. Калібруй за карткою свого робочого місця."],
+  "What if the reading does not match the reference?":["Co zrobić, gdy odczyt nie zgadza się ze wzorcem?","Що робити, якщо показ не сходиться з еталоном?"],
+  "How do I avoid a shock from the test lead?":["Jak uniknąć porażenia przewodem pomiarowym?","Як не отримати удару від тестового щупа?"],
+  "How do I log a reject in FORGE?":["Jak zapisać brak w FORGE?","Як записати брак у FORGE?"],
+  "Where do I keep my hands while the hot-air tool is on?":["Gdzie trzymać ręce, gdy działa lutownica na gorące powietrze?","Як тримати руки, коли працює паяльний фен?"],
+  "Where do I stand when I watch the veteran work?":["Gdzie stać, gdy patrzę, jak pracuje weteran?","Де стояти, коли дивлюся, як працює ветеран?"],
+  "To the side, not over the board, an arm's length away. Keep your hands to yourself until the hot-air tool is back in its holder.":["Z boku, nie nad płytką, na długość ręki. Trzymaj ręce przy sobie, dopóki narzędzie nie wróci do podstawki.","Збоку, не над платою, на відстані витягнутої руки. Руки тримай при собі, поки фен не в підставці."],
+  "May I close a box without the Quality mark?":["Czy mogę zamknąć pudełko bez znaku jakości?","Чи можна закрити коробку без відмітки якості?"],
+  "No. Do not pack the batch without the quality technician's mark.":["Nie. Bez znaku technika jakości nie pakuj partii.","Ні. Без відмітки техніка якості партію не пакуй."]
 };
 function tr(text, lang){
-  if(lang==="uk") return text;
+  if(lang==="en") return text;
   const k = String(text).trim(), row = TR[k] || TR[k+"."] || TR[k.replace(/\.$/,"")];
-  return row ? row[lang==="en"?0:1] : null;
+  return row ? row[lang==="pl"?0:1] : null;
 }
 function seedGuide(s){
   s.qa = []; s.nextQa = 1; s.asks = {}; s.talks = [];
   s.stations.forEach(st=>{ st.topics = TOPICS.slice(); st.langs = LANGS.map(([k])=>k); });
   let st = null;
   const at = name=>{ st = s.stations.find(x=>x.hall===1 && x.name===name); };
-  const qa = (topic,q,a,state,when)=>s.qa.push({id:s.nextQa++,station:st.id,topic,q,a:a||"",state,checkedBy:a?(st.resp?st.resp.role:"технік налагодження"):null,checkedAt:a?when:null});
-  at("Прошивання");
-  qa("Місця й матеріали","Де лежать запасні кабелі програматора?","У сірій шухляді під столом програматора, ліва секція.","printed","2026-10-06");
-  qa("Коли щось не так","Що робити, якщо програматор не бачить плату?","Від'єднай кабель, зачекай п'ять секунд і під'єднай знову. Не допомогло двічі — клич відповідального холу.","printed","2026-10-14");
-  qa("Порядок роботи","Чи можна самому змінити версію прошивки?","Ні. Версію задає картка твого робочого місця. Якщо на екрані інша — клич відповідального холу.","printed","2026-10-21");
-  qa("Коли щось не так","Як зрозуміти, що контакти програматора зношені?",HANDS,"printed","2026-11-03");
-  qa("Коли щось не так","Куди дівати плату, яка не прошилась?","Поклади в червоний лоток «Повтор» праворуч. Вдруге сам не прошивай.","closed","2026-12-12");
-  qa("Порядок роботи","Чи треба вимикати програматор на перерві?","","open");
+  const qa = (topic,q,a,state,when)=>s.qa.push({id:s.nextQa++,station:st.id,topic,q,a:a||"",state,checkedBy:a?(st.resp?st.resp.role:"setup technician"):null,checkedAt:a?when:null});
+  const [PLACES, WORK, WRONG] = TOPICS;
+  at("Flashing");
+  qa(PLACES,"Where are the spare programmer cables?","In the grey drawer under the programmer table, left section.","printed","2026-10-06");
+  qa(WRONG,"What do I do if the programmer does not see the board?","Unplug the cable, wait five seconds and plug it in again. If that fails twice, call the hall's responsible.","printed","2026-10-14");
+  qa(WORK,"May I change the firmware version myself?","No. The card at your workplace sets the version. If the screen shows another one, call the hall's responsible.","printed","2026-10-21");
+  qa(WRONG,"How can I tell the programmer contacts are worn?",HANDS,"printed","2026-11-03");
+  qa(WRONG,"Where does a board that failed to flash go?","Put it in the red «Retry» tray on the right. Do not flash it a second time yourself.","closed","2026-12-12");
+  qa(WORK,"Should the programmer be switched off during a break?","","open");
   // The other Electronics stations. Each question is one the organisers' sample data shows coming up
   // (incident log, exit survey, Hollow pages, course slides); the answers are invented, as above.
   // Sources per question: prototype/app/README.md, "Electronics guides from the sample data".
-  at("Приймання плат");
-  qa("Порядок роботи","Як розпізнати ревізію плати?","Маркування ревізії дивись на картці свого робочого місця. Сторінки Hollow про ревізії суперечать одна одній, за ними не звіряй. Плата не схожа на картку — відклади лоток і клич відповідального холу.","printed","2026-10-08");
-  qa("Місця й матеріали","Кого питати, коли ветеран зайнятий?","Спершу подивись у цю теку. Немає відповіді — йди до відповідального холу, не до ветерана.","printed","2026-10-08");
-  qa("Коли щось не так","Що робити, якщо в партії плати іншої ревізії, ніж на картці?","Партію не приймай. Відклади лоток окремо і клич відповідального холу. Що означає нова ревізія, пояснює ветеран.","closed","2026-12-11");
-  at("Монтаж компонентів");
-  qa("Місця й матеріали","Де брати компоненти, коли лоток порожній?","На стелажі «Компоненти» в кінці ряду, коробки підписані кодом плати. З сусідньої станції не бери.","printed","2026-10-09");
-  qa("Коли щось не так","Що робити, якщо деталь не збігається з карткою?","Не встановлюй її. Відклади плату вбік і клич відповідального холу.","printed","2026-10-20");
-  qa("Порядок роботи","Я знаю роботу, але не цей хол. З чого почати?","З карток свого робочого місця і цієї теки, навіть якщо робота знайома. Перший день працюй поруч із ветераном: тут поруч гарячий інструмент.","closed","2026-11-24");
-  at("Паяння");
-  qa("Порядок роботи","Коли вмикати витяжку?","До того, як вмикаєш паяльник. Не чути, що витяжка тягне, — не паяй і клич відповідального холу.","printed","2026-10-07");
-  qa("Порядок роботи","Куди класти паяльник, коли не паяєш?","Тільки в підставку, навіть на кілька секунд. На столі не лишай.","printed","2026-10-07");
-  qa("Коли щось не так","Як міняти плату, щоб не торкнутися жала?",HANDS,"printed","2026-10-13");
-  qa("Порядок роботи","Яку температуру ставити на паяльнику?","Ту, що на картці твого робочого місця. Не став з пам'яті і не за старими сторінками Hollow.","closed","2026-12-09");
-  qa("Коли щось не так","Куди повідомляти про опік чи випадок, що мало не став опіком?","","open");
-  at("Збірка модулів");
-  qa("Коли щось не так","Що робити, якщо батарея нагрілася?","Не тримай її в руці і не став у модуль. Відійди і клич відповідального холу. Як поводитися з гарячою батареєю, показує ветеран.","printed","2026-10-23");
-  qa("Місця й матеріали","Де лежать запасні лотки для батарей?","","open");
-  at("Калібрування");
-  qa("Порядок роботи","Чи можна калібрувати за сторінкою Hollow про тестовий стенд Glowbot?","Ні. Таких сторінок у Hollow сотні, а ті, що ми відкривали, порожні або застарілі. Калібруй за карткою свого робочого місця.","printed","2026-10-15");
-  qa("Коли щось не так","Що робити, якщо показ не сходиться з еталоном?",HANDS,"closed","2026-12-02");
-  at("Тестування");
-  qa("Коли щось не так","Як не отримати удару від тестового щупа?",HANDS,"printed","2026-10-20");
-  qa("Порядок роботи","Як записати брак у FORGE?","","open");
-  at("Ремонт плат");
-  qa("Порядок роботи","Як тримати руки, коли працює паяльний фен?",HANDS,"printed","2026-10-09");
-  qa("Порядок роботи","Де стояти, коли дивлюся, як працює ветеран?","Збоку, не над платою, на відстані витягнутої руки. Руки тримай при собі, поки фен не в підставці.","printed","2026-10-22");
-  at("Фінальний огляд");
-  qa("Порядок роботи","Чи можна закрити коробку без відмітки якості?","Ні. Без відмітки техніка якості партію не пакуй.","printed","2026-10-12");
+  at("Board intake");
+  qa(WORK,"How do I tell which revision a board is?","Check the revision marking on the card at your workplace. The Hollow pages on revisions contradict each other, so do not go by them. If the board does not look like the card, set the tray aside and call the hall's responsible.","printed","2026-10-08");
+  qa(PLACES,"Who do I ask when the veteran is busy?","Look in this binder first. If the answer is not here, go to the hall's responsible, not to the veteran.","printed","2026-10-08");
+  qa(WRONG,"What if a batch has boards of a different revision from the card?","Do not accept the batch. Set the tray apart and call the hall's responsible. The veteran explains what a new revision means.","closed","2026-12-11");
+  at("Component fitting");
+  qa(PLACES,"Where do I get components when the tray is empty?","From the «Components» rack at the end of the row; the boxes are labelled with the board code. Do not take them from the next station.","printed","2026-10-09");
+  qa(WRONG,"What if a part does not match the card?","Do not fit it. Put the board aside and call the hall's responsible.","printed","2026-10-20");
+  qa(WORK,"I know the job, but not this hall. Where do I start?","With the cards at your workplace and this binder, even if the work is familiar. Work next to the veteran on your first day: there are hot tools close by.","closed","2026-11-24");
+  at("Soldering");
+  qa(WORK,"When do I switch on the extractor?","Before you switch on the iron. If you cannot hear the extractor pulling, do not solder and call the hall's responsible.","printed","2026-10-07");
+  qa(WORK,"Where does the iron go when I am not soldering?","Only in its holder, even for a few seconds. Never leave it on the bench.","printed","2026-10-07");
+  qa(WRONG,"How do I change the board without touching the tip?",HANDS,"printed","2026-10-13");
+  qa(WORK,"What temperature do I set on the iron?","The one on the card at your workplace. Do not set it from memory or from old Hollow pages.","closed","2026-12-09");
+  qa(WRONG,"Where do I report a burn, or a burn that nearly happened?","","open");
+  at("Module assembly");
+  qa(WRONG,"What do I do if a battery gets hot?","Do not hold it and do not fit it into the module. Step back and call the hall's responsible. The veteran shows how to handle a hot battery.","printed","2026-10-23");
+  qa(PLACES,"Where are the spare battery trays?","","open");
+  at("Calibration");
+  qa(WORK,"May I calibrate from the Hollow page about the Glowbot test jig?","No. The Hollow has hundreds of such pages, and the ones we opened were empty or out of date. Calibrate from the card at your workplace.","printed","2026-10-15");
+  qa(WRONG,"What if the reading does not match the reference?",HANDS,"closed","2026-12-02");
+  at("Testing");
+  qa(WRONG,"How do I avoid a shock from the test lead?",HANDS,"printed","2026-10-20");
+  qa(WORK,"How do I log a reject in FORGE?","","open");
+  at("Board repair");
+  qa(WORK,"Where do I keep my hands while the hot-air tool is on?",HANDS,"printed","2026-10-09");
+  qa(WORK,"Where do I stand when I watch the veteran work?","To the side, not over the board, an arm's length away. Keep your hands to yourself until the hot-air tool is back in its holder.","printed","2026-10-22");
+  at("Final check");
+  qa(WORK,"May I close a box without the Quality mark?","No. Do not pack the batch without the quality technician's mark.","printed","2026-10-12");
   // Invented hall-level counts of newcomers' questions to the hall's responsible.
   s.asks = {"1|2026-10":{new:14,repeat:5},"1|2026-11":{new:7,repeat:16},"1|2026-12":{new:2,repeat:9}};
 }
@@ -587,7 +642,8 @@ const askKey = hId=>`${hId}|${today().slice(0,7)}`;
 function bump(hId, kind){ const k=askKey(hId); S.asks[k] = S.asks[k]||{new:0,repeat:0}; S.asks[k][kind]++; }
 const langName = k=>(LANGS.find(([x])=>x===k)||[k,k])[1];
 // Free text must name a kind of question, never a person, a shift or a time (EIR-07, EIR-26).
-const PRIVACY = /\d{1,2}[:.]\d{2}|нічн|вечірн|(денн|ранков)\S*\s+змін|на\s+змін[іу]|новачок\s+[А-ЯІЇЄҐ]|новенька?\s+[А-ЯІЇЄҐ]/;
+const SHIFT_OR_TIME = /\d{1,2}[:.]\d{2}|\b(night|evening|morning|day|early|late)\s+shift|\bon\s+(the|my|this|that)\s+shift\b|\b(yesterday|tonight|this morning)\b/i;
+const PRIVACY = {test: v => SHIFT_OR_TIME.test(v) || /\b(newcomer|new elf|veteran|elf)\s+[A-Z][a-z]+/.test(v)};
 let gFlash = null, gDraft = null, gRemove = null;
 
 function viewGuide(stId, err){
@@ -595,31 +651,31 @@ function viewGuide(stId, err){
   const list = qaOf(stId), f = gDraft||{}, flash = gFlash; gFlash = null;
   const row = x=>`<div class="qa" data-text="${esc((x.q+" "+x.a).toLowerCase())}">
       <div class="qa-h"><b>${esc(x.q)}</b><span class="badge ${QA_STATE[x.state].cls}">${QA_STATE[x.state].label}</span></div>
-      <div class="muted">${esc(x.topic)}${x.checkedBy?` · перевірив ${esc(x.checkedBy)}, ${esc(x.checkedAt)}`:""}</div>
+      <div class="muted">${esc(x.topic)}${x.checkedBy?` · checked by the ${esc(x.checkedBy)}, ${esc(x.checkedAt)}`:""}</div>
       ${x.a?`<div class="qa-a">${esc(x.a)}</div>`:""}
       <div class="qa-act">
-        ${x.state==="printed"?`<button class="btn pri" type="button" data-repeat="${x.id}">Вже в теці: показати аркуш</button>`:""}
-        ${x.state==="closed"?`<button class="btn pri" type="button" data-print-qa="${x.id}">Друкувати аркуш і зміст</button>`:""}
-        <a class="btn" href="#/station/${stId}/guide/${x.id}">${x.state==="open"?"Внести відповідь ветерана":"Змінити відповідь"}</a>
+        ${x.state==="printed"?`<button class="btn pri" type="button" data-repeat="${x.id}">Already in the binder: show the sheet</button>`:""}
+        ${x.state==="closed"?`<button class="btn pri" type="button" data-print-qa="${x.id}">Print the sheet and contents</button>`:""}
+        <a class="btn" href="#/station/${stId}/guide/${x.id}">${x.state==="open"?"Enter the veteran's answer":"Change the answer"}</a>
       </div></div>`;
-  const group = (st,title)=>{ const l = list.filter(x=>x.state===st); return `<h4 class="qa-group" data-group>${title} (${l.length})</h4>${l.length?l.map(row).join(""):'<p class="muted">Немає.</p>'}`; };
-  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Інструкція станції"]]) + `
-    <div class="note n-info"><b>Тека «Інструкція станції» — одна на станцію</b>Веде відповідальний холу (одна людина на зміну). Новачок спершу дивиться в теку, потім іде до відповідального. Відповідальний шукає питання тут. Нового питання немає в теці — записує його й несе ветерану в пачці наприкінці зміни, або одразу, якщо новачок стоїть без роботи. Хто питав, коли і на якій зміні, не записується. Мови станції: ${s.langs.map(langName).join(", ")}.</div>
+  const group = (st,title)=>{ const l = list.filter(x=>x.state===st); return `<h4 class="qa-group" data-group>${title} (${l.length})</h4>${l.length?l.map(row).join(""):'<p class="muted">None.</p>'}`; };
+  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Station guide"]]) + `
+    <div class="note n-info"><b>The station guide: one binder per station</b>Kept by the hall's responsible (one person per shift). A newcomer looks in the binder first, then goes to the responsible. The responsible searches for the question here. If a question is not in the binder, the responsible writes it down and takes it to the veteran in a batch at the end of the shift, or at once if the newcomer is standing without work. Who asked, when and on which shift is not recorded. Station languages: ${s.langs.map(langName).join(", ")}.</div>
     ${flash?`<div class="note n-info" role="status">${flash}</div>`:""}
-    <div class="panel"><h3>Знайти питання</h3>
-      <label class="field"><span>Що питає новачок (слова з питання чи відповіді)</span><input type="text" id="qa-search" autocomplete="off" value="${esc(f.search||"")}"></label>
-      <p class="muted" id="qa-none" hidden>У теці такого немає. Запишіть нове питання нижче.</p>
-      ${group("open","Відкриті: чекають ветерана")}
-      ${group("closed","Закриті: є відповідь, треба надрукувати")}
-      ${group("printed","Надруковані: у теці")}
+    <div class="panel"><h3>Find a question</h3>
+      <label class="field"><span>What the newcomer asks (words from the question or the answer)</span><input type="text" id="qa-search" autocomplete="off" value="${esc(f.search||"")}"></label>
+      <p class="muted" id="qa-none" hidden>Not in the binder. Write the new question down below.</p>
+      ${group("open","Open: waiting for the veteran")}
+      ${group("closed","Closed: answered, to be printed")}
+      ${group("printed","Printed: in the binder")}
     </div>
-    <form class="panel" id="qa-new" novalidate><h3>Нове питання</h3>
-      <label class="field"><span>Тема</span><select name="topic">${s.topics.map(t=>`<option ${f.topic===t?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
-      <label class="field"><span>Питання (без імені, зміни й часу)</span><textarea name="q" style="min-height:70px">${esc(f.q||"")}</textarea></label>
+    <form class="panel" id="qa-new" novalidate><h3>New question</h3>
+      <label class="field"><span>Topic</span><select name="topic">${s.topics.map(t=>`<option ${f.topic===t?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
+      <label class="field"><span>Question (no name, shift or time)</span><textarea name="q" style="min-height:70px">${esc(f.q||"")}</textarea></label>
       ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
-      <button class="btn pri" type="submit">Записати питання</button>
+      <button class="btn pri" type="submit">Record the question</button>
     </form>
-    <div class="actions"><a class="btn" href="#/station/${stId}/guide/review">Січневий розбір теки</a><button class="btn" type="button" id="print-binder" ${qaCount(stId,"printed")+qaCount(stId,"closed")?"":"disabled"}>Друкувати всю теку</button></div>`;
+    <div class="actions"><a class="btn" href="#/station/${stId}/guide/review">January binder review</a><button class="btn" type="button" id="print-binder" ${qaCount(stId,"printed")+qaCount(stId,"closed")?"":"disabled"}>Print the whole binder</button></div>`;
 }
 
 function viewQa(stId, qid, err){
@@ -628,21 +684,21 @@ function viewQa(stId, qid, err){
   const f = gDraft||{};
   const a = f.a!==undefined ? f.a : x.a;
   const role = f.role || x.checkedBy || (s.resp?s.resp.role:ROLES[0]);
-  const others = s.langs.filter(k=>k!=="uk");
-  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/station/"+stId+"/guide"],["Відповідь"]]) + `
+  const others = s.langs.filter(k=>k!=="en");
+  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/station/"+stId+"/guide"],["Answer"]]) + `
     <div class="panel"><div class="qa-h"><h3 style="margin:0">${esc(x.q)}</h3><span class="badge ${QA_STATE[x.state].cls}">${QA_STATE[x.state].label}</span></div>
       <p class="muted">${esc(x.topic)}</p>
-      ${x.state==="printed"?`<div class="note n-rep"><b>Аркуш уже в теці</b>Змінена відповідь поверне питання в «Закрите». Аркуш треба передрукувати й замінити в теці.</div>`:""}
+      ${x.state==="printed"?`<div class="note n-rep"><b>The sheet is already in the binder</b>Changing the answer returns the question to "Closed". The sheet must be reprinted and replaced in the binder.</div>`:""}
       <form id="qa-answer" novalidate>
-        <label class="field"><span>Відповідь ветерана (українською; на мови станції перекладеться під час друку)</span><textarea name="a" id="qa-a">${esc(a)}</textarea></label>
-        <button class="btn" type="button" id="qa-hands">Це показує ветеран</button>
-        <p class="muted" style="margin:6px 0 14px">Для того, що треба показати руками, оцінити або що може поранити: на аркуші буде лише «${esc(HANDS)}»</p>
-        <label class="field"><span>Хто з ветеранів перевірив (роль, без імені)</span><select name="role">${ROLES.map(r=>`<option ${r===role?"selected":""}>${esc(r)}</option>`).join("")}</select></label>
-        <label class="ck"><input type="checkbox" name="ok"> Я зачитав відповідь ветерану, і він її підтвердив</label>
+        <label class="field"><span>The veteran's answer (in English; translated into the station's languages at print time)</span><textarea name="a" id="qa-a">${esc(a)}</textarea></label>
+        <button class="btn" type="button" id="qa-hands">The veteran shows this</button>
+        <p class="muted" style="margin:6px 0 14px">For what must be shown by hand or judged, or what can hurt someone: the sheet will say only "${esc(HANDS)}"</p>
+        <label class="field"><span>Which veteran checked it (role, no name)</span><select name="role">${ROLES.map(r=>`<option ${r===role?"selected":""}>${esc(r)}</option>`).join("")}</select></label>
+        <label class="ck"><input type="checkbox" name="ok"> I read the answer back to the veteran, and the veteran confirmed it</label>
         ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
-        <div class="actions"><button class="btn pri" type="submit">Зберегти відповідь</button><a class="btn" href="#/station/${stId}/guide">Скасувати</a></div>
+        <div class="actions"><button class="btn pri" type="submit">Save the answer</button><a class="btn" href="#/station/${stId}/guide">Cancel</a></div>
       </form></div>
-    ${x.a?`<div class="panel"><h3>Як аркуш виглядатиме іншими мовами</h3><p class="muted">Автоматичний переклад під час друку. У прототипі його імітовано.</p>${others.map(k=>`<p><b>${langName(k)}.</b> ${esc(tr(x.q,k)||"переклад буде")}<br>${esc(tr(x.a,k)||"переклад буде")}</p>`).join("")}</div>`:""}`;
+    ${x.a?`<div class="panel"><h3>How the sheet will read in the other languages</h3><p class="muted">Machine translation at print time. Simulated in the prototype.</p>${others.map(k=>`<p><b>${langName(k)}.</b> ${esc(tr(x.q,k)||"translation to come")}<br>${esc(tr(x.a,k)||"translation to come")}</p>`).join("")}</div>`:""}`;
 }
 
 function viewReview(stId, err){
@@ -651,36 +707,36 @@ function viewReview(stId, err){
   const talk = S.talks.find(t=>t.station===stId && t.season===season) || {};
   const flash = gFlash; gFlash = null;
   const list = qaOf(stId).filter(x=>x.state!=="open");
-  return crumbs([["Холи","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/station/"+stId+"/guide"],["Січневий розбір"]]) + `
-    <div class="note n-info"><b>Січень: два дні біля станції</b>Відповідальний читає теку вголос, ветеран каже, що правда. Ветеран нічого не пише. Кожен аркуш або підтверджено, або виправлено, або прибрано. Потім теку друкують заново.</div>
+  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/station/"+stId+"/guide"],["January review"]]) + `
+    <div class="note n-info"><b>January: two days at the station</b>The responsible reads the binder aloud, and the veteran says what is true. The veteran writes nothing. Each sheet is confirmed, corrected or removed. Then the binder is printed again.</div>
     ${flash?`<div class="note n-info" role="status">${flash}</div>`:""}
-    <form class="panel" id="talk-form" novalidate><h3>Розмова з ветераном, сезон ${season}</h3>
-      <p class="muted" style="margin:0 0 10px">Відповідальний записує зі слів ветерана. Без імен людей.</p>
-      <label class="field"><span>Що цього сезону змінилося на станції?</span><textarea name="changed" style="min-height:70px">${esc(talk.changed||"")}</textarea></label>
-      <label class="field"><span>Чого бракувало в теці?</span><textarea name="missing" style="min-height:70px">${esc(talk.missing||"")}</textarea></label>
-      <label class="field"><span>Що в теці вже неправда?</span><textarea name="wrong" style="min-height:70px">${esc(talk.wrong||"")}</textarea></label>
+    <form class="panel" id="talk-form" novalidate><h3>Talk with the veteran, season ${season}</h3>
+      <p class="muted" style="margin:0 0 10px">The responsible writes down what the veteran says. No names.</p>
+      <label class="field"><span>What changed at the station this season?</span><textarea name="changed" style="min-height:70px">${esc(talk.changed||"")}</textarea></label>
+      <label class="field"><span>What was missing from the binder?</span><textarea name="missing" style="min-height:70px">${esc(talk.missing||"")}</textarea></label>
+      <label class="field"><span>What in the binder is no longer true?</span><textarea name="wrong" style="min-height:70px">${esc(talk.wrong||"")}</textarea></label>
       ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
-      <button class="btn pri" type="submit">Зберегти розмову</button></form>
-    <div class="panel"><h3>Аркуші теки</h3>
-      <table><thead><tr><th>Питання</th><th>Перевірено</th><th>Дія</th></tr></thead><tbody>
+      <button class="btn pri" type="submit">Save the talk</button></form>
+    <div class="panel"><h3>Sheets in the binder</h3>
+      <table><thead><tr><th>Question</th><th>Checked</th><th>Action</th></tr></thead><tbody>
       ${list.map(x=>`<tr><td><b>${esc(x.q)}</b><br><span class="muted">${esc(x.topic)} · ${QA_STATE[x.state].label}</span></td><td>${esc(x.checkedAt||"—")}</td><td><div class="qa-act" style="margin:0">
-        ${gRemove===x.id?`<button class="btn warn" type="button" data-remove-yes="${x.id}">Прибрати остаточно</button><button class="btn" type="button" data-remove-no>Ні</button>`:
-        `<button class="btn" type="button" data-confirm="${x.id}">Підтверджено</button><a class="btn" href="#/station/${stId}/guide/${x.id}">Виправити</a><button class="btn" type="button" data-remove="${x.id}">Прибрати</button>`}</div></td></tr>`).join("")||'<tr><td colspan="3" class="muted">У теці нічого немає.</td></tr>'}
+        ${gRemove===x.id?`<button class="btn warn" type="button" data-remove-yes="${x.id}">Remove for good</button><button class="btn" type="button" data-remove-no>No</button>`:
+        `<button class="btn" type="button" data-confirm="${x.id}">Confirmed</button><a class="btn" href="#/station/${stId}/guide/${x.id}">Correct</a><button class="btn" type="button" data-remove="${x.id}">Remove</button>`}</div></td></tr>`).join("")||'<tr><td colspan="3" class="muted">The binder is empty.</td></tr>'}
       </tbody></table>
-      <div class="actions"><button class="btn pri" type="button" id="print-binder" ${list.length?"":"disabled"}>Друкувати всю теку</button></div></div>`;
+      <div class="actions"><button class="btn pri" type="button" id="print-binder" ${list.length?"":"disabled"}>Print the whole binder</button></div></div>`;
 }
 
 function sheetHTML(x, s){
   return `<div class="pc sheet pb"><div>${esc(s.name)} · ${esc(x.topic)}</div><h1>${esc(x.q)}</h1>${s.langs.map(k=>{
-    const q = k==="uk" ? null : tr(x.q,k), a = tr(x.a,k);
-    return `<div class="ln"><b>${esc(q||"")}</b>${q?"<br>":""}${esc(a||"Переклад буде.")}${k==="uk"?"":` <small>(${langName(k)}, автоматичний переклад)</small>`}</div>`;}).join("")}
-    <div class="foot">Перевірив: ${esc(x.checkedBy||"—")}, ${esc(x.checkedAt||"—")}. Надруковано ${esc(now())}. Вкладіть замість попереднього аркуша з цим питанням.</div></div>`;
+    const q = k==="en" ? null : tr(x.q,k), a = tr(x.a,k);
+    return `<div class="ln"><b>${esc(q||"")}</b>${q?"<br>":""}${esc(a||"Translation to come.")}${k==="en"?"":` <small>(${langName(k)}, machine translation)</small>`}</div>`;}).join("")}
+    <div class="foot">Checked by: ${esc(x.checkedBy||"—")}, ${esc(x.checkedAt||"—")}. Printed ${esc(now())}. Put it in place of the earlier sheet with this question.</div></div>`;
 }
 function indexHTML(s, items){
-  return `<div class="pc idx"><h1>Інструкція станції «${esc(s.name)}»</h1><div>Зміст. Спершу шукай тут, потім іди до відповідального холу.</div>${s.topics.map(t=>{
+  return `<div class="pc idx"><h1>Station guide: ${esc(s.name)}</h1><div>Contents. Look here first, then go to the hall's responsible.</div>${s.topics.map(t=>{
     const l = items.filter(x=>x.topic===t); if(!l.length) return "";
-    return `<h2>${esc(t)}${s.langs.filter(k=>k!=="uk").map(k=>tr(t,k)?` <small>/ ${esc(tr(t,k))}</small>`:"").join("")}</h2><ol>${l.map(x=>`<li>${esc(x.q)}${s.langs.filter(k=>k!=="uk").map(k=>tr(x.q,k)?`<br><small>${esc(tr(x.q,k))}</small>`:"").join("")}</li>`).join("")}</ol>`;}).join("")}
-    <div class="foot">Зміст надруковано ${esc(now())}. Замініть попередній зміст.</div></div>`;
+    return `<h2>${esc(t)}${s.langs.filter(k=>k!=="en").map(k=>tr(t,k)?` <small>/ ${esc(tr(t,k))}</small>`:"").join("")}</h2><ol>${l.map(x=>`<li>${esc(x.q)}${s.langs.filter(k=>k!=="en").map(k=>tr(x.q,k)?`<br><small>${esc(tr(x.q,k))}</small>`:"").join("")}</li>`).join("")}</ol>`;}).join("")}
+    <div class="foot">Contents printed ${esc(now())}. Replace the earlier contents page.</div></div>`;
 }
 function printGuide(stId, ids){
   const s = station(stId);
@@ -706,21 +762,21 @@ function bindGuide(parts){
   }
   document.querySelectorAll("[data-repeat]").forEach(b=>b.onclick=()=>{
     const x = S.qa.find(q=>q.id===+b.dataset.repeat); bump(station(stId).hall,"repeat"); save();
-    gFlash = `Зараховано як «вже було в теці». Покажіть новачкові аркуш «${esc(x.q)}» у темі «${esc(x.topic)}».`; gDraft = null; route();
+    gFlash = `Counted as "already in the binder". Show the newcomer the sheet "${esc(x.q)}" under "${esc(x.topic)}".`; gDraft = null; route();
   });
-  document.querySelectorAll("[data-print-qa]").forEach(b=>b.onclick=()=>{ printGuide(stId,[+b.dataset.printQa]); gFlash = "Аркуш і новий зміст надруковано. Вкладіть їх у теку станції замість старих."; route(); });
+  document.querySelectorAll("[data-print-qa]").forEach(b=>b.onclick=()=>{ printGuide(stId,[+b.dataset.printQa]); gFlash = "The sheet and the new contents page are printed. Put them in the station's binder in place of the old ones."; route(); });
   const pb = document.getElementById("print-binder");
-  if(pb) pb.onclick=()=>{ printGuide(stId, qaOf(stId).filter(x=>x.state!=="open").map(x=>x.id)); gFlash = "Усю теку надруковано: зміст і всі аркуші. Замініть стару теку."; route(); };
+  if(pb) pb.onclick=()=>{ printGuide(stId, qaOf(stId).filter(x=>x.state!=="open").map(x=>x.id)); gFlash = "The whole binder is printed: the contents and every sheet. Replace the old binder."; route(); };
   const nf = document.getElementById("qa-new");
   if(nf) nf.onsubmit=e=>{
     e.preventDefault(); const q = nf.q.value.trim(), topic = nf.topic.value;
     gDraft = {q, topic, search: (document.getElementById("qa-search")||{}).value||""};
-    if(q.length<8) return route("Опишіть питання (хоча б кілька слів).");
-    if(PRIVACY.test(q)) return route("Приберіть ім'я, зміну чи час: записуємо лише саме питання.");
-    if(qaOf(stId).some(x=>x.q.toLowerCase()===q.toLowerCase())) return route("Таке питання вже є. Знайдіть його пошуком.");
+    if(q.length<8) return route("Describe the question (a few words at least).");
+    if(PRIVACY.test(q)) return route("Remove the name, shift or time: we record only the question itself.");
+    if(qaOf(stId).some(x=>x.q.toLowerCase()===q.toLowerCase())) return route("This question is already in the binder. Find it with the search.");
     S.qa.push({id:S.nextQa++,station:stId,topic,q,a:"",state:"open",checkedBy:null,checkedAt:null});
     bump(station(stId).hall,"new"); save(); gDraft = null;
-    gFlash = "Записано. Питання чекає ветерана: віднесіть його в пачці наприкінці зміни, або одразу разом із новачком, якщо той стоїть без роботи."; route();
+    gFlash = "Recorded. The question waits for the veteran: take it in the batch at the end of the shift, or at once together with the newcomer if they are standing without work."; route();
   };
   const af = document.getElementById("qa-answer");
   if(af){
@@ -728,11 +784,11 @@ function bindGuide(parts){
     af.onsubmit=e=>{
       e.preventDefault(); const x = S.qa.find(q=>q.id===+parts[3]); const a = af.a.value.trim();
       gDraft = {a, role: af.role.value};
-      if(a.length<5) return route("Впишіть відповідь ветерана.");
-      if(PRIVACY.test(a)) return route("Приберіть ім'я, зміну чи час із відповіді.");
-      if(!af.ok.checked) return route("Поставте позначку, що відповідь зачитано ветерану і він її підтвердив.");
+      if(a.length<5) return route("Enter the veteran's answer.");
+      if(PRIVACY.test(a)) return route("Remove the name, shift or time from the answer.");
+      if(!af.ok.checked) return route("Tick that the answer was read back to the veteran and the veteran confirmed it.");
       x.a = a; x.checkedBy = af.role.value; x.checkedAt = today(); x.state = "closed"; save(); gDraft = null;
-      gFlash = `Відповідь збережено. Питання «${esc(x.q)}» закрите: надрукуйте аркуш і новий зміст.`;
+      gFlash = `Answer saved. The question "${esc(x.q)}" is closed: print the sheet and the new contents page.`;
       location.hash = `#/station/${stId}/guide`;
     };
   }
@@ -741,15 +797,15 @@ function bindGuide(parts){
     e.preventDefault();
     const season = String(+today().slice(0,4) - (today().slice(5,7)<"09"?1:0));
     const t = {station:stId, season, changed:tf.changed.value.trim(), missing:tf.missing.value.trim(), wrong:tf.wrong.value.trim()};
-    if(!t.changed && !t.missing && !t.wrong) return route("Запишіть хоча б одну відповідь ветерана.");
-    if([t.changed,t.missing,t.wrong].some(v=>PRIVACY.test(v))) return route("Приберіть імена, зміни й час: записуємо лише станцію.");
+    if(!t.changed && !t.missing && !t.wrong) return route("Write down at least one of the veteran's answers.");
+    if([t.changed,t.missing,t.wrong].some(v=>PRIVACY.test(v))) return route("Remove names, shifts and times: we record only the station.");
     S.talks = S.talks.filter(x=>!(x.station===stId && x.season===season)); S.talks.push(t); save();
-    gFlash = "Розмову збережено."; route();
+    gFlash = "Talk saved."; route();
   };
-  document.querySelectorAll("[data-confirm]").forEach(b=>b.onclick=()=>{ const x = S.qa.find(q=>q.id===+b.dataset.confirm); x.checkedAt = today(); save(); gFlash = `«${esc(x.q)}»: підтверджено, нова дата перевірки ${today()}.`; route(); });
+  document.querySelectorAll("[data-confirm]").forEach(b=>b.onclick=()=>{ const x = S.qa.find(q=>q.id===+b.dataset.confirm); x.checkedAt = today(); save(); gFlash = `"${esc(x.q)}": confirmed, new check date ${today()}.`; route(); });
   document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{ gRemove = +b.dataset.remove; route(); });
   document.querySelectorAll("[data-remove-no]").forEach(b=>b.onclick=()=>{ gRemove = null; route(); });
-  document.querySelectorAll("[data-remove-yes]").forEach(b=>b.onclick=()=>{ const x = S.qa.find(q=>q.id===+b.dataset.removeYes); S.qa = S.qa.filter(q=>q!==x); gRemove = null; save(); gFlash = `«${esc(x.q)}» прибрано з теки. У наступному друці його не буде.`; route(); });
+  document.querySelectorAll("[data-remove-yes]").forEach(b=>b.onclick=()=>{ const x = S.qa.find(q=>q.id===+b.dataset.removeYes); S.qa = S.qa.filter(q=>q!==x); gRemove = null; save(); gFlash = `"${esc(x.q)}" is removed from the binder. It will not be in the next print.`; route(); });
 }
 
 function guideReportHTML(){
@@ -758,18 +814,20 @@ function guideReportHTML(){
     const sts = S.stations.filter(x=>x.hall===h.id).map(x=>x.id);
     const n = st=>S.qa.filter(x=>sts.includes(x.station)&&x.state===st).length;
     return `<tr><td>${esc(h.name)}</td>${months.map(m=>{ const c = S.asks[`${h.id}|${m}`]; return `<td>${c?c.new:0}</td><td>${c?c.repeat:0}</td>`; }).join("")}<td>${n("printed")}</td><td>${n("open")}</td></tr>`; }).join("");
-  return `<div class="panel"><h3>Питання новачків до відповідального холу</h3>
-    <p class="muted" style="margin:0 0 10px">«Нове» — питання не було в теці, його записано. «Вже було» — відповідь лежала в теці, відповідальний показав аркуш. Лише хол і місяць. Дані вигадано для показу.</p>
-    <table><thead><tr><th rowspan="2">Хол</th>${months.map(m=>`<th colspan="2">${m}</th>`).join("")}<th rowspan="2">Аркушів у теках</th><th rowspan="2">Відкритих питань</th></tr><tr>${months.map(()=>"<th>Нове</th><th>Вже було</th>").join("")}</tr></thead><tbody>${rows}</tbody></table>
-    <p class="muted" style="margin:10px 0 0"><b>Межа.</b> Рахуються лише питання до відповідального, не ті, що поставили ветерану напряму. Менше нових питань — ще не успіх: новачки можуть просто не наважуватись питати.</p></div>`;
+  return `<div class="panel"><h3>Newcomers' questions to the hall's responsible</h3>
+    <p class="muted" style="margin:0 0 10px">"New": the question was not in the binder and was written down. "Already there": the answer was in the binder and the responsible showed the sheet. Hall and month only. The data is invented for the demo.</p>
+    <table><thead><tr><th rowspan="2">Hall</th>${months.map(m=>`<th colspan="2">${m}</th>`).join("")}<th rowspan="2">Sheets in binders</th><th rowspan="2">Open questions</th></tr><tr>${months.map(()=>"<th>New</th><th>Already there</th>").join("")}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="muted" style="margin:10px 0 0"><b>Limit.</b> Only questions put to the responsible are counted, not those put to a veteran directly. Fewer new questions is not yet success: newcomers may simply not dare to ask.</p></div>`;
 }
 
-function notFound(){ return crumbs([["Не знайдено"]]) + `<p><a href="#/halls">До холів</a></p>`; }
+function notFound(){ return crumbs([["Not found"]]) + `<p><a href="#/halls">To the halls</a></p>`; }
 
 /* ------------------------------------------------------------------ router */
 let nmMode = null;
 function route(err, form){
   const parts = (location.hash.replace(/^#\/?/,"")||"halls").split("/");
+  asHTML();
+  if(!canSee(parts)){ location.replace("#/"+landing()); return; }
   let html;
   if(parts[0]==="halls") html = viewHalls();
   else if(parts[0]==="hall") html = viewHall(+parts[1]);
@@ -796,8 +854,8 @@ function bind(parts){
   if(ef) ef.onsubmit=e=>{
     e.preventDefault(); const c = cardByCode(parts[3]); const fd = new FormData(ef);
     const steps = {}; for(const [k] of LANGS){ steps[k]=String(fd.get(k)).split("\n").map(x=>x.trim()).filter(Boolean); }
-    if(!steps.uk.length) return route("Українська інструкція не може бути порожньою.");
-    if(LANGS.some(([k])=>steps[k].length!==steps.uk.length)) return route("У кожній мові має бути стільки ж кроків, скільки українською ("+steps.uk.length+").");
+    if(!steps.en.length) return route("The English instruction cannot be empty.");
+    if(LANGS.some(([k])=>steps[k].length!==steps.en.length)) return route("Every language must have as many steps as the English ("+steps.en.length+").");
     c.steps=steps; c.revision+=1; c.status="needs_replacement"; log(S,c,"needs_replacement",(openReqFor(c)||{}).id);
     save(); location.hash = `#/station/${c.station}/cards/${c.code}`;
   };
@@ -805,15 +863,15 @@ function bind(parts){
   if(nm) nm.onsubmit=e=>{
     e.preventDefault(); const c = cardByCode(parts[3]) || cardsOf(+parts[1])[0]; const text = nm.text.value.trim();
     nmDraft = text;
-    if(text.length<10){ nmMode="nm"; return route("Опишіть коротко, що сталося (хоча б кілька слів)."); }
-    if(/\d{1,2}[:.]\d{2}|нічн|вечірн|(денн|ранков)\S*\s+змін|на\s+змін[іу]/i.test(text)){ nmMode="nm"; return route("Не вказуйте час чи зміну: записка має бути анонімною."); }
+    if(text.length<10){ nmMode="nm"; return route("Describe briefly what happened (a few words at least)."); }
+    if(SHIFT_OR_TIME.test(text)){ nmMode="nm"; return route("Do not give a time or a shift: the note must be anonymous."); }
     S.notes.push({id:S.nextNote++,card:c.id,month:today().slice(0,7),text,done:false}); nmDraft=""; nmMode="nm-ok"; save(); route();
   };
   document.querySelectorAll("[data-note]").forEach(b=>b.onclick=()=>{ S.notes.find(n=>n.id===+b.dataset.note).done=true; save(); route(); });
   const cf = document.getElementById("confirm-form");
   if(cf) cf.onsubmit=e=>{
     e.preventDefault(); const c = cardByCode(parts[3]);
-    if(!cf.ok.checked) return route("Поставте позначку, що STOP-картку знято з усіх посад і нова висить.");
+    if(!cf.ok.checked) return route("Tick that the STOP card is taken down at every position and the new card hangs.");
     c.status="current"; log(S,c,"current",(S.requests.filter(r=>r.cards.includes(c.id)).pop()||{}).id); save(); route();
   };
   const rf = document.getElementById("req-form");
@@ -823,13 +881,13 @@ function bind(parts){
   if(rf) rf.station.onchange=()=>{ route(null, {...rfState(), board:""}); document.querySelector("#req-form [name=board]").focus(); };
   if(rf) rf.onsubmit=e=>{
     e.preventDefault(); const f = rfState();
-    if(!f.hall) return route("Оберіть хол.", f);
-    if(!f.station) return route("Оберіть станцію.", f);
-    if(!f.board) return route("Оберіть плату.", f);
-    if(f.reason.length<5) return route("Опишіть, що змінилось (хоча б кілька слів).", f);
+    if(!f.hall) return route("Choose a hall.", f);
+    if(!f.station) return route("Choose a station.", f);
+    if(!f.board) return route("Choose a board.", f);
+    if(f.reason.length<5) return route("Describe what changed (a few words at least).", f);
     const affected = S.cards.filter(c=>c.board===+f.board && c.station===+f.station);
-    if(!affected.length) return route("На цій станції немає карток для цієї плати.", f);
-    if(!f.stop) return route("Поставте позначку, що на кожній посаді замість старої картки висить STOP-картка.", f);
+    if(!affected.length) return route("This station has no cards for this board.", f);
+    if(!f.stop) return route("Tick that a STOP card hangs in place of the old card at every position.", f);
     const r = {id:S.nextReq,code:"R-"+S.nextReq,board:+f.board,station:+f.station,reason:f.reason,at:now(),cards:affected.map(c=>c.id)}; S.nextReq++;
     S.requests.push(r); affected.forEach(c=>{c.status="needs_update";log(S,c,"needs_update",r.id);}); save(); route();
   };
@@ -837,7 +895,7 @@ function bind(parts){
 function printCard(c){
   if(!c || c.status==="needs_update") return;
   const s=station(c.station), b=board(c.board);
-  document.getElementById("print-area").innerHTML = `<div class="pc"><h1>${esc(c.title[lang])}</h1><div>${c.code} · ${esc(b.code)} · ${esc(s.name)} · Редакція ${c.revision}</div><ol>${c.steps[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="foot">Надруковано ${esc(now())}. Висить, доки не надійде нова редакція. Стару картку зніміть і викиньте.</div></div>`;
+  document.getElementById("print-area").innerHTML = `<div class="pc"><h1>${esc(c.title[lang])}</h1><div>${c.code} · ${esc(b.code)} · ${esc(s.name)} · Revision ${c.revision}</div><ol>${c.steps[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="foot">Printed ${esc(now())}. It hangs until a new revision arrives. Take the old card down and throw it away.</div></div>`;
   window.print();
 }
 document.getElementById("reset").onclick=()=>{ S=seed(); save(); location.hash="#/halls"; route(); };

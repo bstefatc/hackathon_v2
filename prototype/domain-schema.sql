@@ -51,7 +51,7 @@ CREATE TABLE responsible (
 CREATE TABLE station (
     id             INTEGER PRIMARY KEY,
     hall_id        INTEGER NOT NULL REFERENCES hall(id),
-    name           TEXT NOT NULL,             -- Паяння, Прошивання, Тестування, ...
+    name           TEXT NOT NULL,             -- Soldering, Flashing, Testing, ...
     responsible_id INTEGER REFERENCES responsible(id),   -- NULL = nobody named (P-06)
     UNIQUE (hall_id, name)
 );
@@ -66,7 +66,7 @@ CREATE TABLE position (
 CREATE TABLE board (
     id   INTEGER PRIMARY KEY,
     code TEXT NOT NULL UNIQUE,                -- EL-01
-    name TEXT NOT NULL                        -- Контролер
+    name TEXT NOT NULL                        -- Controller
 );
 
 CREATE TABLE card (
@@ -74,17 +74,17 @@ CREATE TABLE card (
     code       TEXT NOT NULL UNIQUE,          -- K-014
     station_id INTEGER NOT NULL REFERENCES station(id),
     board_id   INTEGER NOT NULL REFERENCES board(id),
-    title      TEXT NOT NULL,                 -- Паяння роз'єму
+    title      TEXT NOT NULL,                 -- Solder the connector
     revision   INTEGER NOT NULL DEFAULT 1 CHECK (revision >= 1),
     status     TEXT NOT NULL DEFAULT 'current'
                CHECK (status IN ('current', 'needs_update', 'needs_replacement')),
-    sample_image TEXT                         -- path to the "Зразок" picture
+    sample_image TEXT                         -- path to the "Sample" picture
 );
 
--- Instruction text per language (Українська, English, Polski). Steps as numbered lines.
+-- Instruction text per language (English, Polski, Українська; English is the source). Steps as numbered lines.
 CREATE TABLE card_text (
     card_id  INTEGER NOT NULL REFERENCES card(id) ON DELETE CASCADE,
-    language TEXT NOT NULL,                   -- uk, en, pl
+    language TEXT NOT NULL,                   -- en (source), pl, uk
     steps    TEXT NOT NULL,
     PRIMARY KEY (card_id, language)
 );
@@ -99,7 +99,7 @@ CREATE TABLE change_request (
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
--- "Історія змін": every status change of a card, written by the triggers below.
+-- "Change history": every status change of a card, written by the triggers below.
 CREATE TABLE card_history (
     id                INTEGER PRIMARY KEY,
     card_id           INTEGER NOT NULL REFERENCES card(id) ON DELETE CASCADE,
