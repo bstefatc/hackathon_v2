@@ -228,19 +228,25 @@ footer button{color:var(--glow)}
 
 <script>
 "use strict";
-const KEY = "npe-cardflow-v10";
+const KEY = "npe-cardflow-v14";
 const DEMO_NOW = "2026-12-14 09:00";
 // English is the working language: cards and guide answers are written in it. Polish and Ukrainian are translations.
-const LANGS = [["en","English"],["pl","Polski"],["uk","Українська"]];
+const LANGS = [["en","English"],["pl","Polski"],["uk","Українська"],["fr","Français"]];
 const STATUS = {
   current:{label:"Current",cls:"b-ok"},
   needs_update:{label:"Needs update",cls:"b-upd"},
   needs_replacement:{label:"Replace the paper card",cls:"b-rep"}
 };
 
+/* ------------------------------------------------------------------ workers
+   One worker per workplace at a station: a unique id, years of experience, the language they read. No names are stored or shown. */
+const WLANG = ["pl","uk","en","uk","pl","pl","uk","en","pl","uk","uk"];
+const worker = (i, stId)=>({id:i+1, station:stId, code:"ELF-"+(1001+i*37),
+  years:1+((i*29+stId*7)%58), lang:WLANG[(i*3+stId*10)%WLANG.length]});
+
 /* ------------------------------------------------------------------ seed */
 function seed(){
-  const s = {halls:[],stations:[],positions:[],boards:[],cards:[],requests:[],history:[],notes:[],nextCard:100,nextReq:4,nextNote:1};
+  const s = {halls:[],stations:[],workers:[],boards:[],cards:[],requests:[],history:[],notes:[],nextCard:100,nextReq:4,nextNote:1};
   const halls = [
     ["Electronics","chip"],["Woodcraft","saw"],["Textiles","sew"],
     ["Books & Games","book"],["Assembly & Wrapping","gift"],["Repair & Refurbish","gear"]
@@ -276,7 +282,7 @@ function seed(){
     const [name,posCount,resp,groups] = def;
     const st = {id:s.stations.length+1,hall:hallId,name,resp:resp?{role:resp}:null};
     s.stations.push(st);
-    for(let p=1;p<=posCount;p++) s.positions.push({id:s.positions.length+1,station:st.id,name:"Position "+p});
+    for(let p=1;p<=posCount;p++) s.workers.push(worker(s.workers.length, st.id));
     groups.forEach(([bcode,titles])=>titles.forEach(t=>{
       const b = boardBy(bcode);
       const title = t.t||t, code = t.code||("K-"+(s.nextCard++));
@@ -284,6 +290,8 @@ function seed(){
     }));
   };
   E.forEach(d=>addStation(1,d));
+  // Board intake also has a Polish and a French reader.
+  ["pl","fr"].forEach(l=>s.workers.push({...worker(s.workers.length,1), lang:l}));
   Object.entries(other).forEach(([h,list])=>list.forEach(d=>addStation(+h,d)));
   s.cards.forEach(c=>log(s,c,"current",null,"2026-09-20 10:00"));
 
@@ -352,6 +360,12 @@ const today = ()=>now().slice(0,10);
 const openNotes = stId=>S.notes.filter(n=>!n.done && S.cards.find(c=>c.id===n.card).station===stId);
 const openReqFor = c=>S.requests.filter(r=>r.cards.includes(c.id)&&reqOpen(r)).pop();
 const plural = (n,one,many)=>`${n} ${n===1?one:many}`;
+const workersOf = stId=>S.workers.filter(w=>w.station===stId);
+// A card in a language it has no translation for yet reads as a copy of the English (simulated machine translation).
+const stepsIn = (c,k)=>c.steps[k] || c.steps.en.slice();
+const titleIn = (c,k)=>c.title[k] || c.title.en;
+// A station's cards come in every language its workers read. English, the working language cards are written in, is always there.
+const langsOf = stId=>{ const ws = new Set(workersOf(stId).map(w=>w.lang)); return LANGS.map(([k])=>k).filter(k=>k==="en"||ws.has(k)); };
 
 /* ------------------------------------------------------------------ who is working (demo switch, no sign-in)
    The role decides which tabs show and which pages open. A working version would take it from the sign-in. */
@@ -429,7 +443,7 @@ function viewHall(id){
   const sts = S.stations.filter(s=>s.hall===id);
   return crumbs([["Halls","#/halls"],[h.name],["Stations"]]) + `<div class="grid g3">${sts.map(s=>`
     <div class="tile st ${stationBell(s.id)&&qaCount(s.id,"open")?"b2":""}">${bellHTML(stationBell(s.id),qaCount(s.id,"open"))}<h2>${esc(s.name)}</h2>
-      <div class="links"><a href="#/station/${s.id}/positions">Positions: ${S.positions.filter(p=>p.station===s.id).length}</a><a href="#/station/${s.id}/cards">Cards: ${cardsOf(s.id).length}</a></div>
+      <div class="links"><a href="#/station/${s.id}/workers">Workers: ${workersOf(s.id).length}</a><a href="#/station/${s.id}/cards">Cards: ${cardsOf(s.id).length}</a></div>
       <div class="who">${s.resp?`Responsible: ${esc(s.resp.role)}`:`<span class="vacant">No responsible assigned</span>`}</div>
       ${openNotes(s.id).length?`<a class="notes-link" href="#/station/${s.id}/notes">Near-miss notes: ${openNotes(s.id).length}</a>`:""}
       <div><a class="guide-link" href="#/station/${s.id}/guide">Station guide: ${plural(qaCount(s.id,"printed"),"sheet","sheets")}${qaCount(s.id,"open")?` · ${plural(qaCount(s.id,"open"),"open question","open questions")}`:""}</a></div>
@@ -437,16 +451,14 @@ function viewHall(id){
     <div class="legend">A red bell on a station: cards under a STOP card, or paper cards to replace · A yellow bell: open questions in the station guide</div>`;
 }
 
-function viewPositions(stId){
+function viewWorkers(stId){
   tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
-  const pos = S.positions.filter(p=>p.station===stId);
-  const rep = cardsOf(stId).filter(c=>c.status==="needs_replacement");
-  const upd = cardsOf(stId).filter(c=>c.status==="needs_update");
-  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name],["Positions"]]) + `
-    <div class="panel"><h3>Positions at ${esc(s.name)}</h3>
-    <p class="muted">Every position has the station's full set of paper cards (${cardsOf(stId).length}).</p>
-    <table><thead><tr><th>Position</th><th>Cards hanging</th><th>STOP card hangs, waiting for update</th><th>Replace the STOP card with the new card</th></tr></thead><tbody>
-    ${pos.map(p=>`<tr><td>${esc(p.name)}</td><td>${cardsOf(stId).length}</td><td>${upd.length?upd.map(c=>`<a href="#/station/${stId}/cards/${c.code}">${c.code}</a>`).join(", "):"—"}</td><td>${rep.length?rep.map(c=>`<a href="#/station/${stId}/cards/${c.code}">${c.code}</a>`).join(", "):"—"}</td></tr>`).join("")}
+  const ws = workersOf(stId);
+  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Workers"]]) + `
+    <div class="panel"><h3>Workers at ${esc(s.name)}</h3>
+    <p class="muted">Cards at this station come in ${langsOf(stId).map(langName).join(", ")}: every language its workers read, and English, the working language.</p>
+    <table><thead><tr><th>Worker</th><th>Years of experience</th><th>Language</th></tr></thead><tbody>
+    ${ws.map(w=>`<tr><td><b>${esc(w.code)}</b></td><td>${plural(w.years,"year","years")}</td><td>${esc(langName(w.lang))}</td></tr>`).join("")}
     </tbody></table></div>
     <a class="btn" href="#/station/${stId}/cards">To the station's cards</a>`;
 }
@@ -462,19 +474,20 @@ function viewCards(stId, code, mode, err){
       list.filter(x=>x.board===bid).map(x=>`<a class="citem ${x.id===c.id?"on":""}" href="#/station/${stId}/cards/${x.code}" ${x.id===c.id?'aria-current="true"':""}><span>${x.code} · ${esc(x.title.en)}</span>${x.status!=="current"?`<span aria-label="${STATUS[x.status].label}">${ICON.bell}</span>`:""}</a>`).join("")}</div>`;}).join("")}</div>`;
   const b = board(c.board), st = STATUS[c.status], r = openReqFor(c);
   let note = "";
-  const nPos = S.positions.filter(p=>p.station===stId).length;
+  const nPos = workersOf(stId).length, langs = langsOf(stId);
+  if(!langs.includes(lang)) lang = "en";
   if(c.status==="needs_update") note += `<div class="note n-upd"><b>The board changed: a STOP card hangs at the positions</b>Board ${esc(b.code)}${r?`, request ${r.code}: ${esc(r.reason)}`:""}<br>Update the card so the STOP card can be replaced with the new one.</div>`;
-  if(c.status==="needs_replacement") note += `<div class="note n-rep"><b>Print revision ${c.revision} and replace the paper card</b>The station has ${plural(nPos,"position","positions")}. When the new card hangs in place of the STOP card at every position, confirm the replacement below.</div>`;
+  if(c.status==="needs_replacement") note += `<div class="note n-rep"><b>Print revision ${c.revision} and replace the paper card</b>The station has ${plural(nPos,"worker","workers")}. When the new card hangs in place of the STOP card at every position, confirm the replacement below.</div>`;
   let body;
   if(mode==="edit"){
     body = `<form id="edit-form" novalidate><p class="muted">New revision: ${c.revision+1}. One step per line.</p>
-      ${LANGS.map(([k,l])=>`<label class="field"><span>${l}</span><textarea name="${k}">${esc(c.steps[k].join("\n"))}</textarea></label>`).join("")}
+      ${LANGS.filter(([k])=>langs.includes(k)).map(([k,l])=>`<label class="field"><span>${l}</span><textarea name="${k}">${esc(stepsIn(c,k).join("\n"))}</textarea></label>`).join("")}
       ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
       <div class="actions"><button class="btn pri" type="submit">Save revision ${c.revision+1}</button><a class="btn" href="#/station/${stId}/cards/${c.code}">Cancel</a></div></form>`;
   } else {
-    body = `<div class="langs" role="tablist">${LANGS.map(([k,l])=>`<button type="button" role="tab" aria-selected="${lang===k}" class="${lang===k?"on":""}" data-lang="${k}">${l}</button>`).join("")}</div>
+    body = `<div class="langs" role="tablist">${LANGS.filter(([k])=>langs.includes(k)).map(([k,l])=>`<button type="button" role="tab" aria-selected="${lang===k}" class="${lang===k?"on":""}" data-lang="${k}">${l}</button>`).join("")}</div>
       <h3 style="margin:0 0 8px">Instruction</h3>
-      <div class="instr"><ol class="steps">${c.steps[lang].map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol>
+      <div class="instr"><ol class="steps">${stepsIn(c,lang).map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol>
       <div class="sample">${ICON.pcb}<div><b>Sample</b></div></div></div>
       ${c.status==="needs_replacement"?`<form id="confirm-form" novalidate class="note n-rep" style="margin-top:16px"><label class="ck"><input type="checkbox" name="ok"> STOP card taken down at every position, the new card hangs</label>${err&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}<button class="btn warn" type="submit">Confirm replacement</button></form>`:""}
       <div class="actions">
@@ -634,14 +647,20 @@ const TR = {
   "May I close a box without the Quality mark?":["Czy mogę zamknąć pudełko bez znaku jakości?","Чи можна закрити коробку без відмітки якості?"],
   "No. Do not pack the batch without the quality technician's mark.":["Nie. Bez znaku technika jakości nie pakuj partii.","Ні. Без відмітки техніка якості партію не пакуй."]
 };
+// Machine translation, simulated: the fixed table if it has the text, else for now a copy of the English.
+const autoTr = (text,k)=>k==="en" ? text : (tr(text,k) || text);
+// A question or answer in one of the station's languages: the corrected translation if one was saved, else the machine translation.
+const trQ = (x,k)=>k==="en" ? x.q : ((x.qtrans||{})[k] || autoTr(x.q,k));
+const trA = (x,k)=>k==="en" ? x.a : ((x.trans||{})[k] || autoTr(x.a,k));
 function tr(text, lang){
   if(lang==="en") return text;
   const k = String(text).trim(), row = TR[k] || TR[k+"."] || TR[k.replace(/\.$/,"")];
-  return row ? row[lang==="pl"?0:1] : null;
+  const i = {pl:0,uk:1}[lang];
+  return row && i!==undefined ? row[i] : null;
 }
 function seedGuide(s){
   s.qa = []; s.nextQa = 1; s.asks = {}; s.talks = [];
-  s.stations.forEach(st=>{ st.topics = TOPICS.slice(); st.langs = LANGS.map(([k])=>k); });
+  s.stations.forEach(st=>{ st.topics = TOPICS.slice(); });
   let st = null;
   const at = name=>{ st = s.stations.find(x=>x.hall===1 && x.name===name); };
   const qa = (topic,q,a,state,when)=>s.qa.push({id:s.nextQa++,station:st.id,topic,q,a:a||"",state,checkedBy:a?(st.resp?st.resp.role:"setup technician"):null,checkedAt:a?when:null});
@@ -695,15 +714,17 @@ const langName = k=>(LANGS.find(([x])=>x===k)||[k,k])[1];
 // Free text must name a kind of question, never a person, a shift or a time (EIR-07, EIR-26).
 const SHIFT_OR_TIME = /\d{1,2}[:.]\d{2}|\b(night|evening|morning|day|early|late)\s+shift|\bon\s+(the|my|this|that)\s+shift\b|\b(yesterday|tonight|this morning)\b/i;
 const PRIVACY = {test: v => SHIFT_OR_TIME.test(v) || /\b(newcomer|new elf|veteran|elf)\s+[A-Z][a-z]+/.test(v)};
-let gFlash = null, gDraft = null, gRemove = null;
+let gFlash = null, gDraft = null, gRemove = null, gLang = "en";
 
 function viewGuide(stId, err){
   tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
   const list = qaOf(stId), f = gDraft||{}, flash = gFlash; gFlash = null;
-  const row = x=>`<div class="qa" data-text="${esc((x.q+" "+x.a).toLowerCase())}">
-      <div class="qa-h"><b>${esc(x.q)}</b><span class="badge ${QA_STATE[x.state].cls}">${QA_STATE[x.state].label}</span></div>
+  // The list reads in the chosen language. The search finds words in it and in the English.
+  const gl = langsOf(stId).includes(gLang) ? gLang : "en";
+  const row = x=>`<div class="qa" data-text="${esc([x.q,x.a,trQ(x,gl),x.a?trA(x,gl):""].join(" ").toLowerCase())}">
+      <div class="qa-h"><b>${esc(trQ(x,gl))}</b><span class="badge ${QA_STATE[x.state].cls}">${QA_STATE[x.state].label}</span></div>
       <div class="muted">${esc(x.topic)}${x.checkedBy?` · checked by the ${esc(x.checkedBy)}, ${esc(x.checkedAt)}`:""}</div>
-      ${x.a?`<div class="qa-a">${esc(x.a)}</div>`:""}
+      ${x.a?`<div class="qa-a">${esc(trA(x,gl))}</div>`:""}
       <div class="qa-act">
         ${x.state==="printed"?`<button class="btn pri" type="button" data-repeat="${x.id}">Already in the binder: show the sheet</button>`:""}
         ${x.state==="closed"?`<button class="btn pri" type="button" data-print-qa="${x.id}">Print the sheet and contents</button>`:""}
@@ -711,9 +732,10 @@ function viewGuide(stId, err){
       </div></div>`;
   const group = (st,title)=>{ const l = list.filter(x=>x.state===st); return `<h4 class="qa-group" data-group>${title} (${l.length})</h4>${l.length?l.map(row).join(""):'<p class="muted">None.</p>'}`; };
   return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Station guide"]]) + `
-    <div class="note n-info"><b>The station guide: one binder per station</b>Kept by the hall's responsible (one person per shift). A newcomer looks in the binder first, then goes to the responsible. The responsible searches for the question here. If a question is not in the binder, the responsible writes it down and takes it to the veteran in a batch at the end of the shift, or at once if the newcomer is standing without work. Who asked, when and on which shift is not recorded. Station languages: ${s.langs.map(langName).join(", ")}.</div>
+    <div class="note n-info"><b>The station guide: one binder per station</b>Kept by the hall's responsible (one person per shift). A newcomer looks in the binder first, then goes to the responsible. The responsible searches for the question here. If a question is not in the binder, the responsible writes it down and takes it to the veteran in a batch at the end of the shift, or at once if the newcomer is standing without work. Who asked, when and on which shift is not recorded. Station languages: ${langsOf(s.id).map(langName).join(", ")}.</div>
     ${flash?`<div class="note n-info" role="status">${flash}</div>`:""}
     <div class="panel"><h3>Find a question</h3>
+      <div class="langs" role="tablist" aria-label="Language of the questions">${LANGS.filter(([k])=>langsOf(stId).includes(k)).map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===gl}" class="${k===gl?"on":""}" data-guide-lang="${k}">${l}</button>`).join("")}</div>
       <label class="field"><span>What the newcomer asks (words from the question or the answer)</span><input type="text" id="qa-search" autocomplete="off" value="${esc(f.search||"")}"></label>
       <p class="muted" id="qa-none" hidden>Not in the binder. Write the new question down below.</p>
       ${group("open","Open: waiting for the veteran")}
@@ -722,9 +744,13 @@ function viewGuide(stId, err){
     </div>
     <form class="panel" id="qa-new" novalidate><h3>New question</h3>
       <label class="field"><span>Topic</span><select name="topic">${s.topics.map(t=>`<option ${f.topic===t?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
-      <label class="field"><span>Question (no name, shift or time)</span><textarea name="q" style="min-height:70px">${esc(f.q||"")}</textarea></label>
+      ${(()=>{ const langs = langsOf(stId), qs = f.qs||{}, tab = langs.includes(f.tab)?f.tab:gl, any = langs.some(k=>(qs[k]||"").trim());
+        return `<div class="field"><span>Question (no name, shift or time), in the language the newcomer asked it</span>
+        <div class="langs" role="tablist">${LANGS.filter(([k])=>langs.includes(k)).map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="${k===tab?"on":""}" data-qn-lang="${k}">${l}</button>`).join("")}</div>
+        ${langs.map(k=>`<div data-qn-pane="${k}" ${k===tab?"":"hidden"}><textarea name="q_${k}" aria-label="Question in ${esc(langName(k))}" style="min-height:70px">${esc(qs[k]||"")}</textarea></div>`).join("")}
+        <p class="muted" style="margin:4px 0 0">Write it in at least one language. The other languages are filled by machine translation, simulated in the prototype: for now a copy.</p></div>
       ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
-      <button class="btn pri" type="submit">Record the question</button>
+      <button class="btn pri" type="submit" id="qa-new-submit" ${any?"":"disabled"}>Record the question</button>`; })()}
     </form>
     <div class="actions"><a class="btn" href="#/station/${stId}/guide/review">January binder review</a><button class="btn" type="button" id="print-binder" ${qaCount(stId,"printed")+qaCount(stId,"closed")?"":"disabled"}>Print the whole binder</button></div>`;
 }
@@ -735,13 +761,24 @@ function viewQa(stId, qid, err){
   const f = gDraft||{};
   const a = f.a!==undefined ? f.a : x.a;
   const role = f.role || x.checkedBy || (s.resp?s.resp.role:ROLES[0]);
-  const others = s.langs.filter(k=>k!=="en");
+  const langs = langsOf(s.id), tab = langs.includes(f.tab) ? f.tab : "en";
+  const tv = k=>f.trans&&f.trans[k]!==undefined ? f.trans[k] : (x.a ? trA(x,k) : autoTr(a,k));
+  const qv = k=>f.qtrans&&f.qtrans[k]!==undefined ? f.qtrans[k] : trQ(x,k);
+  // A translation still equal to the machine translation follows the English as it is typed; one corrected by hand stays.
+  const auto = k=>!((x.trans||{})[k]) && !(f.trans&&f.trans[k]!==undefined&&f.trans[k]!==autoTr(a,k));
   return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/station/"+stId+"/guide"],["Answer"]]) + `
     <div class="panel"><div class="qa-h"><h3 style="margin:0">${esc(x.q)}</h3><span class="badge ${QA_STATE[x.state].cls}">${QA_STATE[x.state].label}</span></div>
       <p class="muted">${esc(x.topic)}</p>
       ${x.state==="printed"?`<div class="note n-rep"><b>The sheet is already in the binder</b>Changing the answer returns the question to "Closed". The sheet must be reprinted and replaced in the binder.</div>`:""}
       <form id="qa-answer" novalidate>
-        <label class="field"><span>The veteran's answer (in English; translated into the station's languages at print time)</span><textarea name="a" id="qa-a">${esc(a)}</textarea></label>
+        <div class="field"><span style="display:block;font-weight:600;margin-bottom:4px">The veteran's answer, in every language the station's workers read</span>
+        <div class="langs" role="tablist">${LANGS.filter(([k])=>langs.includes(k)).map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===tab}" class="${k===tab?"on":""}" data-qa-lang="${k}">${l}</button>`).join("")}</div>
+        ${langs.map(k=>`<div data-qa-pane="${k}" ${k===tab?"":"hidden"}>${k==="en"
+          ? `<label class="field" style="margin-bottom:8px"><span>Question in English</span><input type="text" name="q_en" value="${esc(f.qEn!==undefined?f.qEn:x.q)}"></label>
+             <label class="field" style="margin-bottom:0"><span>Answer in English</span><textarea name="a" id="qa-a">${esc(a)}</textarea></label><p class="muted" style="margin:4px 0 0">English is the working language: write the veteran's words here.</p>`
+          : `<label class="field" style="margin-bottom:8px"><span>Question in ${esc(langName(k))}</span><input type="text" name="q_${k}" value="${esc(qv(k))}"></label>
+             <label class="field" style="margin-bottom:0"><span>Answer in ${esc(langName(k))}</span><textarea name="t_${k}" data-auto="${auto(k)?1:0}" placeholder="Translation to come">${esc(tv(k))}</textarea></label><p class="muted" style="margin:4px 0 0">Machine translation of the English, simulated in the prototype: for now a copy of the English. Correct it if someone who reads ${esc(langName(k))} and knows the station checks it. If you change the English, check this again.</p>`}</div>`).join("")}
+        </div>
         <button class="btn" type="button" id="qa-hands">The veteran shows this</button>
         <p class="muted" style="margin:6px 0 14px">For what must be shown by hand or judged, or what can hurt someone: the sheet will say only "${esc(HANDS)}"</p>
         <label class="field"><span>Which veteran checked it (role, no name)</span><select name="role">${ROLES.map(r=>`<option ${r===role?"selected":""}>${esc(r)}</option>`).join("")}</select></label>
@@ -749,7 +786,7 @@ function viewQa(stId, qid, err){
         ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
         <div class="actions"><button class="btn pri" type="submit">Save the answer</button><a class="btn" href="#/station/${stId}/guide">Cancel</a></div>
       </form></div>
-    ${x.a?`<div class="panel"><h3>How the sheet will read in the other languages</h3><p class="muted">Machine translation at print time. Simulated in the prototype.</p>${others.map(k=>`<p><b>${langName(k)}.</b> ${esc(tr(x.q,k)||"translation to come")}<br>${esc(tr(x.a,k)||"translation to come")}</p>`).join("")}</div>`:""}`;
+`;
 }
 
 function viewReview(stId, err){
@@ -778,15 +815,15 @@ function viewReview(stId, err){
 }
 
 function sheetHTML(x, s){
-  return `<div class="pc sheet pb"><div>${esc(s.name)} · ${esc(x.topic)}</div><h1>${esc(x.q)}</h1>${s.langs.map(k=>{
-    const q = k==="en" ? null : tr(x.q,k), a = tr(x.a,k);
-    return `<div class="ln"><b>${esc(q||"")}</b>${q?"<br>":""}${esc(a||"Translation to come.")}${k==="en"?"":` <small>(${langName(k)}, machine translation)</small>`}</div>`;}).join("")}
+  return `<div class="pc sheet pb"><div>${esc(s.name)} · ${esc(x.topic)}</div><h1>${esc(x.q)}</h1>${langsOf(s.id).map(k=>{
+    const q = k==="en" ? null : trQ(x,k), a = trA(x,k), checked = k!=="en" && (((x.trans||{})[k]) || ((x.qtrans||{})[k]));
+    return `<div class="ln"><b>${esc(q||"")}</b>${q?"<br>":""}${esc(a||"Translation to come.")}${k==="en"?"":` <small>(${langName(k)}, ${checked?"corrected translation":"machine translation"})</small>`}</div>`;}).join("")}
     <div class="foot">Checked by: ${esc(x.checkedBy||"—")}, ${esc(x.checkedAt||"—")}. Printed ${esc(now())}. Put it in place of the earlier sheet with this question.</div></div>`;
 }
 function indexHTML(s, items){
   return `<div class="pc idx"><h1>Station guide: ${esc(s.name)}</h1><div>Contents. Look here first, then go to the hall's responsible.</div>${s.topics.map(t=>{
     const l = items.filter(x=>x.topic===t); if(!l.length) return "";
-    return `<h2>${esc(t)}${s.langs.filter(k=>k!=="en").map(k=>tr(t,k)?` <small>/ ${esc(tr(t,k))}</small>`:"").join("")}</h2><ol>${l.map(x=>`<li>${esc(x.q)}${s.langs.filter(k=>k!=="en").map(k=>tr(x.q,k)?`<br><small>${esc(tr(x.q,k))}</small>`:"").join("")}</li>`).join("")}</ol>`;}).join("")}
+    return `<h2>${esc(t)}${langsOf(s.id).filter(k=>k!=="en").map(k=>tr(t,k)?` <small>/ ${esc(tr(t,k))}</small>`:"").join("")}</h2><ol>${l.map(x=>`<li>${esc(x.q)}${langsOf(s.id).filter(k=>k!=="en").map(k=>`<br><small>${esc(trQ(x,k))}</small>`).join("")}</li>`).join("")}</ol>`;}).join("")}
     <div class="foot">Contents printed ${esc(now())}. Replace the earlier contents page.</div></div>`;
 }
 function printGuide(stId, ids){
@@ -806,8 +843,8 @@ function bindGuide(parts){
       let shown = 0;
       document.querySelectorAll(".qa").forEach(el=>{ const ok = words.every(w=>el.dataset.text.includes(w)); el.hidden = !ok; if(ok) shown++; });
       document.getElementById("qa-none").hidden = !(words.length && !shown);
-      const q = document.querySelector("#qa-new textarea[name=q]");
-      if(words.length && !shown && (!q.value || q.dataset.auto)){ q.value = search.value; q.dataset.auto = "1"; }
+      const q = document.querySelector("#qa-new textarea[name=q_en]");
+      if(words.length && !shown && (!q.value || q.dataset.auto)){ q.value = search.value; q.dataset.auto = "1"; q.dispatchEvent(new Event("input")); }
     };
     search.oninput = filter; filter();
   }
@@ -819,26 +856,63 @@ function bindGuide(parts){
   const pb = document.getElementById("print-binder");
   if(pb) pb.onclick=()=>{ printGuide(stId, qaOf(stId).filter(x=>x.state!=="open").map(x=>x.id)); gFlash = "The whole binder is printed: the contents and every sheet. Replace the old binder."; route(); };
   const nf = document.getElementById("qa-new");
+  document.querySelectorAll("[data-guide-lang]").forEach(b=>b.onclick=()=>{
+    gLang = b.dataset.guideLang;
+    const keep = {search:(search||{}).value||""};
+    if(nf){ keep.topic = nf.topic.value; keep.qs = Object.fromEntries(langsOf(stId).map(k=>[k, nf["q_"+k].value])); keep.tab = gLang; }
+    gDraft = keep; route(); gDraft = null;
+  });
+  const nLangs = langsOf(stId);
+  const nRead = ()=>Object.fromEntries(nLangs.map(k=>[k, nf["q_"+k].value.trim()]));
+  if(nf){
+    const sub = document.getElementById("qa-new-submit");
+    nf.querySelectorAll("[data-qn-lang]").forEach(b=>b.onclick=()=>{
+      nf.querySelectorAll("[data-qn-lang]").forEach(o=>{ const on = o===b; o.classList.toggle("on",on); o.setAttribute("aria-selected",on); });
+      nf.querySelectorAll("[data-qn-pane]").forEach(p=>p.hidden = p.dataset.qnPane!==b.dataset.qnLang);
+    });
+    // "Record the question" opens only once the question is written in at least one language.
+    nLangs.forEach(k=>nf["q_"+k].addEventListener("input",()=>{ sub.disabled = !Object.values(nRead()).some(Boolean); }));
+  }
   if(nf) nf.onsubmit=e=>{
-    e.preventDefault(); const q = nf.q.value.trim(), topic = nf.topic.value;
-    gDraft = {q, topic, search: (document.getElementById("qa-search")||{}).value||""};
-    if(q.length<8) return route("Describe the question (a few words at least).");
-    if(PRIVACY.test(q)) return route("Remove the name, shift or time: we record only the question itself.");
+    e.preventDefault(); const qs = nRead(), topic = nf.topic.value;
+    const tab = (nf.querySelector("[data-qn-lang].on")||{}).dataset?.qnLang;
+    gDraft = {qs, tab, topic, search: (document.getElementById("qa-search")||{}).value||""};
+    const filled = nLangs.filter(k=>qs[k]);
+    if(!filled.length) return route("Write the question in at least one language.");
+    // English is the working language: if the question was asked in another language, the English is its machine translation (for now a copy).
+    const q = qs.en || qs[filled[0]];
+    if(filled.some(k=>qs[k].length<8)) return route("Describe the question (a few words at least).");
+    if(filled.some(k=>PRIVACY.test(qs[k]))) return route("Remove the name, shift or time: we record only the question itself.");
     if(qaOf(stId).some(x=>x.q.toLowerCase()===q.toLowerCase())) return route("This question is already in the binder. Find it with the search.");
-    S.qa.push({id:S.nextQa++,station:stId,topic,q,a:"",state:"open",checkedBy:null,checkedAt:null});
+    const qtrans = Object.fromEntries(filled.filter(k=>k!=="en" && qs[k]!==autoTr(q,k)).map(k=>[k,qs[k]]));
+    S.qa.push({id:S.nextQa++,station:stId,topic,q,qtrans,a:"",state:"open",checkedBy:null,checkedAt:null});
     bump(station(stId).hall,"new"); save(); gDraft = null;
     gFlash = "Recorded. The question waits for the veteran: take it in the batch at the end of the shift, or at once together with the newcomer if they are standing without work."; route();
   };
   const af = document.getElementById("qa-answer");
   if(af){
-    document.getElementById("qa-hands").onclick=()=>{ document.getElementById("qa-a").value = HANDS; };
+    const langs = langsOf(stId), tabOn = ()=>(af.querySelector("[data-qa-lang].on")||{}).dataset?.qaLang || "en";
+    af.querySelectorAll("[data-qa-lang]").forEach(b=>b.onclick=()=>{
+      af.querySelectorAll("[data-qa-lang]").forEach(o=>{ const on = o===b; o.classList.toggle("on",on); o.setAttribute("aria-selected",on); });
+      af.querySelectorAll("[data-qa-pane]").forEach(p=>p.hidden = p.dataset.qaPane!==b.dataset.qaLang);
+    });
+    const others = langs.filter(k=>k!=="en");
+    document.getElementById("qa-hands").onclick=()=>{ af.a.value = HANDS; others.forEach(k=>{ af["t_"+k].value = autoTr(HANDS,k); af["t_"+k].dataset.auto = "1"; }); };
+    af.a.oninput=()=>others.forEach(k=>{ const t = af["t_"+k]; if(t.dataset.auto==="1") t.value = autoTr(af.a.value.trim(),k); });
+    others.forEach(k=>{ af["t_"+k].oninput=e=>{ e.target.dataset.auto = "0"; }; });
     af.onsubmit=e=>{
       e.preventDefault(); const x = S.qa.find(q=>q.id===+parts[3]); const a = af.a.value.trim();
-      gDraft = {a, role: af.role.value};
+      const trans = {}, qtrans = {}; others.forEach(k=>{ trans[k] = af["t_"+k].value.trim(); qtrans[k] = af["q_"+k].value.trim(); });
+      const qEn = af.q_en.value.trim();
+      gDraft = {a, qEn, role: af.role.value, trans, qtrans, tab: tabOn()};
+      if(qEn.length<8) return route("Describe the question in English (a few words at least).");
+      if(PRIVACY.test(qEn)) return route("Remove the name, shift or time from the question.");
+      if(qaOf(stId).some(y=>y!==x && y.q.toLowerCase()===qEn.toLowerCase())) return route("Another question in the binder already says this.");
       if(a.length<5) return route("Enter the veteran's answer.");
-      if(PRIVACY.test(a)) return route("Remove the name, shift or time from the answer.");
+      if(PRIVACY.test(a) || [...Object.values(trans),...Object.values(qtrans)].some(v=>PRIVACY.test(v))) return route("Remove the name, shift or time from the answer.");
       if(!af.ok.checked) return route("Tick that the answer was read back to the veteran and the veteran confirmed it.");
-      x.a = a; x.checkedBy = af.role.value; x.checkedAt = today(); x.state = "closed"; save(); gDraft = null;
+      x.q = qEn; x.a = a; x.trans = Object.fromEntries(Object.entries(trans).filter(([k,v])=>v && v!==autoTr(a,k)));
+      x.qtrans = Object.fromEntries(Object.entries(qtrans).filter(([k,v])=>v && v!==autoTr(x.q,k))); x.checkedBy = af.role.value; x.checkedAt = today(); x.state = "closed"; save(); gDraft = null;
       gFlash = `Answer saved. The question "${esc(x.q)}" is closed: print the sheet and the new contents page.`;
       location.hash = `#/station/${stId}/guide`;
     };
@@ -882,7 +956,7 @@ function route(err, form){
   let html;
   if(parts[0]==="halls") html = viewHalls();
   else if(parts[0]==="hall") html = viewHall(+parts[1]);
-  else if(parts[0]==="station" && parts[2]==="positions") html = viewPositions(+parts[1]);
+  else if(parts[0]==="station" && parts[2]==="workers") html = viewWorkers(+parts[1]);
   else if(parts[0]==="station" && parts[2]==="notes") html = viewNotes(+parts[1]);
   else if(parts[0]==="station" && parts[2]==="guide" && parts[3]==="review") html = viewReview(+parts[1], err);
   else if(parts[0]==="station" && parts[2]==="guide" && parts[3]) html = viewQa(+parts[1], +parts[3], err);
@@ -904,9 +978,9 @@ function bind(parts){
   const ef = document.getElementById("edit-form");
   if(ef) ef.onsubmit=e=>{
     e.preventDefault(); const c = cardByCode(parts[3]); const fd = new FormData(ef);
-    const steps = {}; for(const [k] of LANGS){ steps[k]=String(fd.get(k)).split("\n").map(x=>x.trim()).filter(Boolean); }
+    const langs = langsOf(c.station), steps = {...c.steps}; for(const k of langs){ steps[k]=String(fd.get(k)).split("\n").map(x=>x.trim()).filter(Boolean); }
     if(!steps.en.length) return route("The English instruction cannot be empty.");
-    if(LANGS.some(([k])=>steps[k].length!==steps.en.length)) return route("Every language must have as many steps as the English ("+steps.en.length+").");
+    if(langs.some(k=>steps[k].length!==steps.en.length)) return route("Every language must have as many steps as the English ("+steps.en.length+").");
     c.steps=steps; c.revision+=1; c.status="needs_replacement"; log(S,c,"needs_replacement",(openReqFor(c)||{}).id);
     save(); location.hash = `#/station/${c.station}/cards/${c.code}`;
   };
@@ -946,7 +1020,7 @@ function bind(parts){
 function printCard(c){
   if(!c || c.status==="needs_update") return;
   const s=station(c.station), b=board(c.board);
-  document.getElementById("print-area").innerHTML = `<div class="pc"><h1>${esc(c.title[lang])}</h1><div>${c.code} · ${esc(b.code)} · ${esc(s.name)} · Revision ${c.revision}</div><ol>${c.steps[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="foot">Printed ${esc(now())}. It hangs until a new revision arrives. Take the old card down and throw it away.</div></div>`;
+  document.getElementById("print-area").innerHTML = `<div class="pc"><h1>${esc(titleIn(c,lang))}</h1><div>${c.code} · ${esc(b.code)} · ${esc(s.name)} · Revision ${c.revision}</div><ol>${stepsIn(c,lang).map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="foot">Printed ${esc(now())}. It hangs until a new revision arrives. Take the old card down and throw it away.</div></div>`;
   window.print();
 }
 document.getElementById("reset").onclick=()=>{ S=seed(); save(); location.hash="#/halls"; route(); };
