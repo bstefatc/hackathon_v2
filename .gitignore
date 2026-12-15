@@ -3,3 +3,4 @@ _bmad-output/
 _bmad/custom/*.user.toml
 .DS_Store
 .idea/
+.bench_guide_data/
