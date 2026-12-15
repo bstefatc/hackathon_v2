@@ -1,0 +1,24 @@
+{
+  "status": "draft_pending_decision",
+  "value_weights": {
+    "business": 0.25,
+    "working_slice": 0.25,
+    "engineering": 0.25,
+    "ai_first": 0.25
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "status": "active",
+      "priority": "must",
+      "title": "Placeholder: populate from Decision 1 & 2 before running orchestrator",
+      "acceptance_check": "Replaced with numbered acceptance checks once team records decisions.md",
+      "value": {
+        "business": 5,
+        "working_slice": 5,
+        "engineering": 5,
+        "ai_first": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Persistent human review sign-off record.
+# Merged non-destructively into evidence/latest/ai-usage-log.md by process/evidence.py.
+# Replace PENDING_HUMAN_SIGNOFF with named review entries before running `orchestrator step rc`.
+
+status: PENDING_HUMAN_SIGNOFF
+reviews: []
+# Example entry once reviewed:
+# - date: "2026-12-16"
+#   reviewer: "Name"
+#   scope: "Phase 8 RC diff + sample PDFs + Tier 3 soak"
+#   human_check_notes: "Checked Stop Card block, <5 suppression, and PDF legibility."
+#   changes_made: "None (accepted as built)"

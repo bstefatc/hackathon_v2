@@ -3,3 +3,12 @@ _bmad-output/
 _bmad/custom/*.user.toml
 .DS_Store
 .idea/
+__pycache__/
+*.pyc
+.venv/
+.orchestrator/
+evidence/*
+!evidence/latest/
+!evidence/latest/**
+!evidence/human-signoff.yaml
+
