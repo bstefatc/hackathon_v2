@@ -12,11 +12,13 @@ What the demo is for, in five parts (who, why, hypothesis, fix, measure): [`app/
 
 A business proposal in the Gate 1 business statement format, built on the 10 December pack, was planned as `business-proposal.md`; it is not in this repo.
 
-Priority 1 business requirements (36 requirements, each marked done, partly or not built in the prototype, checked against the 10 December Gate 1 pack, [`gate-1-pack.md`](gate-1-pack.md), kept in this folder and not adopted by the team): [`priority_1/business_requirements.md`](priority_1/business_requirements.md).
+Priority 1 business requirements (36 requirements, each marked done, partly or not built in the prototype, checked against the 10 December Gate 1 pack, in Git at `git show 15161b1:prototype/gate-1-pack.md`, not adopted by the team): [`priority_1/business_requirements.md`](priority_1/business_requirements.md).
 
-Problem 2 of the business statement, repeat interruptions, is answered by the **station guide**: a printed binder of questions and answers at each station, kept by the hall's responsible, with a January review. Requirements, reasons and demo script: [`repeat_interruptions/business_requirements.md`](repeat_interruptions/business_requirements.md). Draft by Bohdan with Claude Code, 15 December 2026, not reviewed by the team. The guide is not yet in `domain-schema.sql`.
+The Gate 1 pack, rewritten on 15 December 2026 to say what this prototype does and which problems it answers (Claude Code, not reviewed by the team): [`gate-1-pack.md`](gate-1-pack.md).
 
-The data model is [`domain-schema.sql`](domain-schema.sql) (SQLite), drawn in [`domain-schema.png`](domain-schema.png): hall → station → position, and station → board → card → responsible.
+Problem 2 of the business statement, repeat interruptions, is answered by the **station guide**: a printed binder of questions and answers at each station, kept by the hall's responsible, with a January review. Requirements, reasons and demo script: [`repeat_interruptions/business_requirements.md`](repeat_interruptions/business_requirements.md). Draft by Bohdan with Claude Code, 15 December 2026, not reviewed by the team. The guide is in `domain-schema.sql` since 15 December 2026.
+
+The data model is [`domain-schema.sql`](domain-schema.sql) (SQLite), drawn in [`domain-schema.png`](domain-schema.png): hall → station → worker, station → board → card → responsible, and station → guide question. A station's cards and guide come in English and every language its workers read. Updated with the prototype by Claude Code, 15 December 2026, not reviewed by the team.
 
 ## The flow
 
@@ -97,8 +99,8 @@ All captures are 1280 px wide. Six screens also have a 390 px phone capture. Eve
 ## Open points for the team
 
 1. **Responsible is a role, not a name.** Described as a team decision of 14 December 2026, but not yet recorded: see [`decisions.md`](../decisions.md#to-confirm). The mockups showed a name on each station ("Responsible: Mira", in Ukrainian). The prototype shows only the role ("Responsible: setup technician") and stores no names, because Eira Lund accepted cards as "equipment, not elves" provided the owner is a role (`EIR-14`).
-2. **The "elves" and "surveys" tabs** on two of the mockups were not built. A list of individual elves runs into the rule that nothing tracks or ranks individual elves (company §6). Eira's first answer to storing which station each elf worked was no (`EIR-23`).
-3. **Positions.** Every paper card of a station is assumed to hang at every one of its positions. If cards hang at particular positions, the schema needs a card-to-position link.
+2. **Workers per station.** Since 15 December 2026 each station lists its workers: an ID, years of experience and the language they read, never a name. This is a list of individual elves, which runs into the rule that nothing tracks or ranks individual elves (company §6). Eira's first answer to storing which station each elf worked was no (`EIR-23`), Saga would not want Elf People to record which elf speaks which language (`SAG-36`), and Eira said an elf's prior seasons in front of a lead is not approved by default (`EIR-11`, group round). The "surveys" tab on the mockups was not built.
+3. **Workplaces.** Workers replaced positions in the schema. Every paper card of a station is still assumed to hang at every workplace, which is why STOP cards go up "at every position". If cards hang at particular workplaces, the schema needs a table for them.
 4. **No owner, no flow.** Two stations outside Electronics show "No responsible assigned". Nobody asked could name an owner of station cards today (`P-06`). The prototype shows the gap, but it cannot fill it.
 5. **A STOP card on every station.** Since 15 December the demo hangs a STOP card on every station, not only on hazardous ones, so the demo no longer marks which stations are hazardous. Whether a STOP card on a harmless station is worth the stopped work is not asked of anyone yet.
 6. **The STOP card on paper.** The demo assumes mechanics keep a stack of generic STOP cards, so a STOP card names no station's role to ask. STOP cards have to be at hand before a change arrives, and the night shift has to see them (`HAL-57`). The prototype has no night view.

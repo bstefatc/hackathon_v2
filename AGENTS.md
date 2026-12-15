@@ -11,7 +11,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | [`business-statement.md`](business-statement.md), [`technical-solution-overview.md`](technical-solution-overview.md) | The two Gate 1 documents due Monday 14 December 2026, 18:00 Kyiv. Current drafts: Bench Guide v3.2. | Yes. When the team decides, record the decision in `decisions.md` and replace the status line of both documents. |
 | [`decisions.md`](decisions.md) | Decisions the team has made, each with its date. | Yes, to record a decision the team made. |
 | [`knowledge/`](knowledge/README.md) | What the team knows: the findings table, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. | Yes, by the rules in its README. |
-| [`prototype/`](prototype/README.md) | The station-cards demo app, its screen captures, data model, priority 1 business requirements, and the unadopted 10 December Gate 1 pack. | Yes. |
+| [`prototype/`](prototype/README.md) | The station-cards demo app, its screen captures, data model, priority 1 business requirements, and the Gate 1 pack, rewritten on 15 December 2026 to match the prototype (unadopted). | Yes. |
 | [`review/`](review/README.md) | Review rounds and audits of the Gate 1 material. | Yes. |
 | [`sample_data/`](sample_data/) | The organisers' synthetic sample datasets, counted in the `DAT` findings. | No. |
 | `AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf` | The organisers' challenge pack. | No. |
@@ -57,7 +57,7 @@ Removed from the tree on 14 December 2026 and kept in Git at commit `09446be`: `
 
 IDs are never reused. A finding merged into another keeps its old ID in the kept row's `Absorbed IDs` cell; cite the kept ID.
 
-Older IDs are retired: challenges `C1` to `C17`, review questions `Q-01` to `Q-12`, ledger claims `C-01` to `C-29`. They survive only where they help someone find an old file in Git history: the "Formerly" lines and mapping tables in `problems.md`, and `prototype/gate-1-pack.md`, the 10 December pack kept as written. Do not use them in new text.
+Older IDs are retired: challenges `C1` to `C17`, review questions `Q-01` to `Q-12`, ledger claims `C-01` to `C-29`. They survive only where they help someone find an old file in Git history: the "Formerly" lines and mapping tables in `problems.md`, and the 10 December pack as written, in Git at `15161b1:prototype/gate-1-pack.md`. Do not use them in new text.
 
 ## Before talking to the stakeholder chat
 
