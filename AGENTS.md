@@ -65,3 +65,17 @@ The chat is shared by the team and read by the organisers, and each conversation
 ## History
 
 The layout before 11 December 2026 (`findings/` (in Git at `816b10b`), `evidence/` (in Git at `816b10b`), `docs/`) is in Git at commit `1c5ad16`. The layout before 14 December 2026 (`sources/` (in Git at `09446be`), `proposals/` (in Git at `09446be`), `process/` (in Git at `09446be`), `gate-1/` (in Git at `09446be`), `gate-1-candidates/` (in Git at `09446be`)) is in Git at commit `09446be`. `git show <commit>:<path>` prints an old file.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default roles, written on each issue's `Status:` line. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context, using the existing `docs/knowledge/glossary.md`. See `docs/agents/domain.md`.
