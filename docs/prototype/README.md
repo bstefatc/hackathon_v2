@@ -18,7 +18,7 @@ The Gate 1 pack, rewritten on 15 December 2026 to say what this prototype does a
 
 Problem 2 of the business statement, repeat interruptions, is answered by the **station guide**: a printed binder of questions and answers at each station, kept by the hall's responsible, with a January review. Requirements, reasons and demo script: [`repeat_interruptions/business_requirements.md`](repeat_interruptions/business_requirements.md). Draft by Bohdan with Claude Code, 15 December 2026, not reviewed by the team. The guide is in `domain-schema.sql` since 15 December 2026.
 
-The data model is [`domain-schema.sql`](domain-schema.sql) (SQLite), drawn in [`domain-schema.png`](domain-schema.png): hall → station → position → worker, station → board → card → responsible, and station → guide question. A station's cards and guide come in English and every language its workers read. Updated with the prototype by Claude Code, 15 December 2026, not reviewed by the team.
+The data model is [`domain-schema.sql`](domain-schema.sql) (SQLite), drawn in [`domain-schema.png`](domain-schema.png): hall → station → position → worker, station → board → card → responsible, and station → guide question. A station's cards and guide come in English and every language its placed elves read. A request names the cards that changed, and a worker gives an email or a postal address. Updated with the prototype by Claude Code, 15 December 2026, and again with a redrawn picture on 16 December 2026, not reviewed by the team.
 
 ## The flow
 

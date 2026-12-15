@@ -5,9 +5,14 @@
 -- docs/decisions.md for team decisions.
 --
 -- Updated 15 December 2026 by Claude Code to match docs/prototype/app (not reviewed by the team):
--- workers replace positions (positions came back the same day, holding workers), station languages come from the workers, card and guide text per
--- language, and the station guide (problem 2) with its hall-and-month counts.
---
+-- positions holding workers, station languages from the placed workers, card and guide text
+-- per language, and the station guide with its hall-and-month counts.
+-- Updated 16 December 2026 by Claude Code, at Bohdan's request, to match the app (not reviewed):
+-- a request names the cards that changed (change_request_card), a worker gives an email or a
+-- postal address, a new language at a station sends its current cards to paper replacement
+-- (trigger new_language_needs_replacement, card_history.language), the hall bell counts open
+-- requests by their cards, and the count of questionnaire answers (questionnaire_answers).
+
 -- Chain: hall -> station -> position -> worker, station -> board -> card -> responsible,
 -- and station -> guide question.
 --
@@ -18,7 +23,7 @@
 -- There is one factory, so it has no table (removed on 14 December 2026 at the team's request).
 --
 -- Flow (one card's status):
---   1. The mechanic changes a board at a station,
+--   1. The technician changes a board at a station,
 --      hangs a STOP card in place of each card
 --      the change affects, files the request
 --      (hall, station, board, those cards)       -> the cards ticked in the request
@@ -27,6 +32,9 @@
 --   2. The responsible updates the digital card  -> revision + 1, 'needs_replacement' (bell)
 --   3. Paper card replaced at the station, someone
 --      confirms it by hand                       -> 'current', the bell disappears
+--   An elf placed at the station reads a language
+--   nobody there read before                     -> its 'current' cards become
+--                                                   'needs_replacement', no new revision
 --
 -- 'needs_update' means a STOP card ("do not guess, ask <role>") hangs in place of the old
 -- card on every station; the request is not saved without that tick. A wrong card on a
@@ -184,6 +192,7 @@ CREATE TABLE card_history (
     revision          INTEGER NOT NULL,
     status            TEXT NOT NULL,              -- a card status
     change_request_id INTEGER REFERENCES change_request(id),
+    language          TEXT REFERENCES language(code),   -- the new language, when one arrived (R1-53)
     at                TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -279,6 +288,24 @@ BEGIN
     INSERT INTO card_history (card_id, revision, status) VALUES (NEW.id, NEW.revision, 'current');
 END;
 
+-- 4. An elf is placed in a position and reads a language nobody else placed at the station
+--    reads (English is always there): every current card needs paper in that language too
+--    (R1-53). Removing an elf changes no card (R1-54).
+CREATE TRIGGER new_language_needs_replacement
+AFTER UPDATE OF worker_id ON position
+WHEN NEW.worker_id IS NOT NULL
+ AND (SELECT language FROM worker WHERE id = NEW.worker_id) <> 'en'
+ AND NOT EXISTS (SELECT 1 FROM position p JOIN worker w ON w.id = p.worker_id
+                 WHERE p.station_id = NEW.station_id AND p.id <> NEW.id
+                   AND w.language = (SELECT language FROM worker WHERE id = NEW.worker_id))
+BEGIN
+    INSERT INTO card_history (card_id, revision, status, language)
+    SELECT id, revision, 'needs_replacement', (SELECT language FROM worker WHERE id = NEW.worker_id)
+    FROM card WHERE station_id = NEW.station_id AND status = 'current';
+    UPDATE card SET status = 'needs_replacement'
+    WHERE station_id = NEW.station_id AND status = 'current';
+END;
+
 -- The languages a station's cards and guide come in: English, and every language the elves
 -- in its positions read.
 CREATE VIEW station_language AS
@@ -302,8 +329,9 @@ FROM station s LEFT JOIN responsible r ON r.id = s.responsible_id;
 CREATE VIEW hall_tile AS
 SELECT h.id AS hall_id, h.name AS hall,
        (SELECT COUNT(DISTINCT cr.id) FROM change_request cr
-          JOIN card c ON c.board_id = cr.board_id AND c.station_id = cr.station_id
-          JOIN station s ON s.id = c.station_id
+          JOIN change_request_card rc ON rc.change_request_id = cr.id
+          JOIN card c ON c.id = rc.card_id
+          JOIN station s ON s.id = cr.station_id
          WHERE s.hall_id = h.id AND c.status <> 'current') AS bell,
        (SELECT COUNT(*) FROM guide_question q JOIN station s ON s.id = q.station_id
          WHERE s.hall_id = h.id AND q.state = 'open') AS yellow_bell
@@ -317,3 +345,7 @@ JOIN card c ON c.id = n.card_id
 JOIN station s ON s.id = c.station_id
 JOIN hall h ON h.id = s.hall_id
 GROUP BY h.id, n.month;
+
+-- How many elves have answered the questionnaire (R1-44): Santa sees this count only.
+CREATE VIEW questionnaire_answers AS
+SELECT COUNT(*) AS answers FROM worker WHERE contact_by IS NOT NULL;
