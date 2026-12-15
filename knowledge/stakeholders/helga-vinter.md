@@ -28,7 +28,7 @@ These are conditions, not an approval.
 
 ## Reactions to what she was shown
 
-In `HELGA-1` she was shown the [11 December description](../../sources/transcripts/design-review-description.md), plus two sentences on what an outside model would receive. Their exact wording is not in Git. She was told the model receives a veteran's unnamed answer and pages from The Hollow. The path that reads exit-survey comments and incident descriptions was not shown (`HEL-02`).
+In `HELGA-1` she was shown the 11 December description, `sources/transcripts/design-review-description.md` (in Git at `09446be`), plus two sentences on what an outside model would receive. Their exact wording is not in Git. She was told the model receives a veteran's unnamed answer and pages from The Hollow. The path that reads exit-survey comments and incident descriptions was not shown (`HEL-02`).
 
 ## Where her account is weak or conflicts
 

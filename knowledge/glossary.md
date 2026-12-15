@@ -1,6 +1,6 @@
 # Glossary
 
-Three short tables: NPE's own terms, plain-industry equivalents, and words this knowledge base uses in a fixed sense. The organisers' full glossary, with every term in the company context, is in [company.md](../sources/organisers/company.md) (company §9). This file lists only the terms the team uses.
+Three short tables: NPE's own terms, plain-industry equivalents, and words this knowledge base uses in a fixed sense. The organisers' full glossary, with every term in the company context, is in `sources/organisers/company.md` (in Git at `09446be`) (company §9). This file lists only the terms the team uses.
 
 ## NPE terms
 
@@ -57,7 +57,7 @@ The source column says where the term comes from. Terms marked "findings" are no
 
 ## Plain-industry equivalents
 
-For teammates who want to describe the problem without the theme. This mapping is another agent's analogy, taken from the earlier working brief (`docs/plain-enterprise-brief.md`, "Domain Translation Glossary"). It is not an organisers' document. Use the NPE names in anything the judges read.
+For teammates who want to describe the problem without the theme. This mapping is another agent's analogy, taken from the earlier working brief (`docs/plain-enterprise-brief.md` (in Git at `1c5ad16`), "Domain Translation Glossary"). It is not an organisers' document. Use the NPE names in anything the judges read.
 
 | NPE term | Plain-industry term |
 | --- | --- |
@@ -107,7 +107,7 @@ The columns of the findings table, the evidence-basis values and the strength gr
 | Group conversation | A session where several people answered, `ROUND-1` to `ROUND-3`. Weaker than a session with one speaker ("alone") |
 | Strength grade | How well a claim is supported, by where and how it was said. The grade names are defined in [README.md](README.md) |
 | Problem | A problem the team formulates from the findings, numbered `P-nn`, in [problems.md](problems.md) |
-| Reaction to a described proposal | A row where the person answered a proposal the team described to them on 11 December, not a finished design. The text shown is in [design-review-description.md](../sources/transcripts/design-review-description.md) |
+| Reaction to a described proposal | A row where the person answered a proposal the team described to them on 11 December, not a finished design. The text shown is in `sources/transcripts/design-review-description.md` (in Git at `09446be`) |
 | Open question | Something the team still needs to ask or check, because no finding or organisers' document answers it |
 | Gate | In [constraints.md](constraints.md), a decision someone at NPE must make or be consulted on before a proposal can go ahead |
 | Rule, position, refusal | In [constraints.md](constraints.md): a rule is written in an organisers' document; a position is one person's stated condition; a refusal is a person saying no to something |

@@ -26,22 +26,22 @@ Written by AI agents (Claude Opus, workflow gate1-review) on 14 December 2026 at
 
 ## How to read this
 
-- **H** Hub with Conflict Desk: two documents and proposal. [gate-1/business-statement.md](../gate-1/business-statement.md), [gate-1/technical-solution-overview.md](../gate-1/technical-solution-overview.md), [proposals/gate-1-hub-proposal.md](../proposals/gate-1-hub-proposal.md) (pull request 21, this branch).
-- **A** Bench Guide v3: one proposal file. [proposals/gate-1-bench-guide-zero-runtime-ai.md](../proposals/gate-1-bench-guide-zero-runtime-ai.md) (this branch, revised 13 December).
-- **B** Station Coach: one proposal file. [proposals/gate-1-station-coach.md](../proposals/gate-1-station-coach.md) (this branch, revised 13 December).
-- **C** Station Knowledge and Change Control: one proposal file. [proposals/gate-1-decision-proposal.md](../proposals/gate-1-decision-proposal.md) (this branch, revised 13 December).
+- **H** Hub with Conflict Desk: two documents and proposal. `gate-1/business-statement.md` (in Git at `09446be`), `gate-1/technical-solution-overview.md` (in Git at `09446be`), `proposals/gate-1-hub-proposal.md` (in Git at `09446be`) (pull request 21, this branch).
+- **A** Bench Guide v3: one proposal file. `proposals/gate-1-bench-guide-zero-runtime-ai.md` (in Git at `09446be`) (this branch, revised 13 December).
+- **B** Station Coach: one proposal file. `proposals/gate-1-station-coach.md` (in Git at `09446be`) (this branch, revised 13 December).
+- **C** Station Knowledge and Change Control: one proposal file. `proposals/gate-1-decision-proposal.md` (in Git at `09446be`) (this branch, revised 13 December).
 - **S** Starter Kit Studio, shown as ElfHub: two documents and prototype captures. opus-review-2/deliverables/01-business-statement.md and 02-technical-solution-overview.md (pull request 18), prototypes/ and prototypes_v2/ (pull request 20).
-- **V** Solution-neutral business statement v0.6: a statement naming no solution. [monday-14-docs/deliverables/01-business-statement.md](../monday-14-docs/deliverables/01-business-statement.md) (this branch).
+- **V** Solution-neutral business statement v0.6: a statement naming no solution. `monday-14-docs/deliverables/01-business-statement.md` (in Git at `09446be`) (this branch).
 
-S and R are not on this branch. A, B and C are the drafts that [proposals/option-scoring-13-december.md](../proposals/option-scoring-13-december.md) rated before their revision of 13 December; this file rates them as revised.
+S and R are not on this branch. A, B and C are the drafts that `proposals/option-scoring-13-december.md` (in Git at `09446be`) rated before their revision of 13 December; this file rates them as revised.
 
 ## 1. Gaps that most or all versions share
 
-**Nothing is adopted, signed or read by a person.** Every status line says the team has not reviewed the version, [proposals/README.md](../proposals/README.md) records no decision, and no row of [process/ai-usage-log.md](../process/ai-usage-log.md) names a teammate who signed it. This blocks Gate 1 for whichever version is chosen. All seven.
+**Nothing is adopted, signed or read by a person.** Every status line says the team has not reviewed the version, `proposals/README.md` (in Git at `09446be`) records no decision, and no row of `process/ai-usage-log.md` (in Git at `09446be`) names a teammate who signed it. This blocks Gate 1 for whichever version is chosen. All seven.
 
 **No working software for Thursday.** No version has the app its demo needs. A has 44 passing tests of its own schema, guard rules and offline-prep contract, and S has captures of a prototype whose source is in no pull request. Everything else is still to be built or, for R and V, not yet specified. All seven.
 
-**No elf uses the product.** The judged journey is an elf who starts with the problem and reaches a useful outcome ([process/deliverables.md](../process/deliverables.md)). In every version that names software, its user is staff; the elf is played by a teammate, drawn in a diagram, or absent. All seven.
+**No elf uses the product.** The judged journey is an elf who starts with the problem and reaches a useful outcome (`process/deliverables.md` (in Git at `09446be`)). In every version that names software, its user is staff; the elf is played by a teammate, drawn in a diagram, or absent. All seven.
 
 **No baseline for the outcome the brief asks for.** Bram said nobody writes shadowing hours down (BRA-24). The technician's tally has not arrived, and it does not separate routine questions from work that needs supervision (OQ-37, HAL-05). Santa said he has set no bar for evidence of savings (SAN-14). So no version can show the brief's outcome moving. All seven.
 

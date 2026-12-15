@@ -11,7 +11,7 @@
 
 Bench Guide v3.2 serves one **Electronics** hall: first-timers, moved returners, late starters, setup technicians, and hall leads. Electronics comes first because Bram singled out its soldering and test stations and 9 of 14 technicians are retirement-eligible over three seasons with departure dates unknown and no named successors.
 
-**Tue–Wed proof slice (aligned with [Business statement](business-statement.md)).** Python + SQLite (`STRICT`), bound to `127.0.0.1`, local PDF print, zero AI, zero network. Synthetic data only: 8–10 synthetic Electronics stations with an **invented** safety classification (stated openly as invented: nobody has a list yet), plus read-only imports from `sample_data/hollow_page_index.csv` and `hollow_page_texts.csv`. Reuses [`proposals/bench-guide-schema.sql`](proposals/bench-guide-schema.sql) and the 44 passing tests. Draft-A [`tools/offline_prep/`](tools/offline_prep/prep_contract.py) is unused.
+**Tue–Wed proof slice (aligned with [Business statement](business-statement.md)).** Python + SQLite (`STRICT`), bound to `127.0.0.1`, local PDF print, zero AI, zero network. Synthetic data only: 8–10 synthetic Electronics stations with an **invented** safety classification (stated openly as invented: nobody has a list yet), plus read-only imports from `sample_data/hollow_page_index.csv` and `hollow_page_texts.csv`. Reuses `proposals/bench-guide-schema.sql` (in Git at `09446be`) and the 44 passing tests (not run on this branch; `tests/` and `process/` are removed here, in Git at `09446be`). Draft-A `tools/offline_prep/` (in Git at `09446be`, file `prep_contract.py`) is unused.
 
 **Demo journey (~5 min, 6 steps):**
 1. *Author and verify with optional Hollow source:* Technician picks a synthetic station and links a Hollow page by hand. Deterministic labels flag placeholders and three conflicting FORGE versions. Technician writes station steps and verifies by running the station → `ST-07 · Rev A`, date, role.
@@ -19,7 +19,7 @@ Bench Guide v3.2 serves one **Electronics** hall: first-timers, moved returners,
 3. *Revision seen, changes and withdrawal:* The technician marks "revision seen" on `ST-07`, because no upstream notice is known and the bench hears first. `Rev A` becomes superseded, and the card and the Change strip go on the lead's handover list. Because `ST-07` is a safety station, it shows its Stop Card until `Rev B` is verified. Separately, the shift lead pulls a wrong card (team proposal). Hook free → technician hangs verified `Rev B` at once; old `Rev A` spare logs as *unrecovered*, not blocking.
 4. *October hold with no verifier:* Safety station with no free verifier shows the Stop Card (*"This station is not checked right now. Do not start it. Call the shift lead."*) and the app blocks any unverified print.
 5. *Hall-level metrics:* Show weekly S2 coverage (verified current, active Stop Card, unchecked), revision-history share, the hall median of days from revision seen to verified card, and total bench card-session hours for the hall, with `< 5` and single-tech/shift suppression.
-6. *AI-first delivery (~45 s):* Run `python3 -B -m process.ci`, show runtime isolation (`127.0.0.1`, `AF-E4`), and show a live catch (`check.py` rejecting a fabricated ID or `AF-E5` killing a mutant).
+6. *AI-first delivery (~45 s):* Run `python3 -B -m process.ci` (`process/` is not on this branch; in Git at `09446be`), show runtime isolation (`127.0.0.1`, `AF-E4`), and show a live catch (`check.py` rejecting a fabricated ID or `AF-E5` killing a mutant).
 
 ## 2. Architecture
 
@@ -45,17 +45,17 @@ flowchart LR
 
 | Component | Verified in Git (14 Dec) | Built Tue–Wed |
 | --- | --- | --- |
-| **Schema** | [`bench-guide-schema.sql`](proposals/bench-guide-schema.sql): 25 `STRICT` tables, 1 view, 16 triggers | Tue AM delta patches + `ALLOWED_SCHEMA` |
-| **Hall-office app** | None (`app/` absent) | Loopback app, Hollow import, PDF prints, weekly report |
-| **Draft-A prep** | `tools/offline_prep/` (**unused in v3.2**) | Retire or remove if agreed |
-| **CI & tests** | [`check.py`](process/check.py), [`guard.py`](process/guard.py), [`ci.py`](process/ci.py), [`test_ai_failures.py`](tests/ai_failures/test_ai_failures.py): **44 passing tests** | Wire `AF-E4` to `app/`, label tests, `AF-R1`/`R3`–`R8`, G2 isolation |
-| **Fixtures** | `sample_data/` (6 CSVs), [`ai-usage-log.md`](process/ai-usage-log.md) | 8–10 synthetic stations (invented safety class), 2nd-hall DB |
+| **Schema** | `bench-guide-schema.sql` (in Git at `09446be`, under `proposals/`): 25 `STRICT` tables, 1 view, 16 triggers | Tue AM delta patches + `ALLOWED_SCHEMA` |
+| **Hall-office app** | None on this branch (`app/` is not in the tree; its source is on `develop-vox`) | Loopback app, Hollow import, PDF prints, weekly report |
+| **Draft-A prep** | `tools/offline_prep/` (in Git at `09446be`; **unused in v3.2**) | Retire or remove if agreed |
+| **CI & tests** | `check.py`, `guard.py`, `ci.py`, `test_ai_failures.py` (in Git at `09446be`, under `process/` and `tests/`; not on this branch, so not run here): **44 passing tests** (claimed, not re-run) | Wire `AF-E4` to `app/`, label tests, `AF-R1`/`R3`–`R8`, G2 isolation |
+| **Fixtures** | `sample_data/` (6 CSVs), `ai-usage-log.md` (in Git at `09446be`, under `process/`) | 8–10 synthetic stations (invented safety class), 2nd-hall DB |
 
 ## 3. Data Model Delta, Source Labels, Roles and Security
 
 ### Data model delta vs. v3.1 schema
 
-We keep [`proposals/bench-guide-schema.sql`](proposals/bench-guide-schema.sql) unchanged today (25 `STRICT` tables, `issuable` view, 16 triggers, `one_live_edition`, zero `elf` tables under `AF-E3`). Tue AM adds six changes (+ `ALLOWED_SCHEMA` updates):
+We keep `proposals/bench-guide-schema.sql` (in Git at `09446be`) unchanged today (25 `STRICT` tables, `issuable` view, 16 triggers, `one_live_edition`, zero `elf` tables under `AF-E3`). Tue AM adds six changes (+ `ALLOWED_SCHEMA` updates):
 
 1. **Hollow table and page-to-station link:** Read-only `hollow_page(page_id, title, owner, last_edited, text, labels_json)` + nullable `hollow_page_id` on `card_version`, plus `card_version.body` for technician-authored steps.
 2. **Revision code and date:** Human-readable `rev_code` (`Rev A`, `Rev B`, `Rev C`) and ISO `verified_date` on `edition`/`card_version` beside verifier role.
@@ -81,25 +81,25 @@ No shared IT accounts (open to IT, the Works Council and Helga). Personal IT log
 - **Zero elf data:** Zero `elf` tables (`AF-E3`); role fields never appear in hall reports.
 - **Council suppression:** Shown hall-only card counts (no names, roles, shifts, or durations), the Works Council's representative called them an equipment/hall record and *"wouldn't open with 'no'"*, pending Council review (her view, not approval). Weekly exports suppress `< 5` cells (proposed floor), complementary counts, and single-tech/shift units, export weekly snapshots only (`AF-R8`), and ban hall-vs-hall people verdicts or *"whose station?"* queries.
 - **Data protection (Helga Vinter):** All NPE data stays in the data centre. Require **Helga's written approval** before any export and her **written view** on wiki text and roles before real data. Pip's later account, which ties the approval to family data, does not waive it for other text.
-- **G2 gate:** Static checks pass today; claim **G2 only after Wednesday's runtime isolation tests** (`127.0.0.1` bind, blocked egress, `AF-E4` on `app/`, `AF-R8` suppression) pass.
+- **G2 gate:** Static checks are not run on this branch (`process/` is removed here; in Git at `09446be`); claim **G2 only after Wednesday's runtime isolation tests** (`127.0.0.1` bind, blocked egress, `AF-E4` on `app/`, `AF-R8` suppression) pass.
 
 ## 4. How We Use AI to Deliver (AI-First Execution)
 
-We satisfy *AI-first execution* inside engineering delivery—requirements, design, build, test, and review—while keeping the hall tool zero-AI. Interventions live in [`process/ai-usage-log.md`](process/ai-usage-log.md).
+We satisfy *AI-first execution* inside engineering delivery—requirements, design, build, test, and review—while keeping the hall tool zero-AI. Interventions live in `process/ai-usage-log.md` (in Git at `09446be`).
 
-- **Requirements & discovery:** Under [`interviewing.md`](process/interviewing.md) and [`posting-with-an-agent.md`](process/posting-with-an-agent.md), a supervised browser agent (`flash`) synced 7 unrecorded 12 Dec sessions (36 answers) before posting 4 targeted 13 Dec solo checks, preventing duplicates. Claude + [`check.py`](process/check.py) reconciled 3 conflicting evidence bases against transcripts (41 fixed, 19 added, old IDs retired; **team-reviewed 11 Dec**). Every Gate 1 draft gets cross-vendor blind reviews (Claude, GPT-6.3 Astra, Gemini 4 Neon).
+- **Requirements & discovery:** Under `process/interviewing.md` (in Git at `09446be`) and `process/posting-with-an-agent.md` (in Git at `09446be`), a supervised browser agent (`flash`) synced 7 unrecorded 12 Dec sessions (36 answers) before posting 4 targeted 13 Dec solo checks, preventing duplicates. Claude + `check.py` (in Git at `09446be`) reconciled 3 conflicting evidence bases against transcripts (41 fixed, 19 added, old IDs retired; **team-reviewed 11 Dec**). Every Gate 1 draft gets cross-vendor blind reviews (Claude, GPT-6.3 Astra, Gemini 4 Neon).
 - **Design & critique:** Three GPT-6.3 Astra workers + Gemini 4 Neon devil's advocate scored and rejected six runtime-AI tasks on accountability, hosting, and charter grounds. An independent Gemini critic killed HR/survey analytics; GPT-6.3 Astra caught 4 overstatements and reproduced 2 live SQLite defects (`card_translation` digest, `HOOK`/`SPARE`). Blind grilling caught 33 claim slips (`AF-E6`) and cut ~35–40% prose; a 6-worker PR #11 audit caught confidentiality leaks across 11 ancillary files and safety-clause loss (`AF-E2`, `AF-R2`).
-- **Build & test:** AI pair-programming builds `app/`, schema patches, and PDF prints under `AF-E3`/`AF-E4`. GPT-6.3 Astra authored [`test_ai_failures.py`](tests/ai_failures/test_ai_failures.py) blind to [`guard.py`](process/guard.py), catching a Python 3.11 `ImportError` (`AbstractSet`) and `## P-nn` heading drift cold; [`ci.py`](process/ci.py) runs all 44 tests including `AF-E5` mutation kills (7 guards + K4 trigger).
-- **Human gates:** [`check.py`](process/check.py) blocks fabricated or absorbed IDs and broken links; humans verify transcript support, approve every chat post (`AGENTS.md`), review every PR, and sign off [`ai-usage-log.md`](process/ai-usage-log.md) (row 1 reviewed; rows 2–8 pending; adoption needs a dated entry in [`proposals/README.md`](proposals/README.md)).
+- **Build & test:** AI pair-programming builds `app/`, schema patches, and PDF prints under `AF-E3`/`AF-E4`. GPT-6.3 Astra authored `test_ai_failures.py` (in Git at `09446be`, under `tests/`) blind to `guard.py` (in Git at `09446be`), catching a Python 3.11 `ImportError` (`AbstractSet`) and `## P-nn` heading drift cold; `ci.py` (in Git at `09446be`; not run on this branch) runs all 44 tests including `AF-E5` mutation kills (7 guards + K4 trigger).
+- **Human gates:** `check.py` (in Git at `09446be`; not run on this branch) blocks fabricated or absorbed IDs and broken links; humans verify transcript support, approve every chat post (`AGENTS.md`), review every PR, and sign off `ai-usage-log.md` (in Git at `09446be`) (row 1 reviewed; rows 2–8 pending; adoption needs a dated entry in `proposals/README.md`, in Git at `09446be`).
 
 ## 5. AI Failure Scenarios and Testing (G3 Gate)
 
-**Zero product AI removes runtime AI failures by design:** no hallucinated instruction can reach a bench because no AI runs in floor or office tools, enforced in CI by `AF-E4`. Gate G3 tests **delivery-AI failures** plus deterministic app invariants; `AF-E5` fails CI if guards are disabled.
+**Zero product AI removes runtime AI failures by design:** no hallucinated instruction can reach a bench because no AI runs in floor or office tools, enforced in CI by `AF-E4` (CI is not run on this branch). Gate G3 tests **delivery-AI failures** plus deterministic app invariants; `AF-E5` fails CI if guards are disabled.
 
-| Delivery-AI / safety failure | Guard | Test / control | Status |
+| Delivery-AI / safety failure | Guard | Test / control | Status (**CI** rows: not run on this branch; `process/` and `tests/` are in Git at `09446be`) |
 | --- | --- | --- | --- |
-| AI invents ID, fact, or link | ID/link checker + citation linter + human check | `check.py`, `AF-E1` | **CI**; human per PR |
-| AI claims stakeholder approval | Claim linter + Rule 5 review grep | `AF-E6` | **CI** (point to `gate-1/*.md`) |
+| AI invents ID, fact, or link | ID/link checker + citation linter + human check | `check.py` (in Git at `09446be`), `AF-E1` | **CI**; human per PR |
+| AI claims stakeholder approval | Claim linter + Rule 5 review grep | `AF-E6` | **CI** (point to `gate-1/*.md`, in Git at `09446be`) |
 | AI adds AI SDK, egress, or table | AST/manifest/URL scan (`AF-E4`), allowlist (`AF-E3`), unused-prep firewall (`AF-E7`), egress test | `AF-E3`, `AF-E4`, `AF-E7`, isolation | `AF-E3`/`E7` **CI**; `AF-E4` fixture **CI** (`app/` Tue); runtime Wed AM |
 | Weak AI tests / disabled guards | Mutation harness disables 7 guards + drops K4 trigger | `AF-E5` | **CI** (44 passing) |
 | AI leaks confidential remark | Zero-echo scanner (SHA-256 trigram digests + synthetic markers) | `AF-E2` | **CI** |
@@ -112,7 +112,7 @@ We satisfy *AI-first execution* inside engineering delivery—requirements, desi
 - **Tue AM:** Schema delta patches + `ALLOWED_SCHEMA`; read-only Hollow CSV import + deterministic source labels; 8–10 synthetic Electronics stations (invented safety class).
 - **Tue PM:** Loopback `app/` (author/verify, PDF prints for Card/Stop/Walk/Change strip, the lead's walk copy with the welcome prompt, revision seen → superseded → handover list, withdrawal + unrecovered spares, October Stop Card hold, card-session minutes, suppressed weekly report); `AF-R1`, `AF-R3`–`AF-R8`; tests that a superseded edition is never issuable and that `card_session` has no station, role or person column.
 - **Wed AM:** Wire `AF-E4` to `app/`; **runtime isolation tests (G2)**; second-hall separate DB fixture; retire/remove unused `tools/offline_prep/` if agreed.
-- **Wed PM:** Curveball buffer; rehearse all 6 demo steps + 45 s AI-delivery proof (`check.py` / `AF-E5`).
+- **Wed PM:** Curveball buffer; rehearse all 6 demo steps + 45 s AI-delivery proof (`check.py`, in Git at `09446be` / `AF-E5`).
 
 **Roles (3–4):** (1) *Hall-Office App & PDF Prints*; (2) *SQLite Schema, Guardrails & Isolation*; (3) *Hollow Rules, QA & Demo*; (4) *Governance & Product* (shared if 3).
 

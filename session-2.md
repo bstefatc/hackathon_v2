@@ -1,6 +1,6 @@
 # Session 2 handoff
 
-Supersedes session-1.md.
+Supersedes session-1.md, which is removed from this branch (in Git at `88834fe`).
 
 ## Context
 
@@ -8,7 +8,7 @@ This is Candy Cane Crew's repo for the AI Hackathon vol 2, Challenge F, "Elf onb
 
 [AGENTS.md](AGENTS.md) holds the repo rules. The main ones are one fact in one place, nothing written as approved, the scope limit carried with every claim, and never repeating the `HAL-43` confidence. The user writes in Ukrainian; answer in Ukrainian. Interface copy is Ukrainian and documents are English.
 
-The demo app is [prototype/app/index.html](prototype/app/index.html). It is one HTML file with no build step and its state in `localStorage`; **Скинути демо** in the footer restores the seed. It has two parts:
+The demo app is [prototype/app/index.html](prototype/app/index.html). It is one HTML file with no build step and its state in `localStorage`; **Reset demo** in the footer restores the seed. It has two parts:
 - the **station-card flow** (problem 1, wrong cards: `P-06`), which this session reworked;
 - the **station guide** (problem 2, repeat interruptions: `P-05`, `P-07`), committed in `c853a7f`.
 
@@ -16,14 +16,14 @@ The demo app is [prototype/app/index.html](prototype/app/index.html). It is one 
 
 Branch `gitlab-main`, last commit `c853a7f` ("Prototype: station guide for repeat interruptions"). **Nothing from session 2 is committed.** Modified files:
 
-- [prototype/app/index.html](prototype/app/index.html): the card-flow changes below. The storage key is now `npe-cardflow-v8`.
+- [prototype/app/index.html](prototype/app/index.html): the card-flow changes below. The storage key is now `npe-cardflow-v14`.
 - [prototype/README.md](prototype/README.md): the flow table, screens table, "What was checked" and open points 5, 6, 9 and the new 10.
 - [prototype/app/README.md](prototype/app/README.md): the hypothesis and the "what we heard → what the demo does" table.
 - [prototype/domain-schema.sql](prototype/domain-schema.sql): `hazard`, `interim_up` and `review_due` were dropped with their triggers, and `change_request.station_id` was added. It loads cleanly with `sqlite3 :memory: < prototype/domain-schema.sql`.
 - [prototype/priority_1/business_requirements.md](prototype/priority_1/business_requirements.md): R1-08 is rewritten for the STOP card, and R1-06 and R1-31 are now "Not done", with the reasons.
-- `session-1.md` (untracked) is stale. It describes a tally-based design that `c853a7f` replaced with the station guide. Its workflow `.claude/workflows/interruptions-web.js` no longer exists.
+- `session-1.md` (tracked; removed from this branch, in Git at `88834fe`) is stale. It describes a tally-based design that `c853a7f` replaced with the station guide. Its workflow `.claude/workflows/interruptions-web.js` no longer exists.
 
-`decisions.md` does not exist, so no team decision is recorded.
+`decisions.md` now exists on this branch and records no team decision yet.
 
 ## Settled decisions
 
@@ -75,5 +75,5 @@ Screenshots of the Запити form looked right.
    ```bash
    git diff --stat && git status --short
    ```
-3. Decide with the user whether to delete or replace the stale `session-1.md`.
+3. Decide with the user whether to delete or replace the stale `session-1.md` (already removed from this branch; in Git at `88834fe`).
 4. Optionally, retake the captures in `prototype/screens/` (1280 px and 390 px), and bring the Gate 1 documents in line with the three-status, STOP-card and per-station flow.

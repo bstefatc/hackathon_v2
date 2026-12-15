@@ -17,7 +17,7 @@ Review rounds on the proposals in `monday-14-docs/` (removed from the tree; in G
 | [`review-round-1.md`](review-round-1.md) | Snapshot of the first v0.2 drafts. Ten findings (R1-01..R1-10) to carry forward, plus a verdict per artifact. |
 | [`review-round-2.md`](review-round-2.md) | Re-check of every round 1 finding against the current drafts (Resolved / Partial / Open), plus new findings under "Standards" and "Spec". |
 
-The files do not record their author. Their own text labels the verdicts as AI interpretation. A person on the team should confirm which findings they accept. The only edit made to these two files is that links were repointed to the new folder layout; links to local-only sources (`inputs/raw/...`, project files) are shown as plain text because those files are not in this PR.
+The files do not record their author. Their own text labels the verdicts as AI interpretation. A person on the team should confirm which findings they accept. The only edit made to these two files is that links to removed folders are now plain text with a pointer to commit `09446be`; links to local-only sources (`inputs/raw/...`, project files) are shown as plain text because those files are not in this PR.
 
 ## Verdicts at a glance
 
@@ -28,7 +28,7 @@ The files do not record their author. Their own text labels the verdicts as AI i
 | Gate B (Technical Solution Overview) | **Hold** | **Hold** |
 | Before sharing | Fix the privacy finding R1-08 | Hold the broad pack until R1-08 is fixed |
 
-Round 2 outcome on the ten round 1 findings: 8 partial, 2 open (R1-02 comparable baseline, R1-08 confidential material in review notes). **R1-08 has since been fixed** in `monday-14-docs/discovery/consistency-check.md` and `option-assessment.md`; the redaction was checked with a text search across the pack. Nobody else has re-reviewed that fix yet.
+Round 2 outcome on the ten round 1 findings: 8 partial, 2 open (R1-02 comparable baseline, R1-08 confidential material in review notes). **R1-08 has since been fixed** in `monday-14-docs/discovery/consistency-check.md` and `option-assessment.md` (in Git at `09446be`); the redaction was checked with a text search across the pack. Nobody else has re-reviewed that fix yet.
 
 ## What decides Gate A and Gate B, per round 2
 

@@ -6,7 +6,7 @@ A working prototype of the team's four mockups of 14 December 2026: halls, then 
 
 ## How to open it
 
-Open [`app/index.html`](app/index.html) in a browser. It is one file with no build step, no server and no network calls. State is kept in the browser's `localStorage`. **Reset demo** in the footer restores the starting data. If the browser blocks storage, the app still runs, and its state lasts until the page is reloaded.
+Open [`app/index.html`](app/index.html) in a browser. It is one file with no build step, no server and no API or backend calls; the page loads Google Fonts. State is kept in the browser's `localStorage`. **Reset demo** in the footer restores the starting data. If the browser blocks storage, the app still runs, and its state lasts until the page is reloaded.
 
 What the demo is for, in five parts (who, why, hypothesis, fix, measure): [`app/README.md`](app/README.md).
 
@@ -98,7 +98,7 @@ All captures are 1280 px wide. Six screens also have a 390 px phone capture. Eve
 
 ## Open points for the team
 
-1. **Responsible is a role, not a name.** Described as a team decision of 14 December 2026, but not yet recorded: see [`decisions.md`](../decisions.md#to-confirm). The mockups showed a name on each station ("Responsible: Mira", in Ukrainian). The prototype shows only the role ("Responsible: setup technician") and stores no names, because Eira Lund accepted cards as "equipment, not elves" provided the owner is a role (`EIR-14`).
+1. **Responsible is a role, not a name.** Described as a team decision of 14 December 2026, but not yet recorded: see [`decisions.md`](../decisions.md). The mockups showed a name on each station ("Responsible: Mira", in Ukrainian). The prototype shows only the role ("Responsible: setup technician") and stores no names, because Eira Lund accepted cards as "equipment, not elves" provided the owner is a role (`EIR-14`).
 2. **Workers per station.** Since 15 December 2026 each station lists its workers: an ID, years of experience and the language they read, never a name. This is a list of individual elves, which runs into the rule that nothing tracks or ranks individual elves (company §6). Eira's first answer to storing which station each elf worked was no (`EIR-23`), Saga would not want Elf People to record which elf speaks which language (`SAG-36`), and Eira said an elf's prior seasons in front of a lead is not approved by default (`EIR-11`, group round). The "surveys" tab on the mockups was not built.
 3. **Workplaces.** Workers replaced positions in the schema. Every paper card of a station is still assumed to hang at every workplace, which is why STOP cards go up "at every position". If cards hang at particular workplaces, the schema needs a table for them.
 4. **No owner, no flow.** Two stations outside Electronics show "No responsible assigned". Nobody asked could name an owner of station cards today (`P-06`). The prototype shows the gap, but it cannot fill it.

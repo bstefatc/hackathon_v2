@@ -1,6 +1,6 @@
 # Station cards: the demo application
 
-> **Status:** draft by Claude Code, 14 December 2026, for the demo of [`index.html`](index.html). The team has not reviewed it. It describes a prototype built from the team's mockups, on invented data. No stakeholder has approved it. The only team decision behind it is that whoever answers for a card is a role, not a named elf ([`decisions.md`](../../decisions.md#to-confirm): described as a team decision of 14 December 2026 but not yet recorded).
+> **Status:** draft by Claude Code, 14 December 2026, for the demo of [`index.html`](index.html). The team has not reviewed it. It describes a prototype built from the team's mockups, on invented data. No stakeholder has approved it. The only team decision behind it is that whoever answers for a card is a role, not a named elf ([`decisions.md`](../../decisions.md): described as a team decision of 14 December 2026 but not yet recorded).
 
 ## Who has the problem
 

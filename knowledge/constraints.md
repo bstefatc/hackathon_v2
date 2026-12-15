@@ -1,6 +1,6 @@
 # Constraints
 
-What any proposal for Challenge F must respect: the dates that bound the work, who must approve or be consulted, the written rules, and the conditions stakeholders stated. Figures are in [numbers.md](numbers.md) and terms in [glossary.md](glossary.md). How findings, sessions, evidence bases and strength grades are defined is in [README.md](README.md). Where a row is a reaction to a proposal described on 11 December, the exact text shown is in [design-review-description.md](../sources/transcripts/design-review-description.md).
+What any proposal for Challenge F must respect: the dates that bound the work, who must approve or be consulted, the written rules, and the conditions stakeholders stated. Figures are in [numbers.md](numbers.md) and terms in [glossary.md](glossary.md). How findings, sessions, evidence bases and strength grades are defined is in [README.md](README.md). Where a row is a reaction to a proposal described on 11 December, the exact text shown is in `sources/transcripts/design-review-description.md` (in Git at `09446be`).
 
 Read the citations with these limits in mind.
 

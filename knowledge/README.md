@@ -14,7 +14,7 @@ Everything the team knows about North Pole Enterprises and Challenge F, in one p
 | [`glossary.md`](glossary.md) | NPE's terms, their plain-industry equivalents, and the words this folder uses in a fixed sense. |
 | [`stakeholders/`](stakeholders/README.md) | One profile per person: what they own, what they see going wrong, what they refuse, what they need to see. |
 
-The verbatim material these files rest on (the organisers' documents and the interview transcripts) was in `sources/`, removed from the tree on 14 December 2026; read it with `git show 09446be:sources/README.md`.
+The verbatim material these files rest on (the organisers' documents and the interview transcripts) was in `sources/` (in Git at `09446be`), removed from the tree on 14 December 2026; read it with `git show 09446be:sources/README.md`.
 
 ## The findings table
 
@@ -29,7 +29,7 @@ The verbatim material these files rest on (the organisers' documents and the int
 | Finding | What the person said or saw, in the team's words, with short quotes where the wording matters. No advice and no conclusions of ours. |
 | Evidence basis | How the speaker knows it. See the list below. |
 | Scope or limitation | What the statement cannot establish: one person, one shift, an estimate, a question that carried the answer, a later contradiction. This cell matters as much as the Finding cell. Quote a finding without its limit and you have overstated it. |
-| Session, Answer turns | Where it was said. `ROUND-2` with `T31` is the reply to question 31 of that conversation. Session keys are in `sessions.csv`. For a `DATA-*` session the turn is the section label (`A1` to `E4`) in the output of `process/sample_data_stats.py`. |
+| Session, Answer turns | Where it was said. `ROUND-2` with `T31` is the reply to question 31 of that conversation. Session keys are in `sessions.csv`. For a `DATA-*` session the turn is the section label (`A1` to `E4`) in the output of `process/sample_data_stats.py` (in Git at `09446be`; not in this tree). |
 | Also said in | Other sessions and turns where the same speaker said the same thing. Filled when a later repeat was merged into this row. |
 | Absorbed IDs | IDs of rows merged into this one. An absorbed ID is retired: cite the kept ID. |
 
@@ -50,7 +50,7 @@ Evidence basis values:
 | Operational constraint | is saying what cannot be done, and when. |
 | Evidence gap | could not say. The row records that the person who should know does not. |
 | Host guidance | is the chat's host answering out of character. |
-| Team measurement | is the team itself, counting an organisers' sample dataset with `process/sample_data_stats.py`. Used only on `DAT` rows. Nobody at NPE gave the figure. |
+| Team measurement | is the team itself, counting an organisers' sample dataset with `process/sample_data_stats.py` (in Git at `09446be`; not in this tree). Used only on `DAT` rows. Nobody at NPE gave the figure. |
 
 ## How strong a claim is
 
@@ -82,13 +82,13 @@ Three things weaken a row whatever its grade, and the limitation cell says when 
 
 ## What has a transcript and what does not
 
-Sessions up to `ROUND-3`, and the seventeen sessions from 12:36 on 11 December (`EIR-5`, `MIX-2`, `MIX-3`, `HOST-3`, `EIR-6`, `HOST-4`, `BRA-5`, `SAG-5`, `SAN-3`, `HAL-5`, `PIP-4`, `MIR-5`, `EIR-7`, `HAL-6`, `PIP-5`, `SAN-4`, `SAG-6`), have verbatim transcripts under `sources/transcripts/` (in Git at commit `09446be`). Twenty short sessions held on the evening of 10 December and the morning of 11 December (`HAL-2` to `HAL-4`, `SAG-2` to `SAG-4`, `MIR-2` to `MIR-4`, `BRA-2` to `BRA-4`, `PIP-2`, `PIP-3`, `EIR-2` to `EIR-4`, `SAN-2`, `HELGA-1`, `HOST-2`) do not. For those, the findings rows are the only record in Git and the exact wording is in the signed-in team history of the chat. Never shorten those rows.
+Sessions up to `ROUND-3`, and the seventeen sessions from 12:36 on 11 December (`EIR-5`, `MIX-2`, `MIX-3`, `HOST-3`, `EIR-6`, `HOST-4`, `BRA-5`, `SAG-5`, `SAN-3`, `HAL-5`, `PIP-4`, `MIR-5`, `EIR-7`, `HAL-6`, `PIP-5`, `SAN-4`, `SAG-6`), have verbatim transcripts under `sources/transcripts/` (in Git at `09446be`). Twenty short sessions held on the evening of 10 December and the morning of 11 December (`HAL-2` to `HAL-4`, `SAG-2` to `SAG-4`, `MIR-2` to `MIR-4`, `BRA-2` to `BRA-4`, `PIP-2`, `PIP-3`, `EIR-2` to `EIR-4`, `SAN-2`, `HELGA-1`, `HOST-2`) do not. For those, the findings rows are the only record in Git and the exact wording is in the signed-in team history of the chat. Never shorten those rows.
 
-On 11 December the 44 rows citing `ROUND-2` and `ROUND-3` were checked against the transcripts: 41 were corrected and 19 statements nobody had recorded were added. Rows from the earlier sessions (`before-round-1.md` and `ROUND-1`) had a lighter check the same day: every answer was checked for coverage, which added 19 rows, and every direct quote was matched to its answer, but the paraphrased rows were not re-audited one by one. Rows from the 21 sessions without a transcript cannot be checked in Git at all.
+On 11 December the 44 rows citing `ROUND-2` and `ROUND-3` were checked against the transcripts: 41 were corrected and 19 statements nobody had recorded were added. Rows from the earlier sessions (`sources/transcripts/before-round-1.md` (in Git at `09446be`) and `ROUND-1`) had a lighter check the same day: every answer was checked for coverage, which added 19 rows, and every direct quote was matched to its answer, but the paraphrased rows were not re-audited one by one. Rows from the 21 sessions without a transcript cannot be checked in Git at all.
 
-The 25 solo follow-ups on 12–14 December have transcripts, in Git at commit `09446be`, including the five evening checks (`sources/transcripts/13-december-evening-checks.md`), the three Bench Guide v3.1 checks (`sources/transcripts/14-december-bench-guide-v31-checks.md`) and the three afternoon checks (`sources/transcripts/14-december-afternoon-checks.md`).
+The 25 solo follow-ups on 12–14 December have transcripts, in Git at `09446be`, including the five evening checks, `sources/transcripts/13-december-evening-checks.md` (in Git at `09446be`), the three Bench Guide v3.1 checks, `sources/transcripts/14-december-bench-guide-v31-checks.md` (in Git at `09446be`), and the three afternoon checks, `sources/transcripts/14-december-afternoon-checks.md` (in Git at `09446be`).
 
-The 347 findings cover 80 chat sessions and five datasets. The five `DATA-*` sessions are not conversations. Their source is the dataset itself, named in the Transcript cell, and every `DAT` row can be re-checked by running the script.
+The 347 findings cover 80 chat sessions and five datasets. The five `DATA-*` sessions are not conversations. Their source is the dataset itself, named in the Transcript cell, and every `DAT` row can be re-checked by running the script, `process/sample_data_stats.py` (in Git at `09446be`; not in this tree).
 
 ## Datasets
 
@@ -103,7 +103,7 @@ The organisers' synthetic samples promised in brief §6 were added to [`../sampl
 | `hollow_page_index.csv` | 9,000 pages | `DATA-HOLLOW` |
 | `hollow_page_texts.csv` | 203 page texts | `DATA-HOLLOW` |
 
-`process/sample_data_stats.py` computes every `DAT` figure. It was removed from the tree with `process/`; restore it with `git show 09446be:process/sample_data_stats.py > sample_data_stats.py` and run `python3 -I -B sample_data_stats.py sample_data` from the repo root. It prints each numerator, denominator and definition, and alternatives where a definition choice changes the result. It prints per-hall figures only for halls, never for an elf, and shows cells under 5 as `<5`. To add a count, add it to the script, rerun it, and add a `DAT` row whose limitation names the definition choices.
+`process/sample_data_stats.py` (in Git at `09446be`; not in this tree) computes every `DAT` figure. It was removed from the tree with `process/` (in Git at `09446be`); restore it with `git show 09446be:process/sample_data_stats.py > sample_data_stats.py` and run `python3 -I -B sample_data_stats.py sample_data` from the repo root. It prints each numerator, denominator and definition, and alternatives where a definition choice changes the result. It prints per-hall figures only for halls, never for an elf, and shows cells under 5 as `<5`. To add a count, add it to the script, rerun it, and add a `DAT` row whose limitation names the definition choices.
 
 ## Changing this folder
 
@@ -112,7 +112,7 @@ Add a finding:
 1. Add the session to `sessions.csv` if it is new.
 2. Add one row per claim to `findings.csv` with the next free ID. Fill every column. Write the limitation before you write anything else that uses the row.
 3. If the claim changes a problem, a constraint, a number or an open question, change that file in the same commit and cite the new ID. Re-check the grade of any claim in `problems.md` that the new row supports, weakens or contradicts.
-4. Update the speaker's profile in `stakeholders/` and their row count in `stakeholders/README.md`. If the answer changes what a proposal says about them, update `../proposals/by-stakeholder/` too, or mark that file stale in its first line.
+4. Update the speaker's profile in `stakeholders/` and their row count in `stakeholders/README.md`. If the answer changes what a proposal says about them, update `proposals/by-stakeholder/` (in Git at `09446be`) too, or mark that file stale in its first line.
 5. If the answer settles an open question, move it to the closed list in `open-questions.md` with the IDs that answered it.
 6. If you added a session, correct the session count in the root `README.md`.
 
@@ -120,4 +120,4 @@ Merge two findings only when the same speaker repeats the same fact and the late
 
 Correct a finding by editing its row. Do not delete a row because a later answer contradicts it: add the later row and say so in both limitation cells.
 
-Run `python process/check.py` before committing. It fails on a cited ID that does not exist or was absorbed, on a broken link, and on a findings or sessions row that breaks these rules. It does not check that a row says what the citing sentence claims, that a session key or a turn number in prose is right, or that a `brief §` reference exists.
+The checker `process/check.py` (in Git at `09446be`; not in this tree) was removed with `process/` (in Git at `09446be`), so until it is restored, check the IDs and links by hand before committing. It fails on a cited ID that does not exist or was absorbed, on a broken link, and on a findings or sessions row that breaks these rules. It does not check that a row says what the citing sentence claims, that a session key or a turn number in prose is right, or that a `brief §` reference exists.

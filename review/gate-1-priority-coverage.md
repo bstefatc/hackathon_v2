@@ -1,4 +1,4 @@
-Written by a Claude agent on 14 December 2026, around 14:00 Kyiv, at a teammate's request. **Not reviewed by the team. Not a decision.** It reviews the two files in `gate-1/` exactly as they stand at commit `840b007`. Only what those two files say counts here: the proposals they were written from are not credited. Line numbers point into those two files.
+Written by a Claude agent on 14 December 2026, around 14:00 Kyiv, at a teammate's request. **Not reviewed by the team. Not a decision.** It reviews the two files in `gate-1/` (in Git at `09446be`) exactly as they stand at commit `840b007`. Only what those two files say counts here: the proposals they were written from are not credited. Line numbers point into those two files.
 
 # Does Gate 1 cover the most severe problems?
 
