@@ -1,6 +1,6 @@
 # Repeat interruptions: the station guide
 
-> **Status:** draft by Bohdan with Claude Code, 15 December 2026. The design was agreed in one conversation, question by question. The team has not reviewed it, and nothing is recorded in `decisions.md`. No NPE stakeholder has approved any part of it. It replaces an earlier draft of this file from the same day (tally sorting, drop threshold, session hours), which was never committed and is withdrawn.
+> **Status:** draft by Bohdan with Claude Code, 15 December 2026. The design was agreed in one conversation, question by question. The team has not reviewed it, and nothing is recorded in `docs/decisions.md`. No NPE stakeholder has approved any part of it. It replaces an earlier draft of this file from the same day (tally sorting, drop threshold, session hours), which was never committed and is withdrawn.
 
 This answers section 2 of the business statement, [Repeat interruptions: we aim to REDUCE and MEASURE this only](../../business-statement.md#2-repeat-interruptions-we-aim-to-reduce-and-measure-this-only). In the knowledge base that is [`P-05`](../../knowledge/problems.md#p-05-the-same-questions-reach-the-veteran-every-season-because-guidance-at-the-bench-is-hard-to-find-and-use) (the same questions reach the veteran every season) and [`P-07`](../../knowledge/problems.md#p-07-teaching-newcomers-falls-on-veterans-and-is-planned-and-counted-nowhere) (teaching newcomers is planned and counted nowhere).
 
@@ -62,7 +62,7 @@ IDs are `SG-nn` and are not reused. The earlier draft's `RI-nn` IDs are retired 
 
 ## 6. Demo script (about 3 minutes)
 
-Open `prototype/app/index.html` and press **Reset demo**. Then go to Electronics.
+Open `docs/prototype/app/index.html` and press **Reset demo**. Then go to Electronics.
 
 1. On the **Flashing** tile, click "Station guide: 4 sheets · 1 open question". Point at the note: one binder per station, kept by the hall's responsible.
 2. Type «cable» in the search. Two sheets remain. On «Where are the spare programmer cables?» press **Already in the binder: show the sheet**. The note says which sheet to show, and the count is recorded.

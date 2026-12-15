@@ -6,7 +6,7 @@ Shared by both Gate 1 documents: where each figure comes from (A), the open ques
 
 ## Appendix A: Where each figure comes from
 
-**Document** = organisers' text. **Measured** = a count from the synthetic `sample_data/` files (brief §6), not NPE's records. **Heard** = a figure from an interview (grades in [problems.md](knowledge/problems.md)). **Draft assumption** = the team's working value. Full ledger: [numbers.md](knowledge/numbers.md).
+**Document** = organisers' text. **Measured** = a count from the synthetic `docs/sample_data/` files (brief §6), not NPE's records. **Heard** = a figure from an interview (grades in [problems.md](knowledge/problems.md)). **Draft assumption** = the team's working value. Full ledger: [numbers.md](knowledge/numbers.md).
 
 | Figure | Kind | Who said it, and source | Key limit |
 | --- | --- | --- | --- |

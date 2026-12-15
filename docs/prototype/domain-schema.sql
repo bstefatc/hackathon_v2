@@ -2,9 +2,9 @@
 --
 -- Status: draft by Claude Code for the team, 14 December 2026, simplified the same day to the
 -- team's chain and mockups. Not reviewed by the team. Nothing here is adopted; see
--- decisions.md for team decisions.
+-- docs/decisions.md for team decisions.
 --
--- Updated 15 December 2026 by Claude Code to match prototype/app (not reviewed by the team):
+-- Updated 15 December 2026 by Claude Code to match docs/prototype/app (not reviewed by the team):
 -- workers replace positions, station languages come from the workers, card and guide text per
 -- language, and the station guide (problem 2) with its hall-and-month counts.
 --
@@ -36,7 +36,7 @@
 --
 -- Responsible is a role, not a named elf: Eira Lund accepted cards as "equipment, not elves"
 -- provided the owner is a role (EIR-14). Described as a team decision of 14 December 2026,
--- but not yet recorded in decisions.md.
+-- but not yet recorded in docs/decisions.md.
 --
 -- Workers carry an ID, years of experience and the language they read; never a name. Two
 -- stated conditions bear on this and are not met by an invented demo: Saga Mistel would not
@@ -50,8 +50,8 @@
 -- The "Working as" roles in the prototype (Santa, setup technician, halls administrator, hall
 -- responsible) are a demo switch with no sign-in, so they have no table here.
 --
--- Load: sqlite3 npe.db < prototype/domain-schema.sql
--- Picture: prototype/domain-schema.png
+-- Load: sqlite3 npe.db < docs/prototype/domain-schema.sql
+-- Picture: docs/prototype/domain-schema.png
 
 PRAGMA foreign_keys = ON;
 

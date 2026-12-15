@@ -1,6 +1,6 @@
 # Knowledge base
 
-Everything the team knows about North Pole Enterprises and Challenge F, in one place. Nothing here proposes a solution. Proposals (the Gate 1 documents at the repo root and [`../prototype/`](../prototype/README.md)) cite this folder.
+Everything the team knows about North Pole Enterprises and Challenge F, in one place. Nothing here proposes a solution. Proposals (the Gate 1 documents in `docs/` and [`../prototype/`](../prototype/README.md)) cite this folder.
 
 | File | What it answers |
 | --- | --- |
@@ -103,7 +103,7 @@ The organisers' synthetic samples promised in brief §6 were added to [`../sampl
 | `hollow_page_index.csv` | 9,000 pages | `DATA-HOLLOW` |
 | `hollow_page_texts.csv` | 203 page texts | `DATA-HOLLOW` |
 
-`process/sample_data_stats.py` (in Git at `09446be`; not in this tree) computes every `DAT` figure. It was removed from the tree with `process/` (in Git at `09446be`); restore it with `git show 09446be:process/sample_data_stats.py > sample_data_stats.py` and run `python3 -I -B sample_data_stats.py sample_data` from the repo root. It prints each numerator, denominator and definition, and alternatives where a definition choice changes the result. It prints per-hall figures only for halls, never for an elf, and shows cells under 5 as `<5`. To add a count, add it to the script, rerun it, and add a `DAT` row whose limitation names the definition choices.
+`process/sample_data_stats.py` (in Git at `09446be`; not in this tree) computes every `DAT` figure. It was removed from the tree with `process/` (in Git at `09446be`); restore it with `git show 09446be:process/sample_data_stats.py > sample_data_stats.py` and run `python3 -I -B sample_data_stats.py docs/sample_data` from the repo root. It prints each numerator, denominator and definition, and alternatives where a definition choice changes the result. It prints per-hall figures only for halls, never for an elf, and shows cells under 5 as `<5`. To add a count, add it to the script, rerun it, and add a `DAT` row whose limitation names the definition choices.
 
 ## Changing this folder
 

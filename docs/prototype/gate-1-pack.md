@@ -130,7 +130,7 @@ The six gates from 10 December still apply. What the prototype does about each:
 
 ## Problem register
 
-Every problem in `problems.md`, and what the prototype does about it on 15 December 2026. The middle column uses the 10 December pack's numbering.
+Every problem in `docs/knowledge/problems.md`, and what the prototype does about it on 15 December 2026. The middle column uses the 10 December pack's numbering.
 
 | Problem | In the 10 December pack | In the prototype |
 | --- | --- | --- |

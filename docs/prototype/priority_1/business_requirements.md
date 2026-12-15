@@ -1,6 +1,6 @@
 # Priority 1: business requirements for station card replacement
 
-> **Status:** draft by Claude Code, 14 December 2026. The team has not reviewed it. No NPE stakeholder has approved any requirement here. Each one rests on a problem in [`knowledge/problems.md`](../../knowledge/problems.md) or on a condition a stakeholder stated, cited by ID, and a requirement that leans on a weak claim says so. The only team decision behind it is that whoever answers for a card is a role ([`decisions.md`](../../decisions.md): described as a team decision of 14 December 2026 but not yet recorded). Updated the same day against the 10 December Gate 1 pack (`git show 15161b1:prototype/gate-1-pack.md`; the file in this folder was rewritten on 15 December 2026), which the team has not adopted either: R1-31 to R1-36 come from it, and section 1 says what was taken and what was not.
+> **Status:** draft by Claude Code, 14 December 2026. The team has not reviewed it. No NPE stakeholder has approved any requirement here. Each one rests on a problem in [`../../knowledge/problems.md`](../../knowledge/problems.md) or on a condition a stakeholder stated, cited by ID, and a requirement that leans on a weak claim says so. The only team decision behind it is that whoever answers for a card is a role ([`decisions.md`](../../decisions.md): described as a team decision of 14 December 2026 but not yet recorded). Updated the same day against the 10 December Gate 1 pack (`git show 15161b1:prototype/gate-1-pack.md`; the file in this folder was rewritten on 15 December 2026), which the team has not adopted either: R1-31 to R1-36 come from it, and section 1 says what was taken and what was not.
 
 Priority 1 is the smallest thing worth building. When a board changes, the card at the station has to follow: quickly, visibly, and with someone in a role answering for it. That is problem [`P-06`](../../knowledge/problems.md#p-06-nobody-asked-could-name-an-owner-of-station-cards-or-revision-notices-so-out-of-date-guidance-stays-in-use). The working prototype is [`../app/index.html`](../app/index.html). Who has the problem, why it matters, the hypothesis and the measures are in [`../app/README.md`](../app/README.md) and are not repeated here.
 
@@ -24,7 +24,7 @@ The pack's first priority, "Station knowledge has no owner", grouped three probl
 
 **Not taken from the pack:**
 - **Incidents in an elf's first three weeks in a hall, season on season, as a measure.** The pack leaned on Saga's 58% (`SAG-08`). It is hers alone, a share of reported incidents only, and Bram had not checked it (`BRA-13`). The organisers' sample cannot reproduce it as she defined it (`DAT-12`, `DAT-13`). Priority 1 does not claim to move it.
-- **"No dataset has been analysed yet" and the pack's other counts.** They were true on 10 December. Current figures and their limits are in [`knowledge/numbers.md`](../../knowledge/numbers.md).
+- **"No dataset has been analysed yet" and the pack's other counts.** They were true on 10 December. Current figures and their limits are in [`../../knowledge/numbers.md`](../../knowledge/numbers.md).
 - **Priorities 2 and 3 of the pack** (returners, veterans' succession). They stay outside priority 1 (section 11).
 
 ## 2. How to read the tables

@@ -98,7 +98,7 @@ We will **stop** if no role gets rostered hours to confirm cards (`BRA-23`): the
 
 The questions for the eight stations other than Flashing were chosen from the organisers' synthetic sample data: each is a question the data shows coming up at that kind of station. **The answers are invented**, like Flashing's: no veteran gave them. Where the sample data itself gives conflicting or no answer, the question is left open, so the demo shows the guide waiting for the veteran rather than copying The Hollow. Things that can hurt someone get the fixed "the veteran shows this" answer (`MIR-20`, `HAL-52`).
 
-The incident counts below are Electronics rows of `workplace_incident_log.csv` (44 after the hall mapping in `DAT-11`), split by description and counted for this table on 15 December 2026. They are not a `DAT` row. They count reported incidents in a synthetic sample, not NPE's records, and give no rate.
+The incident counts below are Electronics rows of `docs/sample_data/workplace_incident_log.csv` (44 after the hall mapping in `DAT-11`), split by description and counted for this table on 15 December 2026. They are not a `DAT` row. They count reported incidents in a synthetic sample, not NPE's records, and give no rate.
 
 | Station | Question | State | Why it is in the guide |
 |---|---|---|---|
