@@ -33,11 +33,11 @@ Each station gets a printed binder, the **station guide**: a contents page at th
 
 | State | Means | Gets there when |
 |---|---|---|
-| **Відкрите** (open) | Written down, no answer yet. It is in the next batch for the veteran. | The responsible records a question that is not in the guide. |
-| **Закрите** (closed) | It has an answer that the veteran confirmed, but the sheet is not printed yet. | The responsible saves the veteran's answer. Changing the answer of a printed question also brings it back here, so it is reprinted. |
-| **Надруковане** (printed) | The sheet is in the binder. | The responsible prints the sheet and the new contents page. |
+| **Open** | Written down, no answer yet. It is in the next batch for the veteran. | The responsible records a question that is not in the guide. |
+| **Closed** | It has an answer that the veteran confirmed, but the sheet is not printed yet. | The responsible saves the veteran's answer. Changing the answer of a printed question also brings it back here, so it is reprinted. |
+| **Printed** | The sheet is in the binder. | The responsible prints the sheet and the new contents page. |
 
-A question the veteran says must be shown by hand is a closed question whose answer is the fixed line "Це показує ветеран біля станції. Покличте його." Removing a sheet in January deletes the question; it is not printed again.
+A question the veteran says must be shown by hand is a closed question whose answer is the fixed line "A veteran shows this at the station. Call them." Removing a sheet in January deletes the question; it is not printed again.
 
 ## 5. Requirements
 
@@ -56,21 +56,21 @@ IDs are `SG-nn` and are not reused. The earlier draft's `RI-nn` IDs are retired 
 | SG-09 | The January review screen lists every closed and printed sheet with three actions: confirmed (new check date), corrected (opens the answer, and the question goes back to closed), removed (deleted after a second press). | Must | Done |
 | SG-10 | The January talk with the veteran is three answers written by the responsible: what changed at the station this season, what was missing from the guide, what in the guide is no longer true. One talk per station and season. Text naming a time, a shift or a person is refused. | Should | Done |
 | SG-11 | The hall report shows, per hall and month, new questions and questions already in the guide, then the number of sheets in the guides and of open questions. Nothing per station, shift or person. The limit is shown beside it (section 7). | Must | Done |
-| SG-12 | Answers are written in one language and translated into the station's languages at print time. | Must | Simulated: a fixed table for the demo questions. Questions outside it print "Переклад буде." |
-| SG-13 | Each station lists its languages. | Must | Every station has Ukrainian, English and Polish. Where a station's list comes from is a separate problem, for Elf People at hiring. |
+| SG-12 | Answers are written in one language and translated into the station's languages at print time. | Must | Simulated: a fixed table for the demo questions. Questions outside it print "Translation to come." |
+| SG-13 | Each station lists its languages. | Must | Every station has English, Polish and Ukrainian; English is the language answers are written in. Where a station's list comes from is a separate problem, for Elf People at hiring. |
 | SG-14 | The station tiles on a hall page link to the station's guide, with the number of printed sheets and of open questions. | Must | Done |
 
 ## 6. Demo script (about 3 minutes)
 
-Open `prototype/app/index.html` and press **Скинути демо**. Then go to Electronics.
+Open `prototype/app/index.html` and press **Reset demo**. Then go to Electronics.
 
-1. On the **Прошивання** tile, click "Інструкція станції: аркушів 4 · відкритих питань 1". Point at the note: one binder per station, kept by the hall's responsible.
-2. Type «кабел» in the search. Two sheets remain. On «Де лежать запасні кабелі програматора?» press **Вже в теці: показати аркуш**. The note says which sheet to show, and the count is recorded.
-3. Clear the search and type «після прошивки». "У теці такого немає", and the text is copied into the new-question form. Make it «Куди класти плату після прошивки?», pick **Порядок роботи**, and press **Записати питання**. It shows as open.
-4. Press **Внести відповідь ветерана**. Type «Прошиту плату клади в лоток «П» праворуч від програматора.» Press save without the tick: refused. Tick it and save: the question is closed.
-5. Press **Друкувати аркуш і зміст**: the contents page and the sheet in Ukrainian, English and Polish, the last two marked as machine translations. The question is printed.
-6. Open the **Звіт** tab: new questions and "already in the guide" for Electronics by month, with the limit beneath.
-7. Back in the guide, open **Січневий розбір теки**: the three talk questions, then each sheet with confirmed, corrected and removed.
+1. On the **Flashing** tile, click "Station guide: 4 sheets · 1 open question". Point at the note: one binder per station, kept by the hall's responsible.
+2. Type «cable» in the search. Two sheets remain. On «Where are the spare programmer cables?» press **Already in the binder: show the sheet**. The note says which sheet to show, and the count is recorded.
+3. Clear the search and type «after flashing». "Not in the binder", and the text is copied into the new-question form. Make it «Where do I put the board after flashing?», pick **How the work goes**, and press **Record the question**. It shows as open.
+4. Press **Enter the veteran's answer**. Type «Put the flashed board in tray «F» to the right of the programmer.» Press save without the tick: refused. Tick it and save: the question is closed.
+5. Press **Print the sheet and contents**: the contents page and the sheet in English, Polish and Ukrainian, the last two marked as machine translations. The question is printed.
+6. Open the **Report** tab: new questions and "already in the guide" for Electronics by month, with the limit beneath.
+7. Back in the guide, open **January binder review**: the three talk questions, then each sheet with confirmed, corrected and removed.
 
 ## 7. Measures
 
