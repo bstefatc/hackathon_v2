@@ -40,8 +40,14 @@ a.tile:hover,a.tile:focus-visible{background:#f3f8f1;outline:none;box-shadow:0 0
 .hall svg{width:96px;height:96px;color:var(--pine)}
 .hall h2{margin:10px 0 0;font-size:22px;color:var(--pine)}
 .hall p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.bell{position:absolute;top:10px;right:12px;display:flex;align-items:center;color:var(--berry)}
+.bells{position:absolute;top:10px;right:12px;display:flex;gap:8px}
+.bell{display:flex;align-items:center;color:var(--berry)}
 .bell svg,.hall .bell svg{width:28px;height:28px;color:var(--berry)}
+.bell.q svg,.hall .bell.q svg{color:#e0a800}
+.bell.q i{background:#e0a800;color:var(--ink)}
+.tile.b2 h2{margin-right:84px}
+.bell{position:relative}
+.bell[data-tip]:hover:after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;z-index:5;width:max-content;max-width:220px;padding:6px 10px;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1.3;text-align:left;white-space:normal;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none}
 .bell i{font-style:normal;background:var(--berry);color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:13px;font-weight:700;display:grid;place-items:center;margin-left:-8px;margin-top:-14px;padding:0 5px}
 .st h2{margin:0 40px 10px 0;font-size:20px}
 .st .links{display:flex;gap:20px;margin-bottom:8px}
@@ -304,39 +310,36 @@ const plural = (n,one,many)=>`${n} ${n===1?one:many}`;
    The role decides which tabs show and which pages open. A working version would take it from the sign-in. */
 const VIEWERS = {
   santa:{label:"Santa",can:"Superadmin: sees everything"},
-  setup:{label:"Setup technician",can:"Verifies and publishes cards"},
-  admin:{label:"Halls administrator",can:"Sees halls, cards and requests"},
-  hallresp:{label:"Hall responsible",can:"Sees only their hall and its requests"}
+  setup:{label:"Setup technician",can:"Changes boards: sees only requests"},
+  admin:{label:"Halls administrator",can:"Sees halls and cards"},
+  hallresp:{label:"Hall responsible",can:"Sees only the Electronics hall"}
 };
 const VKEY = "npe-cardflow-viewer";
-let viewer = (()=>{ try{ const v = JSON.parse(localStorage.getItem(VKEY)); if(v && VIEWERS[v.role]) return v; }catch(e){} return {role:"setup",hall:1}; })();
+let viewer = (()=>{ try{ const v = JSON.parse(localStorage.getItem(VKEY)); if(v && VIEWERS[v.role]) return v; }catch(e){} return {role:"santa"}; })();
 const saveViewer = ()=>{ try{ localStorage.setItem(VKEY, JSON.stringify(viewer)); }catch(e){} };
-const myHall = ()=>viewer.role==="hallresp" ? (hall(viewer.hall)?viewer.hall:S.halls[0].id) : null;
-const landing = ()=>myHall() ? "hall/"+myHall() : "halls";
+// The only hall responsible in the demo is Electronics'.
+const RESP_HALL = 1;
+const myHall = ()=>viewer.role==="hallresp" ? RESP_HALL : null;
+const landing = ()=>myHall() ? "hall/"+myHall() : viewer.role==="setup" ? "requests" : "halls";
 function canSee(parts){
   const v = viewer.role;
-  if(v==="santa" || v==="setup") return true;
-  if(v==="admin") return parts[0]!=="report";
+  if(v==="santa") return true;
+  if(v==="setup") return parts[0]==="requests";
+  if(v==="admin") return parts[0]==="halls" || parts[0]==="hall" || parts[0]==="station" || parts[0]==="todo";
   const h = myHall();
-  if(parts[0]==="requests") return true;
   if(parts[0]==="hall") return +parts[1]===h;
   if(parts[0]==="station"){ const st = station(+parts[1]); return !!st && st.hall===h; }
   return false;
 }
-// Requests the current viewer sees: a hall responsible sees only those at their hall's stations.
-const myRequests = ()=>{ const h = myHall(); return h ? S.requests.filter(r=>station(r.station).hall===h) : S.requests; };
 function asHTML(){
   const v = VIEWERS[viewer.role];
   document.getElementById("as").innerHTML = `<label>Working as<select id="as-role">${Object.entries(VIEWERS).map(([k,x])=>`<option value="${k}" ${k===viewer.role?"selected":""}>${esc(x.label)}</option>`).join("")}</select></label>
-    ${viewer.role==="hallresp"?`<label>Hall<select id="as-hall">${S.halls.map(h=>`<option value="${h.id}" ${h.id===myHall()?"selected":""}>${esc(h.name)}</option>`).join("")}</select></label>`:""}
     <small>${esc(v.can)}</small>`;
   document.getElementById("as-role").onchange=e=>{ viewer.role=e.target.value; saveViewer(); asChanged(); };
-  const hs = document.getElementById("as-hall");
-  if(hs) hs.onchange=e=>{ viewer.hall=+e.target.value; saveViewer(); asChanged(); };
 }
 function asChanged(){
   const parts = (location.hash.replace(/^#\/?/,"")||"halls").split("/");
-  const to = viewer.role==="hallresp" || !canSee(parts) ? "#/"+landing() : location.hash;
+  const to = viewer.role!=="santa" || !canSee(parts) ? "#/"+landing() : location.hash;
   if(to!==location.hash) location.hash = to; else route();
 }
 
@@ -351,16 +354,18 @@ const ICON = {
   gear:'<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="5"><circle cx="48" cy="48" r="28"/><path d="M48 8v12M48 76v12M8 48h12M76 48h12M20 20l9 9M67 67l9 9M20 76l9-9M67 29l9-9"/><path d="M34 62l26-26M38 34l22 26"/></svg>',
   pcb:'<svg viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 40 110 10l90 40-90 100L20 90z"/><rect x="88" y="62" width="40" height="30" transform="rotate(-18 108 77)" stroke-width="3"/><path d="M128 30h40v24h-40z" transform="rotate(-18 148 42)"/><path d="M134 32v14M142 30v14M150 28v14M158 26v14"/><circle cx="40" cy="70" r="5"/><circle cx="180" cy="62" r="5"/><path d="M60 64h14M60 74h14M140 92h14M146 104h14"/></svg>'
 };
-const bellHTML = n => n ? `<span class="bell" aria-label="Waiting for action: ${n}">${ICON.bell}<i>${n}</i></span>` : "";
+// Red bell: cards waiting for action. Yellow bell: guide questions still waiting for a veteran's answer.
+const bellHTML = (n,q) => n||q ? `<span class="bells">${n?`<span class="bell" data-tip="Cards need to be updated" aria-label="Cards need to be updated: ${n}">${ICON.bell}<i>${n}</i></span>`:""}${q?`<span class="bell q" data-tip="Instructions need to be updated" aria-label="Instructions need to be updated: ${q}">${ICON.bell}<i>${q}</i></span>`:""}</span>` : "";
+const hallQuestions = hId=>S.stations.filter(x=>x.hall===hId).reduce((n,x)=>n+qaCount(x.id,"open"),0);
 
 /* ------------------------------------------------------------------ views */
 function tabs(active){
   const todo = S.cards.filter(c=>c.status!=="current").length;
-  const open = myRequests().filter(reqOpen).length;
+  const open = S.requests.filter(reqOpen).length;
   const reqTab = ["requests","Requests",open?`<span class="cnt">(${open})</span>`:""];
   const h = myHall();
   let t = [["halls","Halls",""],["todo","Cards",todo?`<span class="cnt">(${todo})</span>`:""],reqTab,["report","Report",""]].filter(([k])=>canSee([k]));
-  if(h){ t = [["hall/"+h,esc(hall(h).name),""],reqTab]; if(active==="halls") active = "hall/"+h; }
+  if(h){ t = [["hall/"+h,esc(hall(h).name),""]]; if(active==="halls") active = "hall/"+h; }
   document.getElementById("tabs").innerHTML = t.map(([k,l,c])=>`<a href="#/${k}" class="${active===k?"on":""}" ${active===k?'aria-current="page"':""}>${l}${c}</a>`).join("");
 }
 function crumbs(parts){ return `<div class="crumbs">${parts.map(([l,h])=>h&&canSee(h.replace(/^#\/?/,"").split("/"))?`<a href="${h}">${esc(l)}</a>`:esc(l)).join('<span class="sep">›</span>')}</div>`; }
@@ -368,21 +373,21 @@ function crumbs(parts){ return `<div class="crumbs">${parts.map(([l,h])=>h&&canS
 function viewHalls(){
   tabs("halls");
   return crumbs([["Halls"]]) + `<div class="grid g3">${S.halls.map(h=>`
-    <a class="tile hall" href="#/hall/${h.id}">${bellHTML(hallBell(h.id))}${ICON[h.icon]}<h2>${esc(h.name)}</h2><p>${plural(S.stations.filter(s=>s.hall===h.id).length,"station","stations")}</p></a>`).join("")}</div>
-    <div class="legend">A red bell on a hall: open board change requests</div>`;
+    <a class="tile hall" href="#/hall/${h.id}">${bellHTML(hallBell(h.id),hallQuestions(h.id))}${ICON[h.icon]}<h2>${esc(h.name)}</h2><p>${plural(S.stations.filter(s=>s.hall===h.id).length,"station","stations")}</p></a>`).join("")}</div>
+    <div class="legend">A red bell on a hall: open board change requests · A yellow bell: open questions in the station guides</div>`;
 }
 
 function viewHall(id){
   tabs("halls"); const h = hall(id); if(!h) return notFound();
   const sts = S.stations.filter(s=>s.hall===id);
   return crumbs([["Halls","#/halls"],[h.name],["Stations"]]) + `<div class="grid g3">${sts.map(s=>`
-    <div class="tile st">${bellHTML(stationBell(s.id))}<h2>${esc(s.name)}</h2>
+    <div class="tile st ${stationBell(s.id)&&qaCount(s.id,"open")?"b2":""}">${bellHTML(stationBell(s.id),qaCount(s.id,"open"))}<h2>${esc(s.name)}</h2>
       <div class="links"><a href="#/station/${s.id}/positions">Positions: ${S.positions.filter(p=>p.station===s.id).length}</a><a href="#/station/${s.id}/cards">Cards: ${cardsOf(s.id).length}</a></div>
       <div class="who">${s.resp?`Responsible: ${esc(s.resp.role)}`:`<span class="vacant">No responsible assigned</span>`}</div>
       ${openNotes(s.id).length?`<a class="notes-link" href="#/station/${s.id}/notes">Near-miss notes: ${openNotes(s.id).length}</a>`:""}
       <div><a class="guide-link" href="#/station/${s.id}/guide">Station guide: ${plural(qaCount(s.id,"printed"),"sheet","sheets")}${qaCount(s.id,"open")?` · ${plural(qaCount(s.id,"open"),"open question","open questions")}`:""}</a></div>
     </div>`).join("")}</div>
-    <div class="legend">A red bell on a station: cards under a STOP card, or paper cards to replace</div>`;
+    <div class="legend">A red bell on a station: cards under a STOP card, or paper cards to replace · A yellow bell: open questions in the station guide</div>`;
 }
 
 function viewPositions(stId){
@@ -465,18 +470,17 @@ function viewRequests(err, form){
   tabs("requests");
   const f = form||{};
   const sel = (v,x)=>String(v)===String(x)?"selected":"";
-  if(myHall() && !f.hall) f.hall = String(myHall());
-  const hallOpts = S.halls.filter(h=>!myHall()||h.id===myHall()).map(h=>`<option value="${h.id}" ${sel(f.hall,h.id)}>${esc(h.name)}</option>`).join("");
+  const hallOpts = S.halls.map(h=>`<option value="${h.id}" ${sel(f.hall,h.id)}>${esc(h.name)}</option>`).join("");
   const stOpts = f.hall ? S.stations.filter(x=>x.hall===+f.hall).map(x=>`<option value="${x.id}" ${sel(f.station,x.id)}>${esc(x.name)}</option>`).join("") : "";
   const stBoards = f.station ? [...new Set(cardsOf(+f.station).map(c=>c.board))].map(board) : [];
   const boardOpts = stBoards.map(b=>`<option value="${b.id}" ${sel(f.board,b.id)}>${esc(b.code)} · ${esc(b.name)} (${plural(cardsOf(+f.station).filter(c=>c.board===b.id).length,"card","cards")})</option>`).join("");
-  const rows = myRequests().slice().sort((a,b)=>a.at<b.at?1:-1).map(r=>{
+  const rows = S.requests.slice().sort((a,b)=>a.at<b.at?1:-1).map(r=>{
     const cs = r.cards.map(id=>S.cards.find(c=>c.id===id)), n = cs.length;
     const updated = cs.filter(c=>c.status!=="needs_update").length, replaced = cs.filter(c=>c.status==="current").length;
     const b = board(r.board), rs = station(r.station);
     return `<tr><td><b>${r.code}</b><br><span class="muted">${esc(r.at)}</span></td><td>${esc(hall(rs.hall).name)} › ${esc(rs.name)}</td><td>${esc(b.code)} · ${esc(b.name)}<br><span class="muted">${esc(r.reason)}</span></td>
       <td><div class="flow"><span class="f-done">1. Board changed, STOP cards up</span><span class="${updated===n?"f-done":"f-wait"}">2. Updated ${updated}/${n}</span><span class="${replaced===n?"f-done":"f-wait"}">3. Paper replaced ${replaced}/${n}</span></div>
-      <div style="margin-top:6px">${cs.map(c=>`<a href="#/station/${c.station}/cards/${c.code}">${c.code}</a>`).join(", ")}</div></td>
+      <div style="margin-top:6px">${cs.map(c=>canSee(["station",String(c.station)])?`<a href="#/station/${c.station}/cards/${c.code}">${c.code}</a>`:c.code).join(", ")}</div></td>
       <td>${reqOpen(r)?'<span class="badge b-rep">Open</span>':'<span class="badge b-ok">Closed</span>'}</td></tr>`;}).join("");
   return crumbs([["Board change requests"]]) + `
     <form class="panel" id="req-form" novalidate><h3>The mechanic changed a board</h3>
@@ -489,7 +493,7 @@ function viewRequests(err, form){
       <button class="btn pri" type="submit" id="req-submit" ${f.stop?"":"hidden"}>Board replaced</button>
       <p class="muted" style="margin:10px 0 0">The mechanic keeps a stack of STOP cards ready: after changing a board, they hang a STOP card in place of each of its cards at once. The "Board replaced" button appears after the tick. This board's cards at the chosen station become "Needs update", and a bell appears on the station and the hall.</p>
     </form>
-    <div class="panel"><h3>${myHall()?"Requests at "+esc(hall(myHall()).name):"All requests"}</h3><table><thead><tr><th>Request</th><th>Where</th><th>Board</th><th>Replacement progress</th><th>State</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="panel"><h3>All requests</h3><table><thead><tr><th>Request</th><th>Where</th><th>Board</th><th>Replacement progress</th><th>State</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function viewNotes(stId){
   tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
