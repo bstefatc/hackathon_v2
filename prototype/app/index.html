@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Station cards · NPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Cormorant+Garamond:wght@600&family=Kalam:wght@700&display=swap">
 <!--
   Working prototype of the card-replacement flow drawn in the team's mockups.
   Status: draft by Claude Code, 14 December 2026. Not reviewed by the team. All data is invented.
   Station guide for repeat interruptions (problem 2): draft by Bohdan with Claude Code, 15 December 2026, not reviewed by the team.
   English as the working language, with Polish and Ukrainian as card translations: Claude Code, 15 December 2026, not reviewed by the team.
+  Roles switch, bells, the stakeholder-chat look and falling snow: Claude Code, 15 December 2026, not reviewed by the team.
   Data model: prototype/domain-schema.sql. State lives in localStorage; "Reset demo" restores the seed.
 -->
 <style>
@@ -145,9 +148,52 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
 .qa-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .qa-group{margin:14px 0 6px;color:var(--pine)}
 .guide-link{display:inline-block;margin-top:6px;font-weight:600}
+/* ---- Theme: the look of the organisers' stakeholder chat (stakeholder-chat.vercel.app): night sky, cream paper, red pills ---- */
+:root{--pine:#263e75;--pine-2:#1d3160;--pine-soft:#dee9fd;--cream:#f9f5e8;--paper:#fdfbf5;--gold:#e8b4ae;--berry:#c7333b;--berry-soft:#f8dedb;--amber:#8a5a00;--amber-soft:#fddda4;--ink:#13233d;--muted:#4a5670;--line:#dcd2be;--r:10px;
+  --night:#13233d;--on-night:#f9f5e8;--muted-night:#afc2dd;--glow:#f6ac5d;--coral:#ec8972;
+  --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;--f-text:Arimo,"Helvetica Neue",Arial,sans-serif;--f-hand:Kalam,"Comic Sans MS",cursive;
+  --sh-1:0 1px 0 #13233d0f,0 6px 18px -10px #13233d59;--sh-2:0 18px 48px -18px #08101e99}
+body{font-family:var(--f-text);min-height:100vh;background-color:var(--night);background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,#0000 51%),radial-gradient(1.2px 1.2px at 68% 9%,#fff7 50%,#0000 51%),
+  radial-gradient(1.4px 1.4px at 85% 42%,#fff6 50%,#0000 51%),radial-gradient(1px 1px at 33% 61%,#fff6 50%,#0000 51%),
+  radial-gradient(1.6px 1.6px at 52% 33%,#fff5 50%,#0000 51%),radial-gradient(1.1px 1.1px at 6% 78%,#fff6 50%,#0000 51%),
+  radial-gradient(1.3px 1.3px at 92% 85%,#fff5 50%,#0000 51%),radial-gradient(1px 1px at 44% 92%,#fff6 50%,#0000 51%);background-attachment:fixed}
+header{background:transparent;border-bottom:none;position:relative;z-index:1}
+.brand{color:var(--on-night)}
+.brand svg path{fill:#8fc4a3}
+.brand b{font-family:var(--f-display);font-size:30px;font-weight:600;letter-spacing:-.01em}
+.brand small{color:var(--coral);font-family:var(--f-hand);font-weight:700;font-size:15px}
+nav.tabs{gap:6px;padding-bottom:12px}
+nav.tabs a{border:1.5px solid #afc2dd66;border-radius:999px;padding:8px 18px;color:var(--on-night);background:transparent;transition:background .12s}
+nav.tabs a:hover{background:#ffffff14}
+nav.tabs a.on{background:var(--on-night);border-color:var(--on-night);color:var(--pine)}
+.as label,.as small{color:var(--muted-night)}
+.as select{background:var(--cream);border:1.5px solid var(--cream);color:var(--pine);border-radius:6px}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:8px auto 24px;padding:6px 30px 34px;background:var(--cream);border-radius:var(--r);
+  box-shadow:inset 0 0 0 7px var(--cream),inset 0 0 0 8.5px var(--gold),var(--sh-2)}
+.crumbs{font-family:var(--f-display);font-size:30px;color:var(--pine)}
+.crumbs span.sep{color:var(--berry)}
+.hall h2,.st h2,.ctitle h2,.panel h3,.side h3{font-family:var(--f-display);font-weight:600;color:var(--pine)}
+.hall h2{font-size:26px}.st h2{font-size:24px}.ctitle h2{font-size:32px}.panel h3{font-size:24px}
+.tile,.panel,.split{border:1.5px solid var(--line);box-shadow:var(--sh-1)}
+.side{border-right-color:var(--line)}
+a.tile:hover,a.tile:focus-visible{background:#fff;box-shadow:0 0 0 3px var(--glow)}
+.citem{border-color:var(--line)}
+.citem.on,.b-ok,.f-done{background:var(--pine-soft)}
+.btn{border-radius:999px;border:2px solid var(--pine);background:var(--paper);padding:10px 22px}
+.btn.pri{background:var(--berry);border-color:transparent;color:#fff}
+.btn.pri:hover{background:#a8262e}
+.btn.warn{border-radius:999px}
+textarea,select,input[type=text]{border:1.5px solid #6b778c;border-radius:6px}
+:focus-visible{outline:3px solid #1f5fd1;outline-offset:2px}
+.legend{color:var(--muted)}
+footer{position:relative;z-index:1;color:var(--muted-night);border-top:none}
+footer button{color:var(--glow)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (max-width:600px){.wrap{margin:8px 8px 20px;padding:4px 16px 24px}}
 #print-area{display:none}
 @media print{
-  header,footer,.wrap{display:none!important}
+  header,footer,.wrap,#snow{display:none!important}
   #print-area{display:block;font:14pt/1.4 system-ui,sans-serif;color:#000}
   #print-area .pc{border:3px solid #000;padding:16pt;max-width:15cm}
   #print-area h1{font-size:22pt;margin:0 0 4pt}
@@ -162,6 +208,7 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <header>
   <div class="hd">
     <a class="brand" href="#/halls" aria-label="Home: halls">
@@ -905,6 +952,33 @@ function printCard(c){
 document.getElementById("reset").onclick=()=>{ S=seed(); save(); location.hash="#/halls"; route(); };
 window.addEventListener("hashchange",()=>{ if(!gFlash) gDraft = null; gRemove = null; route(); document.getElementById("app").focus({preventScroll:true}); window.scrollTo(0,0); });
 load(); route();
+</script>
+<script>
+/* Falling snow behind the page. Off for people who ask the system to reduce motion; pauses in a hidden tab. */
+(()=>{
+  const cv = document.getElementById("snow"), cx = cv.getContext("2d");
+  if(!cx || matchMedia("(prefers-reduced-motion: reduce)").matches){ cv.remove(); return; }
+  let W=0, H=0, flakes=[];
+  const flake = top=>({x:Math.random()*W, y:top?-10:Math.random()*H, r:Math.random()*2.2+0.6, v:Math.random()*0.7+0.35, d:Math.random()*Math.PI*2, a:Math.random()*0.5+0.4});
+  function size(){
+    const dpr = window.devicePixelRatio||1; W = innerWidth; H = innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.min(220, Math.round(W*H/9000));
+    while(flakes.length<n) flakes.push(flake(false)); flakes.length = n;
+  }
+  let t = 0;
+  function tick(){
+    t += 0.01; cx.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y += f.v*(1+f.r*0.25); f.x += Math.sin(t+f.d)*0.4;
+      if(f.y>H+5){ Object.assign(f, flake(true)); }
+      if(f.x>W+5) f.x=-5; else if(f.x<-5) f.x=W+5;
+      cx.beginPath(); cx.arc(f.x,f.y,f.r,0,Math.PI*2); cx.fillStyle=`rgba(255,255,255,${f.a})`; cx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize", size); size(); requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
