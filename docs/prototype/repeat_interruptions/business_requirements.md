@@ -57,14 +57,14 @@ IDs are `SG-nn` and are not reused. The earlier draft's `RI-nn` IDs are retired 
 | SG-10 | The January talk with the veteran is three answers written by the responsible: what changed at the station this season, what was missing from the guide, what in the guide is no longer true. One talk per station and season. Text naming a time, a shift or a person is refused. | Should | Done |
 | SG-11 | The hall report shows, per hall and month, new questions and questions already in the guide, then the number of sheets in the guides and of open questions. Nothing per station, shift or person. The limit is shown beside it (section 7). | Must | Done |
 | SG-12 | Answers are written in one language and translated into the station's languages at print time. | Must | Simulated: a fixed table for the demo questions. Questions outside it print "Translation to come." |
-| SG-13 | Each station lists its languages. | Must | Every station has English, Polish and Ukrainian; English is the language answers are written in. Where a station's list comes from is a separate problem, for Elf People at hiring. |
+| SG-13 | Each station lists its languages. | Must | The list comes from Elf People when elves are hired: in the demo, from the language each elf gives in the pre-season questionnaire, once the elf is placed at the station (R1-41, R1-50). With the clean starting data every station is English only. English is the language answers are written in. |
 | SG-14 | The station tiles on a hall page link to the station's guide, with the number of printed sheets and of open questions. | Must | Done |
 
 ## 6. Demo script (about 3 minutes)
 
-Open `docs/prototype/app/index.html` and press **Reset demo**. Then go to Electronics.
+Open `docs/prototype/app/index.html` and press **Reset demo**. Since 15 December 2026 the starting data is clean: every position is empty, so each station's guide prints in English only. To show the translations in step 5, first fill two Flashing positions with free elves who read Polish and Ukrainian (log in as the Electronics hall responsible, open Flashing › Positions). Then go to Electronics.
 
-1. On the **Flashing** tile, click "Station guide: 4 sheets · 1 open question". Point at the note: one binder per station, kept by the hall's responsible.
+1. On the **Flashing** tile, click "Station guide: 5 sheets". Point at the note: one binder per station, kept by the hall's responsible.
 2. Type «cable» in the search. Two sheets remain. On «Where are the spare programmer cables?» press **Already in the binder: show the sheet**. The note says which sheet to show, and the count is recorded.
 3. Clear the search and type «after flashing». "Not in the binder", and the text is copied into the new-question form. Make it «Where do I put the board after flashing?», pick **How the work goes**, and press **Record the question**. It shows as open.
 4. Press **Enter the veteran's answer**. Type «Put the flashed board in tray «F» to the right of the programmer.» Press save without the tick: refused. Tick it and save: the question is closed.

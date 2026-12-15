@@ -5,18 +5,25 @@
 -- docs/decisions.md for team decisions.
 --
 -- Updated 15 December 2026 by Claude Code to match docs/prototype/app (not reviewed by the team):
--- workers replace positions, station languages come from the workers, card and guide text per
+-- workers replace positions (positions came back the same day, holding workers), station languages come from the workers, card and guide text per
 -- language, and the station guide (problem 2) with its hall-and-month counts.
 --
--- Chain: hall -> station -> worker, station -> board -> card -> responsible,
+-- Chain: hall -> station -> position -> worker, station -> board -> card -> responsible,
 -- and station -> guide question.
+--
+-- Positions (Claude Code, 15 December 2026, at Bohdan's request, not reviewed by the team):
+-- a station has positions, and a position holds at most one worker. Workers come from the
+-- pre-season questionnaire and are free until, a few days before the season, the station's
+-- responsible selects one for a position. A worker holds at most one position.
 -- There is one factory, so it has no table (removed on 14 December 2026 at the team's request).
 --
 -- Flow (one card's status):
 --   1. The mechanic changes a board at a station,
---      hangs a STOP card at every position there,
---      files the request (hall, station, board)  -> that board's cards at that station
+--      hangs a STOP card in place of each card
+--      the change affects, files the request
+--      (hall, station, board, those cards)       -> the cards ticked in the request
 --                                                   become 'needs_update'           (bell)
+--      (since 16 December 2026, at Bohdan's request: not every card of a board changes)
 --   2. The responsible updates the digital card  -> revision + 1, 'needs_replacement' (bell)
 --   3. Paper card replaced at the station, someone
 --      confirms it by hand                       -> 'current', the bell disappears
@@ -47,8 +54,17 @@
 -- every language its workers read (view station_language). A text with no stored translation
 -- reads as the machine translation of the English; in the prototype that is a copy of it.
 --
--- The "Working as" roles in the prototype (Santa, setup technician, halls administrator, hall
--- responsible) are a demo switch with no sign-in, so they have no table here.
+-- Pre-season questionnaire (Claude Code, 15 December 2026, at Bohdan's request, not reviewed
+-- by the team): every elf fills it in before the season, and each answer becomes a worker row
+-- at the station the elf has most experience with, with years, language, an email or a postal
+-- address (the elf picks how the working details reach them; added 16 December 2026) and an
+-- optional preferred station. An email or an address points at one elf, so the worker is no longer anonymous
+-- (EIR-31), and it lists individual elves, which R1-19 said the tool would not.
+--
+-- The "Working as" roles in the prototype (Santa, halls administrator, Electronics hall
+-- responsible, Electronics technician and seasonal elf) are picked on a login page with no
+-- password, so they have no table here. They are not the responsible roles in the table
+-- below, which each station's data still names.
 --
 -- Load: sqlite3 npe.db < docs/prototype/domain-schema.sql
 -- Picture: docs/prototype/domain-schema.png
@@ -78,14 +94,42 @@ CREATE TABLE language (
     name TEXT NOT NULL UNIQUE                 -- English, Polski, Українська, Français
 );
 
--- One worker per workplace at a station. No name is stored (see the header).
+-- An elf from the pre-season questionnaire. No name is stored (see the header).
+-- experience_station_id is the station the elf has most experience with, years_experience is
+-- at that station. contact_by says how the working details reach the elf; exactly the matching
+-- one of email (UNIQUE: one answer per email) or postal_address is set. An address may repeat:
+-- elves who share a home give the same one. Seed workers have no contact and no preferred station. Where the elf works this season is in position, not here.
 CREATE TABLE worker (
-    id               INTEGER PRIMARY KEY,
-    code             TEXT NOT NULL UNIQUE,    -- ELF-1001
-    station_id       INTEGER NOT NULL REFERENCES station(id),
-    years_experience INTEGER NOT NULL CHECK (years_experience >= 0),
-    language         TEXT NOT NULL REFERENCES language(code)
+    id                    INTEGER PRIMARY KEY,
+    code                  TEXT NOT NULL UNIQUE,   -- ELF-1001
+    experience_station_id INTEGER NOT NULL REFERENCES station(id),
+    years_experience     INTEGER NOT NULL CHECK (years_experience >= 0),
+    language             TEXT NOT NULL REFERENCES language(code),
+    contact_by           TEXT CHECK (contact_by IN ('email','post')),  -- from the questionnaire
+    email                TEXT UNIQUE,
+    postal_address       TEXT,
+    preferred_station_id INTEGER REFERENCES station(id),
+    CHECK ((contact_by IS NULL AND email IS NULL AND postal_address IS NULL)
+        OR (contact_by = 'email' AND email IS NOT NULL AND postal_address IS NULL)
+        OR (contact_by = 'post' AND postal_address IS NOT NULL AND email IS NULL))
 );
+
+-- A workplace at a station. worker_id is NULL while the position is free; a worker is in at
+-- most one position (UNIQUE). A worker in no position is free.
+CREATE TABLE position (
+    id         INTEGER PRIMARY KEY,
+    station_id INTEGER NOT NULL REFERENCES station(id),
+    number     INTEGER NOT NULL CHECK (number >= 1),
+    worker_id  INTEGER UNIQUE REFERENCES worker(id),
+    UNIQUE (station_id, number)
+);
+
+-- Free elves for a station's dropdown: those with most experience at that station first,
+-- then by the hall and station of their most experience.
+CREATE VIEW free_worker AS
+SELECT w.*, s.hall_id AS experience_hall_id
+FROM worker w JOIN station s ON s.id = w.experience_station_id
+WHERE w.id NOT IN (SELECT worker_id FROM position WHERE worker_id IS NOT NULL);
 
 CREATE TABLE board (
     id   INTEGER PRIMARY KEY,
@@ -123,6 +167,14 @@ CREATE TABLE change_request (
     board_id   INTEGER NOT NULL REFERENCES board(id),
     reason     TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- The cards a request names: those the technician ticked as changed, each of the request's
+-- board and station. Not every card of a board changes (16 December 2026).
+CREATE TABLE change_request_card (
+    change_request_id INTEGER NOT NULL REFERENCES change_request(id),
+    card_id           INTEGER NOT NULL REFERENCES card(id),
+    PRIMARY KEY (change_request_id, card_id)
 );
 
 -- "Change history": every status change of a card, written by the triggers below.
@@ -194,15 +246,13 @@ CREATE TABLE guide_review_talk (
     PRIMARY KEY (station_id, season)
 );
 
--- 1. A change request puts that board's cards at that station into 'needs_update'.
+-- 1. Each card a change request names goes into 'needs_update'.
 CREATE TRIGGER request_outdates_cards
-AFTER INSERT ON change_request
+AFTER INSERT ON change_request_card
 BEGIN
-    UPDATE card SET status = 'needs_update'
-     WHERE board_id = NEW.board_id AND station_id = NEW.station_id;
+    UPDATE card SET status = 'needs_update' WHERE id = NEW.card_id;
     INSERT INTO card_history (card_id, revision, status, change_request_id)
-    SELECT id, revision, 'needs_update', NEW.id FROM card
-     WHERE board_id = NEW.board_id AND station_id = NEW.station_id;
+    SELECT id, revision, 'needs_update', NEW.change_request_id FROM card WHERE id = NEW.card_id;
 END;
 
 -- 2. The responsible saves a new revision: the paper card must now be replaced.
@@ -229,16 +279,18 @@ BEGIN
     INSERT INTO card_history (card_id, revision, status) VALUES (NEW.id, NEW.revision, 'current');
 END;
 
--- The languages a station's cards and guide come in: English, and every language its workers read.
+-- The languages a station's cards and guide come in: English, and every language the elves
+-- in its positions read.
 CREATE VIEW station_language AS
 SELECT s.id AS station_id, 'en' AS language FROM station s
 UNION
-SELECT w.station_id, w.language FROM worker w;
+SELECT p.station_id, w.language FROM position p JOIN worker w ON w.id = p.worker_id;
 
 -- Bells and tile counts. Red bell: cards not 'current'. Yellow bell: open guide questions.
 CREATE VIEW station_tile AS
 SELECT s.id AS station_id, s.hall_id, s.name AS station, r.role AS responsible,
-       (SELECT COUNT(*) FROM worker w WHERE w.station_id = s.id) AS workers,
+       (SELECT COUNT(*) FROM position p WHERE p.station_id = s.id) AS positions,
+       (SELECT COUNT(*) FROM position p WHERE p.station_id = s.id AND p.worker_id IS NOT NULL) AS positions_filled,
        (SELECT COUNT(*) FROM card c WHERE c.station_id = s.id) AS cards,
        (SELECT COUNT(*) FROM card c WHERE c.station_id = s.id AND c.status <> 'current') AS bell,
        (SELECT COUNT(*) FROM guide_question q WHERE q.station_id = s.id AND q.state = 'open') AS yellow_bell,

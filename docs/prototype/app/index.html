@@ -11,6 +11,15 @@
   Status: draft by Claude Code, 14 December 2026. Not reviewed by the team. All data is invented.
   Station guide for repeat interruptions (problem 2): draft by Bohdan with Claude Code, 15 December 2026, not reviewed by the team.
   English as the working language, with Polish and Ukrainian as card translations: Claude Code, 15 December 2026, not reviewed by the team.
+  A board request names the cards the technician changed, not every card of the board: Claude Code, 16 December 2026, at Bohdan's request, not reviewed by the team.
+  Clean starting data (every elf free, every position empty, every card current, no open requests or guide questions): Claude Code, 15 December 2026, at Bohdan's request, not reviewed by the team.
+  Login roles cut to Santa, halls administrator, Electronics hall responsible, Electronics technician and seasonal elf: Claude Code, 15 December 2026, at Bohdan's request, not reviewed by the team.
+  The halls administrator (and Santa) can remove an elf from a position, and the elf is free again: Claude Code, 15 December 2026, at Bohdan's request, not reviewed by the team.
+  A new language at a station sends its current cards to "Replace the paper card": Claude Code, 15 December 2026, at Bohdan's request, not reviewed by the team.
+  Positions instead of workers, and the pre-season selection of free elves into positions (moved from the first day to a few days before the season, at Bohdan's request): Claude Code, 15 December 2026, at Bohdan's request, not reviewed by the team.
+  Pre-season questionnaire (Seasonal elf role, Questionnaire tab, email and preferred station on the worker): Claude Code, 15 December 2026, at Bohdan's request, not reviewed by the team.
+  Email or postal address for the working details (the elf picks one): Claude Code, 16 December 2026, at Bohdan's request, not reviewed by the team.
+  Login page (pick a role, no name, no password) and the logout button: Claude Code, 15 December 2026, not reviewed by the team.
   Roles switch, bells, the stakeholder-chat look and falling snow: Claude Code, 15 December 2026, not reviewed by the team.
   Data model: prototype/domain-schema.sql. State lives in localStorage; "Reset demo" restores the seed.
 -->
@@ -102,10 +111,13 @@ ol.steps li span{padding:10px 12px}
 .err{color:var(--berry);font-size:14px;margin-top:6px}
 label.ck{display:flex;gap:10px;align-items:center;margin:8px 0}
 label.ck input{width:22px;height:22px}
+fieldset.cards-ck{border:1.5px solid var(--line);border-radius:8px;padding:8px 14px 10px}
+fieldset.cards-ck legend{font-weight:600;padding:0 6px}
 label.stop-ck{display:flex;gap:16px;align-items:center;margin:16px 0;padding:16px 18px;border:3px solid var(--berry);border-radius:10px;background:var(--berry-soft);font-size:20px;font-weight:800;color:var(--berry);cursor:pointer}
 label.stop-ck input{width:40px;height:40px;flex:none;accent-color:var(--berry);cursor:pointer}
 textarea,select,input[type=text]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--pine);border-radius:8px;background:#fff}
 textarea{min-height:110px}
+.q-via{border:0;padding:0;margin:0 0 14px}.q-via legend{font-weight:600;margin-bottom:6px;padding:0}.q-via label{display:inline-flex;gap:6px;align-items:center;margin-right:18px;font-weight:400}
 .field{margin-bottom:14px}
 .field>span{display:block;font-weight:600;margin-bottom:4px}
 table{width:100%;border-collapse:collapse;background:var(--paper)}
@@ -138,6 +150,22 @@ footer button{background:none;border:none;color:var(--pine);text-decoration:unde
 .as select{font:inherit;font-size:16px;font-weight:600;color:var(--pine);background:var(--paper);border:2px solid var(--pine);border-radius:8px;padding:6px 10px}
 .as small{color:var(--muted);font-size:13px}
 @media (max-width:760px){.as{margin-left:0;align-items:flex-start}.as label{align-items:flex-start}}
+select.pick{width:100%;font:inherit;padding:6px 8px}
+dialog.modal{border:none;border-radius:var(--r);padding:24px 28px;max-width:440px;background:var(--cream);color:var(--ink);box-shadow:0 18px 48px -18px #08101e99}
+dialog.modal::backdrop{background:#13233db3}
+dialog.modal h3{margin:0 0 8px;font-family:var(--f-display,Georgia,serif);font-size:26px;color:var(--pine)}
+.as .who-as{font-size:13px;font-weight:600;color:var(--muted)}
+.as .who-as b{font-size:16px;color:var(--pine)}
+.as .out{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:6px 16px;border:1.5px solid var(--pine);background:var(--paper);color:var(--pine)}
+.login h1{font-family:var(--f-display,Georgia,serif);font-size:44px;color:var(--pine);margin:18px 0 6px}
+.login>p{font-size:18px;color:var(--muted);margin:0 0 20px}
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:640px){.roles{grid-template-columns:1fr}}
+.roles button{text-align:left;padding:22px 24px;border:2.5px solid var(--pine);border-radius:12px;background:transparent;color:var(--ink)}
+.roles button b{display:block;font-size:20px;color:var(--pine);margin-bottom:8px}
+.roles button span{color:var(--muted);font-size:16px}
+.roles button:hover,.roles button:focus-visible{background:#fff;box-shadow:0 0 0 3px var(--glow,#f6ac5d)}
+body.out header nav,body.out header .as{display:none}
 .notes-link{display:inline-block;margin-top:6px;font-weight:600;color:var(--pine)}
 .nm{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;background:#fff}
 .nm.done{opacity:.6}
@@ -163,11 +191,14 @@ header{background:transparent;border-bottom:none;position:relative;z-index:1}
 .brand svg path{fill:#8fc4a3}
 .brand b{font-family:var(--f-display);font-size:30px;font-weight:600;letter-spacing:-.01em}
 .brand small{color:var(--coral);font-family:var(--f-hand);font-weight:700;font-size:15px}
-nav.tabs{gap:6px;padding-bottom:12px}
+nav.tabs{gap:6px;padding-bottom:12px;flex-wrap:wrap}
 nav.tabs a{border:1.5px solid #afc2dd66;border-radius:999px;padding:8px 18px;color:var(--on-night);background:transparent;transition:background .12s}
 nav.tabs a:hover{background:#ffffff14}
 nav.tabs a.on{background:var(--on-night);border-color:var(--on-night);color:var(--pine)}
-.as label,.as small{color:var(--muted-night)}
+.as label,.as small,.as .who-as{color:var(--muted-night)}
+.as .who-as b{color:var(--on-night)}
+.as .out{background:transparent;border-color:#afc2dd66;color:var(--on-night)}
+.as .out:hover{background:#ffffff14}
 .as select{background:var(--cream);border:1.5px solid var(--cream);color:var(--pine);border-radius:6px}
 .wrap{position:relative;z-index:1;max-width:1120px;margin:8px auto 24px;padding:6px 30px 34px;background:var(--cream);border-radius:var(--r);
   box-shadow:inset 0 0 0 7px var(--cream),inset 0 0 0 8.5px var(--gold),var(--sh-2)}
@@ -225,10 +256,27 @@ footer button{color:var(--glow)}
   <button type="button" id="reset">Reset demo</button>
 </footer>
 <div id="print-area"></div>
+<dialog id="confirm-remove" class="modal" aria-labelledby="cr-title">
+  <form method="dialog">
+    <h3 id="cr-title">Remove this elf from the station?</h3>
+    <p>The elf becomes free again, and any station's responsible can select them.</p>
+    <p class="muted" id="cr-who"></p>
+    <div class="qa-act"><button class="btn pri" value="yes">Yes, remove</button><button class="btn" value="no" autofocus>Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="confirm-place" class="modal" aria-labelledby="cp-title">
+  <form method="dialog">
+    <h3 id="cp-title">Select this elf?</h3>
+    <p><b>This is a one-way action.</b> Are you sure you want to select this elf?</p>
+    <p class="muted" id="cp-who"></p>
+    <div class="note n-rep" id="cp-lang" hidden></div>
+    <div class="qa-act"><button class="btn pri" value="yes">Yes, select</button><button class="btn" value="no" autofocus>Cancel</button></div>
+  </form>
+</dialog>
 
 <script>
 "use strict";
-const KEY = "npe-cardflow-v14";
+const KEY = "npe-cardflow-v16";
 const DEMO_NOW = "2026-12-14 09:00";
 // English is the working language: cards and guide answers are written in it. Polish and Ukrainian are translations.
 const LANGS = [["en","English"],["pl","Polski"],["uk","Українська"],["fr","Français"]];
@@ -238,15 +286,19 @@ const STATUS = {
   needs_replacement:{label:"Replace the paper card",cls:"b-rep"}
 };
 
-/* ------------------------------------------------------------------ workers
-   One worker per workplace at a station: a unique id, years of experience, the language they read. No names are stored or shown. */
+/* ------------------------------------------------------------------ workers and positions
+   A worker is an elf from the pre-season questionnaire: a unique id, the station they have most experience with (station),
+   years of experience there, the language they read, an email or a postal address (the elf picks how the working details reach them) and an optional preferred station. No names are stored or shown.
+   Seed workers have no email, no postal address and no preferred station.
+   A station has positions. A few days before the season the station's responsible fills each empty position with a free elf;
+   a placed elf is no longer free. A station's languages come from the elves in its positions. */
 const WLANG = ["pl","uk","en","uk","pl","pl","uk","en","pl","uk","uk"];
 const worker = (i, stId)=>({id:i+1, station:stId, code:"ELF-"+(1001+i*37),
   years:1+((i*29+stId*7)%58), lang:WLANG[(i*3+stId*10)%WLANG.length]});
 
 /* ------------------------------------------------------------------ seed */
 function seed(){
-  const s = {halls:[],stations:[],workers:[],boards:[],cards:[],requests:[],history:[],notes:[],nextCard:100,nextReq:4,nextNote:1};
+  const s = {halls:[],stations:[],workers:[],positions:[],boards:[],cards:[],requests:[],history:[],notes:[],nextCard:100,nextReq:4,nextNote:1};
   const halls = [
     ["Electronics","chip"],["Woodcraft","saw"],["Textiles","sew"],
     ["Books & Games","book"],["Assembly & Wrapping","gift"],["Repair & Refurbish","gear"]
@@ -282,7 +334,8 @@ function seed(){
     const [name,posCount,resp,groups] = def;
     const st = {id:s.stations.length+1,hall:hallId,name,resp:resp?{role:resp}:null};
     s.stations.push(st);
-    for(let p=1;p<=posCount;p++) s.workers.push(worker(s.workers.length, st.id));
+    // Before the season every position is empty and every elf is free.
+    for(let p=1;p<=posCount;p++){ s.workers.push(worker(s.workers.length, st.id)); s.positions.push({id:s.positions.length+1,station:st.id,n:p,worker:null}); }
     groups.forEach(([bcode,titles])=>titles.forEach(t=>{
       const b = boardBy(bcode);
       const title = t.t||t, code = t.code||("K-"+(s.nextCard++));
@@ -290,7 +343,7 @@ function seed(){
     }));
   };
   E.forEach(d=>addStation(1,d));
-  // Board intake also has a Polish and a French reader.
+  // Two more free elves who know Board intake: a Polish and a French reader.
   ["pl","fr"].forEach(l=>s.workers.push({...worker(s.workers.length,1), lang:l}));
   Object.entries(other).forEach(([h,list])=>list.forEach(d=>addStation(+h,d)));
   s.cards.forEach(c=>log(s,c,"current",null,"2026-09-20 10:00"));
@@ -304,25 +357,14 @@ function seed(){
     s.requests.push({id,code:"R-"+id,board:b.id,station:st.id,reason,at,cards:affected});
     return affected.map(cid=>s.cards.find(x=>x.id===cid));
   };
-  [[1,"EL-01","Soldering","New controller revision: rev D, connector turned 90°.","2026-12-10 08:30"],
-   [5,"EL-01","Flashing","New controller revision: rev D, different programmer connector.","2026-12-10 08:40"],
-   [2,"EL-02","Soldering","Different power terminal from the supplier, fixed from the top.","2026-12-12 14:10"],
-   [3,"EL-04","Board repair","New radio module RM-2: different antenna and test point.","2026-12-13 11:45"]
-  ].forEach(([id,bc,st,reason,at])=>addReq(id,bc,st,reason,at).forEach(c=>{c.status="needs_update";log(s,c,"needs_update",id,at);}));
-  // A request means the mechanic changed the board and hung a STOP card in place of each old card.
-  // K-014: updated and replaced. K-015: updated, paper still to replace. The rest of R-1 to R-3 wait for an update.
-  const k14=card("K-014"); k14.revision=2; log(s,k14,"needs_replacement",1,"2026-12-11 09:15"); k14.status="current"; log(s,k14,"current",1,"2026-12-11 13:40");
-  const k15=card("K-015"); k15.revision=2; k15.status="needs_replacement"; log(s,k15,"needs_replacement",1,"2026-12-12 10:05");
-  k14.steps.en=["Check the board marking: rev D has two dots","Check the connector orientation: key on the left","Compare the result with the sample"];
-  k14.steps.pl=["Sprawdź oznaczenie płytki: rev D ma dwie kropki","Sprawdź orientację złącza: klucz po lewej","Porównaj wynik ze wzorem"];
-  k14.steps.uk=["Звір маркування плати: rev D має дві крапки","Перевір орієнтацію роз'єму: ключ ліворуч","Звір результат зі зразком"];
+  // Every card is current: no request is open. One older request, closed, keeps the report's days column filled.
   // An older request, closed: Woodcraft's saw board at Cutting.
   addReq(4,"WC-01","Cutting","New saw blade, different guard.","2026-11-17 08:00").forEach(c=>{
     log(s,c,"needs_update",4,"2026-11-17 08:00");
     c.revision=2; log(s,c,"needs_replacement",4,"2026-11-18 15:00");
     log(s,c,"current",4,"2026-11-19 10:30");
   });
-  s.nextReq = 6;
+  s.nextReq = 5;
   // Near-miss notes (R1-32): card, month and text only. No name, no shift, no time of day.
   const note = (t,month,text,done)=>s.notes.push({id:s.nextNote++,card:s.cards.find(c=>c.title.en===t).id,month,text,done:!!done});
   note("Clean the tip","2026-11","The tip at the station is not the one on the card any more. It was cleaned with the wrong sponge.");
@@ -339,7 +381,8 @@ function stepsFor(code,b,t){
     uk:[`Звір маркування плати ${b.code}`,`${t.uk}: дій як на зразку`,"Звір результат зі зразком. Не збігається — клич відповідального"]
   };
 }
-function log(s,c,status,req,at){ s.history.push({card:c.id,revision:c.revision,status,req:req||null,at:at||now()}); }
+// lang: set when a card goes to "replace the paper card" because an elf with a new language joined the station.
+function log(s,c,status,req,at,lang){ s.history.push({card:c.id,revision:c.revision,status,req:req||null,at:at||now(),lang:lang||null}); c.newLang = status==="needs_replacement" ? (lang||null) : null; }
 function now(){ const d=new Date(); const p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 
 /* ------------------------------------------------------------------ state */
@@ -360,48 +403,68 @@ const today = ()=>now().slice(0,10);
 const openNotes = stId=>S.notes.filter(n=>!n.done && S.cards.find(c=>c.id===n.card).station===stId);
 const openReqFor = c=>S.requests.filter(r=>r.cards.includes(c.id)&&reqOpen(r)).pop();
 const plural = (n,one,many)=>`${n} ${n===1?one:many}`;
-const workersOf = stId=>S.workers.filter(w=>w.station===stId);
+const positionsOf = stId=>S.positions.filter(p=>p.station===stId).sort((a,b)=>a.n-b.n);
+const worker_ = id=>S.workers.find(w=>w.id===id);
+// The elves placed in a station's positions.
+const workersOf = stId=>positionsOf(stId).filter(p=>p.worker).map(p=>worker_(p.worker));
+const placed = ()=>new Set(S.positions.filter(p=>p.worker).map(p=>p.worker));
+const freeWorkers = ()=>{ const pl = placed(); return S.workers.filter(w=>!pl.has(w.id)); };
+// Who may take an elf out of a position: the halls administrator, and Santa.
+const canRemove = ()=>!!viewer && (viewer.role==="admin" || viewer.role==="santa");
+// Who may fill a station's positions: the halls administrator and Santa at any station, the hall responsible in their hall.
+const canPlace = st=>!!viewer && (viewer.role==="santa" || viewer.role==="admin" || myHall()===st.hall);
 // A card in a language it has no translation for yet reads as a copy of the English (simulated machine translation).
 const stepsIn = (c,k)=>c.steps[k] || c.steps.en.slice();
 const titleIn = (c,k)=>c.title[k] || c.title.en;
 // A station's cards come in every language its workers read. English, the working language cards are written in, is always there.
 const langsOf = stId=>{ const ws = new Set(workersOf(stId).map(w=>w.lang)); return LANGS.map(([k])=>k).filter(k=>k==="en"||ws.has(k)); };
 
-/* ------------------------------------------------------------------ who is working (demo switch, no sign-in)
-   The role decides which tabs show and which pages open. A working version would take it from the sign-in. */
+/* ------------------------------------------------------------------ who is working (login page: pick a role, no name, no password)
+   The role decides which tabs show and which pages open. A working version would take it from NPE's own sign-in. */
 const VIEWERS = {
   santa:{label:"Santa",can:"Superadmin: sees everything"},
-  setup:{label:"Setup technician",can:"Changes boards: sees only requests"},
-  admin:{label:"Halls administrator",can:"Sees halls and cards"},
-  hallresp:{label:"Hall responsible",can:"Sees only the Electronics hall"}
+  admin:{label:"Halls administrator",can:"Sees halls and cards; selects elves for positions and removes them"},
+  hallresp:{label:"Electronics hall responsible",can:"Sees only the Electronics hall; fills its positions and keeps its station guides"},
+  tech:{label:"Electronics technician",can:"Changes boards and files board requests: sees only requests"},
+  elf:{label:"Seasonal elf",can:"Fills in the questionnaire before the season"}
 };
 const VKEY = "npe-cardflow-viewer";
-let viewer = (()=>{ try{ const v = JSON.parse(localStorage.getItem(VKEY)); if(v && VIEWERS[v.role]) return v; }catch(e){} return {role:"santa"}; })();
-const saveViewer = ()=>{ try{ localStorage.setItem(VKEY, JSON.stringify(viewer)); }catch(e){} };
-// The only hall responsible in the demo is Electronics'.
-const RESP_HALL = 1;
-const myHall = ()=>viewer.role==="hallresp" ? RESP_HALL : null;
-const landing = ()=>myHall() ? "hall/"+myHall() : viewer.role==="setup" ? "requests" : "halls";
+// Nobody is working until a role is picked on the login page. Only the role is kept: no name, no time of login.
+let viewer = (()=>{ try{ const v = JSON.parse(localStorage.getItem(VKEY)); if(v && VIEWERS[v.role]) return v; }catch(e){} return null; })();
+const saveViewer = ()=>{ try{ if(viewer) localStorage.setItem(VKEY, JSON.stringify(viewer)); else localStorage.removeItem(VKEY); }catch(e){} };
+// The demo has one hall responsible and one technician, both in Electronics.
+const RESP_HALL = 1, TECH_HALL = 1; // TECH_HALL: the hall whose boards the technician changes
+const myHall = ()=>viewer && viewer.role==="hallresp" ? RESP_HALL : null;
+const isTech = ()=>!!viewer && viewer.role==="tech";
+const landing = ()=>!viewer ? "login" : viewer.role==="elf" ? "questionnaire" : myHall() ? "hall/"+myHall() : isTech() ? "requests" : "halls";
 function canSee(parts){
+  if(!viewer) return parts[0]==="login";
   const v = viewer.role;
+  if(parts[0]==="login") return false;
   if(v==="santa") return true;
-  if(v==="setup") return parts[0]==="requests";
+  if(v==="elf") return parts[0]==="questionnaire";
   if(v==="admin") return parts[0]==="halls" || parts[0]==="hall" || parts[0]==="station" || parts[0]==="todo";
+  // The technician changes boards: the Requests tab is all they see.
+  if(v==="tech") return parts[0]==="requests";
   const h = myHall();
   if(parts[0]==="hall") return +parts[1]===h;
   if(parts[0]==="station"){ const st = station(+parts[1]); return !!st && st.hall===h; }
   return false;
 }
 function asHTML(){
+  document.body.classList.toggle("out", !viewer);
+  const el = document.getElementById("as");
+  if(!viewer){ el.innerHTML = ""; return; }
   const v = VIEWERS[viewer.role];
-  document.getElementById("as").innerHTML = `<label>Working as<select id="as-role">${Object.entries(VIEWERS).map(([k,x])=>`<option value="${k}" ${k===viewer.role?"selected":""}>${esc(x.label)}</option>`).join("")}</select></label>
-    <small>${esc(v.can)}</small>`;
-  document.getElementById("as-role").onchange=e=>{ viewer.role=e.target.value; saveViewer(); asChanged(); };
+  el.innerHTML = `<span class="who-as">Working as <b>${esc(v.label)}</b></span><small>${esc(v.can)}</small>
+    <button type="button" class="out" id="logout">Log out</button>`;
+  document.getElementById("logout").onclick=()=>{ viewer=null; saveViewer(); location.hash="#/login"; };
 }
-function asChanged(){
-  const parts = (location.hash.replace(/^#\/?/,"")||"halls").split("/");
-  const to = viewer.role!=="santa" || !canSee(parts) ? "#/"+landing() : location.hash;
-  if(to!==location.hash) location.hash = to; else route();
+function viewLogin(){
+  document.getElementById("tabs").innerHTML = "";
+  return `<div class="login"><h1>Working as</h1>
+    <p>Pick a role. There is no sign-in and no name: the role decides what you see and do.</p>
+    <div class="roles">${Object.entries(VIEWERS).map(([k,x])=>`<button type="button" data-login="${k}"><b>${esc(x.label)}</b><span>${esc(x.can)}</span></button>`).join("")}</div></div>`;
 }
 
 /* ------------------------------------------------------------------ icons */
@@ -425,7 +488,7 @@ function tabs(active){
   const open = S.requests.filter(reqOpen).length;
   const reqTab = ["requests","Requests",open?`<span class="cnt">(${open})</span>`:""];
   const h = myHall();
-  let t = [["halls","Halls",""],["todo","Cards",todo?`<span class="cnt">(${todo})</span>`:""],reqTab,["report","Report",""]].filter(([k])=>canSee([k]));
+  let t = [["halls","Halls",""],["todo","Cards",todo?`<span class="cnt">(${todo})</span>`:""],reqTab,["report","Report",""],["questionnaire","Questionnaire",""]].filter(([k])=>canSee([k]));
   if(h){ t = [["hall/"+h,esc(hall(h).name),""]]; if(active==="halls") active = "hall/"+h; }
   document.getElementById("tabs").innerHTML = t.map(([k,l,c])=>`<a href="#/${k}" class="${active===k?"on":""}" ${active===k?'aria-current="page"':""}>${l}${c}</a>`).join("");
 }
@@ -441,25 +504,39 @@ function viewHalls(){
 function viewHall(id){
   tabs("halls"); const h = hall(id); if(!h) return notFound();
   const sts = S.stations.filter(s=>s.hall===id);
-  return crumbs([["Halls","#/halls"],[h.name],["Stations"]]) + `<div class="grid g3">${sts.map(s=>`
+  return crumbs([["Halls","#/halls"],[h.name],["Stations"]]) + `<div class="grid g3">${sts.map(stationTile).join("")}</div>
+    <div class="legend">A red bell on a station: cards under a STOP card, or paper cards to replace · A yellow bell: open questions in the station guide</div>`;
+}
+function stationTile(s){
+  return `
     <div class="tile st ${stationBell(s.id)&&qaCount(s.id,"open")?"b2":""}">${bellHTML(stationBell(s.id),qaCount(s.id,"open"))}<h2>${esc(s.name)}</h2>
-      <div class="links"><a href="#/station/${s.id}/workers">Workers: ${workersOf(s.id).length}</a><a href="#/station/${s.id}/cards">Cards: ${cardsOf(s.id).length}</a></div>
+      <div class="links"><a href="#/station/${s.id}/positions">Positions: ${workersOf(s.id).length} of ${positionsOf(s.id).length} filled</a><a href="#/station/${s.id}/cards">Cards: ${cardsOf(s.id).length}</a></div>
       <div class="who">${s.resp?`Responsible: ${esc(s.resp.role)}`:`<span class="vacant">No responsible assigned</span>`}</div>
       ${openNotes(s.id).length?`<a class="notes-link" href="#/station/${s.id}/notes">Near-miss notes: ${openNotes(s.id).length}</a>`:""}
       <div><a class="guide-link" href="#/station/${s.id}/guide">Station guide: ${plural(qaCount(s.id,"printed"),"sheet","sheets")}${qaCount(s.id,"open")?` · ${plural(qaCount(s.id,"open"),"open question","open questions")}`:""}</a></div>
-    </div>`).join("")}</div>
-    <div class="legend">A red bell on a station: cards under a STOP card, or paper cards to replace · A yellow bell: open questions in the station guide</div>`;
+    </div>`;
 }
 
-function viewWorkers(stId){
+function viewPositions(stId, err){
   tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
-  const ws = workersOf(stId);
-  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Workers"]]) + `
-    <div class="panel"><h3>Workers at ${esc(s.name)}</h3>
-    <p class="muted">Cards at this station come in ${langsOf(stId).map(langName).join(", ")}: every language its workers read, and English, the working language.</p>
-    <table><thead><tr><th>Worker</th><th>Years of experience</th><th>Language</th></tr></thead><tbody>
-    ${ws.map(w=>`<tr><td><b>${esc(w.code)}</b></td><td>${plural(w.years,"year","years")}</td><td>${esc(langName(w.lang))}</td></tr>`).join("")}
-    </tbody></table></div>
+  const ps = positionsOf(stId), may = canPlace(s);
+  const where = x=>{ const st = station(x); return st ? hall(st.hall).name+" › "+st.name : "—"; };
+  // Free elves, those with most experience at this station first, then by hall and station.
+  const free = freeWorkers().sort((a,b)=>{ const ka = a.station===stId?0:1, kb = b.station===stId?0:1; if(ka!==kb) return ka-kb;
+    const sa = station(a.station), sb = station(b.station); return sa.hall-sb.hall || sa.id-sb.id || a.code.localeCompare(b.code); });
+  const groups = []; free.forEach(w=>{ const g = groups[groups.length-1]; if(g && g.st===w.station) g.ws.push(w); else groups.push({st:w.station, ws:[w]}); });
+  const opts = groups.map(g=>`<optgroup label="Most experience: ${esc(where(g.st))}">${g.ws.map(w=>`<option value="${w.id}">${esc(w.code)} · ${plural(w.years,"year","years")} · ${esc(langName(w.lang))}${w.preferred?` · prefers ${esc(where(w.preferred))}`:""}</option>`).join("")}</optgroup>`).join("");
+  const row = p=>{ const w = p.worker && worker_(p.worker);
+    if(w) return `<tr><td><b>Position ${p.n}</b></td><td><b>${esc(w.code)}</b></td><td>${plural(w.years,"year","years")}</td><td>${esc(langName(w.lang))}</td><td>${canRemove()?`<button type="button" class="btn" data-unplace="${p.id}">Remove</button>`:""}</td></tr>`;
+    if(!may) return `<tr><td><b>Position ${p.n}</b></td><td colspan="4"><span class="vacant">Free: ${s.hall===TECH_HALL?"waiting for the Electronics hall responsible or the halls administrator":"waiting for the halls administrator"}</span></td></tr>`;
+    if(!free.length) return `<tr><td><b>Position ${p.n}</b></td><td colspan="4"><span class="vacant">Free: no free elves left</span></td></tr>`;
+    return `<tr><td><b>Position ${p.n}</b></td><td colspan="3"><select class="pick" data-pos="${p.id}" aria-label="Free elf for position ${p.n}"><option value="">— choose a free elf (${free.length}) —</option>${opts}</select></td><td><button type="button" class="btn pri" data-place="${p.id}">Select</button></td></tr>`; };
+  return crumbs([["Halls","#/halls"],[h.name,"#/hall/"+h.id],[s.name,"#/hall/"+h.id],["Positions"]]) + `
+    <div class="panel"><h3>Positions at ${esc(s.name)}</h3>
+    <p class="muted">${may?"A few days before the season starts, fill each free position with an elf from the questionnaire. Each elf gets their working details by email or by post. The list shows elves whose most experience is at this station first. A selected elf is no longer free.":(s.hall===TECH_HALL?"Only the Electronics hall responsible and the halls administrator fill these positions.":"Only the halls administrator fills these positions.")}</p>
+    ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
+    <table><thead><tr><th>Position</th><th>Elf</th><th>Years of experience</th><th>Language</th><th></th></tr></thead><tbody>${ps.map(row).join("")}</tbody></table>
+    <p class="muted" style="margin-bottom:0">Cards at this station come in ${langsOf(stId).map(langName).join(", ")}: every language the elves in its positions read, and English, the working language.</p></div>
     <a class="btn" href="#/station/${stId}/cards">To the station's cards</a>`;
 }
 
@@ -474,10 +551,12 @@ function viewCards(stId, code, mode, err){
       list.filter(x=>x.board===bid).map(x=>`<a class="citem ${x.id===c.id?"on":""}" href="#/station/${stId}/cards/${x.code}" ${x.id===c.id?'aria-current="true"':""}><span>${x.code} · ${esc(x.title.en)}</span>${x.status!=="current"?`<span aria-label="${STATUS[x.status].label}">${ICON.bell}</span>`:""}</a>`).join("")}</div>`;}).join("")}</div>`;
   const b = board(c.board), st = STATUS[c.status], r = openReqFor(c);
   let note = "";
-  const nPos = workersOf(stId).length, langs = langsOf(stId);
+  const nPos = positionsOf(stId).length, langs = langsOf(stId);
   if(!langs.includes(lang)) lang = "en";
   if(c.status==="needs_update") note += `<div class="note n-upd"><b>The board changed: a STOP card hangs at the positions</b>Board ${esc(b.code)}${r?`, request ${r.code}: ${esc(r.reason)}`:""}<br>Update the card so the STOP card can be replaced with the new one.</div>`;
-  if(c.status==="needs_replacement") note += `<div class="note n-rep"><b>Print revision ${c.revision} and replace the paper card</b>The station has ${plural(nPos,"worker","workers")}. When the new card hangs in place of the STOP card at every position, confirm the replacement below.</div>`;
+  if(c.status==="needs_replacement") note += c.newLang
+    ? `<div class="note n-rep"><b>A new language at the station: ${esc(langName(c.newLang))}</b>An elf who reads ${esc(langName(c.newLang))} joined the station, so the paper card is missing a language. Print revision ${c.revision} in every language of the station and replace the paper card at all ${plural(nPos,"position","positions")}, then confirm below.</div>`
+    : `<div class="note n-rep"><b>Print revision ${c.revision} and replace the paper card</b>The station has ${plural(nPos,"position","positions")}. When the new card hangs in place of the STOP card at every position, confirm the replacement below.</div>`;
   let body;
   if(mode==="edit"){
     body = `<form id="edit-form" novalidate><p class="muted">New revision: ${c.revision+1}. One step per line.</p>
@@ -489,7 +568,7 @@ function viewCards(stId, code, mode, err){
       <h3 style="margin:0 0 8px">Instruction</h3>
       <div class="instr"><ol class="steps">${stepsIn(c,lang).map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol>
       <div class="sample">${ICON.pcb}<div><b>Sample</b></div></div></div>
-      ${c.status==="needs_replacement"?`<form id="confirm-form" novalidate class="note n-rep" style="margin-top:16px"><label class="ck"><input type="checkbox" name="ok"> STOP card taken down at every position, the new card hangs</label>${err&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}<button class="btn warn" type="submit">Confirm replacement</button></form>`:""}
+      ${c.status==="needs_replacement"?`<form id="confirm-form" novalidate class="note n-rep" style="margin-top:16px"><label class="ck"><input type="checkbox" name="ok"> ${c.newLang?"The card in every language of the station hangs at every position":"STOP card taken down at every position, the new card hangs"}</label>${err&&mode!=="nm"?`<div class="err" role="alert">${esc(err)}</div>`:""}<button class="btn warn" type="submit">Confirm replacement</button></form>`:""}
       <div class="actions">
         <button class="btn pri" type="button" id="print" ${c.status==="needs_update"?"disabled aria-describedby=pr-why":""}>Print card</button>
         <a class="btn" href="#/station/${stId}/cards/${c.code}/edit">${c.status==="needs_update"?"Update card":"Edit"}</a>
@@ -513,7 +592,7 @@ function viewCards(stId, code, mode, err){
 function historyHTML(c){
   const rows = S.history.map((x,i)=>({...x,i})).filter(x=>x.card===c.id).sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:b.i-a.i);
   return `<div class="panel" style="margin-top:16px"><h3>Change history of ${c.code}</h3><table><thead><tr><th>When</th><th>Revision</th><th>Event</th><th>Request</th></tr></thead><tbody>${
-    rows.map(x=>`<tr><td>${esc(x.at)}</td><td>${x.revision}</td><td>${{current:"Current (paper in place)",needs_update:"Board changed, STOP card hangs",needs_replacement:"New revision, paper waiting to be replaced"}[x.status]}</td><td>${x.req?S.requests.find(r=>r.id===x.req).code:"—"}</td></tr>`).join("")}</tbody></table></div>`;
+    rows.map(x=>`<tr><td>${esc(x.at)}</td><td>${x.revision}</td><td>${x.lang?`New language at the station (${esc(langName(x.lang))}), paper waiting to be replaced`:{current:"Current (paper in place)",needs_update:"Board changed, STOP card hangs",needs_replacement:"New revision, paper waiting to be replaced"}[x.status]}</td><td>${x.req?S.requests.find(r=>r.id===x.req).code:"—"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function viewTodo(){
@@ -547,13 +626,48 @@ function viewRequests(err, form){
       <label class="field"><span>Hall</span><select name="hall"><option value="">— choose a hall —</option>${hallOpts}</select></label>
       <label class="field"><span>Station</span><select name="station" ${f.hall?"":"disabled"}><option value="">${f.hall?"— choose a station —":"choose a hall first"}</option>${stOpts}</select></label>
       <label class="field"><span>Board</span><select name="board" ${f.station?"":"disabled"}><option value="">${f.station?"— choose a board —":"choose a station first"}</option>${boardOpts}</select></label>
+      ${f.board?`<fieldset class="field cards-ck"><legend>Cards that changed: a STOP card hangs in place of each</legend>${S.cards.filter(c=>c.board===+f.board && c.station===+f.station).map(c=>{ const busy = c.status==="needs_update";
+        return `<label class="ck"><input type="checkbox" name="cards" value="${c.id}" ${busy?"disabled":(f.cards||[]).includes(String(c.id))?"checked":""}> ${esc(c.code)} · ${esc(c.title.en)}${busy?' <span class="muted">(already under a STOP card)</span>':""}</label>`; }).join("")}</fieldset>`:""}
       <label class="field"><span>What changed</span><input type="text" name="reason" value="${esc(f.reason||"")}" placeholder="E.g.: new board revision rev E, different connector"></label>
-      <label class="stop-ck"><input type="checkbox" name="stop" ${f.stop?"checked":""}> STOP card hung at every position</label>
+      <label class="stop-ck"><input type="checkbox" name="stop" ${f.stop?"checked":""}> STOP card hung in place of each selected card, at every position</label>
       ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
       <button class="btn pri" type="submit" id="req-submit" ${f.stop?"":"hidden"}>Board replaced</button>
-      <p class="muted" style="margin:10px 0 0">The mechanic keeps a stack of STOP cards ready: after changing a board, they hang a STOP card in place of each of its cards at once. The "Board replaced" button appears after the tick. This board's cards at the chosen station become "Needs update", and a bell appears on the station and the hall.</p>
+      <p class="muted" style="margin:10px 0 0">The mechanic keeps a stack of STOP cards ready: after changing a board, they hang a STOP card in place of each card the change affects, at once. Not every card of a board changes, so tick only those. The "Board replaced" button appears after the STOP-card tick. The ticked cards become "Needs update"; the board's other cards stay current. A bell appears on the station and the hall.</p>
     </form>
     <div class="panel"><h3>All requests</h3><table><thead><tr><th>Request</th><th>Where</th><th>Board</th><th>Replacement progress</th><th>State</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+/* ------------------------------------------------------------------ pre-season questionnaire
+   Every elf fills it in before the season. Each answer becomes a worker at the station the elf has most experience with. */
+let qDone = null;
+function viewQuestionnaire(err, form){
+  tabs("questionnaire");
+  const f = form||{};
+  const sel = (v,x)=>String(v)===String(x)?"selected":"";
+  const hallOpts = S.halls.map(h=>`<option value="${h.id}" ${sel(f.hall,h.id)}>${esc(h.name)}</option>`).join("");
+  const stOpts = f.hall ? S.stations.filter(x=>x.hall===+f.hall).map(x=>`<option value="${x.id}" ${sel(f.station,x.id)}>${esc(x.name)}</option>`).join("") : "";
+  const prefOpts = S.halls.map(h=>`<optgroup label="${esc(h.name)}">${S.stations.filter(x=>x.hall===h.id).map(x=>`<option value="${x.id}" ${sel(f.preferred,x.id)}>${esc(x.name)}</option>`).join("")}</optgroup>`).join("");
+  const done = qDone; qDone = null;
+  const answers = S.workers.filter(w=>w.email||w.post).length;
+  return crumbs([["Pre-season questionnaire"]]) + `
+    ${done?`<div class="note n-info" role="status"><b>Thank you. Your worker code is ${esc(done.code)}.</b>You will receive your working details ${done.post?"by post":"by email"} a few days before the season starts.</div>`:""}
+    <form class="panel" id="q-form" novalidate><h3>Before the season</h3>
+      <p class="muted" style="margin-top:0">Every elf fills this in once before the season. No name: your answers are kept under a worker code.</p>
+      <label class="field"><span>Hall you have most experience in</span><select name="hall"><option value="">— choose a hall —</option>${hallOpts}</select></label>
+      <label class="field"><span>Station you have most experience with</span><select name="station" ${f.hall?"":"disabled"}><option value="">${f.hall?"— choose a station —":"choose a hall first"}</option>${stOpts}</select></label>
+      <label class="field"><span>Years of experience at that station</span><input type="text" inputmode="numeric" name="years" value="${esc(f.years||"")}" placeholder="E.g.: 3"></label>
+      <label class="field"><span>Language you read best</span><select name="lang"><option value="">— choose a language —</option>${LANGS.map(([k,l])=>`<option value="${k}" ${sel(f.lang,k)}>${esc(l)}</option>`).join("")}</select></label>
+      <fieldset class="field q-via"><legend>How should your working details reach you?</legend>
+        <label><input type="radio" name="via" value="email" ${f.via==="email"?"checked":""}> By email</label>
+        <label><input type="radio" name="via" value="post" ${f.via==="post"?"checked":""}> By post</label>
+      </fieldset>
+      ${f.via==="email"?`<label class="field"><span>Email</span><input type="text" inputmode="email" name="email" value="${esc(f.email||"")}" placeholder="elf@npe.example" aria-describedby="q-contact-why"></label>`:""}
+      ${f.via==="post"?`<label class="field"><span>Postal address</span><textarea name="post" style="min-height:90px" placeholder="House, street, village, postcode" aria-describedby="q-contact-why">${esc(f.post||"")}</textarea></label>`:""}
+      <div class="note n-upd" id="q-contact-why" style="margin:-4px 0 14px"><b>Your ${f.via==="post"?"postal address":f.via==="email"?"email":"email or postal address"} is very important</b>You will receive your working details for the season ${f.via==="post"?"at this address":f.via==="email"?"at this email":"there"}, such as the station and position you are selected for. ${f.via==="post"?"Write the full address where you will be before the season, and check it for mistakes.":f.via==="email"?"Write an email you read, and check it for mistakes.":"Choose email if you read one; choose post if you do not."}</div>
+      <label class="field"><span>Preferred station this season (optional)</span><select name="preferred"><option value="">— no preference —</option>${prefOpts}</select></label>
+      ${err?`<div class="err" role="alert">${esc(err)}</div>`:""}
+      <button class="btn pri" type="submit">Send</button>
+    </form>
+    ${viewer.role==="santa"?`<div class="panel"><h3>Answers so far</h3><p>${plural(answers,"elf has","elves have")} filled in the questionnaire. Each answer is a free elf until a station's responsible selects them for a position.</p></div>`:""}`;
 }
 function viewNotes(stId){
   tabs("halls"); const s = station(stId); if(!s) return notFound(); const h = hall(s.hall);
@@ -663,7 +777,8 @@ function seedGuide(s){
   s.stations.forEach(st=>{ st.topics = TOPICS.slice(); });
   let st = null;
   const at = name=>{ st = s.stations.find(x=>x.hall===1 && x.name===name); };
-  const qa = (topic,q,a,state,when)=>s.qa.push({id:s.nextQa++,station:st.id,topic,q,a:a||"",state,checkedBy:a?(st.resp?st.resp.role:"setup technician"):null,checkedAt:a?when:null});
+  // Clean start: no open questions, and every answered sheet is already printed in the binder.
+  const qa = (topic,q,a,state,when)=>state==="open" ? null : s.qa.push({id:s.nextQa++,station:st.id,topic,q,a:a||"",state:"printed",checkedBy:a?(st.resp?st.resp.role:"setup technician"):null,checkedAt:a?when:null});
   const [PLACES, WORK, WRONG] = TOPICS;
   at("Flashing");
   qa(PLACES,"Where are the spare programmer cables?","In the grey drawer under the programmer table, left section.","printed","2026-10-06");
@@ -738,6 +853,8 @@ function viewGuide(stId, err){
       <div class="langs" role="tablist" aria-label="Language of the questions">${LANGS.filter(([k])=>langsOf(stId).includes(k)).map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===gl}" class="${k===gl?"on":""}" data-guide-lang="${k}">${l}</button>`).join("")}</div>
       <label class="field"><span>What the newcomer asks (words from the question or the answer)</span><input type="text" id="qa-search" autocomplete="off" value="${esc(f.search||"")}"></label>
       <p class="muted" id="qa-none" hidden>Not in the binder. Write the new question down below.</p>
+    </div>
+    <div class="panel"><h3>Questions in the guide</h3>
       ${group("open","Open: waiting for the veteran")}
       ${group("closed","Closed: answered, to be printed")}
       ${group("printed","Printed: in the binder")}
@@ -950,13 +1067,16 @@ function notFound(){ return crumbs([["Not found"]]) + `<p><a href="#/halls">To t
 /* ------------------------------------------------------------------ router */
 let nmMode = null;
 function route(err, form){
-  const parts = (location.hash.replace(/^#\/?/,"")||"halls").split("/");
+  const parts = (location.hash.replace(/^#\/?/,"")||landing()).split("/");
   asHTML();
   if(!canSee(parts)){ location.replace("#/"+landing()); return; }
   let html;
-  if(parts[0]==="halls") html = viewHalls();
+  if(parts[0]==="login") html = viewLogin();
+  else if(parts[0]==="questionnaire") html = viewQuestionnaire(err, form);
+  else if(parts[0]==="halls") html = viewHalls();
   else if(parts[0]==="hall") html = viewHall(+parts[1]);
-  else if(parts[0]==="station" && parts[2]==="workers") html = viewWorkers(+parts[1]);
+  else if(parts[0]==="station" && parts[2]==="workers"){ location.replace("#/station/"+parts[1]+"/positions"); return; }
+  else if(parts[0]==="station" && parts[2]==="positions") html = viewPositions(+parts[1], err);
   else if(parts[0]==="station" && parts[2]==="notes") html = viewNotes(+parts[1]);
   else if(parts[0]==="station" && parts[2]==="guide" && parts[3]==="review") html = viewReview(+parts[1], err);
   else if(parts[0]==="station" && parts[2]==="guide" && parts[3]) html = viewQa(+parts[1], +parts[3], err);
@@ -969,6 +1089,7 @@ function route(err, form){
   const app = document.getElementById("app");
   app.innerHTML = html;
   bind(parts);
+  document.querySelectorAll("[data-login]").forEach(b=>b.onclick=()=>{ viewer={role:b.dataset.login}; saveViewer(); location.hash="#/"+landing(); });
   if(parts[0]==="station" && parts[2]==="guide") bindGuide(parts);
 }
 function bind(parts){
@@ -999,20 +1120,61 @@ function bind(parts){
     if(!cf.ok.checked) return route("Tick that the STOP card is taken down at every position and the new card hangs.");
     c.status="current"; log(S,c,"current",(S.requests.filter(r=>r.cards.includes(c.id)).pop()||{}).id); save(); route();
   };
+  document.querySelectorAll("[data-unplace]").forEach(b=>b.onclick=()=>{
+    const p = S.positions.find(x=>x.id===+b.dataset.unplace), w = worker_(p.worker), dlg = document.getElementById("confirm-remove");
+    document.getElementById("cr-who").textContent = `${w.code} · ${plural(w.years,"year","years")} · ${langName(w.lang)} ← Position ${p.n}, ${station(p.station).name}`;
+    dlg.returnValue = "";
+    dlg.onclose = ()=>{ if(dlg.returnValue!=="yes" || p.worker!==w.id) return; p.worker = null; save(); route(); };
+    dlg.showModal(); });
+  document.querySelectorAll("[data-place]").forEach(b=>b.onclick=()=>{
+    const p = S.positions.find(x=>x.id===+b.dataset.place), sel = document.querySelector(`select[data-pos="${p.id}"]`);
+    if(!sel || !sel.value) return route("Choose a free elf from the list first.");
+    if(placed().has(+sel.value)) return route("That elf is no longer free.");
+    const w = worker_(+sel.value), dlg = document.getElementById("confirm-place");
+    const isNew = !langsOf(p.station).includes(w.lang), hit = cardsOf(p.station).filter(c=>c.status==="current");
+    document.getElementById("cp-who").textContent = `${w.code} · ${plural(w.years,"year","years")} · ${langName(w.lang)} → Position ${p.n}`;
+    const cl = document.getElementById("cp-lang");
+    cl.hidden = !isNew; cl.innerHTML = isNew ? `<b>${esc(langName(w.lang))} is new at this station.</b> ${hit.length?`Its ${plural(hit.length,"current card","current cards")} will need new paper in every language: they go to "Replace the paper card".`:"No card is current, so none changes now."}` : "";
+    dlg.returnValue = "";
+    dlg.onclose = ()=>{ if(dlg.returnValue!=="yes") return; if(placed().has(w.id)) return route("That elf is no longer free."); p.worker = w.id;
+      // A language nobody at the station read before: every current card needs paper in that language too.
+      if(isNew) cardsOf(p.station).filter(c=>c.status==="current").forEach(c=>{ c.status="needs_replacement"; log(S,c,"needs_replacement",null,null,w.lang); });
+      save(); route(); };
+    dlg.showModal(); });
+  const qf = document.getElementById("q-form");
+  const qState = ()=>{ const v = qf.querySelector("[name=via]:checked"); return {hall:qf.hall.value, station:qf.station.value, years:qf.years.value.trim(), lang:qf.lang.value, via:v?v.value:"", email:qf.email?qf.email.value.trim():"", post:qf.post?qf.post.value.trim():"", preferred:qf.preferred.value}; };
+  if(qf) qf.querySelectorAll("[name=via]").forEach(r=>r.onchange=()=>{ const f = qState(); route(null, f); document.querySelector(f.via==="post"?"#q-form [name=post]":"#q-form [name=email]").focus(); });
+  if(qf) qf.hall.onchange=()=>{ route(null, {...qState(), station:""}); document.querySelector("#q-form [name=station]").focus(); };
+  if(qf) qf.onsubmit=e=>{
+    e.preventDefault(); const f = qState();
+    if(!f.hall) return route("Choose the hall you have most experience in.", f);
+    if(!f.station) return route("Choose the station you have most experience with.", f);
+    if(!/^\d{1,2}$/.test(f.years)) return route("Years of experience is a whole number, from 0 to 99.", f);
+    if(!f.lang) return route("Choose the language you read best.", f);
+    if(!f.via) return route("Choose how your working details should reach you: by email or by post.", f);
+    if(f.via==="email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return route("Write a valid email, like elf@npe.example.", f);
+    if(f.via==="email" && S.workers.some(w=>w.email && w.email.toLowerCase()===f.email.toLowerCase())) return route("This email has already filled in the questionnaire.", f);
+    // Elves sharing a home may give the same postal address, so an address is not checked for repeats.
+    if(f.via==="post" && (f.post.length<10 || !/\d/.test(f.post) || f.post.split(/[\n,]+/).filter(s=>s.trim()).length<2)) return route("Write your full postal address: house or number, street, village or town, and postcode, on separate lines or with commas.", f);
+    const n = Math.max(1000, ...S.workers.map(w=>+w.code.slice(4)||0)) + 1;
+    const w = {id:Math.max(0,...S.workers.map(x=>x.id))+1, station:+f.station, code:"ELF-"+n, years:+f.years, lang:f.lang, email:f.via==="email"?f.email:null, post:f.via==="post"?f.post:null, preferred:f.preferred?+f.preferred:null};
+    S.workers.push(w); save(); qDone = {code:w.code, post:f.via==="post"}; route();
+  };
   const rf = document.getElementById("req-form");
-  const rfState = ()=>({hall:rf.hall.value, station:rf.station.value, board:rf.board.value, reason:rf.reason.value.trim(), stop:rf.stop.checked});
+  const rfState = ()=>({hall:rf.hall.value, station:rf.station.value, board:rf.board.value, reason:rf.reason.value.trim(), stop:rf.stop.checked, cards:[...rf.querySelectorAll("[name=cards]:checked")].map(x=>x.value)});
   if(rf) rf.stop.onchange=()=>{ document.getElementById("req-submit").hidden = !rf.stop.checked; };
   if(rf) rf.hall.onchange=()=>{ route(null, {...rfState(), station:"", board:""}); document.querySelector("#req-form [name=station]").focus(); };
-  if(rf) rf.station.onchange=()=>{ route(null, {...rfState(), board:""}); document.querySelector("#req-form [name=board]").focus(); };
+  if(rf) rf.station.onchange=()=>{ route(null, {...rfState(), board:"", cards:[]}); document.querySelector("#req-form [name=board]").focus(); };
+  if(rf) rf.board.onchange=()=>{ route(null, {...rfState(), cards:[]}); const first = document.querySelector("#req-form [name=cards]:not(:disabled)"); (first||document.querySelector("#req-form [name=reason]")).focus(); };
   if(rf) rf.onsubmit=e=>{
     e.preventDefault(); const f = rfState();
     if(!f.hall) return route("Choose a hall.", f);
     if(!f.station) return route("Choose a station.", f);
     if(!f.board) return route("Choose a board.", f);
     if(f.reason.length<5) return route("Describe what changed (a few words at least).", f);
-    const affected = S.cards.filter(c=>c.board===+f.board && c.station===+f.station);
-    if(!affected.length) return route("This station has no cards for this board.", f);
-    if(!f.stop) return route("Tick that a STOP card hangs in place of the old card at every position.", f);
+    const affected = S.cards.filter(c=>c.board===+f.board && c.station===+f.station && f.cards.includes(String(c.id)) && c.status!=="needs_update");
+    if(!affected.length) return route("Tick the cards that changed: at least one.", f);
+    if(!f.stop) return route("Tick that a STOP card hangs in place of each selected card at every position.", f);
     const r = {id:S.nextReq,code:"R-"+S.nextReq,board:+f.board,station:+f.station,reason:f.reason,at:now(),cards:affected.map(c=>c.id)}; S.nextReq++;
     S.requests.push(r); affected.forEach(c=>{c.status="needs_update";log(S,c,"needs_update",r.id);}); save(); route();
   };
@@ -1023,7 +1185,7 @@ function printCard(c){
   document.getElementById("print-area").innerHTML = `<div class="pc"><h1>${esc(titleIn(c,lang))}</h1><div>${c.code} · ${esc(b.code)} · ${esc(s.name)} · Revision ${c.revision}</div><ol>${stepsIn(c,lang).map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="foot">Printed ${esc(now())}. It hangs until a new revision arrives. Take the old card down and throw it away.</div></div>`;
   window.print();
 }
-document.getElementById("reset").onclick=()=>{ S=seed(); save(); location.hash="#/halls"; route(); };
+document.getElementById("reset").onclick=()=>{ S=seed(); save(); location.hash="#/"+landing(); route(); };
 window.addEventListener("hashchange",()=>{ if(!gFlash) gDraft = null; gRemove = null; route(); document.getElementById("app").focus({preventScroll:true}); window.scrollTo(0,0); });
 load(); route();
 </script>
