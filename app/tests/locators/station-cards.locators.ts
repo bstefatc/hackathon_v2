@@ -31,3 +31,17 @@ export const printAreaLine = (page: Page, line: RegExp): Locator => printArea(pa
 /** The note under the card buttons at a station that has no responsible role. */
 export const notAssignedNote = (page: Page): Locator =>
   cardPanel(page).getByText('No responsible is assigned to this station, so its cards cannot be updated.');
+
+/** The tick of the confirm form; its label differs for a language arrival and for every other replacement. */
+export const confirmTick = (page: Page, label: string): Locator => cardPanel(page).getByLabel(label, { exact: true });
+
+export const confirmButton = (page: Page): Locator => cardPanel(page).getByRole('button', { name: 'Confirm replacement' });
+
+/** The amber note that names the language that arrived at the station. */
+export const newLanguageNotice = (page: Page, text: string): Locator => cardPanel(page).getByText(text);
+
+export const languageTab = (page: Page, languageName: string): Locator =>
+  page.getByRole('tablist', { name: 'Language' }).getByRole('tab', { name: languageName, exact: true });
+
+/** The line a machine-translated sheet carries (components/PrintArea.tsx). */
+export const printMachineMarker = (page: Page, text: string): Locator => printArea(page).getByText(text);

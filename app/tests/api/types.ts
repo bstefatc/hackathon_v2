@@ -50,9 +50,26 @@ export interface StationDetail {
   position_count: number;
 }
 
+export interface LanguageRef {
+  code: string;
+  name: string;
+}
+
 export interface PositionsView {
-  positions: { id: number; number: number; elf: unknown | null }[];
-  free_groups: { elves: { id: number; code: string; language: { code: string } }[] }[];
+  station: { id: number; name: string; hall: { id: number; name: string } };
+  positions: { id: number; number: number; elf: { id: number; code: string; language: LanguageRef } | null }[];
+  free_groups: { elves: { id: number; code: string; language: LanguageRef }[] }[];
+  free_count: number;
+  languages: LanguageRef[];
+  /** Cards of the station in status current: the number a language arrival would move to paper to replace. */
+  current_cards: number;
+}
+
+/** Answer of POST /api/positions/{id}/select: the new language, if the elf brought one, and how many cards it moved. */
+export interface SelectResult {
+  position: { id: number; number: number; elf: { id: number; code: string; language: LanguageRef } };
+  new_language: LanguageRef | null;
+  cards_to_replace: number;
 }
 
 export interface CardDetail {
@@ -60,9 +77,11 @@ export interface CardDetail {
   status: CardStatus;
   revision: number;
   board: { code: string; name: string };
-  station: { name: string };
+  station: { name: string; languages: LanguageRef[]; position_count: number };
+  /** The language that arrived at the station, until a revision or a confirm writes a newer history row. */
+  new_language: LanguageRef | null;
   can_edit: boolean;
-  texts: { language: string; title: string; steps: string[] }[];
+  texts: { language: string; language_name: string; title: string; steps: string[]; machine: boolean }[];
 }
 
 export interface HistoryRow {
@@ -78,6 +97,8 @@ export interface PrintPayload {
   title: string;
   steps: string[];
   language: string;
+  language_name: string;
+  machine: boolean;
   board_code: string;
   station_name: string;
   revision: number;

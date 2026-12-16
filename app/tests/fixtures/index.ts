@@ -4,7 +4,15 @@ import { HallsClient } from '../api/halls.client';
 import { PositionsClient } from '../api/positions.client';
 import { RequestsClient } from '../api/requests.client';
 import { startSession, type AuthHeaders } from '../api/session.client';
+import type { SelectResult } from '../api/types';
 import { isLocalServer } from '../utils/server';
+
+/** An elf the test placed through the real API: where it sits and the answer to the select. */
+export interface SeatedElf {
+  positionId: number;
+  elfId: number;
+  result: SelectResult;
+}
 
 type Fixtures = {
   /** Bearer header of a fresh Santa session. */
@@ -29,6 +37,14 @@ type Fixtures = {
    * replacement and the seeded data returns to its previous state.
    */
   seatEnglishElves: (stationId: number, count: number) => Promise<void>;
+  /**
+   * Places one free elf who reads `language` at the lowest free position of a station through the real select
+   * endpoint and returns the answer. A language the station did not read moves its current cards to paper to
+   * replace for good (history is append-only, there is no reset), so the case runs only against a server on this
+   * machine, freshly seeded, and owns its station. The elf is freed again after the test, pass or fail; the cards
+   * stay as the arrival left them.
+   */
+  seatElf: (stationId: number, language: string) => Promise<SeatedElf>;
 };
 
 export const test = base.extend<Fixtures>({
@@ -86,6 +102,33 @@ export const test = base.extend<Fixtures>({
       expect(placed, 'elves seated').toBe(count);
     });
     for (const positionId of seated) await positionsApi.remove(positionId);
+  },
+  seatElf: async ({ positionsApi, baseURL }, use, testInfo) => {
+    testInfo.skip(
+      !isLocalServer(baseURL),
+      `placing an elf who brings a new language moves cards for good; baseURL ${baseURL} is not a local server (point a config at a freshly seeded one)`,
+    );
+    const seated: number[] = [];
+    await use(async (stationId, language) => {
+      const view = await positionsApi.view(stationId);
+      const position = view.positions.find((p) => p.elf === null);
+      expect(position, `a free position at station ${stationId}`).toBeDefined();
+      const candidates = view.free_groups.flatMap((g) => g.elves).filter((e) => e.language.code === language);
+      for (const elf of candidates) {
+        const response = await positionsApi.select(position!.id, elf.id);
+        if (response.status() === 200) {
+          seated.push(position!.id);
+          return { positionId: position!.id, elfId: elf.id, result: (await response.json()) as SelectResult };
+        }
+        // 409: another worker took this elf first; try the next one.
+        expect(response.status(), `select ${elf.code}`).toBe(409);
+      }
+      throw new Error(`no free elf who reads ${language} is left for station ${stationId}`);
+    });
+    for (const positionId of seated) {
+      // 409 POSITION_FREE: the case removed the elf itself.
+      expect([200, 409], `free position ${positionId} again`).toContain((await positionsApi.remove(positionId)).status());
+    }
   },
 });
 
