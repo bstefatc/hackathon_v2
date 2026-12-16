@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 46 59% 94%;
+  --foreground: 217 53% 16%;
+  --night: 217 53% 16%;
+  --on-night: 46 59% 94%;
+  --muted-on-night: 215 40% 78%;
+  --card: 45 67% 98%;
+  --card-foreground: 217 53% 16%;
+  --primary: 357 59% 49%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 219 89% 93%;
+  --secondary-foreground: 222 51% 30%;
+  --brand: 222 51% 30%;
+  --muted-foreground: 221 20% 36%;
+  --destructive: 357 59% 49%;
+  --destructive-soft: 6 67% 92%;
+  --warning: 39 100% 27%;
+  --warning-soft: 38 96% 82%;
+  --border: 40 30% 80%;
+  --input: 218 13% 48%;
+  --ring: 218 74% 47%;
+  --glow: 31 89% 66%;
+  --coral: 11 76% 69%;
+  --yellow-bell: 45 100% 44%;
+  --radius: 10px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-night font-sans text-base text-foreground;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+/* Print (R1-25): only the print area is shown. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .pb {
+    page-break-before: always;
+  }
+}

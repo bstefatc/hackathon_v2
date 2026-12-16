@@ -1,0 +1,22 @@
+[project]
+name = "station-cards-server"
+version = "0.1.0"
+description = "Station cards and station guide: demo API for North Pole Enterprises"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+    "sqlmodel==0.0.22",
+    "pydantic==2.10.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.4",
+    "httpx==0.28.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["req(id): requirement id"]
