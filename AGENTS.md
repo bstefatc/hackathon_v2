@@ -12,10 +12,12 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | [`docs/decisions.md`](docs/decisions.md) | Decisions the team has made, each with its date. | Yes, to record a decision the team made. |
 | [`docs/knowledge/`](docs/knowledge/README.md) | What the team knows: the findings table, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. | Yes, by the rules in its README. |
 | [`docs/prototype/`](docs/prototype/README.md) | The station-cards demo app, its screen captures, data model, priority 1 business requirements, and the Gate 1 pack, rewritten on 15 December 2026 to match the prototype (unadopted). | Yes. |
+| [`docs/organisers/`](docs/organisers/) | The organisers' welcome page (with the chat's "How this chat works" guide), company context and Challenge F brief, verbatim as captured on 10 December 2026. Cited as `welcome`, `company §n`, `brief §n`. Restored on 16 December 2026 from Git `09446be:sources/organisers/`. | No. |
+| `docs/transcripts/` | Interview sessions run with the `stakeholder-interview` skill from 16 December 2026 on: `session-NN.md`, each holding the verbatim transcript, the challenges found and the next plan. The skill reads only these files, `docs/organisers/` and the challenge PDF, not `docs/knowledge/`. Older transcripts are in Git at `09446be`, under `sources/transcripts/`. | Add only. Never edit a saved transcript. |
 | [`docs/sample_data/`](docs/sample_data/) | The organisers' synthetic sample datasets, counted in the `DAT` findings. | No. |
 | `docs/AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf` | The organisers' challenge pack. | No. |
 
-Removed from the tree on 14 December 2026 and kept in Git at commit `09446be`: `sources/` (in Git at `09446be`) (the organisers' documents and the interview transcripts, verbatim), `proposals/` (in Git at `09446be`), `process/` (in Git at `09446be`) (interviewing guide, deliverables, `check.py` (in Git at `09446be`), `sample_data_stats.py` (in Git at `09446be`), `chat_to_transcript.py` (in Git at `09446be`)), `gate-1/` (in Git at `09446be`), `gate-1-candidates/` (in Git at `09446be`), `monday-14-docs/` (in Git at `09446be`) and the older prototypes. Read one with `git show 09446be:<path>`, for example `git show 09446be:sources/transcripts/14-december-afternoon-checks.md`.
+Removed from the tree on 14 December 2026 and kept in Git at commit `09446be`: `sources/` (in Git at `09446be`) (the interview transcripts, verbatim; the organisers' documents are back in `docs/organisers/`), `proposals/` (in Git at `09446be`), `process/` (in Git at `09446be`) (interviewing guide, deliverables, `check.py` (in Git at `09446be`), `sample_data_stats.py` (in Git at `09446be`), `chat_to_transcript.py` (in Git at `09446be`)), `gate-1/` (in Git at `09446be`), `gate-1-candidates/` (in Git at `09446be`), `monday-14-docs/` (in Git at `09446be`) and the older prototypes. Read one with `git show 09446be:<path>`, for example `git show 09446be:sources/transcripts/14-december-afternoon-checks.md`.
 
 ## Read this first, by task
 
@@ -51,7 +53,7 @@ Removed from the tree on 14 December 2026 and kept in Git at commit `09446be`: `
 | `T07` | The seventh answer in a session. | the transcript (in Git at `09446be`, under `sources/transcripts/`) |
 | `P-07` | A problem. The number is a position along a seasonal elf's path, not a priority. | `docs/knowledge/problems.md` |
 | `OQ-12` | An open question. | `docs/knowledge/open-questions.md` |
-| `brief §7`, `company §6` | A section of an organisers' document. | the challenge PDF; the markdown copies are in Git at `09446be`, under `sources/organisers/` (in Git at `09446be`) |
+| `brief §7`, `company §6` | A section of an organisers' document. | the challenge PDF; the markdown copies are in [`docs/organisers/`](docs/organisers/) |
 | `SD-07` | A figure computed from the organisers' sample data, cited by the Gate 1 proposals. The findings from the same files are the `DAT` rows; `docs/knowledge/numbers.md` maps each `DAT` row to its `SD` rows. Which of the two registers the team keeps is not decided. | `docs/knowledge/numbers.md` |
 
 IDs are never reused. A finding merged into another keeps its old ID in the kept row's `Absorbed IDs` cell; cite the kept ID.

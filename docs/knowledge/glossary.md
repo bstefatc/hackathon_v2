@@ -1,6 +1,6 @@
 # Glossary
 
-Three short tables: NPE's own terms, plain-industry equivalents, and words this knowledge base uses in a fixed sense. The organisers' full glossary, with every term in the company context, is in `sources/organisers/company.md` (in Git at `09446be`) (company §9). This file lists only the terms the team uses.
+Three short tables: NPE's own terms, plain-industry equivalents, and words this knowledge base uses in a fixed sense. The organisers' full glossary, with every term in the company context, is in [`../organisers/company.md`](../organisers/company.md) (company §9). This file lists only the terms the team uses.
 
 ## NPE terms
 
