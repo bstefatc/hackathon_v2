@@ -58,7 +58,12 @@ export interface LanguageRef {
 export interface PositionsView {
   station: { id: number; name: string; hall: { id: number; name: string } };
   positions: { id: number; number: number; elf: { id: number; code: string; language: LanguageRef } | null }[];
-  free_groups: { elves: { id: number; code: string; language: LanguageRef }[] }[];
+  free_groups: {
+    station_id: number;
+    /** "Most experience: Electronics › Soldering": the station the elves in the group have most experience with. */
+    label: string;
+    elves: { id: number; code: string; language: LanguageRef; prefers: string | null }[];
+  }[];
   free_count: number;
   languages: LanguageRef[];
   /** Cards of the station in status current: the number a language arrival would move to paper to replace. */
@@ -169,4 +174,35 @@ export interface WaitingLists {
 export interface ConfirmResult {
   card: CardDetail;
   closed_requests: string[];
+}
+
+/** Body of POST /api/questionnaire. Every field may be left out or wrong to provoke a refusal. */
+export interface QuestionnairePayload {
+  experience_station_id?: number;
+  years?: string | number;
+  language?: string;
+  contact_by?: 'email' | 'post';
+  email?: string;
+  postal_address?: string;
+  preferred_station_id?: number;
+}
+
+/** Answer of POST /api/questionnaire: the worker code and the way the elf chose. Never the email or the address. */
+export interface QuestionnaireReceipt {
+  code: string;
+  contact_by: 'email' | 'post';
+}
+
+/** Answer of GET /api/questionnaire; `answers` is the count of answers, for Santa only. */
+export interface QuestionnaireView {
+  halls: { id: number; name: string; stations: { id: number; name: string }[] }[];
+  languages: LanguageRef[];
+  answers: number | null;
+}
+
+/** One read of the privacy sweep: the path, the status and the body text. */
+export interface ReadResult {
+  path: string;
+  status: number;
+  text: string;
 }

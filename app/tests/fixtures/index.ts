@@ -2,6 +2,8 @@ import { expect, test as base } from '@playwright/test';
 import { CardsClient } from '../api/cards.client';
 import { HallsClient } from '../api/halls.client';
 import { PositionsClient } from '../api/positions.client';
+import { QuestionnaireClient } from '../api/questionnaire.client';
+import { ReadsClient } from '../api/reads.client';
 import { RequestsClient } from '../api/requests.client';
 import { startSession, type AuthHeaders } from '../api/session.client';
 import type { SelectResult } from '../api/types';
@@ -15,6 +17,19 @@ export interface SeatedElf {
 }
 
 type Fixtures = {
+  /**
+   * Skips the case unless the server is on this machine: the cases that use it write for good (an answer to the
+   * questionnaire creates an elf that is never deleted), so they run only against a freshly seeded local server.
+   */
+  isolatedServer: void;
+  /** Questionnaire client of a fresh seasonal elf session: the role that fills it in. */
+  questionnaireApi: QuestionnaireClient;
+  /** Same client, for cases that send an answer for good; see isolatedServer. */
+  isolatedQuestionnaireApi: QuestionnaireClient;
+  /** Questionnaire client of a fresh session in any role, by role id. */
+  questionnaireApiAs: (roleId: string) => Promise<QuestionnaireClient>;
+  /** Read-everything client of a fresh session in any role, by role id. */
+  readsApiAs: (roleId: string) => Promise<ReadsClient>;
   /** Bearer header of a fresh Santa session. */
   santa: AuthHeaders;
   /** Bearer header of a fresh electronics technician session: the role that files board change requests. */
@@ -48,6 +63,26 @@ type Fixtures = {
 };
 
 export const test = base.extend<Fixtures>({
+  isolatedServer: async ({ baseURL }, use, testInfo) => {
+    testInfo.skip(
+      !isLocalServer(baseURL),
+      `sends an answer that creates an elf for good; baseURL ${baseURL} is not a local server (point a config at a freshly seeded one)`,
+    );
+    await use();
+  },
+  questionnaireApi: async ({ request }, use) => {
+    await use(new QuestionnaireClient(request, await startSession(request, 'seasonal_elf')));
+  },
+  isolatedQuestionnaireApi: async ({ questionnaireApi, isolatedServer }, use) => {
+    void isolatedServer;
+    await use(questionnaireApi);
+  },
+  questionnaireApiAs: async ({ request }, use) => {
+    await use(async (roleId) => new QuestionnaireClient(request, await startSession(request, roleId)));
+  },
+  readsApiAs: async ({ request }, use) => {
+    await use(async (roleId) => new ReadsClient(request, await startSession(request, roleId)));
+  },
   santa: async ({ request }, use) => {
     await use(await startSession(request, 'santa'));
   },
