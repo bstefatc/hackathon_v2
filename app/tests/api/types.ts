@@ -221,3 +221,49 @@ export interface ReadResult {
   status: number;
   text: string;
 }
+
+/** Answer of POST /api/stations/{id}/cards/{code}/notes: the id and the UTC month, nothing else. */
+export interface NoteReceipt {
+  id: number;
+  month: string;
+}
+
+/** One note as a reader of the station sees it. */
+export interface NoteOut {
+  id: number;
+  month: string;
+  card_code: string;
+  card_title: string;
+  text: string;
+  handled: boolean;
+}
+
+/** Answer of GET /api/stations/{id}/notes. */
+export interface StationNotes {
+  station: { id: number; name: string; hall: { id: number; name: string } };
+  notes: NoteOut[];
+}
+
+/** One hall in one month of GET /api/report. */
+export interface ReportMonth {
+  avg_days: number | null;
+  closed_requests: number;
+  notes: number;
+  guide_new: number;
+  guide_repeat: number;
+}
+
+/** Answer of GET /api/report: counts by hall and month. */
+export interface ReportView {
+  months: string[];
+  halls: {
+    id: number;
+    name: string;
+    stations_with_role: number;
+    stations_total: number;
+    open_requests_no_role: number;
+    printed_sheets: number;
+    open_questions: number;
+    months: Record<string, ReportMonth>;
+  }[];
+}

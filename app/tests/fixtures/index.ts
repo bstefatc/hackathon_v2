@@ -1,9 +1,11 @@
 import { expect, test as base } from '@playwright/test';
 import { CardsClient } from '../api/cards.client';
 import { HallsClient } from '../api/halls.client';
+import { NotesClient } from '../api/notes.client';
 import { PositionsClient } from '../api/positions.client';
 import { QuestionnaireClient } from '../api/questionnaire.client';
 import { ReadsClient } from '../api/reads.client';
+import { ReportClient } from '../api/report.client';
 import { RequestsClient } from '../api/requests.client';
 import { startSession, type AuthHeaders } from '../api/session.client';
 import type { Placement, SelectResult } from '../api/types';
@@ -35,6 +37,14 @@ type Fixtures = {
   /** Bearer header of a fresh electronics technician session: the role that files board change requests. */
   technician: AuthHeaders;
   hallsApi: HallsClient;
+  /** Halls client of a fresh session in any role, by role id: the roles that read the station tiles. */
+  hallsApiAs: (roleId: string) => Promise<HallsClient>;
+  /** Notes client of a fresh session in any role, by role id: leaving and reading near-miss notes. */
+  notesApiAs: (roleId: string) => Promise<NotesClient>;
+  /** Same client, for cases that leave a note for good: a note is never deleted, so they run only on a server on this machine; see isolatedServer. */
+  isolatedNotesApiAs: (roleId: string) => Promise<NotesClient>;
+  /** Report client of a fresh Santa session: the only role that reads the hall-and-month report. */
+  reportApi: ReportClient;
   positionsApi: PositionsClient;
   /** Positions client of a fresh session in any role, by role id: the roles of a permission table, one session each. */
   positionsApiAs: (roleId: string) => Promise<PositionsClient>;
@@ -73,7 +83,7 @@ export const test = base.extend<Fixtures>({
   isolatedServer: async ({ baseURL }, use, testInfo) => {
     testInfo.skip(
       !isLocalServer(baseURL),
-      `sends an answer that creates an elf for good; baseURL ${baseURL} is not a local server (point a config at a freshly seeded one)`,
+      `sends an answer that creates an elf, or leaves a note, for good; baseURL ${baseURL} is not a local server (point a config at a freshly seeded one)`,
     );
     await use();
   },
@@ -98,6 +108,19 @@ export const test = base.extend<Fixtures>({
   },
   hallsApi: async ({ request, santa }, use) => {
     await use(new HallsClient(request, santa));
+  },
+  hallsApiAs: async ({ request }, use) => {
+    await use(async (roleId) => new HallsClient(request, await startSession(request, roleId)));
+  },
+  notesApiAs: async ({ request }, use) => {
+    await use(async (roleId) => new NotesClient(request, await startSession(request, roleId)));
+  },
+  isolatedNotesApiAs: async ({ notesApiAs, isolatedServer }, use) => {
+    void isolatedServer;
+    await use(notesApiAs);
+  },
+  reportApi: async ({ request, santa }, use) => {
+    await use(new ReportClient(request, santa));
   },
   positionsApi: async ({ request, santa }, use) => {
     await use(new PositionsClient(request, santa));
