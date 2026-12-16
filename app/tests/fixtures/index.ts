@@ -1,5 +1,6 @@
 import { expect, test as base } from '@playwright/test';
 import { CardsClient } from '../api/cards.client';
+import { GuideClient } from '../api/guide.client';
 import { HallsClient } from '../api/halls.client';
 import { NotesClient } from '../api/notes.client';
 import { PositionsClient } from '../api/positions.client';
@@ -8,7 +9,8 @@ import { ReadsClient } from '../api/reads.client';
 import { ReportClient } from '../api/report.client';
 import { RequestsClient } from '../api/requests.client';
 import { startSession, type AuthHeaders } from '../api/session.client';
-import type { Placement, SelectResult } from '../api/types';
+import type { GuideQuestionOut, GuideState, Placement, SelectResult } from '../api/types';
+import { ANSWER_TEXT, TOPIC, VETERAN_ROLE, newQuestionText } from '../data/e9-guide';
 import { isLocalServer } from '../utils/server';
 
 /** An elf the test placed through the real API: where it sits and the answer to the select. */
@@ -43,6 +45,24 @@ type Fixtures = {
   notesApiAs: (roleId: string) => Promise<NotesClient>;
   /** Same client, for cases that leave a note for good: a note is never deleted, so they run only on a server on this machine; see isolatedServer. */
   isolatedNotesApiAs: (roleId: string) => Promise<NotesClient>;
+  /** Guide client of a fresh session in any role, by role id: the roles of a permission table, one session each. */
+  guideApiAs: (roleId: string) => Promise<GuideClient>;
+  /**
+   * Guide client of a fresh hall responsible session: the only role that writes a guide. The cases that use it record
+   * questions, and a counter is never lowered, so they run only on a server on this machine; see isolatedServer.
+   */
+  isolatedGuideApi: GuideClient;
+  /** After the test, pass or fail, the question is answered if still open and then removed, so the guide is left as it was found. */
+  trackQuestion: (questionId: number) => void;
+  /**
+   * Makes a question at a station and brings it to `state` through the real API; it is removed after the test. The text
+   * is unique unless `texts` gives the question and answer to use (a text the print table translates, for example).
+   */
+  questionAt: (
+    stationId: number,
+    state: GuideState,
+    texts?: { question: string; answer: string },
+  ) => Promise<GuideQuestionOut>;
   /** Report client of a fresh Santa session: the only role that reads the hall-and-month report. */
   reportApi: ReportClient;
   positionsApi: PositionsClient;
@@ -118,6 +138,56 @@ export const test = base.extend<Fixtures>({
   isolatedNotesApiAs: async ({ notesApiAs, isolatedServer }, use) => {
     void isolatedServer;
     await use(notesApiAs);
+  },
+  guideApiAs: async ({ request }, use) => {
+    await use(async (roleId) => new GuideClient(request, await startSession(request, roleId)));
+  },
+  isolatedGuideApi: async ({ request, isolatedServer }, use) => {
+    void isolatedServer;
+    await use(new GuideClient(request, await startSession(request, 'hall_responsible')));
+  },
+  trackQuestion: async ({ isolatedGuideApi }, use) => {
+    const tracked: number[] = [];
+    await use((questionId) => {
+      tracked.push(questionId);
+    });
+    for (const id of tracked.reverse()) {
+      const read = await isolatedGuideApi.question(id);
+      if (read.status() === 404) continue; // the case removed it itself
+      const { question, state } = (await read.json()) as GuideQuestionOut;
+      if (state === 'open') {
+        const closed = await isolatedGuideApi.answer(id, {
+          question,
+          answer: 'Cleaned up after the test.',
+          checked_by_role: VETERAN_ROLE,
+          read_back_confirmed: true,
+        });
+        expect(closed.status(), `close question ${id} before removing it`).toBe(200);
+      }
+      expect([200, 404], `remove question ${id}`).toContain((await isolatedGuideApi.remove(id)).status());
+    }
+  },
+  questionAt: async ({ isolatedGuideApi, trackQuestion }, use) => {
+    await use(async (stationId, state, texts) => {
+      const text = texts?.question ?? newQuestionText();
+      const recorded = await isolatedGuideApi.record(stationId, TOPIC, text);
+      expect(recorded.status(), `record ${text}`).toBe(201);
+      const { id } = ((await recorded.json()) as { question: GuideQuestionOut }).question;
+      trackQuestion(id);
+      if (state !== 'open') {
+        const answered = await isolatedGuideApi.answer(id, {
+          question: text,
+          answer: texts?.answer ?? ANSWER_TEXT,
+          checked_by_role: VETERAN_ROLE,
+          read_back_confirmed: true,
+        });
+        expect(answered.status(), `answer ${text}`).toBe(200);
+      }
+      if (state === 'printed') expect((await isolatedGuideApi.printQuestion(id)).status(), `print ${text}`).toBe(200);
+      const read = await isolatedGuideApi.question(id);
+      expect(read.status(), `read ${text}`).toBe(200);
+      return (await read.json()) as GuideQuestionOut;
+    });
   },
   reportApi: async ({ request, santa }, use) => {
     await use(new ReportClient(request, santa));

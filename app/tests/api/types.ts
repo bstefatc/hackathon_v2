@@ -267,3 +267,83 @@ export interface ReportView {
     months: Record<string, ReportMonth>;
   }[];
 }
+
+export type GuideState = 'open' | 'closed' | 'printed';
+
+/** One question of a station guide as the API lists it: flat, English only, no asker, time or shift. */
+export interface GuideQuestionOut {
+  id: number;
+  station_id: number;
+  topic: string;
+  state: GuideState;
+  question: string;
+  answer: string | null;
+  checked_by_role: RoleRef | null;
+  checked_at: string | null;
+}
+
+/** Answer of GET /api/stations/{id}/guide. `total` counts every question of the station, `questions` only the matches. */
+export interface GuideList {
+  station: {
+    id: number;
+    name: string;
+    hall: { id: number; name: string };
+    languages: LanguageRef[];
+    responsible_role: RoleRef | null;
+  };
+  can_write: boolean;
+  total: number;
+  questions: GuideQuestionOut[];
+}
+
+/** Answer of POST /api/stations/{id}/guide/questions. */
+export interface RecordedQuestion {
+  question: GuideQuestionOut;
+  message: string;
+}
+
+/** Body of PUT /api/guide/questions/{id}/answer. Every field may be left out or wrong to provoke a refusal. */
+export interface AnswerPayload {
+  question?: string;
+  answer?: string;
+  checked_by_role?: string | null;
+  read_back_confirmed?: boolean;
+}
+
+/** One printed sheet: a block per station language, in station language order. */
+export interface GuideSheet {
+  question_id: number;
+  station_name: string;
+  topic: string;
+  heading: string;
+  blocks: { language: string; language_name: string; question: string; answer: string; kind: 'original' | 'machine' | 'missing' }[];
+  checked_by: string;
+  checked_at: string | null;
+  printed_at: string;
+}
+
+/** Answer of the two print endpoints: the sheets, the contents page and a message. */
+export interface GuidePrintResult {
+  sheets: GuideSheet[];
+  contents: {
+    station_name: string;
+    groups: { topic: string; items: { question: string; translations: Record<string, string> }[] }[];
+    printed_at: string;
+  };
+  message: string;
+}
+
+/** Body of PUT /api/stations/{id}/guide/talk. */
+export interface TalkPayload {
+  changed?: string;
+  missing?: string;
+  wrong?: string;
+}
+
+/** Answer of GET /api/stations/{id}/guide/talk. */
+export interface TalkOut {
+  season: string;
+  changed: string;
+  missing: string;
+  wrong: string;
+}
