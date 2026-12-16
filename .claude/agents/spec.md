@@ -13,14 +13,16 @@ Rules, stack, output layout and vocabulary: the **Constitution** in `entry.promp
 You turn the inputs in `$INPUT` (Constitution, **Inputs**) into the working spec every
 later agent reads instead of the inputs.
 
-1. Read in one turn, in full: `$INPUT/priority_1/business_requirements.md`,
-   `$INPUT/repeat_interruptions/business_requirements.md`, `$INPUT/gate-1-pack.md`,
-   `$INPUT/README.md` and `$INPUT/app/README.md`.
-2. Write `output/spec/requirements.md`: one `## <ID>` section per REQ ID (every table row
-   in the two requirement files; `python3 harness/req_diff.py ids` lists them), each with the requirement, its priority, testable acceptance criteria,
-   preconditions, edge cases and error states. The requirement files give a statement and a
-   reason, not acceptance criteria: derive the criteria from the statement, the flow in the
-   READMEs and the prototype's behaviour, and keep the finding IDs (`HAL-51`) that explain a
+1. Read in one turn, in full: `docs/requirements.md`, every story file in
+   `docs/prototype/stories/`, `$INPUT/gate-1-pack.md`, `$INPUT/README.md` and
+   `$INPUT/app/README.md`.
+2. Write `output/spec/requirements.md`: one `## <ID>` section per REQ ID (every `FR-<area>-nn` and
+   `NFR-nn` table row of `docs/requirements.md`; `python3 harness/req_diff.py ids` lists them),
+   each with the requirement, its priority, testable acceptance criteria, preconditions, edge
+   cases and error states. Start from the row's own acceptance criteria and the Gherkin of the
+   stories that name the ID; add the rules, validations, permissions and edge cases
+   (`RULE-`, `VAL-`, `PERM-`, `EC-`) that cite it, the flow in the READMEs and the prototype's
+   behaviour, and keep the finding IDs (`HAL-51`) that explain a
    rule. Apply the Constitution's **Requirements vs prototype** rule; a skipped ID keeps its
    section with `Status: skipped (D-n)`.
    Done when every REQ ID has a section and every rule in its row appears under it.

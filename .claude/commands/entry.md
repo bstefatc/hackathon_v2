@@ -9,6 +9,19 @@ in `entry.prompt.md`: it binds you and every subagent. Then follow the steps bel
 
 Scope: $ARGUMENTS
 
+## Inputs
+
+The workflow reads these inputs, and only these. Every dispatch names them, and they
+match the Constitution's **Inputs**, where `$INPUT` names `docs/prototype/`.
+
+| Input | Path | Holds |
+| --- | --- | --- |
+| Requirements | `docs/requirements.md` | The business requirements baseline (station cards, positions, station guide). Its REQ IDs are the ones the spec, plan, review and deliver gates track. |
+| Prototype | `docs/prototype/` | The UI prototype: `app/index.html` and `app/README.md`, the reference captures in `screens/`, `domain-schema.sql`, `README.md` and `gate-1-pack.md`. |
+| Stories | `docs/prototype/stories/` | The user stories with their Gherkin acceptance criteria, one file per epic. |
+
+The inputs are read-only: no phase edits them.
+
 ## Orchestrator steps
 
 **Scope.** `/entry` with no argument runs every step. `/entry <phase>` runs step 1, that
@@ -63,7 +76,7 @@ the agent chooses the fix that fits the requirements, the Conventions and `DECIS
 2. **spec.** Run `python3 harness/design_tokens.py extract` (it writes
    `output/spec/tokens.json` and `tokens.css` from the prototype; exit 2 ends the run red).
    Then dispatch `spec`.
-   *Gate:* `python3 harness/gates.py spec` exits 0: every REQ ID in the two requirement files
+   *Gate:* `python3 harness/gates.py spec` exits 0: every REQ ID (`FR-<area>-nn`, `NFR-nn`) in `docs/requirements.md`
    has a section in `output/spec/requirements.md` with acceptance criteria and edge cases, or
    is marked skipped with a D-n that `DECISIONS.md` holds; `domain.md` exists; `ux.md` has a
    Tokens section naming every prototype token and at least one `## Screen:` section.

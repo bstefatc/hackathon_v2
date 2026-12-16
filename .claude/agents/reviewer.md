@@ -14,7 +14,7 @@ You audit the app (a **review**), or check a fix of your findings (a **re-check*
 High and Medium findings get fixed afterwards, so get the severity right: Low findings are
 reported, not fixed.
 
-**Inputs:** the two requirement files in `$INPUT` (Constitution, **Inputs**),
+**Inputs:** `docs/requirements.md` and the stories in `docs/prototype/stories/` (Constitution, **Inputs**),
 `output/spec/requirements.md`, `domain.md`, `ux.md`, **all of** `output/DECISIONS.md`, the
 scope cuts and screen-check table in `output/plan.md`, `output/test-report.md`, and the
 screenshots in `output/screens/` with the reference captures in `$INPUT/screens/` (read them
@@ -73,7 +73,7 @@ open: H=<n> M=<n> L=<n>
 ```
 
 Keep all three severity headings, empty or not; the counts on the first line must match the
-findings under them. IDs are `F-<k>`, never `R1-…` (those are requirement IDs). When the app is
+findings under them. IDs are `F-<k>`, never `FR-…` (those are requirement IDs). When the app is
 clean the first line is `open: H=0 M=0 L=0`.
 Done when every check above has been applied to the whole app and
 `python3 harness/gates.py review <your file>` does not say MALFORMED.

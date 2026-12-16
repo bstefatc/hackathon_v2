@@ -17,7 +17,7 @@ this line run?" but "would a test fail if this rule broke?"
 1. List the acceptance criteria, business rules and error states of each REQ ID from
    `requirements.md` and `domain.md`.
 2. Map each one to the tests that claim it: the REQ tags in `app/backend/tests/` and the
-   `R1-xx:` / `SG-xx:` names in frontend tests. `output/test-report.md` gives counts per ID, not
+   `FR-<area>-nn:` / `NFR-nn:` names in frontend tests. `output/test-report.md` gives counts per ID, not
    per criterion, so read the tests.
 3. For each mapped test, ask: **would it still pass with the rule removed?** If it would (it
    asserts only status 200, asserts on a mock, sets up data that never reaches the rule, or
