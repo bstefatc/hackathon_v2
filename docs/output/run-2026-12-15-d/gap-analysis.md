@@ -22,7 +22,7 @@
 
 ## Priority criteria and gap types
 
-Priorities P0–P3 and confidence (High/Medium/Low) per the skill's [assessment method](../../.claude/skills/prototype-workflow-audit/references/assessment-method.md): P0 core process blocked / severe evidenced impact; P1 major required capability or rule missing/conflicting; P2 localized issue or incomplete alternate path; P3 minor. Gap types used: **Functional gap**, **Rule contradiction**, **Privacy/compliance**, **Scope discrepancy**, **Verification limitation**, **UX/consistency**.
+Priorities P0–P3 and confidence (High/Medium/Low) per the `prototype-workflow-audit` skill's assessment method (the skill is not in this repo): P0 core process blocked / severe evidenced impact; P1 major required capability or rule missing/conflicting; P2 localized issue or incomplete alternate path; P3 minor. Gap types used: **Functional gap**, **Rule contradiction**, **Privacy/compliance**, **Scope discrepancy**, **Verification limitation**, **UX/consistency**.
 
 ## Gap register
 
