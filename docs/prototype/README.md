@@ -20,6 +20,8 @@ Problem 2 of the business statement, repeat interruptions, is answered by the **
 
 The data model is [`domain-schema.sql`](domain-schema.sql) (SQLite), drawn in [`domain-schema.png`](domain-schema.png): hall → station → position → worker, station → board → card → responsible, and station → guide question. A station's cards and guide come in English and every language its placed elves read. A request names the cards that changed, and a worker gives an email or a postal address. Updated with the prototype by Claude Code, 15 December 2026, and again with a redrawn picture on 16 December 2026, not reviewed by the team.
 
+Use case diagrams for the login roles, starting with Seasonal elf, Halls administrator and Technician (Claude Code at Bohdan's request, 16 December 2026, not reviewed by the team): [`use-cases/`](use-cases/README.md).
+
 ## The flow
 
 A card has three statuses, and they are the whole flow. Simplified on 15 December 2026 by Bohdan with Claude Code, not reviewed by the team: the separate interim-card step for hazardous stations was folded into step 1, and a STOP card now goes up on every station.

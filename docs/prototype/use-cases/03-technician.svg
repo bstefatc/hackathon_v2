@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 890" width="1220" height="890" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13.5">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#5d6770" stroke-width="1.5"/></marker></defs>
+<rect width="1220" height="890" fill="#fff"/>
+<text x="30" y="38" font-size="22" font-weight="700" fill="#1f4d3a">Use cases: Technician</text>
+<text x="30" y="60" font-size="12" fill="#5d6770">DRAFT by Claude Code, 16 December 2026, from docs/requirements.md §2 and §8 and the prototype. Not reviewed by the team.</text>
+<rect x="200" y="90" width="720" height="200" rx="10" fill="#fffdf8" stroke="#1f4d3a" stroke-width="2" stroke-dasharray="8 5"/><text x="214" y="114" font-weight="700" font-size="14" fill="#1f4d3a">On the hall floor  (physical work)</text>
+<rect x="200" y="320" width="720" height="500" rx="10" fill="#fbfdfb" stroke="#1f4d3a" stroke-width="2"/><text x="214" y="344" font-weight="700" font-size="14" fill="#1f4d3a">Station cards app  (Requests tab only)</text>
+<g stroke="#22262b" stroke-width="2" fill="none">
+<circle cx="90" cy="382" r="11" fill="#fff"/>
+<line x1="90" y1="393" x2="90" y2="425"/>
+<line x1="72" y1="404" x2="108" y2="404"/>
+<line x1="90" y1="425" x2="76" y2="448"/>
+<line x1="90" y1="425" x2="104" y2="448"/></g>
+<text x="90" y="468" text-anchor="middle" font-weight="700" fill="#22262b">Technician</text>
+<text x="90" y="485" text-anchor="middle" font-size="12" fill="#5d6770">ACT-04, Electronics</text>
+<text x="90" y="500" text-anchor="middle" font-size="12" fill="#5d6770">in the demo</text>
+<ellipse cx="360" cy="165" rx="125.0" ry="29.0" fill="#fdf3e3" stroke="#1f4d3a" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="360" y="170.0" text-anchor="middle" fill="#22262b">Change a board</text>
+<ellipse cx="650" cy="230" rx="125.0" ry="29.0" fill="#fdf3e3" stroke="#1f4d3a" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="650" y="227.0" text-anchor="middle" fill="#22262b">Hang a STOP card in place of</text>
+<text x="650" y="243.0" text-anchor="middle" fill="#22262b">each affected card</text>
+<ellipse cx="360" cy="385" rx="125.0" ry="29.0" fill="#eef5f0" stroke="#1f4d3a" stroke-width="1.8"/>
+<text x="360" y="390.0" text-anchor="middle" fill="#22262b">Log in as Technician</text>
+<ellipse cx="360" cy="540" rx="125.0" ry="29.0" fill="#eef5f0" stroke="#1f4d3a" stroke-width="1.8"/>
+<text x="360" y="545.0" text-anchor="middle" fill="#22262b">File a board change request</text>
+<ellipse cx="360" cy="760" rx="125.0" ry="29.0" fill="#eef5f0" stroke="#1f4d3a" stroke-width="1.8"/>
+<text x="360" y="765.0" text-anchor="middle" fill="#22262b">Follow a request's progress</text>
+<ellipse cx="750" cy="390" rx="125.0" ry="29.0" fill="#eef5f0" stroke="#1f4d3a" stroke-width="1.8"/>
+<text x="750" y="387.0" text-anchor="middle" fill="#22262b">Pick hall, then station, then</text>
+<text x="750" y="403.0" text-anchor="middle" fill="#22262b">board</text>
+<ellipse cx="750" cy="465" rx="125.0" ry="29.0" fill="#eef5f0" stroke="#1f4d3a" stroke-width="1.8"/>
+<text x="750" y="462.0" text-anchor="middle" fill="#22262b">Tick the board's cards that</text>
+<text x="750" y="478.0" text-anchor="middle" fill="#22262b">changed</text>
+<ellipse cx="750" cy="540" rx="125.0" ry="29.0" fill="#eef5f0" stroke="#1f4d3a" stroke-width="1.8"/>
+<text x="750" y="545.0" text-anchor="middle" fill="#22262b">Say what changed</text>
+<ellipse cx="750" cy="615" rx="125.0" ry="29.0" fill="#eef5f0" stroke="#1f4d3a" stroke-width="1.8"/>
+<text x="750" y="612.0" text-anchor="middle" fill="#22262b">Tick "STOP card hung at every</text>
+<text x="750" y="628.0" text-anchor="middle" fill="#22262b">position"</text>
+<ellipse cx="750" cy="700" rx="125.0" ry="29.0" fill="#eef5f0" stroke="#1f4d3a" stroke-width="1.8"/>
+<text x="750" y="697.0" text-anchor="middle" fill="#22262b">Ticked cards go to Needs</text>
+<text x="750" y="713.0" text-anchor="middle" fill="#22262b">update; bells rise</text>
+<line x1="110" y1="410" x2="235.0" y2="165.0" stroke="#22262b" stroke-width="1.4"/>
+<line x1="110" y1="410" x2="525.0" y2="230.0" stroke="#22262b" stroke-width="1.4"/>
+<line x1="110" y1="410" x2="235.0" y2="385.0" stroke="#22262b" stroke-width="1.4"/>
+<line x1="110" y1="410" x2="235.0" y2="540.0" stroke="#22262b" stroke-width="1.4"/>
+<line x1="110" y1="410" x2="235.0" y2="760.0" stroke="#22262b" stroke-width="1.4"/>
+<line x1="449.9" y1="185.1" x2="560.1" y2="209.9" stroke="#5d6770" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/><text x="505.0" y="192.5" text-anchor="middle" font-size="11.5" fill="#5d6770" paint-order="stroke" stroke="#fff" stroke-width="4">«include»</text>
+<line x1="424.6" y1="515.2" x2="685.4" y2="414.8" stroke="#5d6770" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/><text x="555.0" y="460.0" text-anchor="middle" font-size="11.5" fill="#5d6770" paint-order="stroke" stroke="#fff" stroke-width="4">«include»</text>
+<line x1="456.2" y1="521.5" x2="653.8" y2="483.5" stroke="#5d6770" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/><text x="555.0" y="497.5" text-anchor="middle" font-size="11.5" fill="#5d6770" paint-order="stroke" stroke="#fff" stroke-width="4">«include»</text>
+<line x1="485.0" y1="540.0" x2="625.0" y2="540.0" stroke="#5d6770" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/><text x="555.0" y="535.0" text-anchor="middle" font-size="11.5" fill="#5d6770" paint-order="stroke" stroke="#fff" stroke-width="4">«include»</text>
+<line x1="456.2" y1="558.5" x2="653.8" y2="596.5" stroke="#5d6770" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/><text x="555.0" y="572.5" text-anchor="middle" font-size="11.5" fill="#5d6770" paint-order="stroke" stroke="#fff" stroke-width="4">«include»</text>
+<line x1="421.5" y1="565.2" x2="688.5" y2="674.8" stroke="#5d6770" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/><text x="555.0" y="615.0" text-anchor="middle" font-size="11.5" fill="#5d6770" paint-order="stroke" stroke="#fff" stroke-width="4">«include»</text>
+<g stroke="#22262b" stroke-width="2" fill="none">
+<circle cx="1040" cy="662" r="11" fill="#fff"/>
+<line x1="1040" y1="673" x2="1040" y2="705"/>
+<line x1="1022" y1="684" x2="1058" y2="684"/>
+<line x1="1040" y1="705" x2="1026" y2="728"/>
+<line x1="1040" y1="705" x2="1054" y2="728"/></g>
+<text x="1040" y="748" text-anchor="middle" font-weight="700" fill="#22262b">Station</text>
+<text x="1040" y="765" text-anchor="middle" font-weight="700" fill="#22262b">responsible</text>
+<text x="1040" y="782" text-anchor="middle" font-size="12" fill="#5d6770">ACT-05, stored role;</text>
+<text x="1040" y="797" text-anchor="middle" font-size="12" fill="#5d6770">writes the new</text>
+<text x="1040" y="812" text-anchor="middle" font-size="12" fill="#5d6770">revision</text>
+<line x1="873.4" y1="695.4" x2="1018" y2="690" stroke="#22262b" stroke-width="1.4"/>
+<path d="M950,340 h238 l12,12 v98 h-250 z" fill="#fffbea" stroke="#b5641b" stroke-width="1.2"/>
+<text x="960" y="360" font-size="12" fill="#22262b">"Board replaced" appears only</text>
+<text x="960" y="376" font-size="12" fill="#22262b">after the STOP-card tick.</text>
+<text x="960" y="392" font-size="12" fill="#22262b">A request covers one station;</text>
+<text x="960" y="408" font-size="12" fill="#22262b">it closes by itself when every</text>
+<text x="960" y="424" font-size="12" fill="#22262b">ticked card is current again.</text>
+<text x="960" y="440" font-size="12" fill="#22262b">Who may file is open (DQ-03).</text>
+<g font-size="12" fill="#5d6770">
+<ellipse cx="60" cy="860" rx="26" ry="10" fill="#eef5f0" stroke="#1f4d3a"/><text x="94" y="864">done in the app</text>
+<ellipse cx="250" cy="860" rx="26" ry="10" fill="#fdf3e3" stroke="#1f4d3a" stroke-dasharray="6 4"/><text x="284" y="864">done on paper, at the station</text>
+</g>
+</svg>

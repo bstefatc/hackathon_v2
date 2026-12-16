@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Station cards: problems, roles and results</title>
+<meta name="claude:search" content="A six-slide presentation in the look of the Station cards prototype: night sky with stars, cream paper panels, serif titles. It covers three workshop problems (stale cards, newcomers and returners, veterans' repeat questions and know-how) with evidence, the five login roles and their use cases, how success is measured, and counts of findings, stories and tests. Move between slides with the arrow keys or the buttons.">
+<!-- DRAFT by Claude Code at Bohdan's request, 16 December 2026. Not reviewed by the team. A proposal file: sources are docs/knowledge/problems.md, docs/requirements.md, docs/prototype/stories/ and the test suites in app/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Kalam:wght@700&display=swap">
+<style>
+:root{--pine:#263e75;--pine-soft:#dee9fd;--cream:#f9f5e8;--paper:#fdfbf5;--gold:#e8b4ae;--berry:#c7333b;--berry-soft:#f8dedb;--amber:#8a5a00;--amber-soft:#fddda4;--ink:#13233d;--muted:#4a5670;--line:#dcd2be;
+  --night:#13233d;--on-night:#f9f5e8;--muted-night:#afc2dd;--glow:#f6ac5d;--coral:#ec8972;--ok:#2e6b43;--ok-soft:#e3efe3;
+  --f-d:"Cormorant Garamond",Georgia,serif;--f-t:Arimo,"Helvetica Neue",Arial,sans-serif;--f-h:Kalam,"Comic Sans MS",cursive;
+  --sh-1:0 1px 0 #13233d0f,0 6px 18px -10px #13233d59;--sh-2:0 18px 48px -18px #08101e99;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:16px/1.45 var(--f-t);color:var(--ink);overflow:hidden;background-color:var(--night);background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,#0000 51%),radial-gradient(1.2px 1.2px at 68% 9%,#fff7 50%,#0000 51%),
+  radial-gradient(1.4px 1.4px at 85% 42%,#fff6 50%,#0000 51%),radial-gradient(1px 1px at 33% 61%,#fff6 50%,#0000 51%),
+  radial-gradient(1.6px 1.6px at 52% 33%,#fff5 50%,#0000 51%),radial-gradient(1.1px 1.1px at 6% 78%,#fff6 50%,#0000 51%),
+  radial-gradient(1.3px 1.3px at 92% 85%,#fff5 50%,#0000 51%),radial-gradient(1px 1px at 44% 92%,#fff6 50%,#0000 51%)}
+header{display:flex;align-items:center;gap:12px;padding:12px 24px 0;color:var(--on-night)}
+header b{font:600 26px/1 var(--f-d)}
+header small{display:block;color:var(--coral);font:700 14px var(--f-h)}
+header svg{flex:none}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav button{font:inherit;font-size:14px;cursor:pointer;border:1.5px solid #afc2dd66;border-radius:999px;padding:6px 14px;color:var(--on-night);background:transparent}
+nav button:hover{background:#ffffff14}
+nav button[aria-current=true]{background:var(--on-night);border-color:var(--on-night);color:var(--pine)}
+#deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:calc(100% - 118px);scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;scroll-snap-align:start;padding:10px 24px 6px;overflow-y:auto}
+.paper{max-width:1240px;min-height:100%;margin:0 auto;padding:22px 34px 20px;background:var(--cream);border-radius:10px;box-shadow:inset 0 0 0 7px var(--cream),inset 0 0 0 8.5px var(--gold),var(--sh-2);display:flex;flex-direction:column}
+.kick{font:700 17px var(--f-h);color:var(--coral);margin:0}
+h1,h2{font-family:var(--f-d);font-weight:600;color:var(--pine);margin:0}
+h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:2px 0 14px}
+h2{font-size:24px;line-height:1.1;margin:0 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;flex:1}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--sh-1)}
+.panel.fix{background:#fff;border-color:var(--pine)}
+ul.ev{list-style:none;margin:0;padding:0}
+ul.ev li{padding:8px 0;border-top:1px solid var(--line)}
+ul.ev li:first-child{border-top:0;padding-top:2px}
+ul.ev b{color:var(--pine)}
+.ids{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.ids b{color:var(--muted)}
+.big{font:700 clamp(22px,2.4vw,30px)/1 var(--f-d);color:var(--berry);margin-right:6px}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin:0 6px 4px 0;background:var(--berry-soft);color:var(--berry)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.am{background:var(--amber-soft);color:var(--amber)}
+ol.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.flow li{counter-increment:s;position:relative;padding:7px 0 7px 38px}
+ol.flow li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--pine);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.limit{margin-top:14px;padding:10px 14px;border-left:4px solid var(--glow);background:var(--amber-soft);border-radius:0 8px 8px 0;font-size:15px}
+.limit b{color:var(--amber)}
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;flex:1}
+.role{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--sh-1);display:flex;flex-direction:column}
+.role svg{width:40px;height:40px;color:var(--pine)}
+.role h2{font-size:22px;margin:6px 0 2px}
+.role .sees{font-size:13px;color:var(--muted);margin:0 0 8px}
+.role ul{margin:0;padding-left:18px;font-size:15px}
+.role li{margin:4px 0}
+.role li.am{color:var(--amber)}
+.meas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1}
+.meas .panel h2{font-size:22px}
+.meas li{margin:8px 0}
+.meas ul{padding-left:18px;margin:0;font-size:15px}
+.rule{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1}
+.num{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;box-shadow:var(--sh-1)}
+.num .n{font:700 clamp(40px,5vw,64px)/1 var(--f-d);color:var(--pine)}
+.num .n small{font-size:.45em;color:var(--muted);font-weight:600}
+.num p{margin:6px 0 0;font-size:15px}
+.num .lbl{font-weight:700;margin-top:4px}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-top:10px;background:var(--line)}
+.bar i{display:block;height:100%}
+.key{font-size:13px;color:var(--muted);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+.foot{margin-top:12px;font-size:13px;color:var(--muted)}
+footer{display:flex;align-items:center;justify-content:center;gap:16px;height:52px;color:var(--muted-night);font-size:14px}
+footer button{font:inherit;cursor:pointer;min-width:44px;min-height:40px;border-radius:999px;border:2px solid var(--on-night);background:transparent;color:var(--on-night);padding:6px 18px}
+footer button.pri{background:var(--berry);border-color:transparent;color:#fff}
+footer button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+@media (min-width:1200px) and (min-height:760px){body{font-size:18px}ul.ev li{padding:11px 0}ol.flow li{padding:10px 0 10px 38px}.role ul,.meas ul,.num p{font-size:16px}h2{font-size:27px}}
+@media (max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.meas,.nums{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.two,.roles{grid-template-columns:minmax(0,1fr)}nav{display:none}.paper{padding:16px 18px}section{padding:8px 10px}header{padding:10px 14px 0}}
+@media (prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 10 22h6L8 32h8L6 42h36L32 32h8l-8-10h6z" fill="#8fc4a3"/><rect x="21" y="42" width="6" height="4" fill="#7a4b22"/><circle cx="24" cy="5" r="3" fill="#b8923a"/><circle cx="18" cy="26" r="1.8" fill="#c7333b"/><circle cx="30" cy="34" r="1.8" fill="#b8923a"/><circle cx="27" cy="20" r="1.6" fill="#fff"/></svg>
+  <span><b>Station cards</b><small>Candy Cane Crew · Challenge F</small></span>
+  <nav id="tabs" aria-label="Slides"></nav>
+</header>
+
+<main id="deck" tabindex="-1">
+
+<section aria-label="Slide 1: cards">
+<div class="paper">
+  <p class="kick">Problem 1</p>
+  <h1>Station cards go stale, and nobody owns them</h1>
+  <div class="two">
+    <div class="panel">
+      <h2>What we heard</h2>
+      <ul class="ev">
+        <li><b>"Mostly nobody"</b> checks a station card before it goes up. <span class="ids">Halvard Pine, senior setup technician, Electronics</span></li>
+        <li><b>No revision notice</b> reaches the hall: he saw the last change when the new boards arrived. <span class="ids">Halvard Pine. Bram Tinselwood, Chief Elf of the Workshops, and Tove Ambersmith, Head of Quality, could name no step that tells a hall.</span></li>
+        <li><b>A stale card</b> led to a wrong setup, caught before anyone was hurt. <span class="ids">Halvard Pine, one account</span></li>
+        <li><span class="big">1,421</span>wiki pages with no live owner. <span class="ids">The organisers' sample data, counted by our team</span></li>
+      </ul>
+    </div>
+    <div class="panel fix">
+      <h2>What the prototype does</h2>
+      <ol class="flow">
+        <li>The technician files a board change and ticks the cards that changed.</li>
+        <li>STOP cards go up; ticked cards turn <b>Needs update</b> and the hall and station bells rise.</li>
+        <li>A new revision is written, printed and hung; the tick on replacement closes the request.</li>
+        <li>Every station shows its responsible role, and each card keeps its history.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="limit"><b>Still open:</b> nobody owns the cards yet. Mrs. Claus, Chief Operating Officer, will not take the decision this season and gave no date. Who writes new revisions is still open.</p>
+</div>
+</section>
+
+<section aria-label="Slide 2: newcomers and returners">
+<div class="paper">
+  <p class="kick">Problem 2</p>
+  <h1>Newcomers and returners arrive without a place</h1>
+  <div class="two">
+    <div class="panel">
+      <h2>What we heard</h2>
+      <ul class="ev">
+        <li><b>ElfHR places by start date</b> and ignores the hall a returner knows. <span class="ids">Saga Mistel, Head of Elf People</span></li>
+        <li><span class="big">~45%</span>of returners went back to their hall. <span class="ids">Saga Mistel, from 2025 records. In the organisers' sample data it is 29% over all returners.</span></li>
+        <li><b>After three seasons</b> in Woodcraft she was moved to another hall, "and nobody said why". <span class="ids">Mira Tallow, seasonal elf, fourth season</span></li>
+        <li><b>The roster PDF</b> does not say where to stand, and leads match names to stations from memory. <span class="ids">Mira Tallow; Bram Tinselwood, Chief Elf of the Workshops</span></li>
+        <li><span class="big">~30%</span>of new elves read neither English nor German. <span class="ids">Saga Mistel, Head of Elf People</span></li>
+      </ul>
+    </div>
+    <div class="panel fix">
+      <h2>What the prototype does</h2>
+      <ol class="flow">
+        <li>Each elf answers a pre-season questionnaire: hall, station of most experience, years, language, contact.</li>
+        <li>Positions are filled by hand before the season, with experienced elves listed first.</li>
+        <li>The elf learns their station and position before the first shift.</li>
+        <li>A new reader's language puts the station's cards up for reprint in that language.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="limit"><b>Still open:</b> Eira Lund, Chair of the Elf Works Council, wants to see the questionnaire before any real answer is collected. How the elf is told their place is not decided.</p>
+</div>
+</section>
+
+<section aria-label="Slide 3: veterans">
+<div class="paper">
+  <p class="kick">Problem 3</p>
+  <h1>Veterans answer the same questions, and their know-how can leave with them</h1>
+  <div class="two">
+    <div class="panel">
+      <h2>What we heard</h2>
+      <ul class="ev">
+        <li><span class="big">~1,100</span>questions last season; about 25 make up roughly 70%. <span class="ids">Halvard Pine's own paper tally of his benches</span></li>
+        <li><span class="big">6</span>learners at his elbow at once in October. <span class="ids">Halvard Pine, senior setup technician, Electronics</span></li>
+        <li><span class="big">~30%</span>less output from a veteran who teaches in October. <span class="ids">Bram Tinselwood, Chief Elf of the Workshops: "a guess from walking the floor"</span></li>
+        <li><span class="big">9 of 14</span>Electronics setup technicians are eligible to retire, with no named successors. <span class="ids">Halvard Pine and Saga Mistel, Head of Elf People</span></li>
+      </ul>
+    </div>
+    <div class="panel fix">
+      <h2>What the prototype does: the station guide</h2>
+      <ol class="flow">
+        <li>The hall responsible searches the guide. If the answer is there, they point to the sheet.</li>
+        <li>New questions go to the veteran in one batch per shift, not one at a time.</li>
+        <li>The veteran's answer is read back, confirmed and printed in the station's languages.</li>
+        <li>A January review and talk keep the binder true, outside October to December.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="limit"><b>Limit:</b> hands-on skill stays at the station, so some answers read "A veteran shows this at the station". Halvard Pine and Mira Tallow both said such skill must be shown by a person, and Halvard knows no way to pass on the sound of a drifting station except beside it.</p>
+</div>
+</section>
+
+<section aria-label="Slide 4: roles">
+<div class="paper">
+  <p class="kick">Who uses it</p>
+  <h1>Five roles log in; each sees only its part</h1>
+  <div class="roles" id="roles"></div>
+  <p class="foot">Amber: built in the prototype, but who may do it is still open. The station responsible and the veteran do not log in. Full use case diagrams: docs/prototype/use-cases/.</p>
+</div>
+</section>
+
+<section aria-label="Slide 5: measuring success">
+<div class="paper">
+  <p class="kick">How we measure success</p>
+  <h1>Counts by hall and month, never by elf</h1>
+  <p class="limit" style="margin:0 0 14px">Eira Lund, Chair of the Elf Works Council: counts at hall level are fine; a count per bench or shift points at a person.</p>
+  <div class="meas">
+    <div class="panel">
+      <span class="pill">Cards</span>
+      <h2>A changed board flags its card at once</h2>
+      <ul>
+        <li>Days until the new paper is hung</li>
+        <li>Out-of-date cards found in a monthly walk</li>
+        <li>Share of stations with a responsible role</li>
+        <li>Requests open at stations with no role</li>
+        <li>Near-miss notes per hall and month</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="pill">Newcomers and returners</span>
+      <h2>Placed before shift one</h2>
+      <ul>
+        <li>Questionnaire answers received</li>
+        <li>Positions filled a few days before the season</li>
+        <li>Each elf told their station and position before arriving</li>
+        <li>Returner measures stay on paper, outside the tool</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="pill">Veterans</span>
+      <h2>Fewer repeat interruptions</h2>
+      <ul>
+        <li>Questions "already in the guide" against new ones, per hall and month</li>
+        <li>Guide sheets and open questions per hall</li>
+        <li>Veteran asked in one batch per shift</li>
+        <li>Each figure prints its limit: fewer questions can also mean elves stopped asking, as Halvard Pine and Mira Tallow warned</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rule"><span class="pill ok">No ranking of halls</span><span class="pill ok">Nothing tracks an elf</span><span class="pill am">No baseline or target yet: the pilot sets them</span><span class="pill am">Unit of the days figure still open</span></div>
+</div>
+</section>
+
+<section aria-label="Slide 6: what we did, in numbers">
+<div class="paper">
+  <p class="kick">What we did, in numbers</p>
+  <h1>15 problems found, 6 taken on, 568 tests passing</h1>
+  <div class="nums">
+    <div class="num"><div class="n">347</div><p class="lbl">findings</p><p>From the stakeholder interviews and the organisers' sample data.</p></div>
+    <div class="num"><div class="n">15</div><p class="lbl">problems found</p><p>Each graded by how strong its evidence is.</p>
+      <div class="bar" aria-hidden="true"><i style="width:40%;background:var(--ok)"></i><i style="width:13.3%;background:var(--glow)"></i><i style="width:46.7%;background:var(--line)"></i></div>
+      <div class="key"><span style="--c:var(--ok)">6 taken on</span><span style="--c:var(--glow)">2 in part</span><span style="--c:var(--line)">7 left out</span></div></div>
+    <div class="num"><div class="n">79<small> of 103</small></div><p class="lbl">functional requirements built</p><p>Built in the demo, not accepted by NPE. The rest wait on open questions or the Works Council.</p></div>
+    <div class="num"><div class="n">87</div><p class="lbl">user stories in 11 epics</p><p>One epic per capability, with Gherkin acceptance criteria.</p></div>
+    <div class="num"><div class="n">568</div><p class="lbl">automated tests, all passing</p><p>349 backend (pytest) and 219 frontend (Vitest), in 57 test files. Run on 16 December 2026.</p>
+      <div class="bar" aria-hidden="true"><i style="width:61.4%;background:var(--pine)"></i><i style="width:38.6%;background:var(--coral)"></i></div>
+      <div class="key"><span style="--c:var(--pine)">349 backend</span><span style="--c:var(--coral)">219 frontend</span></div></div>
+    <div class="num"><div class="n">5</div><p class="lbl">use case diagrams</p><p>One per login role, with the cases where the prototype and the requirements differ marked.</p></div>
+  </div>
+  <p class="foot">Draft by Claude Code, 16 December 2026, from docs/knowledge/, docs/requirements.md, docs/prototype/stories/ and the test suites. Not reviewed by the team; no stakeholder has approved anything here.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <button type="button" id="prev" aria-label="Previous slide">←</button>
+  <span id="pos" aria-live="polite">1 / 6</span>
+  <button type="button" id="next" class="pri" aria-label="Next slide">→</button>
+</footer>
+
+<script>
+{
+  const roles = [
+    {n:"Seasonal elf", s:"Sees only the questionnaire", d:"M24 6a6 6 0 1 1 0 12a6 6 0 0 1 0-12zM12 42c0-8 5-14 12-14s12 6 12 14z", f:"01-seasonal-elf",
+     u:["Fill in the pre-season questionnaire","Read the paper card; stop work at a STOP card","Ask the hall responsible; leave a near-miss note"]},
+    {n:"Halls administrator", s:"Halls, stations, cards, to-do", d:"M6 40V18l18-10 18 10v22H30V28H18v12z", f:"02-halls-administrator",
+     u:["Browse halls, stations and cards with bells","Select or remove elves in positions","Print a card","Write and confirm a revision (am)"]},
+    {n:"Technician", s:"Sees only requests", d:"M30 6a10 10 0 0 0-9 14L6 35l7 7 15-15a10 10 0 0 0 14-9l-6 6-6-2-2-6z", f:"03-technician",
+     u:["Change a board on the floor","File a request, tick changed cards, hang STOP cards","Follow the request until it closes"]},
+    {n:"Santa", s:"Sees every hall and the report", d:"M24 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z", f:"04-santa",
+     u:["Read the hall-and-month report","See how many elves answered","Select or remove elves","File requests, keep guides (am)"]},
+    {n:"Hall responsible", s:"Sees their own hall only", d:"M10 6h22l6 6v30H10zM16 18h16M16 25h16M16 32h10", f:"05-hall-responsible",
+     u:["Search the guide; record a new question","Enter the veteran's confirmed answer; print sheets","Run the January review and talk"]}
+  ];
+  const li = t => t.endsWith(" (am)") ? `<li class="am">${t.slice(0, -5)}</li>` : `<li>${t}</li>`;
+  document.getElementById("roles").innerHTML = roles.map(r =>
+    `<div class="role"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${r.d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+     <h2>${r.n}</h2><p class="sees">${r.s}</p>
+     <ul>${r.u.map(li).join("")}</ul></div>`).join("");
+
+  const deck = document.getElementById("deck");
+  const slides = [...deck.querySelectorAll("section")];
+  const names = ["Cards", "Newcomers", "Veterans", "Roles", "Success", "Numbers"];
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = names.map((n, i) => `<button type="button" data-i="${i}">${n}</button>`).join("");
+  const pos = document.getElementById("pos"), prev = document.getElementById("prev"), next = document.getElementById("next");
+  let cur = 0;
+  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "start"}); };
+  const mark = i => {
+    cur = i; pos.textContent = `${i + 1} / ${slides.length}`;
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === i));
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(slides.indexOf(e.target)); }), {root: deck, threshold: 0.6});
+  slides.forEach(s => io.observe(s));
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); });
+  prev.addEventListener("click", () => go(cur - 1));
+  next.addEventListener("click", () => go(cur + 1));
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); go(cur + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
+    if (e.key === "Home") go(0);
+    if (e.key === "End") go(slides.length - 1);
+  });
+  mark(0);
+}
+</script>
+</body>
+</html>

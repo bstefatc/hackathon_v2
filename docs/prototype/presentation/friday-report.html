@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Station cards: the Friday report</title>
+<meta name="claude:search" content="A three-part presentation report for a hackathon team, in a night-sky and cream-paper look with serif titles. It covers who the station-cards prototype is for and the three problems it answers, what was built, and how success is measured per problem. Each page opens with a large-type summary slide, then the detailed page. Move between them with the arrow keys or the tabs.">
+<!-- DRAFT by Claude Code at Bohdan's request, 16 December 2026. Not reviewed by the team. A proposal file, not evidence.
+     Sources: docs/prototype/gate-1-pack.md, docs/prototype/README.md, docs/prototype/app/README.md, docs/requirements.md,
+     docs/business-statement.md (S1-S3 measures) and docs/knowledge/. Finding IDs are left out on purpose: speakers are named instead. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Kalam:wght@700&display=swap">
+<style>
+:root{--pine:#263e75;--pine-soft:#dee9fd;--cream:#f9f5e8;--paper:#fdfbf5;--gold:#e8b4ae;--berry:#c7333b;--berry-soft:#f8dedb;--amber:#8a5a00;--amber-soft:#fddda4;--ink:#13233d;--muted:#4a5670;--line:#dcd2be;
+  --night:#13233d;--on-night:#f9f5e8;--muted-night:#afc2dd;--glow:#f6ac5d;--coral:#ec8972;--ok:#2e6b43;--ok-soft:#e3efe3;
+  --f-d:"Cormorant Garamond",Georgia,serif;--f-t:Arimo,"Helvetica Neue",Arial,sans-serif;--f-h:Kalam,"Comic Sans MS",cursive;
+  --sh-1:0 1px 0 #13233d0f,0 6px 18px -10px #13233d59;--sh-2:0 18px 48px -18px #08101e99;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:16px/1.45 var(--f-t);color:var(--ink);overflow:hidden;background-color:var(--night);background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,#0000 51%),radial-gradient(1.2px 1.2px at 68% 9%,#fff7 50%,#0000 51%),
+  radial-gradient(1.4px 1.4px at 85% 42%,#fff6 50%,#0000 51%),radial-gradient(1px 1px at 33% 61%,#fff6 50%,#0000 51%),
+  radial-gradient(1.6px 1.6px at 52% 33%,#fff5 50%,#0000 51%),radial-gradient(1.1px 1.1px at 6% 78%,#fff6 50%,#0000 51%),
+  radial-gradient(1.3px 1.3px at 92% 85%,#fff5 50%,#0000 51%),radial-gradient(1px 1px at 44% 92%,#fff6 50%,#0000 51%)}
+header{display:flex;align-items:center;gap:12px;padding:12px 24px 0;color:var(--on-night)}
+header b{font:600 26px/1 var(--f-d)}
+header small{display:block;color:var(--coral);font:700 14px var(--f-h)}
+header svg{flex:none}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav button{font:inherit;font-size:14px;cursor:pointer;border:1.5px solid #afc2dd66;border-radius:999px;padding:6px 14px;color:var(--on-night);background:transparent}
+nav button:hover{background:#ffffff14}
+nav button[aria-current=true]{background:var(--on-night);border-color:var(--on-night);color:var(--pine)}
+#deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:calc(100% - 118px);scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;scroll-snap-align:start;padding:10px 24px 6px;overflow-y:auto}
+.paper{max-width:1320px;min-height:100%;margin:0 auto;padding:18px 34px 16px;background:var(--cream);border-radius:10px;box-shadow:inset 0 0 0 7px var(--cream),inset 0 0 0 8.5px var(--gold),var(--sh-2);display:flex;flex-direction:column}
+.kick{font:700 17px var(--f-h);color:var(--coral);margin:0}
+h1,h2,h3{font-family:var(--f-d);font-weight:600;color:var(--pine);margin:0}
+h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:2px 0 10px}
+h2{font-size:24px;line-height:1.1;margin:0 0 8px}
+h3{font-size:20px;line-height:1.1;margin:0 0 6px}
+.lead{font-size:17px;margin:0 0 12px;max-width:70ch}
+.does{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;font-size:15px}
+.does li{position:relative;padding-left:20px}
+.does li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--berry)}
+.p2 h1{font-size:clamp(28px,2.9vw,40px)}
+.p2 .lead{margin-bottom:6px}
+.p2 ol.flow li{padding-top:4px;padding-bottom:4px}
+.p2 ol.flow li::before{top:4px}
+@media (max-width:1000px){.does{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;box-shadow:var(--sh-1)}
+.panel.fix{background:#fff;border-color:var(--pine)}
+.who{font-size:13px;color:var(--muted);display:block;margin-top:3px}
+q{font-style:italic}
+.big{font:700 clamp(22px,2.4vw,30px)/1 var(--f-d);color:var(--berry);margin-right:6px}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin:0 6px 4px 0;background:var(--berry-soft);color:var(--berry)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.am{background:var(--amber-soft);color:var(--amber)}
+.pill.pi{background:var(--pine-soft);color:var(--pine)}
+.limit{margin-top:14px;padding:10px 14px;border-left:4px solid var(--glow);background:var(--amber-soft);border-radius:0 8px 8px 0;font-size:15px}
+.limit b{color:var(--amber)}
+.foot{margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* Page 1 */
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sh{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.35;box-shadow:var(--sh-1)}
+.sh b{display:block;font:600 20px/1.1 var(--f-d);color:var(--pine)}
+.sh i{display:block;font-style:normal;font-size:12.5px;color:var(--coral);font-weight:700;margin:1px 0 4px}
+.sh.also{background:transparent;box-shadow:none;border-style:dashed;color:var(--muted)}
+.sh.also b{font-size:17px;margin-bottom:3px}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
+.probs ul{list-style:none;margin:0;padding:0}
+.probs li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.probs li:first-child{border-top:0;padding-top:2px}
+.cast{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.cast b{color:var(--ink)}
+
+/* Page 2 */
+.built{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:4px}
+ol.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.flow li{counter-increment:s;position:relative;padding:6px 0 6px 36px;font-size:15px}
+ol.flow li::before{content:counter(s);position:absolute;left:0;top:6px;width:25px;height:25px;border-radius:50%;background:var(--pine);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.states{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.st{font-size:13px;font-weight:700;border-radius:6px;padding:4px 9px;border:1.5px solid}
+.st.cur{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.st.upd{color:var(--berry);border-color:var(--berry);background:var(--berry-soft)}
+.st.rep{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+.arr{color:var(--muted)}
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.role{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.role b{display:block;font:600 19px/1.1 var(--f-d);color:var(--pine);margin-bottom:3px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px;align-items:baseline;justify-content:center}
+.facts div{font-size:14px;color:var(--muted)}
+.facts .n{font:700 30px/1 var(--f-d);color:var(--pine);margin-right:5px}
+
+/* Page 3 */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-top:1px solid var(--line)}
+thead th{font:600 19px/1.1 var(--f-d);color:var(--pine);border-top:0;padding-bottom:8px}
+tbody th{font-weight:700;color:var(--ink);width:17%}
+td.before{color:var(--muted)}
+td.after{background:#fff}
+.tbl{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;box-shadow:var(--sh-1);overflow-x:auto}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.values .panel{font-size:15px}
+.values .panel p{margin:0}
+
+/* Page 4 */
+.meas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
+.m{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.m:first-of-type{border-top:0}
+.m b{display:block;color:var(--pine)}
+.m .base{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.rule{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* Cover slides: the short form of each page */
+section.cover{display:flex}
+.cover .in{max-width:1320px;width:100%;margin:auto;padding:24px 34px;color:var(--on-night)}
+.cover .kick{font-size:20px}
+.cover h1{color:var(--on-night);font-size:clamp(40px,5.4vw,84px);line-height:1.02;margin:8px 0 18px;max-width:20ch}
+.cover .sub{font:600 clamp(20px,1.9vw,28px)/1.25 var(--f-d);color:var(--muted-night);margin:0 0 40px;max-width:46ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.trio>div{border-top:2px solid var(--gold);padding-top:16px}
+.trio .k{font:700 clamp(36px,3.8vw,60px)/1 var(--f-d);color:var(--glow)}
+.trio .t{font:600 clamp(22px,2.1vw,32px)/1.15 var(--f-d);color:var(--on-night);margin:10px 0 8px}
+.trio .s{font-size:16px;color:var(--muted-night);margin:0}
+.trio .was{font-size:15px;color:var(--muted-night);margin:0 0 4px}
+.trio .was s{text-decoration-color:var(--coral)}
+.cdoes{list-style:none;margin:-16px 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px;font-size:17px;color:var(--on-night)}
+.cdoes li{position:relative;padding-left:22px}
+.cdoes li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--glow)}
+@media (max-width:1000px){.cdoes{grid-template-columns:minmax(0,1fr)}}
+.band{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;justify-content:center}
+.band span{border:1.5px solid #afc2dd66;border-radius:999px;padding:7px 16px;font-size:15px;color:var(--on-night)}
+.band b{color:var(--glow);font-family:var(--f-d);font-size:22px;margin-right:6px}
+@media (max-width:1000px){.trio{grid-template-columns:minmax(0,1fr)}.cover .sub{margin-bottom:24px}}
+@media print{section.cover{background:var(--night);-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,#deck,footer{position:relative;z-index:1}
+@media print{#snow{display:none}}
+footer{display:flex;align-items:center;justify-content:center;gap:16px;height:52px;color:var(--muted-night);font-size:14px}
+footer button{font:inherit;cursor:pointer;min-width:44px;min-height:40px;border-radius:999px;border:2px solid var(--on-night);background:transparent;color:var(--on-night);padding:6px 18px}
+footer button.pri{background:var(--berry);border-color:transparent;color:#fff}
+footer button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+@media (min-width:1200px) and (min-height:1150px){body{font-size:17px}.probs li,ol.flow li,.m,table,.values .panel{font-size:16px}}
+@media (max-width:1000px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}.probs,.built,.meas,.values{grid-template-columns:minmax(0,1fr)}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){nav{display:none}.paper{padding:16px 18px}section{padding:8px 10px}header{padding:10px 14px 0}}
+@media (prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  header nav,footer{display:none}
+  #deck{display:block;height:auto;overflow:visible}
+  section{padding:0;break-after:page;overflow:visible}
+  .paper{box-shadow:none;border:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+  <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 10 22h6L8 32h8L6 42h36L32 32h8l-8-10h6z" fill="#8fc4a3"/><rect x="21" y="42" width="6" height="4" fill="#7a4b22"/><circle cx="24" cy="5" r="3" fill="#b8923a"/><circle cx="18" cy="26" r="1.8" fill="#c7333b"/><circle cx="30" cy="34" r="1.8" fill="#b8923a"/><circle cx="27" cy="20" r="1.6" fill="#fff"/></svg>
+  <span><b>Station cards</b><small>Candy Cane Crew · Challenge F · Elf onboarding and knowledge</small></span>
+  <nav id="tabs" aria-label="Pages"></nav>
+</header>
+
+<main id="deck" tabindex="-1">
+
+<!-- ============ PAGE 1 ============ -->
+<section class="cover" aria-label="Page 1 in short">
+<div class="in">
+  <p class="kick">1 · Who it is for</p>
+  <h1>9,500 seasonal elves arrive every October.</h1>
+  <p class="sub">Three classroom days, then a bench that runs on paper. Three things go wrong.</p>
+  <div class="trio">
+    <div><div class="k">1</div><p class="t">Returners are placed as strangers</p><p class="s"><q>Only if I tell them,</q> said Mira, about a new hall knowing she has worked before.</p></div>
+    <div><div class="k">2</div><p class="t">Station cards go stale, and nobody owns them</p><p class="s"><q>Mostly nobody, if I'm honest,</q> told Halvard, about who checks a card.</p></div>
+    <div><div class="k">3</div><p class="t">Veterans answer the same questions every October</p><p class="s">About 1,100 a season, and 25 of them make up about 70%, by Halvard's own tally.</p></div>
+  </div>
+</div>
+</section>
+
+<section aria-label="Page 1: who it is for and the problem">
+<div class="paper">
+  <p class="kick">Page 1 · Who it is for, and what problem it solves</p>
+  <h1>Important problems that put an on-time Christmas at risk</h1>
+  <p class="lead" style="max-width:none">Each October about 9,500 seasonal elves arrive. After three classroom days the bench runs on paper only.</p>
+
+  <div class="people" aria-label="Who we spoke with">
+    <div class="sh"><b>Santa</b><i>Chief Executive</i>Nobody hurt <q>because a card said something that stopped being true</q>.</div>
+    <div class="sh"><b>Halvard Pine</b><i>Senior setup technician, Electronics</i>Fixes cards on his row and keeps a tally of newcomers' questions.</div>
+    <div class="sh"><b>Mira Tallow</b><i>Seasonal elf, fourth season</i>Moved to a new hall after three Woodcraft seasons; there, <q>the veteran wins</q>.</div>
+    <div class="sh"><b>Bram Tinselwood</b><i>Chief Elf of the Workshops</i>Runs the six halls; learns a card was wrong when an elf gets it wrong.</div>
+    <div class="sh"><b>Saga Mistel</b><i>Head of Elf People</i>Hiring, onboarding and rosters; returners are treated as fresh hires.</div>
+    <div class="sh"><b>Eira Lund</b><i>Chair of the Elf Works Council</i>Counts by hall are fine; nothing may track or rank an elf.</div>
+    <div class="sh"><b>Pip Kettleby</b><i>Head of IT</i>Runs the systems and the wiki; a hall-office app needs no freeze sign-off, as his condition.</div>
+    <div class="sh also"><b>Also heard in group rounds</b>Mrs. Claus, Chief Operating Officer · Edwin Ledgerwood, Chief Financial Officer · Tove Ambersmith, Head of Quality · Helga Vinter, Data Protection Officer · Juno Brightwater · Greta Nordberg</div>
+  </div>
+
+  <div class="probs">
+    <div class="panel">
+      <span class="pill">Problem 1</span>
+      <h2>Returners are placed as strangers</h2>
+      <ul>
+        <li>The HR system treats a returning contract as a fresh hire, and its previous-hall field <q>is often empty</q>, mentioned Saga.</li>
+        <li><q>Half my returning elves are in someone else's hall,</q> told Bram. <span class="who">His rough figure.</span></li>
+        <li>After three Woodcraft seasons Mira was moved, and the new hall learns she has worked before <q>Only if I tell them</q>. The roster does not say where to stand.</li>
+        <li><span class="big">~30%</span>of new elves read neither English nor German. <span class="who">Saga's estimate.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="pill">Problem 2</span>
+      <h2>Station cards go stale, and nobody owns them</h2>
+      <ul>
+        <li>Who checks a card before it goes up? <q>Mostly nobody, if I'm honest,</q> told Halvard.</li>
+        <li>No notice of a board revision reaches the hall. Halvard spotted the last one when the new boards turned up, and a reprint could take a week or more.</li>
+        <li>A stale card once led to a wrong setup. Halvard caught it before anyone was hurt; it was never logged. <span class="who">One account, given alone.</span></li>
+        <li>Santa's test: nobody hurt or working wrong <q>because a card said something that stopped being true</q>.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="pill">Problem 3</span>
+      <h2>Veterans answer the same questions every October</h2>
+      <ul>
+        <li><span class="big">~1,100</span>questions last season, and about 25 of them make up roughly 70%. <span class="who">Halvard's own paper tally of his benches.</span></li>
+        <li><span class="big">~30%</span>less output from a veteran who teaches in October. <span class="who">Bram's guess from walking the floor.</span></li>
+        <li><span class="big">9 of 14</span>Electronics setup technicians can retire within three seasons, with no successors named, mentioned Halvard and Saga.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="cover" aria-label="Page 2 in short">
+<div class="in">
+  <p class="kick">2 · What we built</p>
+  <h1>One hall-office service. Paper at the bench.</h1>
+  <p class="sub">Five roles, each seeing only its part, and nothing that tracks an elf.</p>
+  <ul class="cdoes">
+    <li>Each elf learns their station and position before the first shift</li>
+    <li>Each elf's station experience is known when places are filled</li>
+    <li>Every station card and instruction stays up to date with the board</li>
+    <li>Technicians' board changes are handled safely, from STOP card to new paper</li>
+    <li>Newcomers' questions reach veterans in batches, and answers stay in a station guide</li>
+    <li>And more: hall reports, colour-coded card statuses, alerts on halls and stations, and access by role</li>
+  </ul>
+  <div class="trio">
+    <div><div class="k">1</div><p class="t">Every elf has a place before the season</p><p class="s">A short questionnaire, positions filled by experience, the elf told in advance.</p></div>
+    <div><div class="k">2</div><p class="t">The card follows the board</p><p class="s">A STOP card at once, a new revision, new paper confirmed at every position.</p></div>
+    <div><div class="k">3</div><p class="t">A station guide next to the cards</p><p class="s">Questions batched for the veteran once per shift, answers printed and kept.</p></div>
+  </div>
+  <div class="band"><span><b>5</b>login roles</span><span><b>79</b>of 103 requirements built</span><span><b>87</b>user stories</span><span><b>568</b>tests passing</span></div>
+</div>
+</section>
+
+<section aria-label="Page 2: what we built" class="p2">
+<div class="paper">
+  <p class="kick">Page 2 · What we built</p>
+  <h1>A hall-office service that keeps every station season-ready</h1>
+  <p class="lead">One service, run from the hall office, that helps elves and the people who lead them:</p>
+  <ul class="does">
+    <li>Each elf learns their station and position before the first shift</li>
+    <li>Each elf's station experience is known when places are filled</li>
+    <li>Every station card and instruction stays up to date with the board</li>
+    <li>Technicians' board changes are handled safely, from STOP card to new paper</li>
+    <li>Newcomers' questions reach veterans in batches, and answers stay in a station guide</li>
+    <li>And more: hall reports, colour-coded card statuses, alerts on halls and stations, and access by role</li>
+  </ul>
+
+  <div class="roles" aria-label="Five login roles">
+    <div class="role"><b>Seasonal elf</b>Sees only the questionnaire.</div>
+    <div class="role"><b>Technician</b>Sees only change requests: files a board change and hangs STOP cards.</div>
+    <div class="role"><b>Hall responsible</b>Sees one hall: fills positions, keeps the guide, writes new card revisions.</div>
+    <div class="role"><b>Halls administrator</b>Sees every hall, places or removes elves, prints cards.</div>
+    <div class="role"><b>Santa</b>Sees everything, including the hall-and-month report.</div>
+  </div>
+
+  <div class="built">
+    <div class="panel fix">
+      <span class="pill">Solution 1</span>
+      <h2>Every elf has a place before the season</h2>
+      <ol class="flow">
+        <li>Before the season each elf answers a short questionnaire: station of most experience, years, language, and email or postal address.</li>
+        <li>A few days before the season the hall fills each station's positions from a list of free elves, most experienced at that station first.</li>
+        <li>The elf is told their station and position by email or post before the first shift. <span class="who">Not sent in the demo.</span></li>
+        <li>A placed elf's language adds that language to the station's cards and guide.</li>
+      </ol>
+    </div>
+    <div class="panel fix">
+      <span class="pill">Solution 2</span>
+      <h2>The card follows the board</h2>
+      <div class="states" aria-label="A card's three statuses"><span class="st cur">Current</span><span class="arr">→</span><span class="st upd">Needs update</span><span class="arr">→</span><span class="st rep">Replace the paper card</span><span class="arr">→</span><span class="st cur">Current</span></div>
+      <ol class="flow">
+        <li>The technician who changes a board picks the hall, station and board, and ticks the cards that changed.</li>
+        <li>They take each card down at once and hang a STOP card from a ready stack: never an empty hook. The old card can no longer be printed.</li>
+        <li>The station's role writes a new revision in every language of the station, prints it and confirms it hangs at every position.</li>
+        <li>Bells on the hall and the station stay on until every card is current. Each card keeps its history and a printed revision code.</li>
+      </ol>
+    </div>
+    <div class="panel fix">
+      <span class="pill">Solution 3</span>
+      <h2>A station guide next to the cards</h2>
+      <ol class="flow">
+        <li>A newcomer asks the hall's responsible, who searches the station's printed binder of questions and answers.</li>
+        <li>A new question waits, and goes to the veteran in one batch per shift instead of one interruption at a time.</li>
+        <li>The veteran answers aloud; the answer is read back, confirmed and printed. Anything that can hurt someone reads <q>A veteran shows this at the station</q>.</li>
+        <li>A January review with the veteran keeps every sheet true, outside the October rush.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><span class="n">6</span>halls</div>
+    <div><span class="n">79</span>of 103 requirements built</div>
+    <div><span class="n">87</span>user stories</div>
+    <div><span class="n">568</span>automated tests passing</div>
+    <div><span class="n">347</span>findings behind it</div>
+  </div>
+</div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="cover" aria-label="Page 3 in short">
+<div class="in">
+  <p class="kick">3 · How we measure success</p>
+  <h1>Counted by hall and month. Never by elf.</h1>
+  <p class="sub">No baselines exist today, so the Electronics pilot, February to August, sets them.</p>
+  <div class="trio">
+    <div><div class="k">1</div><p class="t">Elves placed and told before the season</p><p class="s">And Santa's December check: someone already knew the returner.</p></div>
+    <div><div class="k">2</div><p class="t">A changed board flags its card at once</p><p class="s">We count the days until the new paper is hung, and check cards against boards in a monthly walk.</p></div>
+    <div><div class="k">3</div><p class="t">Questions already in the guide against new ones</p><p class="s">Fewer questions can also mean elves stopped asking.</p></div>
+  </div>
+  <div class="band"><span>We stop if no role gets hours to confirm cards</span><span>We will not claim elves learn faster</span><span>An out-of-date card cannot be printed</span><span>No count by bench, shift or elf</span><span>Nothing records who confirmed a card</span><span>No ranking of halls or elves</span></div>
+</div>
+</section>
+
+<section aria-label="Page 3: measuring success">
+<div class="paper">
+  <p class="kick">Page 3 · How we measure success</p>
+  <h1>Counted by hall and month, about cards and questions, never about an elf</h1>
+  <p class="lead">Eira told us counts at hall level are fine, while a count per bench or shift points at a person. There are no baselines yet: nobody records these dates or questions today, so the pilot sets them. Pilot: Electronics, February to August, nothing on the live floor before the Night.</p>
+
+  <div class="meas">
+    <div class="panel">
+      <span class="pill">Problem 1 · Returners</span>
+      <h2>Placed and told before shift one</h2>
+      <div class="m"><b>Questionnaire answers received</b>Shown to Santa as a count.<span class="base">Only after the Works Council has seen the questionnaire.</span></div>
+      <div class="m"><b>Positions filled and elves told, before the season</b>Per hall.<span class="base">Today the roster PDF does not say where to stand, mentioned Mira.</span></div>
+      <div class="m"><b>First weeks felt better</b>Anonymous tea-break slips, per hall.<span class="base">Eira warned that an unsigned self-rating is still a self-assessment; Bram expects the pile to sit on a bench until January.</span></div>
+      <div class="m"><b>Santa's December check</b>A returner walks in on day one and someone already knows she has been there before.<span class="base">Asked of a few returners in conversation, never stored.</span></div>
+    </div>
+    <div class="panel">
+      <span class="pill">Problem 2 · Stale cards</span>
+      <h2>The card follows the board</h2>
+      <div class="m"><b>Days from a board change to the new paper hung</b>From the card history, per hall.<span class="base">Baseline: none. Halvard's accounts range from "wasn't weeks" to a week or more.</span></div>
+      <div class="m"><b>Out-of-date cards found in a monthly walk</b>A setup technician compares each card with the board in one hall.<span class="base">Baseline: unknown today.</span></div>
+      <div class="m"><b>Requests open with no role to confirm them</b>From the requests list.<span class="base">Baseline: no role holds the job, mentioned Bram and Santa.</span></div>
+      <div class="m"><b>Near misses where a card was involved</b>Anonymous notes, per hall and month.<span class="base">Baseline: no form exists that anyone has seen.</span></div>
+    </div>
+    <div class="panel">
+      <span class="pill">Problem 3 · Veterans</span>
+      <h2>Fewer repeat interruptions</h2>
+      <div class="m"><b>Questions already in the guide against new ones</b>Per hall and month.<span class="base">New questions should fall season on season.</span></div>
+      <div class="m"><b>Guide sheets printed and questions still open</b>Per hall.<span class="base">Every Electronics station has a guide in the demo.</span></div>
+      <div class="m"><b>Halvard's tally, this season against next</b>Only if he agrees.<span class="base">Baseline: about 1,100 marks on his own benches.</span></div>
+      <div class="m"><b>Warning on this figure</b>Fewer questions can also mean elves stopped asking, as Mira and Halvard both warned.<span class="base">Each report prints this limit next to the number.</span></div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <span class="pill ok">No ranking of halls or elves</span>
+    <span class="pill ok">Santa's test: did anyone get it wrong because a card stopped being true?</span>
+    <span class="pill am">We stop if no role gets rostered hours to confirm cards, as Bram set out</span>
+    <span class="pill am">No minimum group size set yet: the Works Council decides</span>
+    <span class="pill pi">We will not claim elves learn faster: Santa asked for honesty about what can be shown</span>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <button type="button" id="prev" aria-label="Previous page">←</button>
+  <span id="pos" aria-live="polite">1 / 6</span>
+  <button type="button" id="next" class="pri" aria-label="Next page">→</button>
+</footer>
+
+<script>
+{
+  const deck = document.getElementById("deck");
+  const slides = [...deck.querySelectorAll("section")];
+  const names = ["1 · Who and why", "2 · What we built", "3 · Success"];
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = names.map((n, i) => `<button type="button" data-i="${i * 2}">${n}</button>`).join("");
+  const pos = document.getElementById("pos"), prev = document.getElementById("prev"), next = document.getElementById("next");
+  let cur = 0;
+  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "start"}); };
+  const mark = i => {
+    cur = i; pos.textContent = `${i + 1} / ${slides.length}`;
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === Math.floor(i / 2)));
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(slides.indexOf(e.target)); }), {root: deck, threshold: 0.6});
+  slides.forEach(s => io.observe(s));
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); });
+  prev.addEventListener("click", () => go(cur - 1));
+  next.addEventListener("click", () => go(cur + 1));
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); go(cur + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
+    if (e.key === "Home") go(0);
+    if (e.key === "End") go(slides.length - 1);
+  });
+  mark(0);
+}
+{
+  const cv = document.getElementById("snow"), cx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let w = 0, h = 0, flakes = [], raf = 0;
+  const size = () => {
+    const r = devicePixelRatio || 1;
+    w = innerWidth; h = innerHeight;
+    cv.width = w * r; cv.height = h * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const n = Math.round(Math.min(160, w * h / 12000));
+    flakes = Array.from({length: n}, () => ({x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.4, v: 0.3 + Math.random() * 0.9, d: Math.random() * 6.28}));
+  };
+  const draw = () => {
+    cx.clearRect(0, 0, w, h);
+    cx.fillStyle = "rgba(255,255,255,.75)";
+    for (const f of flakes) {
+      f.y += f.v; f.d += 0.01; f.x += Math.sin(f.d) * 0.4;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  };
+  const start = () => { cancelAnimationFrame(raf); cx.clearRect(0, 0, w, h); if (!still.matches) draw(); };
+  const ro = new ResizeObserver(() => { size(); start(); });
+  ro.observe(document.body);
+  still.addEventListener("change", start);
+}
+</script>
+</body>
+</html>
