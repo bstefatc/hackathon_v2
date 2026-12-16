@@ -14,6 +14,8 @@ type Fixtures = {
   hallsApi: HallsClient;
   positionsApi: PositionsClient;
   cardsApi: CardsClient;
+  /** Cards client of a fresh session in any role, by role id: the roles of a permission table, one session each. */
+  cardsApiAs: (roleId: string) => Promise<CardsClient>;
   /** Files and reads requests as the technician. */
   requestsApi: RequestsClient;
   /**
@@ -44,6 +46,9 @@ export const test = base.extend<Fixtures>({
   },
   cardsApi: async ({ request, santa }, use) => {
     await use(new CardsClient(request, santa));
+  },
+  cardsApiAs: async ({ request }, use) => {
+    await use(async (roleId) => new CardsClient(request, await startSession(request, roleId)));
   },
   requestsApi: async ({ request, technician }, use) => {
     await use(new RequestsClient(request, technician));

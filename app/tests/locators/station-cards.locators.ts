@@ -27,3 +27,7 @@ export const printAreaTitle = (page: Page): Locator => printArea(page).getByRole
 export const printAreaSteps = (page: Page): Locator => printArea(page).getByRole('listitem');
 
 export const printAreaLine = (page: Page, line: RegExp): Locator => printArea(page).getByText(line);
+
+/** The note under the card buttons at a station that has no responsible role. */
+export const notAssignedNote = (page: Page): Locator =>
+  cardPanel(page).getByText('No responsible is assigned to this station, so its cards cannot be updated.');

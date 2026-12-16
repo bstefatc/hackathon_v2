@@ -62,6 +62,7 @@ export interface CardDetail {
   board: { code: string; name: string };
   station: { name: string };
   can_edit: boolean;
+  texts: { language: string; title: string; steps: string[] }[];
 }
 
 export interface HistoryRow {

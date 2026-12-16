@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import type { RequestsClient } from '../api/requests.client';
-import type { BoardTarget, RequestOptions } from '../api/types';
-import type { BoardRef } from '../data/e3-requests';
+import type { BoardTarget, RequestOptions, RequestOut } from '../api/types';
+import { requestBody, type BoardRef } from '../data/e3-requests';
 import { MainNavPage } from '../pages/main-nav.page';
 import { RequestsPage } from '../pages/requests.page';
 import { WaitingPage } from '../pages/waiting.page';
@@ -35,4 +35,22 @@ export async function openWaitingAsSanta(page: Page): Promise<WaitingPage> {
   const waiting = new WaitingPage(page);
   await waiting.expectLoaded();
   return waiting;
+}
+
+/**
+ * Setup: a technician files a board change request that ticks one card of `ref`, so that card needs an update.
+ * The request is permanent (history is append-only): call it only through the isolated requests fixture.
+ */
+export async function fileForCard(
+  requestsApi: RequestsClient,
+  ref: BoardRef,
+  cardIndex: number,
+): Promise<{ target: BoardTarget; card: BoardTarget['cards'][number]; request: RequestOut }> {
+  const target = await resolveBoard(requestsApi, ref);
+  const card = target.cards[cardIndex];
+  expect(card, `card ${cardIndex} of ${ref.board} at ${ref.station}`).toBeDefined();
+  expect(card.status, `${card.code} must be current before it is flagged`).toBe('current');
+  const response = await requestsApi.file(requestBody(target, [card.id]));
+  expect(response.status(), `file a request for ${card.code}`).toBe(201);
+  return { target, card, request: (await response.json()) as RequestOut };
 }

@@ -3,6 +3,7 @@ import {
   cardLink,
   cardTitle,
   editLink,
+  notAssignedNote,
   printArea,
   printAreaLine,
   printAreaSteps,
@@ -18,6 +19,7 @@ export class StationCardsPage {
   readonly printBlockedMessage: Locator;
   readonly title: Locator;
   readonly editLink: Locator;
+  readonly notAssignedNote: Locator;
   readonly printAreaTitle: Locator;
   readonly printAreaSteps: Locator;
 
@@ -26,6 +28,7 @@ export class StationCardsPage {
     this.printBlockedMessage = printBlockedMessage(page);
     this.title = cardTitle(page);
     this.editLink = editLink(page);
+    this.notAssignedNote = notAssignedNote(page);
     this.printAreaTitle = printAreaTitle(page);
     this.printAreaSteps = printAreaSteps(page);
   }
