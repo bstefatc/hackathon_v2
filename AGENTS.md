@@ -64,6 +64,16 @@ Older IDs are retired: challenges `C1` to `C17`, review questions `Q-01` to `Q-1
 
 The chat is shared by the team and read by the organisers, and each conversation has a turn limit. Do not post in it unless the person you are working for asked you to in this session. Check `docs/knowledge/sessions.csv` and the team's conversation list for what was already asked, and pick questions from `docs/knowledge/open-questions.md`.
 
+## Pulling from GitLab
+
+The remote is HTTPS and git asks for a password with no terminal to answer it. Pull with `glab` as the credential helper, for that command only:
+
+```
+git -c credential.helper= -c credential.helper='!glab auth git-credential' pull origin develop
+```
+
+Plain `git pull` failed on this machine with `could not read Password`. `glab` only talks to the API, so it cannot fetch git objects itself; it works here only as the credential helper.
+
 ## History
 
 The layout before 11 December 2026 (`findings/` (in Git at `816b10b`), `evidence/` (in Git at `816b10b`), `docs/`) is in Git at commit `1c5ad16`. The layout before 14 December 2026 (`sources/` (in Git at `09446be`), `proposals/` (in Git at `09446be`), `process/` (in Git at `09446be`), `gate-1/` (in Git at `09446be`), `gate-1-candidates/` (in Git at `09446be`)) is in Git at commit `09446be`. `git show <commit>:<path>` prints an old file.
