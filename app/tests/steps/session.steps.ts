@@ -18,3 +18,10 @@ export async function openHallAsSanta(page: Page, hallName: string): Promise<Hal
   await halls.openHall(hallName);
   return new HallPage(page);
 }
+
+/** Picks a role by its picker label on the first screen; the page it lands on depends on the role. */
+export async function signInAs(page: Page, roleLabel: string): Promise<void> {
+  const picker = new RolePickerPage(page);
+  await picker.goto();
+  await picker.choose(roleLabel);
+}

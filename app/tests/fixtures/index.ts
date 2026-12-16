@@ -3,12 +3,13 @@ import { CardsClient } from '../api/cards.client';
 import { GuideClient } from '../api/guide.client';
 import { HallsClient } from '../api/halls.client';
 import { NotesClient } from '../api/notes.client';
+import { PagesClient } from '../api/pages.client';
 import { PositionsClient } from '../api/positions.client';
 import { QuestionnaireClient } from '../api/questionnaire.client';
 import { ReadsClient } from '../api/reads.client';
 import { ReportClient } from '../api/report.client';
 import { RequestsClient } from '../api/requests.client';
-import { startSession, type AuthHeaders } from '../api/session.client';
+import { SessionClient, startSession, type AuthHeaders, type RequestHeaders } from '../api/session.client';
 import type { GuideQuestionOut, GuideState, Placement, SelectResult } from '../api/types';
 import { ANSWER_TEXT, TOPIC, VETERAN_ROLE, newQuestionText } from '../data/e9-guide';
 import { isLocalServer } from '../utils/server';
@@ -34,6 +35,14 @@ type Fixtures = {
   questionnaireApiAs: (roleId: string) => Promise<QuestionnaireClient>;
   /** Read-everything client of a fresh session in any role, by role id. */
   readsApiAs: (roleId: string) => Promise<ReadsClient>;
+  /** Session client: roles, start, read and end a session, with the raw answers. */
+  sessionApi: SessionClient;
+  /** Starts a session in any role, by role id, and returns its bearer header. */
+  login: (roleId: string) => Promise<AuthHeaders>;
+  /** Page-reading client of a fresh session in any role, by role id: one session each, to see which pages the role may read. */
+  pagesApiAs: (roleId: string) => Promise<PagesClient>;
+  /** Page-reading client that sends the given headers as they are: none, or a token the server does not know. */
+  pagesApiWith: (headers: RequestHeaders) => PagesClient;
   /** Bearer header of a fresh Santa session. */
   santa: AuthHeaders;
   /** Bearer header of a fresh electronics technician session: the role that files board change requests. */
@@ -119,6 +128,18 @@ export const test = base.extend<Fixtures>({
   },
   readsApiAs: async ({ request }, use) => {
     await use(async (roleId) => new ReadsClient(request, await startSession(request, roleId)));
+  },
+  sessionApi: async ({ request }, use) => {
+    await use(new SessionClient(request));
+  },
+  login: async ({ request }, use) => {
+    await use((roleId) => startSession(request, roleId));
+  },
+  pagesApiAs: async ({ request }, use) => {
+    await use(async (roleId) => new PagesClient(request, await startSession(request, roleId)));
+  },
+  pagesApiWith: async ({ request }, use) => {
+    await use((headers) => new PagesClient(request, headers));
   },
   santa: async ({ request }, use) => {
     await use(await startSession(request, 'santa'));

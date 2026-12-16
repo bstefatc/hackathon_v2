@@ -347,3 +347,34 @@ export interface TalkOut {
   missing: string;
   wrong: string;
 }
+
+/** A page of the app, named by what it shows: one read of the access sweep. The controller owns the route of each. */
+export type PageName =
+  | 'session'
+  | 'nav'
+  | 'halls'
+  | 'hall'
+  | 'station'
+  | 'positions'
+  | 'card'
+  | 'notes'
+  | 'guide'
+  | 'waiting'
+  | 'requests'
+  | 'requestOptions'
+  | 'questionnaire';
+
+/** Where the access sweep reads the pages that depend on a hall: one hall, one station of it and one card of the station. */
+export interface PageTarget {
+  hallId: number;
+  stationId: number;
+  cardCode: string;
+}
+
+/** One read of the access sweep: the page, the status, and the refusal's code and detail when it is one. */
+export interface PageRead {
+  page: PageName;
+  status: number;
+  code: string | null;
+  detail: string | null;
+}
