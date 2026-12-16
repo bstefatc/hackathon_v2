@@ -6,7 +6,7 @@
 
 ## Recommendation
 
-On 10 December we proposed three priorities. Six days later the demo covers all three, in the same order: the station-card flow (priority 1), returner placement through a pre-season questionnaire and positions (priority 2), and the station guide (part of priority 3). By Bohdan's assessment of 16 December, priority 2 solves `P-03` and `P-04` in the proposed design. What is not built stays "Not built" in the [problem register](#problem-register).
+On 10 December we proposed three priorities. Six days later the demo covers all three, in the same order: the station-card flow (priority 1), returner placement through a pre-season questionnaire and positions (priority 2), and the station guide (part of priority 3). Priority 2 answers `P-03` and `P-04` only partly: questionnaire and positions are built in the demo; whether placement uses them is open ([DQ-05](../requirements.md#dq-05) in `docs/requirements.md`). What is not built stays "Not built" in the [problem register](#problem-register).
 
 | # | Priority | Problems | What the prototype has now | Works Council risk | Who decides |
 | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Limits:
 
 **Pilot.** Electronics stations that work with Glowbot boards, February to August, nothing on the live floor before the Night (brief §7). The Glowbot choice is weak: it was said in a group round (`HAL-27`, `BRA-16`), and asked alone Halvard named the soldering stations and did not mention Glowbot boards (`HAL-31`). The February to August window was put to him in the question (`HAL-27`, `BRA-17`). In the demo data the Glowbot board, EL-03, is used at six Electronics stations (Component fitting, Soldering, Flashing, Module assembly, Calibration, Board repair), so one Glowbot revision needs six requests.
 
-**Measures.** Days from a change request to the paper replaced, by hall. There is no baseline: nobody records the dates today (`HAL-49`). Requests open with no role. Out-of-date cards found in a monthly walk of one hall. Near misses where a card was involved. Santa's December question to a few elves and the veteran (`SAN-08`). Baselines and limits: [`app/README.md`](app/README.md#how-we-will-measure-success). We stop if no role gets rostered hours to confirm cards (`BRA-23`).
+**Measures.** Days from a change request to the paper replaced, by hall; whether it counts per card or per request, and in which month, is not defined ([DQ-21](../requirements.md#dq-21)). There is no baseline: nobody records the dates today (`HAL-49`). Requests open with no role. Out-of-date cards found in a monthly walk of one hall. Near misses where a card was involved. Santa's December question to a few elves and the veteran (`SAN-08`). Baselines and limits: [`app/README.md`](app/README.md#how-we-will-measure-success). We stop if no role gets rostered hours to confirm cards (`BRA-23`).
 
 **Conditions** (Eira). Cards are "equipment, not elves" if the owner is a role (`EIR-14`); a name kept behind a screen is still a name (`EIR-31`). Near-miss notes must not identify anyone by shift and station (`EIR-14`), and no count is kept per bench or shift (`EIR-21`). **The questionnaire and positions added on 15 December run against this:** storing which station an elf worked was Eira's first no (`EIR-23`), and Saga would not want Elf People to record which elf speaks which language (`SAG-36`). See [priority 2](#priority-2--returners-are-treated-as-strangers). The team should decide whether to keep them or go back to languages per station.
 
@@ -99,13 +99,13 @@ This was priority 2 in the 10 December pack ("Returners are treated as strangers
 
 | Problem | Answered by the demo? |
 | --- | --- |
-| Returners placed without regard to their hall (`P-03`) | **Yes, by the proposed design** (Bohdan, 16 December). The elf's own answer replaces the empty previous-hall field (`SAG-01`, `SAG-23`), and the elves who know the station are listed first when positions are filled. Still needed before real elves: the Council's view, since using this answer in placement is what Eira wants consulted first (`EIR-09`, `EIR-32`), and a decision on who fills positions at NPE and whether ElfHR's roster follows. |
-| Nobody knows what to expect on the first shift (`P-04`) | **Yes, by the proposed design** (Bohdan, 16 December). The elf learns their station and position by email or by post a few days before the season, and whoever fills the position sees the elf's station of most experience, years and language, which the roster PDF does not carry (`BRA-26`, `MIR-16`, `MIR-28`). Still needed: a system that sends the email or the letter, since nothing is sent in the demo, and a letter posted early enough to arrive. |
+| Returners placed without regard to their hall (`P-03`) | **Partly:** questionnaire and positions are built in the demo; whether placement uses them is open ([DQ-05](../requirements.md#dq-05) in `docs/requirements.md`). The elf's own answer replaces the empty previous-hall field (`SAG-01`, `SAG-23`), and the elves who know the station are listed first when positions are filled. Still needed before real elves: the Council's view, since using this answer in placement is what Eira wants consulted first (`EIR-09`, `EIR-32`), and a decision on who fills positions at NPE and whether ElfHR's roster follows. |
+| Nobody knows what to expect on the first shift (`P-04`) | **Partly:** questionnaire and positions are built in the demo; whether placement uses them is open ([DQ-05](../requirements.md#dq-05) in `docs/requirements.md`). The elf learns their station and position by email or by post a few days before the season, and whoever fills the position sees the elf's station of most experience, years and language, which the roster PDF does not carry (`BRA-26`, `MIR-16`, `MIR-28`). Still needed: a system that sends the email or the letter, since nothing is sent in the demo, and a letter posted early enough to arrive. |
 | Peer translation (`P-08`) | Partly. Each station's languages come from the elves placed there. |
 
 **Measures** (R1-57, from the business statement). **S3 · First weeks felt better:** anonymous tea-break slips, by hall only, after Council review. Eira warned that an unsigned self-rating is still "a self-assessment of competence" (`EIR-35`, alone, a reaction), and who collects the slips is open: Bram expects "the pile sits on a bench until January" (`BRA-37`), and Saga left to Eira whether Elf People counts as neutral (`SAG-52`). **Santa's December check:** a returner walks in on day one and someone already knows she has been there before (`SAN-08`), asked of a few returners in conversation and never stored. Neither is in the demo's report.
 
-**Conditions.** These are the business statement's reasons for keeping these steps for Year 2, and they apply to the prototype now. An email points to one elf, so the worker is no longer anonymous (`EIR-31`). A record of which stations an elf worked is an individual record (`EIR-23`), and an elf's past seasons in front of a lead are not approved by default (`EIR-11`, group round). Even a bare "returning elf" flag is an individual-level record needing rules on use, retention and no penalty for opting out (`EIR-13`). On a summer message Eira asked what elves were told when they signed and wanted it plainly optional (`EIR-38`, alone, a reaction); Mira would welcome one that does not track her (`MIR-34`, one elf). Using preferences to change rosters needs prior consultation (`EIR-09`). All are positions on described designs, not Council decisions. Before any real answer is collected the Council sees the questionnaire (R1-45, not done).
+**Conditions.** These are the business statement's reasons for keeping these steps for Year 2, and they apply to the prototype now. An email points to one elf, so the worker is no longer anonymous (`EIR-31`). A record of which stations an elf worked is an individual record (`EIR-23`), and an elf's past seasons in front of a lead are not approved by default (`EIR-11`, group round). Even a bare "returning elf" flag is an individual-level record needing rules on use, retention and no penalty for opting out (`EIR-13`). On a summer message Eira asked what elves were told when they signed and wanted it plainly optional (`EIR-38`, alone, a reaction); Mira would welcome one that does not track her (`MIR-34`, one elf). Using preferences to change rosters needs prior consultation (`EIR-09`). All are positions on described designs, not Council decisions. Before any real answer is collected the Council sees the questionnaire (R1-45, not done). A first-season elf has no station of most experience or years to give, yet both are required; 41.2% of the elves in the organisers' synthetic sample are in their first season (`DAT-01`) ([DQ-25](../requirements.md#dq-25)).
 
 ## Priority 3 — Veterans' know-how at the bench
 
@@ -155,23 +155,23 @@ The six gates from 10 December still apply. What the prototype does about each:
 ## Asks for Gate 1
 
 - [ ] Agree that the demo covers the station-card flow, returner placement and the station guide, and nothing else.
-- [ ] Decide whether priority 2 stays in the pilot, or goes back to the business statement's Year 2 list, given `EIR-23`, `EIR-11`, `EIR-13` and `SAG-36`.
-- [ ] A Works Council look at the questionnaire before any real answer is collected (R1-45).
-- [ ] An answer from Pip on how a role is proved at login, given `PIP-33` and `EIR-39`.
-- [ ] A slot with Mrs. Claus after the Night on who owns station cards, with the evidence she asked for (`MRS-02`).
-- [ ] An answer from Bram on the role that confirms cards and the hall's responsible for the guide, with their hours (`BRA-23`, `BRA-35`).
-- [ ] A Works Council look at the stored fields, the readers, the report and a minimum group size (`EIR-14`, `EIR-05`, `EIR-23`).
-- [ ] A name for whoever decides board revisions. Nobody we interviewed knows (`TOV-02`, `TOV-03`).
+- [ ] Decide whether priority 2 stays in the pilot, or goes back to the business statement's Year 2 list, given `EIR-23`, `EIR-11`, `EIR-13` and `SAG-36` ([DQ-05](../requirements.md#dq-05)).
+- [ ] A Works Council look at the questionnaire before any real answer is collected (R1-45, [DQ-05](../requirements.md#dq-05)).
+- [ ] An answer from Pip on how a role is proved at login, given `PIP-33` and `EIR-39` ([DQ-24](../requirements.md#dq-24)).
+- [ ] A slot with Mrs. Claus after the Night on who owns station cards, with the evidence she asked for (`MRS-02`, [DQ-01](../requirements.md#dq-01)).
+- [ ] An answer from Bram on the role that confirms cards and the hall's responsible for the guide, with their hours (`BRA-23`, `BRA-35`, [DQ-36](../requirements.md#dq-36), [DQ-04](../requirements.md#dq-04)).
+- [ ] A Works Council look at the stored fields, the readers, the report and a minimum group size (`EIR-14`, `EIR-05`, `EIR-23`, [DQ-22](../requirements.md#dq-22), [DQ-28](../requirements.md#dq-28)).
+- [ ] A name for whoever decides board revisions. Nobody we interviewed knows (`TOV-02`, `TOV-03`, [DQ-03](../requirements.md#dq-03)).
 
 **Open questions**
 
-- Would technicians hang STOP cards, and keep a stack ready, including on the night shift (`HAL-57`)?
-- Should one board change flag every station that uses the board, not only the one named in the request?
-- Does a card hang at every position of its station, or only some? The demo assumes every one.
-- Would Halvard answer a batch of questions once per shift in October, and would Bram release the time (`HAL-42`, `BRA-24`)?
-- Who reads each translation (`SAG-36`, `OQ-33`)?
-- Which system would send elves their working details by email or by post, and how early must a letter leave to arrive before the season (`SAG-34`)?
-- Whose budget pays below €50,000 (`EDW-01`)?
+- Would technicians hang STOP cards, and keep a stack ready, including on the night shift (`HAL-57`, [DQ-07](../requirements.md#dq-07), [DQ-11](../requirements.md#dq-11))?
+- Should one board change flag every station that uses the board, not only the one named in the request ([DQ-06](../requirements.md#dq-06))?
+- Does a card hang at every position of its station, or only some? The demo assumes every one ([DQ-31](../requirements.md#dq-31)).
+- Would Halvard answer a batch of questions once per shift in October, and would Bram release the time (`HAL-42`, `BRA-24`, [DQ-20](../requirements.md#dq-20))?
+- Who reads each translation (`SAG-36`, `OQ-33`, [DQ-18](../requirements.md#dq-18))?
+- Which system would send elves their working details by email or by post, and how early must a letter leave to arrive before the season (`SAG-34`, [DQ-16](../requirements.md#dq-16))?
+- Whose budget pays below €50,000 (`EDW-01`, [DQ-32](../requirements.md#dq-32))?
 
 ## Problem register
 
@@ -185,9 +185,9 @@ Every problem in `docs/knowledge/problems.md`, and what the prototype does about
 | `P-08` Peer translation | — | **Partly:** cards and guide in each language of the elves in the station's positions; translation simulated and unread. |
 | `P-07` Veteran teaching planned nowhere | Priority 3 | **Partly:** questions counted per hall and month; January days in the guide. |
 | `P-12` No successors for retiring veterans | Priority 3 | **A little:** answers kept in the binder. No succession planning. |
-| `P-03` Returners placed without regard to their hall | Priority 2 | **Solved by the proposed design** (Bohdan, 16 December): pre-season questionnaire and positions sorted by the station of most experience. Not shown to the Council. |
+| `P-03` Returners placed without regard to their hall | Priority 2 | **Partly:** questionnaire and positions are built in the demo; whether placement uses them is open ([DQ-05](../requirements.md#dq-05) in `docs/requirements.md`). Positions are sorted by the station of most experience. Not shown to the Council. |
 | `P-02` Classroom week; returners repeat it | Priority 2 | Not built. |
-| `P-04` Nobody knows what to expect on the first shift | Priority 2 | **Solved by the proposed design** (Bohdan, 16 December): station and position by email or by post before the season, the elf's experience shown when positions are filled. The demo sends no email or letter. |
+| `P-04` Nobody knows what to expect on the first shift | Priority 2 | **Partly:** questionnaire and positions are built in the demo; whether placement uses them is open ([DQ-05](../requirements.md#dq-05) in `docs/requirements.md`). Station and position are to reach the elf by email or post before the season, and the elf's experience is shown when positions are filled. The demo sends no email or letter. |
 | `P-14` Nobody teaches FORGE reject logging | — | Only as an open guide question at Testing. |
 | `P-09` Early leavers not heard | Runner-up | Not built. |
 | `P-01` Late headcount, one-day course | — | Not built. |

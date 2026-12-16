@@ -1,6 +1,6 @@
 # User stories: station cards, positions and station guide
 
-> **Status:** draft by Claude Code (requirements-to-stories skill) for Maksym Dragomyrov, 16 December 2026. **Not reviewed by the team.** Built only from [the baseline](../../requirements.md) (`docs/requirements.md`, 16 December 2026), itself an unreviewed draft that no team decision adopts. A proposal file: nothing in it is evidence, and no stakeholder has approved anything in it (AGENTS.md rules 2 and 5). It replaces the 15 December pack (`E1`–`E8`, built from the older baseline `docs/prototype/requirements.md`), which is in Git at `HEAD` under `docs/prototype/stories/`.
+> **Status:** draft by Claude Code (requirements-to-stories skill) for Maksym Dragomyrov, 16 December 2026. **Not reviewed by the team.** Built only from [the baseline](../../requirements.md) (`docs/requirements.md`, 16 December 2026), itself an unreviewed draft that no team decision adopts. A proposal file: nothing in it is evidence, and no stakeholder has approved anything in it (AGENTS.md rules 2 and 5). It replaces the 15 December pack (`E1`–`E8`, built from the older baseline `docs/prototype/requirements.md`, removed and in Git at `f804c74`), which is in Git at `HEAD` under `docs/prototype/stories/`.
 
 ## 0. How to read this
 
