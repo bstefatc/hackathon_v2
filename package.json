@@ -1,0 +1,21 @@
+{
+  "name": "ai-hackathon-v2-team-4",
+  "version": "1.0.0",
+  "description": "Candy Cane Crew's work on **Challenge F, \"Elf onboarding and knowledge\"**, in the Winter AI Hackathon. North Pole Enterprises wants seasonal elves to learn their jobs safely and sooner, and wants what its veterans know to survive their retirement. The organisers' challenge pack is [`docs/AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf`](<docs/AI Hackathon vol 2 — Santa's AI Pod Challenge.pdf>).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.sombrainc.com/ai-hackathon-v2/ai-hackathon-v2-team-4.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}

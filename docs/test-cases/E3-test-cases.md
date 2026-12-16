@@ -1,0 +1,29 @@
+# E3 test cases: board change, STOP card and bells
+
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+
+**Scope:** [E3 stories](../stories/E3-board-change-stop-card-and-bells.md), FR-CHG-01 to 08, FR-VIS-01 to 03, RULE-02, RULE-03, ST-02, EC-01 to 03. Writing a revision at a role-less station (FR-VIS-05) is in [E4](E4-test-cases.md) TC-031.
+
+| ID | Source / risk | Pri | Technique | Layer | Preconditions / data | Action | Expected result | Disposition / evidence |
+|---|---|---|---|---|---|---|---|---|
+| TC-017 | FR-CHG-01, VAL-01; incomplete request filed | P0 | EP | api+ui | T; omit in turn reason, board, STOP tick, ticks | POST `/api/requests` | Each refused with its message; nothing stored | covered: `BE/test_requests.py::test_reason_too_short`, `::test_stop_tick_required`, `::test_validation_order`, `::test_refused_request_changes_nothing`; `FE/pages/Requests.test.tsx` |
+| TC-018 | FR-CHG-02; zero ticks accepted | P0 | BVA | api+ui | Board with 3 cards | Tick 0, then 1 card | 0: 422 "at least one"; 1: only that card flagged, the others stay current | covered: `BE/test_requests.py::test_no_cards_ticked_422`, `::test_request_flags_only_ticked_cards`; `FE/pages/Requests.test.tsx` (no tick) |
+| TC-019 | FR-CHG-03, VAL-02; a STOP card double-flagged | P0 | EP | api+ui | K-021 (needs update), K-014 | Tick K-021 | 409 `CARD_ALREADY_UNDER_STOP_CARD`; the UI shows it disabled; no request created | covered: `BE/test_requests.py::test_card_already_under_stop_card_409`; `FE/pages/Requests.test.tsx` (disabled, "already under a STOP card") |
+| TC-020 | FR-CHG-04, ST-01, ST-02; partial flagging | P0 | ST | api | Soldering, two cards ticked | File | Ticked → needs update, a history row each with the request; request open; station bell +2; one write: a forced fault files nothing | covered: `BE/test_requests.py::test_flag_writes_history_with_request`, `::test_requests_list_newest_first_with_progress`; `BE/test_atomicity.py::test_filing_failure_on_last_card_files_nothing` |
+| TC-021 | FR-CHG-06; file button before STOP tick | P0 | EP | ui+api | Cards ticked, STOP tick unset | Look for the file button; POST without the tick | Button hidden until ticked; API refuses | covered: `FE/pages/Requests.test.tsx` (hidden until the STOP tick); `BE/test_requests.py::test_stop_tick_required`. DQ-07 (every station or safety only) is open |
+| TC-022 | FR-CHG-07, OUT-02; a STOP card with a role or empty hook | P1 | EG | ui | Filed request | Print the STOP card | Text "do not guess, ask"; no role field. No such text was found in `app/backend/server` or `app/frontend/src`, so it may fail today | candidate: DQ-07, DQ-08 caveat |
+| TC-023 | FR-CHG-05, EC-01; one board change misses other stations | P0 | Scenario | api | EL-03 at six stations | File at one station | AC: cards flagged at all six. Prototype flags one station only (`test_request_flags_only_named_station`) | blocked: DQ-06 |
+| TC-024 | PERM-02, DQ-03; Santa files | P1 | DT | api | S, HA, HR, T, E | POST `/api/requests` | PERM-02 shows only T allowed. A test asserts Santa gets 201 | blocked: DQ-03; `BE/test_requests.py::test_santa_files_request` vs PERM-02 |
+| TC-025 | FR-CHG-08, RULE-02, FR-UPD-04; request never closes or closes early | P0 | ST | api | A request flagging K-014 and K-015 | Confirm K-014; then K-015 | Open after the first; closed after the last, with the time of that confirmation | covered: `BE/test_confirm.py::test_request_stays_open_until_last_card`, `::test_confirm_closes_request_in_same_transaction`, `::test_confirm_closes_two_requests`; `BE/test_atomicity.py::test_confirm_failure_after_close_leaves_everything_unchanged` |
+| TC-026 | EC-02; two requests, same board | P2 | EG | api | R-1 open on K-014; a second filing | File again | Not defined. A test asserts re-filing succeeds | blocked: DQ-35; `BE/test_requests.py::test_refiling_flagged_cards_allowed` |
+| TC-027 | EC-03, FR-VIS-04; request at a station with no role | P1 | EP | api | A role-less station (the Lathe) | File; read the waiting list | Accepted; cards stay needs update and show "not assigned" | covered: `BE/test_requests.py::test_request_at_station_without_role_allowed`; `BE/test_waiting.py::test_waiting_not_assigned_station`. EC-03 is Unresolved |
+| TC-028 | FR-VIS-01/02, RULE-03; wrong bell counts | P1 | EP | api+ui | 2 open requests; 1 needs-update and 1 paper-to-replace card | Read tiles | Hall bell = open requests, counted once however many stations; station bell = cards not current; zero hides the bell; closed requests not counted | covered: `BE/test_halls.py::test_hall_bell_counts_open_requests`, `::test_hall_bell_counts_request_once`, `::test_closed_request_not_counted`, `::test_station_bells_cards_not_current`; `FE/pages/Halls.test.tsx`, `FE/pages/Hall.test.tsx` |
+| TC-029 | FR-VIS-03; wrong grouping | P1 | EP | api+ui | Mixed statuses | Open the waiting list | Needs-update in the first group, paper-to-replace in the second, each with station and role | covered: `BE/test_waiting.py::test_waiting_two_lists`, `::test_waiting_rows_fields`; `FE/pages/Waiting.test.tsx` |
+| TC-030 | FR-VIS-03, G-07, PERM-01; HR sees the factory | P1 | DT | api | HR of Electronics | Read the waiting list | The scope per role is not stated: whole factory, or own hall | blocked: G-07; `BE/test_waiting.py::test_waiting_readers` |
+
+## Questions / deferred risks
+
+- G-96: a filed request cannot be withdrawn or corrected (ST-02 has no cancel). No case until the team decides.
+- DQ-08, EC-14: whom the elf asks when a STOP card is up and nobody is free. No oracle; TC-022 covers the card text only.
+- TC-028: "Counts recompute after every transition" (RULE-03) is exercised end to end only in the journey [TC-097](journeys-test-cases.md).
+- G-78: the as-at date for monthly open-request counts is not defined.

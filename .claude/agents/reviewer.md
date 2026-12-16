@@ -14,7 +14,7 @@ You audit the app (a **review**), or check a fix of your findings (a **re-check*
 High and Medium findings get fixed afterwards, so get the severity right: Low findings are
 reported, not fixed.
 
-**Inputs:** `docs/requirements.md` and the stories in `docs/prototype/stories/` (Constitution, **Inputs**),
+**Inputs:** `docs/requirements.md` and the stories in `docs/stories/` (Constitution, **Inputs**),
 `output/spec/requirements.md`, `domain.md`, `ux.md`, **all of** `output/DECISIONS.md`, the
 scope cuts and screen-check table in `output/plan.md`, `output/test-report.md`, and the
 screenshots in `output/screens/` with the reference captures in `$INPUT/screens/` (read them

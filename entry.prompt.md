@@ -27,7 +27,7 @@ names the inputs in one place, `INPUT_ROOT`, `INPUT_PATHS` and `PROTOTYPE`; the
 | Input | Use |
 | --- | --- |
 | `docs/requirements.md` | **Source of truth**: station cards, positions and station guide. REQ IDs are its functional rows (`FR-<area>-nn`, section 4, each with acceptance criteria) and non-functional rows (`NFR-nn`, section 11). Its rules (`RULE-nn`, section 5), states (section 6), data (section 7), permissions (`PERM-nn`, section 8), validations (`VAL-nn`, section 9) and edge cases (`EC-nn`, section 10) bind the REQ IDs that cite them. Section 12 holds the open questions (`DQ-nn`), section 15 the delivery status per requirement. |
-| `docs/prototype/stories/` | User stories, one file per epic (`E1` … `E11`), with Gherkin acceptance criteria. Use them for acceptance criteria and test scenarios; each story names the REQ IDs it covers. |
+| `docs/stories/` | User stories, one file per epic (`E1` … `E11`), with Gherkin acceptance criteria. Use them for acceptance criteria and test scenarios; each story names the REQ IDs it covers. |
 | `$INPUT/gate-1-pack.md` | The business statement: problem, recommendation, constraints and approvals, open questions. Context for every agent; it defines no requirements of its own. |
 | `$INPUT/app/index.html` | **The UI prototype**: one HTML file holding the current screens, flow, copy, roles ("Working as") and demo data. The design source for `ux.md` and the seed. Read it in parts. |
 | `$INPUT/README.md`, `$INPUT/app/README.md` | The flow (card statuses, bells, STOP card), the screens, routes, what was checked, open points. |

@@ -16,3 +16,10 @@ bot_credentials.md
 
 # Local app database (runtime data)
 .bench_guide_data/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
