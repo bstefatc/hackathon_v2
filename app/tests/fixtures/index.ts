@@ -6,7 +6,7 @@ import { QuestionnaireClient } from '../api/questionnaire.client';
 import { ReadsClient } from '../api/reads.client';
 import { RequestsClient } from '../api/requests.client';
 import { startSession, type AuthHeaders } from '../api/session.client';
-import type { SelectResult } from '../api/types';
+import type { Placement, SelectResult } from '../api/types';
 import { isLocalServer } from '../utils/server';
 
 /** An elf the test placed through the real API: where it sits and the answer to the select. */
@@ -36,6 +36,13 @@ type Fixtures = {
   technician: AuthHeaders;
   hallsApi: HallsClient;
   positionsApi: PositionsClient;
+  /** Positions client of a fresh session in any role, by role id: the roles of a permission table, one session each. */
+  positionsApiAs: (roleId: string) => Promise<PositionsClient>;
+  /**
+   * Remembers which positions of a station are free now; after the test, pass or fail, every one of them that holds an
+   * elf is freed again. For cases whose own steps place elves (through the API as another role, or through the screen).
+   */
+  restoreStation: (stationId: number) => Promise<void>;
   cardsApi: CardsClient;
   /** Cards client of a fresh session in any role, by role id: the roles of a permission table, one session each. */
   cardsApiAs: (roleId: string) => Promise<CardsClient>;
@@ -49,9 +56,9 @@ type Fixtures = {
   /**
    * Seats `count` English-speaking free elves at a station through the real API; they are freed again
    * after the test, pass or fail. English is always a known station language, so no card is sent to paper
-   * replacement and the seeded data returns to its previous state.
+   * replacement and the seeded data returns to its previous state. Returns where each elf sits.
    */
-  seatEnglishElves: (stationId: number, count: number) => Promise<void>;
+  seatEnglishElves: (stationId: number, count: number) => Promise<Placement[]>;
   /**
    * Places one free elf who reads `language` at the lowest free position of a station through the real select
    * endpoint and returns the answer. A language the station did not read moves its current cards to paper to
@@ -95,6 +102,22 @@ export const test = base.extend<Fixtures>({
   positionsApi: async ({ request, santa }, use) => {
     await use(new PositionsClient(request, santa));
   },
+  positionsApiAs: async ({ request }, use) => {
+    await use(async (roleId) => new PositionsClient(request, await startSession(request, roleId)));
+  },
+  restoreStation: async ({ positionsApi }, use) => {
+    const watched = new Map<number, Set<number>>();
+    await use(async (stationId) => {
+      const view = await positionsApi.view(stationId);
+      watched.set(stationId, new Set(view.positions.filter((p) => p.elf === null).map((p) => p.id)));
+    });
+    for (const [stationId, freeBefore] of watched) {
+      const view = await positionsApi.view(stationId);
+      for (const position of view.positions) {
+        if (freeBefore.has(position.id) && position.elf !== null) await positionsApi.remove(position.id);
+      }
+    }
+  },
   cardsApi: async ({ request, santa }, use) => {
     await use(new CardsClient(request, santa));
   },
@@ -112,7 +135,7 @@ export const test = base.extend<Fixtures>({
     await use(requestsApi);
   },
   seatEnglishElves: async ({ positionsApi }, use) => {
-    const seated: number[] = [];
+    const seated: Placement[] = [];
     await use(async (stationId, count) => {
       const view = await positionsApi.view(stationId);
       const freePositions = view.positions.filter((p) => p.elf === null);
@@ -126,7 +149,7 @@ export const test = base.extend<Fixtures>({
           const elf = english[next++];
           const response = await positionsApi.select(position.id, elf.id);
           if (response.status() === 200) {
-            seated.push(position.id);
+            seated.push({ positionId: position.id, elfId: elf.id });
             placed++;
             break;
           }
@@ -135,8 +158,9 @@ export const test = base.extend<Fixtures>({
         }
       }
       expect(placed, 'elves seated').toBe(count);
+      return [...seated];
     });
-    for (const positionId of seated) await positionsApi.remove(positionId);
+    for (const { positionId } of seated) await positionsApi.remove(positionId);
   },
   seatElf: async ({ positionsApi, baseURL }, use, testInfo) => {
     testInfo.skip(

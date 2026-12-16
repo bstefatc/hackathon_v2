@@ -57,17 +57,32 @@ export interface LanguageRef {
 
 export interface PositionsView {
   station: { id: number; name: string; hall: { id: number; name: string } };
-  positions: { id: number; number: number; elf: { id: number; code: string; language: LanguageRef } | null }[];
+  /** A filled position names the elf by code, years and language only: never an email, an address or a preference. */
+  positions: { id: number; number: number; elf: { id: number; code: string; years: number; language: LanguageRef } | null }[];
+  can_place: boolean;
+  can_remove: boolean;
   free_groups: {
     station_id: number;
     /** "Most experience: Electronics › Soldering": the station the elves in the group have most experience with. */
     label: string;
-    elves: { id: number; code: string; language: LanguageRef; prefers: string | null }[];
+    elves: { id: number; code: string; years: number; language: LanguageRef; prefers: string | null }[];
   }[];
   free_count: number;
   languages: LanguageRef[];
   /** Cards of the station in status current: the number a language arrival would move to paper to replace. */
   current_cards: number;
+}
+
+/** An elf a test placed through the real API: the position it sits in and the elf. */
+export interface Placement {
+  positionId: number;
+  elfId: number;
+}
+
+/** Body of every refusal of the positions endpoints. */
+export interface ApiRefusal {
+  detail: string;
+  code: string;
 }
 
 /** Answer of POST /api/positions/{id}/select: the new language, if the elf brought one, and how many cards it moved. */

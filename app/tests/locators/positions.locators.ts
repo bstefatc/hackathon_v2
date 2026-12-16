@@ -21,3 +21,34 @@ export const selectDialog = (page: Page): Locator => page.getByRole('dialog', { 
 export const newLanguageWarning = (dialog: Locator): Locator => dialog.getByRole('status');
 
 export const cancelButton = (dialog: Locator): Locator => dialog.getByRole('button', { name: 'Cancel' });
+
+/** Any free row's dropdown: every free row carries the same list, so the first one on the page will do. */
+export const anyFreeElfSelect = (page: Page): Locator => page.getByLabel(/^Free elf for position \d+$/).first();
+
+/** The groups of a free-elf dropdown: "Most experience: Electronics › Soldering". */
+export const elfGroups = (select: Locator): Locator => select.locator('optgroup');
+
+/** The elves of a free-elf dropdown, the "— choose a free elf (N) —" line left out. */
+export const groupedElfOptions = (select: Locator): Locator => select.locator('optgroup option');
+
+/** The first line of a free-elf dropdown: "— choose a free elf (60) —". */
+export const chooseLine = (select: Locator): Locator => select.getByRole('option', { name: /^— choose a free elf \(\d+\) —$/ });
+
+/** The option of one elf, found by its worker code. */
+export const elfOptionByCode = (select: Locator, code: string): Locator =>
+  select.getByRole('option', { name: new RegExp(`^${code} ·`) });
+
+export const rowCells = (row: Locator): Locator => row.getByRole('cell');
+
+export const removeButton = (page: Page, number: number): Locator =>
+  positionRow(page, number).getByRole('button', { name: 'Remove', exact: true });
+
+export const refusalAlert = (page: Page): Locator => page.getByRole('alert');
+
+export const removeDialog = (page: Page): Locator => page.getByRole('dialog', { name: 'Remove this elf from the station?' });
+
+export const confirmButton = (dialog: Locator, label: 'Yes, select' | 'Yes, remove'): Locator =>
+  dialog.getByRole('button', { name: label, exact: true });
+
+/** The second cell of a filled row: the elf's worker code. */
+export const elfCodeCell = (row: Locator): Locator => rowCells(row).nth(1);
