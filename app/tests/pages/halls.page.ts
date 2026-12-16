@@ -1,18 +1,22 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { redBell } from '../locators/bell.locators';
+import { hallNames, hallTile, hallTileLink } from '../locators/halls.locators';
 
 /** Halls overview: one tile per hall. */
 export class HallsPage {
   readonly hallNames: Locator;
 
   constructor(private readonly page: Page) {
-    this.hallNames = page.getByRole('main').getByRole('heading', { level: 2 });
+    this.hallNames = hallNames(page);
   }
 
   hallTile(name: string): Locator {
-    return this.page
-      .getByRole('main')
-      .getByRole('listitem')
-      .filter({ has: this.page.getByRole('heading', { name, exact: true }) });
+    return hallTile(this.page, name);
+  }
+
+  /** The red bell of a hall tile; absent when the hall has no open request. */
+  redBell(name: string): Locator {
+    return redBell(this.hallTile(name));
   }
 
   async expectLoaded() {
@@ -21,7 +25,7 @@ export class HallsPage {
   }
 
   async openHall(name: string) {
-    await this.hallTile(name).getByRole('link').click();
+    await hallTileLink(this.hallTile(name)).click();
     await expect(this.page).toHaveURL(/\/halls\/\d+$/);
   }
 }

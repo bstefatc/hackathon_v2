@@ -31,16 +31,120 @@ export interface HallDetail {
   stations: StationTile[];
 }
 
+export type CardStatus = 'current' | 'needs_update' | 'needs_replacement';
+
+export interface CardRef {
+  id: number;
+  code: string;
+  title: string;
+  status: CardStatus;
+  revision: number;
+}
+
 export interface StationDetail {
   id: number;
   name: string;
   hall: { id: number; name: string };
   responsible_role: RoleRef | null;
-  boards: { id: number; code: string; name: string; cards: { id: number; code: string; title: string }[] }[];
+  boards: { id: number; code: string; name: string; cards: CardRef[] }[];
   position_count: number;
 }
 
 export interface PositionsView {
   positions: { id: number; number: number; elf: unknown | null }[];
   free_groups: { elves: { id: number; code: string; language: { code: string } }[] }[];
+}
+
+export interface CardDetail {
+  code: string;
+  status: CardStatus;
+  revision: number;
+  board: { code: string; name: string };
+  station: { name: string };
+  can_edit: boolean;
+}
+
+export interface HistoryRow {
+  at: string;
+  revision: number;
+  status: CardStatus;
+  request_code: string | null;
+  language: { code: string; name: string } | null;
+}
+
+export interface PrintPayload {
+  code: string;
+  title: string;
+  steps: string[];
+  language: string;
+  board_code: string;
+  station_name: string;
+  revision: number;
+  printed_at: string;
+}
+
+export interface RequestOut {
+  id: number;
+  code: string;
+  created_at: string;
+  closed_at: string | null;
+  state: 'open' | 'closed';
+  hall: { id: number; name: string };
+  station: { id: number; name: string };
+  board: { id: number; code: string; name: string };
+  reason: string;
+  cards: { code: string; status: CardStatus }[];
+  total: number;
+  updated: number;
+  replaced: number;
+}
+
+export interface RequestOptions {
+  halls: {
+    id: number;
+    name: string;
+    stations: {
+      id: number;
+      name: string;
+      boards: { id: number; code: string; name: string; cards: { id: number; code: string; title: string; status: CardStatus }[] }[];
+    }[];
+  }[];
+}
+
+/** Body of POST /api/requests. Every field but the two ids may be left out to provoke a refusal. */
+export interface RequestPayload {
+  station_id: number;
+  board_id?: number;
+  card_ids?: number[];
+  reason?: string;
+  stop_card_hung?: boolean;
+}
+
+/** One board at one station, resolved from the request form options: the ids the endpoint wants. */
+export interface BoardTarget {
+  stationId: number;
+  boardId: number;
+  cards: { id: number; code: string; status: CardStatus }[];
+}
+
+export interface WaitingRow {
+  code: string;
+  title: string;
+  station_id: number;
+  station_name: string;
+  hall_name: string;
+  board_code: string;
+  board_name: string;
+  responsible_role: RoleRef | null;
+  revision: number;
+}
+
+export interface WaitingLists {
+  needs_update: WaitingRow[];
+  needs_replacement: WaitingRow[];
+}
+
+export interface ConfirmResult {
+  card: CardDetail;
+  closed_requests: string[];
 }

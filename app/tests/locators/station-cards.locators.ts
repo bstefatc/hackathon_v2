@@ -1,0 +1,29 @@
+import type { Locator, Page } from '@playwright/test';
+
+export const cardList = (page: Page): Locator => page.getByRole('navigation', { name: 'Boards and cards' });
+
+export const cardLink = (page: Page, code: string): Locator =>
+  cardList(page).getByRole('link', { name: new RegExp(`^${code} ·`) });
+
+/** The right-hand panel that shows the selected card. */
+export const cardPanel = (page: Page): Locator => page.getByRole('region', { name: 'Card', exact: true });
+
+export const cardTitle = (page: Page): Locator => cardPanel(page).getByRole('heading', { level: 2 });
+
+export const statusBadge = (page: Page, label: string): Locator => cardPanel(page).getByText(label, { exact: true });
+
+export const printButton = (page: Page): Locator => page.getByRole('button', { name: 'Print card' });
+
+export const printBlockedMessage = (page: Page): Locator =>
+  page.getByText('Printing is not available: first update the card for the new board.');
+
+export const editLink = (page: Page): Locator => cardPanel(page).getByRole('link', { name: /^(Edit|Update card)$/ });
+
+/** The sheet that only the print stylesheet shows (components/PrintArea.tsx). */
+export const printArea = (page: Page): Locator => page.locator('#print-area');
+
+export const printAreaTitle = (page: Page): Locator => printArea(page).getByRole('heading', { level: 1 });
+
+export const printAreaSteps = (page: Page): Locator => printArea(page).getByRole('listitem');
+
+export const printAreaLine = (page: Page, line: RegExp): Locator => printArea(page).getByText(line);

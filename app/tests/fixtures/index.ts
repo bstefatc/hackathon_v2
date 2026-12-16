@@ -1,13 +1,26 @@
 import { expect, test as base } from '@playwright/test';
+import { CardsClient } from '../api/cards.client';
 import { HallsClient } from '../api/halls.client';
 import { PositionsClient } from '../api/positions.client';
+import { RequestsClient } from '../api/requests.client';
 import { startSession, type AuthHeaders } from '../api/session.client';
+import { isLocalServer } from '../utils/server';
 
 type Fixtures = {
   /** Bearer header of a fresh Santa session. */
   santa: AuthHeaders;
+  /** Bearer header of a fresh electronics technician session: the role that files board change requests. */
+  technician: AuthHeaders;
   hallsApi: HallsClient;
   positionsApi: PositionsClient;
+  cardsApi: CardsClient;
+  /** Files and reads requests as the technician. */
+  requestsApi: RequestsClient;
+  /**
+   * Same client, for cases that file a request for good: a filing flags cards, adds history that is never
+   * deleted and cannot be withdrawn, so the case runs only against a server on this machine, freshly seeded.
+   */
+  isolatedRequestsApi: RequestsClient;
   /**
    * Seats `count` English-speaking free elves at a station through the real API; they are freed again
    * after the test, pass or fail. English is always a known station language, so no card is sent to paper
@@ -20,11 +33,27 @@ export const test = base.extend<Fixtures>({
   santa: async ({ request }, use) => {
     await use(await startSession(request, 'santa'));
   },
+  technician: async ({ request }, use) => {
+    await use(await startSession(request, 'electronics_technician'));
+  },
   hallsApi: async ({ request, santa }, use) => {
     await use(new HallsClient(request, santa));
   },
   positionsApi: async ({ request, santa }, use) => {
     await use(new PositionsClient(request, santa));
+  },
+  cardsApi: async ({ request, santa }, use) => {
+    await use(new CardsClient(request, santa));
+  },
+  requestsApi: async ({ request, technician }, use) => {
+    await use(new RequestsClient(request, technician));
+  },
+  isolatedRequestsApi: async ({ requestsApi, baseURL }, use, testInfo) => {
+    testInfo.skip(
+      !isLocalServer(baseURL),
+      `files a request for good; baseURL ${baseURL} is not a local server (point a config at a freshly seeded one)`,
+    );
+    await use(requestsApi);
   },
   seatEnglishElves: async ({ positionsApi }, use) => {
     const seated: number[] = [];

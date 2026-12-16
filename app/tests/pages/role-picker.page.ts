@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { roleButton } from '../locators/role-picker.locators';
 
 /** The first screen: pick a role, there is no sign-in. */
 export class RolePickerPage {
@@ -9,6 +10,6 @@ export class RolePickerPage {
   }
 
   async choose(roleLabel: string) {
-    await this.page.getByRole('button', { name: new RegExp(`^${roleLabel}\\b`) }).click();
+    await roleButton(this.page, roleLabel).click();
   }
 }
