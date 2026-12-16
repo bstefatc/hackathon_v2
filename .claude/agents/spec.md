@@ -14,7 +14,7 @@ You turn the inputs in `$INPUT` (Constitution, **Inputs**) into the working spec
 later agent reads instead of the inputs.
 
 1. Read in one turn, in full: `docs/requirements.md`, every story file in
-   `docs/prototype/stories/`, `$INPUT/gate-1-pack.md`, `$INPUT/README.md` and
+   `docs/stories/`, `$INPUT/gate-1-pack.md`, `$INPUT/README.md` and
    `$INPUT/app/README.md`.
 2. Write `output/spec/requirements.md`: one `## <ID>` section per REQ ID (every `FR-<area>-nn` and
    `NFR-nn` table row of `docs/requirements.md`; `python3 harness/req_diff.py ids` lists them),

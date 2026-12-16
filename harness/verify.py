@@ -50,7 +50,7 @@ ID_RE = re.compile(r"\b" + ID + r"\b")
 # The run's inputs (Constitution, Inputs), relative to INPUT_ROOT. HARNESS_INPUT overrides the root.
 INPUT_ROOT = os.environ.get("HARNESS_INPUT", os.path.join(ROOT, "docs"))
 REQUIREMENT_FILES = ("requirements.md",)
-INPUT_PATHS = REQUIREMENT_FILES + ("prototype",)  # the prototype folder holds app/, screens/ and stories/
+INPUT_PATHS = REQUIREMENT_FILES + ("prototype", "stories")  # prototype/ holds app/ and screens/; stories/ holds the epic stories
 PROTOTYPE = os.path.join(INPUT_ROOT, "prototype")
 
 
