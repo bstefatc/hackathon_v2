@@ -1,0 +1,3 @@
+interface:
+  display_name: "Playwright Tests"
+  short_description: "Write and run layered Playwright API and UI tests"

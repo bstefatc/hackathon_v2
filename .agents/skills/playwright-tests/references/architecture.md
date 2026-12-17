@@ -1,11 +1,11 @@
 # Playwright architecture — mandatory project contract
 
-This contract applies to every new or edited behavioural API/UI spec, even a single test, in standalone, `/entry` and refactor mode. Do not waive responsibility separation because a suite is small or an existing spec mixes responsibilities. This is our project convention, not a Playwright requirement. Preserve explicit user constraints, Constitution and runner contracts; report a concrete conflict as blocked instead of silently bypassing the architecture.
+This contract applies to every new or edited behavioural API/UI spec, even a single test, in generation and refactor mode. Do not waive responsibility separation because a suite is small or an existing spec mixes responsibilities. This is our project convention, not a Playwright requirement. Preserve explicit user constraints and runner contracts; report a concrete conflict as blocked instead of silently bypassing the architecture.
 
 ## Layout
 
 ```text
-<existing test root>/          # e.g. tests/ or e2e/; /entry: existing app/frontend/e2e/
+<existing test root>/          # the testDir of the Playwright config
   specs/
     api/                      # HTTP scenarios only (*.spec.ts)
     ui/                       # browser scenarios only (*.spec.ts)
@@ -18,7 +18,7 @@ This contract applies to every new or edited behavioural API/UI spec, even a sin
   utils/                      # domain-independent helpers
 ```
 
-Keep the current test root, installed stack and runner. Prefer `specs/api/` and `specs/ui/` for new layout if discovery permits. Existing `api/` and `ui/` spec-only paths are valid equivalents if runner constraints or established discovery require them; likewise an existing dedicated API client/page/data layer with another name is valid if it satisfies the contract. Do not create a parallel layer merely to rename it. An explicit scoped migration may move specs after verifying discovery, title/tag preservation and references. Keep legacy screen checks in their existing locations/projects. Never create empty folders or placeholder files: UI always requires locators and pages; API calls always require controllers; domain test data always belongs in data/builders; steps, fixtures and utils are added or reused when they have real responsibilities, not to pad the tree.
+Keep the current test root, installed stack and runner. Prefer `specs/api/` and `specs/ui/` for new layout if discovery permits. Existing `api/` and `ui/` spec-only paths are valid equivalents if runner constraints or established discovery require them; likewise an existing dedicated API client/page/data layer with another name is valid if it satisfies the contract (here the controllers are the `*.client.ts` files of `api/`). Do not create a parallel layer merely to rename it. An explicit scoped migration may move specs after verifying discovery, title/tag preservation and references. Leave screen checks and other suites where they are. Never create empty folders or placeholder files: UI always requires locators and pages; API calls always require controllers; domain test data always belongs in data/builders; steps, fixtures and utils are added or reused when they have real responsibilities, not to pad the tree.
 
 ## Responsibilities (MUST)
 
@@ -47,6 +47,15 @@ Keep the current test root, installed stack and runner. Prefer `specs/api/` and 
 
 ## Runner contract
 
-Reuse pinned Playwright, testDir/testMatch/project filters, package scripts, reporters, environment, startup/reset and REQ tags. No dependency upgrades, parallel config or harness changes by default. Keep API tests browser-independent; run once per relevant project where supported, preserve existing viewport screen checks and document unavoidable duplication. Prove discovery with the project's actual `--list` invocation and execute targeted/regression tests unless generation-only was requested. In `/entry`, prove the existing `verify.py` collects new specs; report blockers, never change the harness to force green. Isolate synthetic records and clean up scoped writes; follow established safe worker policy if isolation is unavailable.
+Reuse pinned Playwright, testDir/testMatch/project filters, package scripts, reporters, environment, startup/reset and REQ tags. No dependency upgrades, parallel config or runner changes by default. Keep API tests browser-independent; run once per relevant project where supported, preserve existing viewport screen checks and document unavoidable duplication. Prove discovery with `--list` and execute targeted, then regression tests unless generation-only was requested. Report a runner that does not collect the new specs as a blocker instead of changing it to force green. Isolate synthetic records and clean up scoped writes; follow established safe worker policy if isolation is unavailable.
+
+In this repository (a root `package.json` with a `test:qa:local` script):
+
+- **Discovery:** `npx playwright test --list <files>`. It sends nothing and ends with `Total: <n> tests in <m> files`.
+- **Execution:** `npm run test:qa:local -- <files, or --grep TC-nnn>`, and without arguments the whole suite. It seeds a temporary database, starts the app on free ports and removes both, so the tests may write. It is the only way to run tests here: `npx playwright test` without `--list` goes to a deployed demo that other people use.
+- **Exit code:** 0 passed; 1 a test failed or none was found; 2 the app did not start, so nothing ran: report `blocked` with the printed reason; above 128 the run was interrupted.
+- **A spec that changes data for good** is named `*-writes.spec.ts`, which makes it run after the specs that expect the seeded data, and uses the `isolatedServer` fixture or one built on it. Data that the test restores itself needs neither.
+
+Elsewhere, use the project's documented local or test command. If the only target is shared or production, report the execution as blocked.
 
 References: [Page object models](https://playwright.dev/docs/pom), [Locators](https://playwright.dev/docs/locators), [API testing](https://playwright.dev/docs/api-testing), [Fixtures](https://playwright.dev/docs/test-fixtures), [Projects](https://playwright.dev/docs/test-projects), [Configuration](https://playwright.dev/docs/test-configuration).

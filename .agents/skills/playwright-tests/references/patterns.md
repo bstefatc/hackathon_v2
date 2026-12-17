@@ -17,8 +17,9 @@ These are patterns, not ready-to-run tests. Substitute only routes, selectors, r
 - Keep existing viewport/screen checks separate from behavioural journeys. Test a mobile-specific interaction only when there is a distinct risk, not to multiply coverage counts.
 
 ## Traceability and execution
-- Preserve existing requirement tag prefix in test titles (`<REQ ID>:` in the harness), append the catalog case ID (e.g. `[TC-001]`) and a behaviour title. No fake REQ tags for code-only standalone inputs.
-- Use existing project command/working directory. Discovery (`--list`) proves collection, not execution. A successful targeted run proves only the selected tests; a full gate is still required in `/entry`.
+- Title a new test for a story `US-X.Y FR-<AREA>-nn: [TC-nnn] <behaviour>`, with the `FR-*` or `NFR-*` ID the case proves, or `US-X.Y: [TC-nnn] <behaviour>` when the case proves none. Without a story, follow the suite's own convention (here `<requirement ID>: [TC-nnn] <behaviour>`). Code-derived cases get no requirement ID.
+- Existing titles stay as they are, whatever their format.
+- Discovery (`--list`) proves collection, not execution. A successful targeted run proves only the selected tests.
 - Mapping example: `TC-001 | REQ-actual | api/foo.spec.ts :: <title> | passed | <command / report>`; use real IDs and paths. Keep outcomes distinct: passed, failed, flaky, not run, blocked, or already covered (with existing evidence). Manual/deferred cases remain visible in the catalog.
 
 References: [API testing](https://playwright.dev/docs/api-testing), [APIRequestContext](https://playwright.dev/docs/api/class-apirequestcontext), [Locators](https://playwright.dev/docs/locators), [Fixtures](https://playwright.dev/docs/test-fixtures).

@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA"
+  short_description: "Design, automate and run QA cases for stories"
+policy:
+  allow_implicit_invocation: false

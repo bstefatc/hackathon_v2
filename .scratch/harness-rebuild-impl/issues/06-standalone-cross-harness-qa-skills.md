@@ -4,7 +4,7 @@
 
 **Blocked by:** 03: Isolated local QA runner and Playwright environment wiring
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] Three canonical user-invoked skills (`/qa`, `/test-cases`, `/playwright-tests`) live in the shared cross-harness skills directory and are symlinked into Claude skills; `/qa` sets `disable-model-invocation: true` and packages `test-designer` and `playwright-generator` role briefs with `tier: standard` and sequential inline fallback.
 - [ ] All inline `/entry` phase 4a, legacy root prompt, frontend E2E folder, legacy QA output path, and dev verification-runner references are stripped from `/test-cases` and `/playwright-tests`.
