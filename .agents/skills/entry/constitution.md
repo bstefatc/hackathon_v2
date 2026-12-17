@@ -101,7 +101,8 @@ code; if the test contradicts the spec, report `BLOCKED` and name both.
   authorization.
 - **Medium:** specified behaviour wrong in an edge case; an edge case or error state named in the
   spec with no test; an error or validation that differs from the spec; a screen whose layout
-  differs from `ux.md` (regions, their order, a missing component or state).
+  differs from `ux.md` (regions, their order, a missing component or state); a new test that can pass
+  or fail by timing, such as one that reads loaded content without waiting for it.
 - **Low:** copy, spacing or other visual detail that differs from `ux.md`; code or test quality.
 
 Every finding has a basis: the line of the spec, story, convention or decision it breaks.

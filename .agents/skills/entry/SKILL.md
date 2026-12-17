@@ -146,12 +146,12 @@ done when it has a green line below the last green `plan` line of `output/log.md
 
 ## 7. deliver
 
-Runs after every review, with blocked work too.
+Runs even when build or review left work blocked.
 
 1. The last `output/test-report.md` must be newer than the last change to `app/`, with every target not
    skipped in its `Required IDs` line. If not, run step 6.1.
 2. Dispatch `docs`.
-3. Gate: `python3 harness/gates.py deliver`. The `docs` report must also say that it ran every README command.
+3. Gate: `python3 harness/gates.py deliver`.
 
 ## 8. Close
 
@@ -159,9 +159,9 @@ Runs after every review, with blocked work too.
 2. Complete `output/REPORT.md`: no finished phase is `pending`, and every ruling of yours is listed under
    `## Decisions`.
 3. Log `close | orchestrator | green | <servers stopped, or none>`, then run `python3 harness/budget.py`.
-4. Tell the user, in one paragraph: the phases run, each target with its status (done, partial,
-   missing, blocked or skipped), the final test status, the High and Medium findings fixed and blocked, the
-   Low ones open, your rulings, and the line `budget.py` printed. The changes are uncommitted, for
-   them to review.
+4. Tell the user, in one paragraph: the phases run and, after a single phase, the next one to run; each
+   target with its status (done, partial, missing, blocked or skipped), the final test status, the High and
+   Medium findings fixed and blocked, the Low ones open, your rulings, and the line `budget.py` printed. The
+   changes are uncommitted, for them to review.
 
 Done when that summary is printed and every phase that ran has its gate's line in `output/log.md`.

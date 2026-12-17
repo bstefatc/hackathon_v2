@@ -57,6 +57,12 @@ class BudgetContract(unittest.TestCase):
         self.assertIn("escalations 2", result.out)
         self.assertIn("| Escalation fired | yes, 2 time(s): build S1 fix 2, review fix 2 |\n", section)
 
+    def test_wall_time_says_that_it_includes_pauses(self):
+        result, section = self.budget()
+        elapsed = r"\d+ h \d\d min, pauses included \(from 2026-12-17 08:00 to [^|)]+ UTC\)"
+        self.assertRegex(result.out, elapsed)
+        self.assertRegex(section, r"\| Wall time \| " + elapsed + r" \|\n")
+
     def test_the_section_is_replaced_not_repeated(self):
         self.ws.write(REPORT, "# Report\n\n## Budget\n\nold\n\n## Known issues\n\nnone\n")
         self.budget()

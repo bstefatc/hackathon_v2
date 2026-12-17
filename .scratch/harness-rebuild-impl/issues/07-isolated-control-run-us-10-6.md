@@ -64,12 +64,12 @@ Model and effort of each role run, read from the agent transcripts. The levels c
 5. `output/qa/report.md`; `npm run test:qa:local` exited 0 with 251 passed. `output/log.md` and `app/` outside `app/tests/` are identical in `4816327` and `f8e6164`. The main checkout had no `station_cards.db` before the run and has none after it.
 6. This table; the branch is not merged.
 
-**Harness gaps seen, not fixed here.** No skill, role or script stopped the run, so no harness file was changed.
+**Harness gaps seen.** None stopped the run, so no harness file was changed during it. The skill and script gaps were settled afterwards.
 
 - `references/dispatch.md` sets no effort per tier; pinned after the run, with the contract test `harness/tests/test_dispatch_tiers.py`.
-- `entry/SKILL.md` step 7.3 wants every README command run; `roles/docs.md` lets the role name those it could not run; the constitution says an agent's reading never fails a green gate. Taken strictly here. A later `docs` run then removed the `rm` command from the README.
-- No step looks for flaky tests: each gate runs the suites once.
-- `/entry review` alone does not say whether `deliver` must follow; the delivery documents went stale until it did.
-- `harness/budget.py` counts a continued run from the first start, pauses and `/qa` included.
-- `qa/roles/test-designer.md` does not point to the report template in `qa/SKILL.md`, so `## Cases` came out with other columns; the generator's brief had to name it.
+- README commands, strict in `entry/SKILL.md` step 7.3 and lenient in `roles/docs.md`: fixed, the sentence in step 7.3 is deleted and `roles/docs.md` holds the rule.
+- Flaky new tests: fixed in `constitution.md`, **Severity**, where a new test that depends on timing is now a Medium finding. The gates still run each suite once: the nine runs on a quiet machine were all green, so a repeat would probably have missed it.
+- `/entry review` alone and `deliver`: fixed in `entry/SKILL.md`, step 7 no longer says it runs after every review, and the closing summary names the next phase.
+- Wall time of a continued run in `harness/budget.py`: fixed, the value now says `pauses included`. The time worked is not computed, because the log has no times.
+- Columns of `## Cases` in `/qa`: fixed in `qa/SKILL.md` step 1.5, the orchestrator starts the report with the table header rows, so the roles need no pointer to the template.
 - A stale comment in `app/tests/specs/api/e11-login-roles.spec.ts` line 34 still explains why the report is left out of the role matrix.

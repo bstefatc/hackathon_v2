@@ -64,8 +64,8 @@ more if you can remove the cause. Otherwise go to step 4 with what there is.
    ```sh
    GIT_INDEX_FILE="$(mktemp -u)" sh -c "git add -A app && git write-tree"
    ```
-5. Start `output/qa/report.md` over: the `Scope:` line and the headings of the template below, with nothing of an
-   earlier run left.
+5. Start `output/qa/report.md` over: the `Scope:` line, the headings and the table header rows of the template
+   below, with nothing of an earlier run left.
 
 ## 2. Design
 

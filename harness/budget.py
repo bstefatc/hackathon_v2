@@ -67,7 +67,7 @@ def section(rows):
     start = started()
     if start:
         mins = int((now - start).total_seconds() // 60)
-        elapsed = "{} h {:02d} min (from {} to {})".format(
+        elapsed = "{} h {:02d} min, pauses included (from {} to {})".format(
             mins // 60, mins % 60, start.strftime("%Y-%m-%d %H:%M"), now.strftime("%Y-%m-%d %H:%M UTC"))
     else:
         elapsed = "unknown (no `Started:` line in output/logs/env.md)"
