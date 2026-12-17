@@ -1,8 +1,5 @@
 {
   "permissions": {
-    "additionalDirectories": [
-      "/Users/bohdamyr/Documents/projects/hackathon_v2/docs/prototype"
-    ],
     "allow": [
       "Bash(uv *)",
       "Bash(uvx *)",

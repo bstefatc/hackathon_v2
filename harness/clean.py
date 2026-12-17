@@ -1,7 +1,7 @@
-"""Start a full run clean: move app/ and output/ left by a previous run into runs/run-<timestamp>/,
-then create an empty output/.
+"""Archive the workspace: move app/ and output/ into runs/run-<timestamp>/, then create an empty output/.
 
-Called by /entry's init step. Stdlib only, Python 3.9-safe (runs under the system python3).
+Called by the /archive skill after the user confirms, never by /entry. Stdlib only, Python 3.9-safe (runs
+under the system python3).
 
     python3 harness/clean.py
 
