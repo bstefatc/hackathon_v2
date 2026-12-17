@@ -4,10 +4,19 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** claimed
+**Status:** resolved
 
-- [ ] Root Playwright configuration reads `baseURL` from `QA_BASE_URL` and falls back to the deployed Render demo URL when unset, preserving existing read-only remote/CI behavior.
-- [ ] Frontend dev server API proxy reads `E2E_API_URL` and falls back to local port `8000` so normal local frontend development remains completely unchanged.
-- [ ] A standalone local QA runner script (exposed as `test:qa:local` in root package scripts and completely separate from the dev verification smoke DB) seeds a fresh temporary SQLite database, launches backend and frontend servers on free local ports with `E2E_API_URL` wired to the backend port, runs Playwright from repo root with `QA_BASE_URL` pointing to the frontend port and any pass-through arguments, and terminates both processes and deletes the temporary database on normal or failing exit.
-- [ ] Automated CLI tests verify free-port startup, environment variable wiring, temporary database isolation (never modifying the working developer database), exit-code propagation, and clean teardown.
-- [ ] Running `npm run test:qa:local` against the untouched Station Cards application executes cleanly without leaving orphaned server processes or modifying the existing local database.
+- [x] Root Playwright configuration reads `baseURL` from `QA_BASE_URL` and falls back to the deployed Render demo URL when unset, preserving existing read-only remote/CI behavior.
+- [x] Frontend dev server API proxy reads `E2E_API_URL` and falls back to local port `8000` so normal local frontend development remains completely unchanged.
+- [x] A standalone local QA runner script (exposed as `test:qa:local` in root package scripts and completely separate from the dev verification smoke DB) seeds a fresh temporary SQLite database, launches backend and frontend servers on free local ports with `E2E_API_URL` wired to the backend port, runs Playwright from repo root with `QA_BASE_URL` pointing to the frontend port and any pass-through arguments, and terminates both processes and deletes the temporary database on normal or failing exit.
+- [x] Automated CLI tests verify free-port startup, environment variable wiring, temporary database isolation (never modifying the working developer database), exit-code propagation, and clean teardown.
+- [x] Running `npm run test:qa:local` against the untouched Station Cards application executes cleanly without leaving orphaned server processes or modifying the existing local database.
+
+## Comments
+
+17 December 2026, AI agent: `npm run test:qa:local` runs all 248 QA tests; 243 pass and 5 fail, the same 5 every time with one worker. All 5 pass on a fresh seed without the writing specs, so the cause is in the QA tests, which this ticket may not change: they expect seeded data that `app/tests/specs/api/e3-board-change-writes.spec.ts` changes earlier in the same run.
+
+- TC-025 revises and confirms K-014 and K-015. It breaks TC-029 (`specs/api/e3-board-change.spec.ts:104`, `specs/ui/e3-board-change.spec.ts:128`) and TC-013 for both cards (`specs/ui/e2-card-print.spec.ts:30`).
+- TC-027 files a request at the Lathe. It breaks TC-028 (`specs/ui/e3-board-change.spec.ts:97`), which expects no open request in Woodcraft.
+
+Until that is fixed, a full run exits 1. Two ways to fix it: give the writing cases cards nobody else reads, or run the `*-writes` specs after the others (neither has been tried).
