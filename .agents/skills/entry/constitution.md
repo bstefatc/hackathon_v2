@@ -56,7 +56,7 @@ Existing code shows how the app behaves today, never what it should do.
 - **green / red:** a gate or test suite passed / failed.
 - **decision:** a `D-<n>` row in `output/DECISIONS.md` (below).
 - **blocked:** still red after the last allowed fix attempt; recorded with the last error, and
-  the run moves on.
+  the run moves on to the work that does not depend on it.
 - **skipped:** a target not attempted, with the active decision that says why.
 
 ## Phases and gates

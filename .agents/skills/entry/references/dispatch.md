@@ -82,13 +82,15 @@ The report is a claim, and the gate is the evidence.
   - Missing context: dispatch with the missing facts. This counts as the next attempt.
   - Needs more reasoning: the next attempt is `builder-escalation`.
   - The plan or spec is wrong, or an existing test needs changing without authorization: rule on it,
-    and name the `D-<n>` in the next brief.
+    and name the `D-<n>` in the next brief. If you let an existing test change, add its line to the slice's
+    `**Existing tests:**` too, because the reviewer audits against the plan.
   - Attempts used up: mark it **blocked** with the agent's last error.
 
 ## Attempts
 
 - **Red `spec`, `plan` or `deliver` gate:** dispatch the same role with the gaps the gate
-  printed, at most twice. **Malformed review file:** once.
+  printed, at most twice. **Malformed review file:** once. Still red or malformed: log it **blocked**.
+  After a blocked `spec` or `plan`, close the run: the later phases would build on nothing.
 - **A `deliver` gap in `output/test-report.md`** (not green, or no passing test for a target) is not
   the `docs` role's to fix. If blocked work causes it, log the gate as red with that reason and
   close the run. Otherwise the report is stale: run `verify.py` with every target not skipped, then

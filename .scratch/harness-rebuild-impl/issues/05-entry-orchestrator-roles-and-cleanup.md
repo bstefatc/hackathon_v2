@@ -4,7 +4,7 @@
 
 **Blocked by:** 02: Story-driven phase gates, preflight decoupling, and tier-aware budget reporting; 04: Domain-agnostic engine constitution, NPE project conventions, bundled references, and /archive skill
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] The canonical `/entry` skill (`disable-model-invocation: true`, symlinked into Claude skills) implements the flagless, strictly non-destructive contract: `/entry <targets...>` (combined pipeline with sequential per-slice builder execution), `/entry <phase> [targets...]` (targets allowed on `spec` only), bare `/entry` fails fast with usage help, automatic preflight (no standalone init), and strict 2-state readiness (`READY` and `READY, caveat` proceed with caveat note; any `NOT READY` story or epic child fails fast with blockers and no `--force`).
 - [ ] All six vendor-agnostic role prompts (`spec`, `planner`, `builder`, `builder-escalation`, `reviewer`, `docs`) declare abstract YAML frontmatter tiers (`fast`, `standard`, `strong`), explicit read-first file lists, capability-based synchronous subagent dispatch, and sequential inline fallback (re-reading files fresh, running every gate/verification script, and tagging inline steps in the log), with zero duplicated feature-specific business rules or vendor tool names.
