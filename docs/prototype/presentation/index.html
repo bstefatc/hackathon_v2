@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Station cards: problems, roles and results</title>
-<meta name="claude:search" content="A six-slide presentation in the look of the Station cards prototype: night sky with stars, cream paper panels, serif titles. It covers three workshop problems (stale cards, newcomers and returners, veterans' repeat questions and know-how) with evidence, the five login roles and their use cases, how success is measured, and counts of findings, stories and tests. Move between slides with the arrow keys or the buttons.">
+<meta name="claude:search" content="A seven-slide presentation in the look of the Station cards prototype: night sky with stars, cream paper panels, serif titles. It opens with the Candy Cane Crew team and the challenge it chose (Challenge F, elf onboarding and knowledge), then covers three workshop problems (stale cards, newcomers and returners, veterans' repeat questions and know-how) with evidence, the five login roles and their use cases, how success is measured, and counts of findings, stories and tests. Move between slides with the arrow keys or the buttons.">
 <!-- DRAFT by Claude Code at Bohdan's request, 16 December 2026. Reviewed by the team. A proposal file: sources are docs/knowledge/problems.md, docs/requirements.md, docs/prototype/stories/ and the test suites in app/. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Kalam:wght@700&display=swap">
@@ -77,6 +77,19 @@ ol.flow li::before{content:counter(s);position:absolute;left:0;top:6px;width:26p
 .bar i{display:block;height:100%}
 .key{font-size:13px;color:var(--muted);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
 .key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+.cane{vertical-align:-.1em;margin-left:6px;filter:drop-shadow(0 1px 1px #13233d40)}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 16px}
+.crew figure{margin:0;text-align:center}
+.crew img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--gold),var(--sh-1)}
+.crew figcaption{font-size:16px;line-height:1.25;color:var(--ink)}
+@media (max-width:760px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.title-slide{justify-content:center;align-items:center;text-align:center;gap:36px}
+.title-slide h1{font-size:clamp(44px,5.6vw,80px);margin:0}
+.title-slide .crew{width:100%;max-width:1000px;margin:0;gap:24px}
+.title-slide .crew img{width:150px;height:150px;margin-bottom:12px}
+.title-slide .crew figcaption{font-size:20px}
+.challenge{margin:0;font:600 clamp(28px,3.2vw,44px)/1.15 var(--f-d);color:var(--berry)}
+@media (max-width:760px){.title-slide .crew img{width:110px;height:110px}}
 .foot{margin-top:12px;font-size:13px;color:var(--muted)}
 footer{display:flex;align-items:center;justify-content:center;gap:16px;height:52px;color:var(--muted-night);font-size:14px}
 footer button{font:inherit;cursor:pointer;min-width:44px;min-height:40px;border-radius:999px;border:2px solid var(--on-night);background:transparent;color:var(--on-night);padding:6px 18px}
@@ -98,7 +111,20 @@ footer button:disabled{opacity:.35;cursor:default}
 
 <main id="deck" tabindex="-1">
 
-<section aria-label="Slide 1: cards">
+<section aria-label="Slide 1: the team and the challenge">
+<div class="paper title-slide">
+  <h1>Candy Cane Crew <svg class="cane" width="34" height="48" viewBox="0 0 34 48" aria-hidden="true"><path d="M8 46V14a9 9 0 0 1 18 0v3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M8 46V14a9 9 0 0 1 18 0v3" fill="none" stroke="#c7333b" stroke-width="7" stroke-linecap="round" stroke-dasharray="5 5"/></svg></h1>
+  <div class="crew">
+    <figure><img src="team/maksym.png" alt="Maksym Dragomirov"><figcaption>Maksym<br>Dragomirov</figcaption></figure>
+    <figure><img src="team/oleg.png" alt="Oleg Kuts"><figcaption>Oleg<br>Kuts</figcaption></figure>
+    <figure><img src="team/kostiantyn.png" alt="Kostiantyn Morhoyev"><figcaption>Kostiantyn<br>Morhoyev</figcaption></figure>
+    <figure><img src="team/bohdamyr.png" alt="Bohdamyr Stefaniuk"><figcaption>Bohdamyr<br>Stefaniuk</figcaption></figure>
+  </div>
+  <p class="challenge">Challenge F: Elf onboarding and knowledge</p>
+</div>
+</section>
+
+<section aria-label="Slide 2: cards">
 <div class="paper">
   <p class="kick">Problem 1</p>
   <h1>Station cards go stale, and nobody owns them</h1>
@@ -126,7 +152,7 @@ footer button:disabled{opacity:.35;cursor:default}
 </div>
 </section>
 
-<section aria-label="Slide 2: newcomers and returners">
+<section aria-label="Slide 3: newcomers and returners">
 <div class="paper">
   <p class="kick">Problem 2</p>
   <h1>Newcomers and returners arrive without a place</h1>
@@ -155,7 +181,7 @@ footer button:disabled{opacity:.35;cursor:default}
 </div>
 </section>
 
-<section aria-label="Slide 3: veterans">
+<section aria-label="Slide 4: veterans">
 <div class="paper">
   <p class="kick">Problem 3</p>
   <h1>Veterans answer the same questions, and their know-how can leave with them</h1>
@@ -183,7 +209,7 @@ footer button:disabled{opacity:.35;cursor:default}
 </div>
 </section>
 
-<section aria-label="Slide 4: roles">
+<section aria-label="Slide 5: roles">
 <div class="paper">
   <p class="kick">Who uses it</p>
   <h1>Five roles log in; each sees only its part</h1>
@@ -192,7 +218,7 @@ footer button:disabled{opacity:.35;cursor:default}
 </div>
 </section>
 
-<section aria-label="Slide 5: measuring success">
+<section aria-label="Slide 6: measuring success">
 <div class="paper">
   <p class="kick">How we measure success</p>
   <h1>Counts by hall and month, never by elf</h1>
@@ -234,7 +260,7 @@ footer button:disabled{opacity:.35;cursor:default}
 </div>
 </section>
 
-<section aria-label="Slide 6: what we did, in numbers">
+<section aria-label="Slide 7: what we did, in numbers">
 <div class="paper">
   <p class="kick">What we did, in numbers</p>
   <h1>15 problems found, 6 taken on, 816 automated tests</h1>
@@ -245,12 +271,11 @@ footer button:disabled{opacity:.35;cursor:default}
       <div class="key"><span style="--c:var(--ok)">6 taken on</span><span style="--c:var(--glow)">2 in part</span><span style="--c:var(--line)">7 left out</span></div></div>
     <div class="num"><div class="n">79<small> of 103</small></div><p class="lbl">functional requirements built</p><p>Built in the demo, not accepted by NPE. The rest wait on open questions or the Works Council.</p></div>
     <div class="num"><div class="n">87</div><p class="lbl">user stories in 11 epics</p><p>One epic per capability, with Gherkin acceptance criteria.</p></div>
-    <div class="num"><div class="n">816</div><p class="lbl">automated tests</p><p>349 backend (pytest), 219 frontend (Vitest) and 248 end-to-end (Playwright), in 90 test files. The 568 backend and frontend tests passed on 16 December 2026; the 248 end-to-end tests were counted on 17 December 2026, not run.</p>
+    <div class="num"><div class="n">816</div><p class="lbl">automated tests</p><p>349 backend (pytest), 219 frontend (Vitest) and 248 end-to-end (Playwright), in 90 test files. The 568 backend and frontend tests passed on 16 December 2026; the 248 end-to-end tests were passed on 17 December 2026.</p>
       <div class="bar" aria-hidden="true"><i style="width:42.8%;background:var(--pine)"></i><i style="width:26.8%;background:var(--coral)"></i><i style="width:30.4%;background:var(--glow)"></i></div>
       <div class="key"><span style="--c:var(--pine)">349 backend</span><span style="--c:var(--coral)">219 frontend</span><span style="--c:var(--glow)">248 end-to-end</span></div></div>
     <div class="num"><div class="n">5</div><p class="lbl">use case diagrams</p><p>One per login role, with the cases where the prototype and the requirements differ marked.</p></div>
   </div>
-  <p class="foot">Draft by Claude Code, 16 December 2026, from docs/knowledge/, docs/requirements.md, docs/prototype/stories/ and the test suites. Reviewed by the team; no stakeholder has approved anything here.</p>
 </div>
 </section>
 
@@ -258,7 +283,7 @@ footer button:disabled{opacity:.35;cursor:default}
 
 <footer>
   <button type="button" id="prev" aria-label="Previous slide">←</button>
-  <span id="pos" aria-live="polite">1 / 6</span>
+  <span id="pos" aria-live="polite">1 / 7</span>
   <button type="button" id="next" class="pri" aria-label="Next slide">→</button>
 </footer>
 
@@ -284,7 +309,7 @@ footer button:disabled{opacity:.35;cursor:default}
 
   const deck = document.getElementById("deck");
   const slides = [...deck.querySelectorAll("section")];
-  const names = ["Cards", "Newcomers", "Veterans", "Roles", "Success", "Numbers"];
+  const names = ["Team", "Cards", "Newcomers", "Veterans", "Roles", "Success", "Numbers"];
   const tabs = document.getElementById("tabs");
   tabs.innerHTML = names.map((n, i) => `<button type="button" data-i="${i}">${n}</button>`).join("");
   const pos = document.getElementById("pos"), prev = document.getElementById("prev"), next = document.getElementById("next");
@@ -308,6 +333,33 @@ footer button:disabled{opacity:.35;cursor:default}
   });
   mark(0);
 }
+</script>
+<script>
+/* Fit each slide to one screen: when a slide is taller than the screen, shrink it (text and all) just enough to fit, down to 60%. Phones (760 px wide or less) keep scrolling. */
+(function(){
+  function fit(){
+    var small = innerWidth <= 760;
+    document.querySelectorAll('#deck > section').forEach(function(s){
+      var p = s.firstElementChild; if(!p) return;
+      p.style.zoom = ''; p.style.minHeight = '';
+      if(small) return;
+      if(s.scrollHeight <= s.clientHeight + 1) return;
+      var z = 1; p.style.minHeight = '0';
+      while(s.scrollHeight > s.clientHeight + 1 && z > 0.6){
+        z = Math.round((z - 0.02) * 100) / 100;
+        p.style.zoom = z;
+      }
+      /* stretch the shrunk paper back to the full screen height */
+      var cs = getComputedStyle(s), inner = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      p.style.minHeight = Math.floor(inner / z) + 'px';
+      if(s.scrollHeight > s.clientHeight + 1) p.style.minHeight = '0';
+    });
+  }
+  var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(fit, 100); });
+  addEventListener('load', fit);
+  if(document.fonts) document.fonts.ready.then(fit);
+  fit();
+})();
 </script>
 </body>
 </html>

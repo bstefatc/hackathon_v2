@@ -21,7 +21,7 @@
   Email or postal address for the working details (the elf picks one): Claude Code, 16 December 2026, at Bohdan's request, reviewed by the team.
   Login page (pick a role, no name, no password) and the logout button: Claude Code, 15 December 2026, reviewed by the team.
   Roles switch, bells, the stakeholder-chat look and falling snow: Claude Code, 15 December 2026, reviewed by the team.
-  Data model: prototype/domain-schema.sql. State lives in localStorage; "Reset demo" restores the seed.
+  Data model: prototype/domain-schema.sql. State lives in localStorage; "Reset data" restores the seed.
 -->
 <style>
 :root{--pine:#1f5130;--pine-2:#2e6b43;--pine-soft:#e3efe3;--cream:#fbf6ea;--paper:#fffdf7;--gold:#b8923a;--berry:#b3261e;--berry-soft:#fbe7e4;--amber:#8a5a00;--amber-soft:#fdf0d5;--ink:#1d2a22;--muted:#5b6b60;--line:#cfd9cf;--r:10px}
@@ -130,7 +130,7 @@ th{color:var(--pine);font-size:14px}
 .f-done{background:#cfe6c4;color:var(--pine)}
 .f-wait{background:var(--amber-soft);color:var(--amber)}
 .muted{color:var(--muted)}
-footer{max-width:1120px;margin:0 auto;padding:16px 20px 30px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--gold)}
+footer{max-width:1120px;margin:0 auto;padding:16px 20px 30px;color:var(--muted);font-size:14px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;border-top:2px solid var(--gold)}
 footer button{background:none;border:none;color:var(--pine);text-decoration:underline;padding:0}
 .split>*,.instr>*{min-width:0}
 .sample svg{max-width:240px}
@@ -252,8 +252,7 @@ footer button{color:var(--glow)}
 </header>
 <div class="wrap" id="app" tabindex="-1"></div>
 <footer>
-  <span>Prototype. All data is invented. Data model: prototype/domain-schema.sql.</span>
-  <button type="button" id="reset">Reset demo</button>
+  <button type="button" id="reset">Reset data</button>
 </footer>
 <div id="print-area"></div>
 <dialog id="confirm-remove" class="modal" aria-labelledby="cr-title">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Station cards: the Friday report</title>
-<meta name="claude:search" content="A three-part presentation report for a hackathon team, in a night-sky and cream-paper look with serif titles. It covers who the station-cards prototype is for and the three problems it answers, what was built, and how success is measured per problem. Each page opens with a large-type summary slide, then the detailed page. Move between them with the arrow keys or the tabs.">
+<meta name="claude:search" content="A three-part presentation report for a hackathon team, in a night-sky and cream-paper look with serif titles. It opens with the Candy Cane Crew team and the challenge it chose (Challenge F, elf onboarding and knowledge), then covers who the station-cards prototype is for and the three problems it answers, what was built, and how success is measured per problem, and ends with counts of findings, requirements, stories and tests. Each page opens with a large-type summary slide, then the detailed page. Move between them with the arrow keys or the tabs.">
 <!-- DRAFT by Claude Code at Bohdan's request, 16 December 2026. Reviewed by the team. A proposal file, not evidence.
      Sources: docs/prototype/gate-1-pack.md, docs/prototype/README.md, docs/prototype/app/README.md, docs/requirements.md,
      docs/business-statement.md (S1-S3 measures) and docs/knowledge/. Finding IDs are left out on purpose: speakers are named instead. -->
@@ -59,6 +59,38 @@ q{font-style:italic}
 .pill.pi{background:var(--pine-soft);color:var(--pine)}
 .limit{margin-top:14px;padding:10px 14px;border-left:4px solid var(--glow);background:var(--amber-soft);border-radius:0 8px 8px 0;font-size:15px}
 .limit b{color:var(--amber)}
+.team .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;flex:1}
+.team ul.ev{list-style:none;margin:0;padding:0}
+.team ul.ev li{padding:8px 0;border-top:1px solid var(--line)}
+.team ul.ev li:first-child{border-top:0;padding-top:2px}
+.team ul.ev b{color:var(--pine)}
+.team .ids{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.team h1{margin-bottom:14px}
+.cane{vertical-align:-.1em;margin-left:6px;filter:drop-shadow(0 1px 1px #13233d40)}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 16px}
+.crew figure{margin:0;text-align:center}
+.crew img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--gold),var(--sh-1)}
+.crew figcaption{font-size:16px;line-height:1.25;color:var(--ink)}
+@media (max-width:760px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}.team .two{grid-template-columns:minmax(0,1fr)}}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1}
+.num{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;box-shadow:var(--sh-1)}
+.num .n{font:700 clamp(40px,5vw,64px)/1 var(--f-d);color:var(--pine)}
+.num .n small{font-size:.45em;color:var(--muted);font-weight:600}
+.num p{margin:6px 0 0;font-size:15px}
+.num .lbl{font-weight:700;margin-top:4px}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-top:10px;background:var(--line)}
+.bar i{display:block;height:100%}
+.key{font-size:13px;color:var(--muted);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+@media (min-width:1200px) and (min-height:760px){.num p{font-size:16px}}
+@media (max-width:1000px){.nums{grid-template-columns:minmax(0,1fr)}}
+.title-slide{justify-content:center;align-items:center;text-align:center;gap:36px}
+.title-slide h1{font-size:clamp(44px,5.6vw,80px);margin:0}
+.title-slide .crew{width:100%;max-width:1000px;margin:0;gap:24px}
+.title-slide .crew img{width:150px;height:150px;margin-bottom:12px}
+.title-slide .crew figcaption{font-size:20px}
+.challenge{margin:0;font:600 clamp(28px,3.2vw,44px)/1.15 var(--f-d);color:var(--berry)}
+@media (max-width:760px){.title-slide .crew img{width:110px;height:110px}}
 .foot{margin-top:12px;font-size:13px;color:var(--muted)}
 
 /* Page 1 */
@@ -165,6 +197,20 @@ footer button:disabled{opacity:.35;cursor:default}
 </header>
 
 <main id="deck" tabindex="-1">
+
+<!-- ============ TEAM ============ -->
+<section aria-label="The team and the challenge" class="team">
+<div class="paper title-slide">
+  <h1>Candy Cane Crew <svg class="cane" width="34" height="48" viewBox="0 0 34 48" aria-hidden="true"><path d="M8 46V14a9 9 0 0 1 18 0v3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M8 46V14a9 9 0 0 1 18 0v3" fill="none" stroke="#c7333b" stroke-width="7" stroke-linecap="round" stroke-dasharray="5 5"/></svg></h1>
+  <div class="crew">
+    <figure><img src="team/maksym.png" alt="Maksym Dragomirov"><figcaption>Maksym<br>Dragomirov</figcaption></figure>
+    <figure><img src="team/oleg.png" alt="Oleg Kuts"><figcaption>Oleg<br>Kuts</figcaption></figure>
+    <figure><img src="team/kostiantyn.png" alt="Kostiantyn Morhoyev"><figcaption>Kostiantyn<br>Morhoyev</figcaption></figure>
+    <figure><img src="team/bohdamyr.png" alt="Bohdamyr Stefaniuk"><figcaption>Bohdamyr<br>Stefaniuk</figcaption></figure>
+  </div>
+  <p class="challenge">Challenge F: Elf onboarding and knowledge</p>
+</div>
+</section>
 
 <!-- ============ PAGE 1 ============ -->
 <section class="cover" aria-label="Page 1 in short">
@@ -379,11 +425,31 @@ footer button:disabled{opacity:.35;cursor:default}
 </div>
 </section>
 
+<!-- ============ NUMBERS ============ -->
+<section aria-label="What we did, in numbers">
+<div class="paper">
+  <p class="kick">What we did, in numbers</p>
+  <h1>15 problems found, 6 taken on, 816 automated tests</h1>
+  <div class="nums">
+    <div class="num"><div class="n">347</div><p class="lbl">findings</p><p>From the stakeholder interviews and the organisers' sample data.</p></div>
+    <div class="num"><div class="n">15</div><p class="lbl">problems found</p><p>Each graded by how strong its evidence is.</p>
+      <div class="bar" aria-hidden="true"><i style="width:40%;background:var(--ok)"></i><i style="width:13.3%;background:var(--glow)"></i><i style="width:46.7%;background:var(--line)"></i></div>
+      <div class="key"><span style="--c:var(--ok)">6 taken on</span><span style="--c:var(--glow)">2 in part</span><span style="--c:var(--line)">7 left out</span></div></div>
+    <div class="num"><div class="n">79<small> of 103</small></div><p class="lbl">functional requirements built</p><p>Built in the demo, not accepted by NPE. The rest wait on open questions or the Works Council.</p></div>
+    <div class="num"><div class="n">87</div><p class="lbl">user stories in 11 epics</p><p>One epic per capability, with Gherkin acceptance criteria.</p></div>
+    <div class="num"><div class="n">816</div><p class="lbl">automated tests</p><p>349 backend (pytest), 219 frontend (Vitest) and 248 end-to-end (Playwright), in 90 test files. The 568 backend and frontend tests passed on 16 December 2026; the 248 end-to-end tests were passed on 17 December 2026.</p>
+      <div class="bar" aria-hidden="true"><i style="width:42.8%;background:var(--pine)"></i><i style="width:26.8%;background:var(--coral)"></i><i style="width:30.4%;background:var(--glow)"></i></div>
+      <div class="key"><span style="--c:var(--pine)">349 backend</span><span style="--c:var(--coral)">219 frontend</span><span style="--c:var(--glow)">248 end-to-end</span></div></div>
+    <div class="num"><div class="n">5</div><p class="lbl">use case diagrams</p><p>One per login role, with the cases where the prototype and the requirements differ marked.</p></div>
+  </div>
+</div>
+</section>
+
 </main>
 
 <footer>
   <button type="button" id="prev" aria-label="Previous page">←</button>
-  <span id="pos" aria-live="polite">1 / 6</span>
+  <span id="pos" aria-live="polite">1 / 8</span>
   <button type="button" id="next" class="pri" aria-label="Next page">→</button>
 </footer>
 
@@ -391,16 +457,17 @@ footer button:disabled{opacity:.35;cursor:default}
 {
   const deck = document.getElementById("deck");
   const slides = [...deck.querySelectorAll("section")];
-  const names = ["1 · Who and why", "2 · What we built", "3 · Success"];
+  const names = ["Team", "1 · Who and why", "2 · What we built", "3 · Success", "Numbers"];
+  const starts = [0, 1, 3, 5, 7]; /* first slide of each tab: the team slide, a cover and its page per numbered tab, then the numbers slide */
   const tabs = document.getElementById("tabs");
-  tabs.innerHTML = names.map((n, i) => `<button type="button" data-i="${i * 2}">${n}</button>`).join("");
+  tabs.innerHTML = names.map((n, i) => `<button type="button" data-i="${starts[i]}">${n}</button>`).join("");
   const pos = document.getElementById("pos"), prev = document.getElementById("prev"), next = document.getElementById("next");
   let cur = 0;
   const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "start"}); };
   const mark = i => {
     cur = i; pos.textContent = `${i + 1} / ${slides.length}`;
     prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === Math.floor(i / 2)));
+    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === starts.findLastIndex(st => st <= i)));
   };
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(slides.indexOf(e.target)); }), {root: deck, threshold: 0.6});
   slides.forEach(s => io.observe(s));
@@ -441,6 +508,33 @@ footer button:disabled{opacity:.35;cursor:default}
   ro.observe(document.body);
   still.addEventListener("change", start);
 }
+</script>
+<script>
+/* Fit each slide to one screen: when a slide is taller than the screen, shrink it (text and all) just enough to fit, down to 60%. Phones (760 px wide or less) keep scrolling. */
+(function(){
+  function fit(){
+    var small = innerWidth <= 760;
+    document.querySelectorAll('#deck > section').forEach(function(s){
+      var p = s.firstElementChild; if(!p) return;
+      p.style.zoom = ''; p.style.minHeight = '';
+      if(small) return;
+      if(s.scrollHeight <= s.clientHeight + 1) return;
+      var z = 1; p.style.minHeight = '0';
+      while(s.scrollHeight > s.clientHeight + 1 && z > 0.6){
+        z = Math.round((z - 0.02) * 100) / 100;
+        p.style.zoom = z;
+      }
+      /* stretch the shrunk paper back to the full screen height */
+      var cs = getComputedStyle(s), inner = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      p.style.minHeight = Math.floor(inner / z) + 'px';
+      if(s.scrollHeight > s.clientHeight + 1) p.style.minHeight = '0';
+    });
+  }
+  var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(fit, 100); });
+  addEventListener('load', fit);
+  if(document.fonts) document.fonts.ready.then(fit);
+  fit();
+})();
 </script>
 </body>
 </html>
