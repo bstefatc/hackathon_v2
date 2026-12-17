@@ -21,11 +21,10 @@ Rebuild `/entry` on branch `be-harness-cleanup` into a clean, cross-harness, sto
 <!-- One line per resolved ticket: - [Ticket Title](issues/NN-slug.md): one-line gist -->
 
 - [Story input, readiness, and re-run contract](issues/01-story-input-and-readiness-contract.md): `/entry` is non-destructive and flagless (`<targets...>` or `<phase> [targets...]`, separate `/archive` skill for `clean.py`), runs one combined pipeline with per-slice `builder` subagents, enforces strict 2-state readiness (`READY`/`READY, caveat` pass; any `NOT READY` fails fast, no `--force`), skips dependency-parser scripts, and guards re-runs via in-place `spec` updates + `**Existing tests:**` gated in `plan` and diff-checked in `review`.
+- [Traceability IDs and legacy R1/SG test coexistence](issues/02-traceability-ids-and-legacy-tests.md): Dev tests and `verify.py --ids` standardize on `US-X.Y` (with `ID_RE` also accepting `FR-*/NFR-*`), legacy `R1-*`/`SG-*` tests run as mandatory regression without retagging (`req_plugin.py` filtered by `ID_RE`, collapsed to one summary count), `verify.py` skips QA `app/tests/` and unconfigured optional brownfield tools (`eslint`/dev Playwright/relaxed `pins`), `output/traceability.md` is a cumulative 7-column ledger (`Story | Requirements | Implementation | Dev Tests | QA Tests | Status | Notes`), and `gates.py` reads active targets from `--ids` or `output/targets.txt` with `req_diff.py`, `--change`, and greenfield `skeleton` removed.
 
 ## Not yet specified
 
-- **Multi-run `output/` layout:** how `output/spec/`, `output/plan.md`, `output/log.md`, and `output/REPORT.md` accumulate across sequential `/entry US-*` runs without overwriting prior story specs or growing messy. Depends on settling the story input contract and traceability IDs.
-- **Preventing `DECISIONS.md` sprawl:** how to avoid accumulating 90+ chained `D-n` overrides across runs (e.g., optional human checkpoint after `spec`/`plan` vs per-story scoping).
 - **Implementation tickets (`harness/*.py` & skill migration):** concrete code/file changes to `verify.py`, `gates.py`, `preflight.py`, `budget.py`, `req_plugin.py`, and `.agents/skills/entry/` — graduate into an implementation spec/tickets once the design decisions on this map are resolved.
 
 ## Out of scope
