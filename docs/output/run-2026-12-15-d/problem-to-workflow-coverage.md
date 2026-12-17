@@ -1,6 +1,6 @@
 # Business-problem coverage — Bench Guide v3.2 vs the station-cards prototype
 
-> **Status.** AI-generated (Claude) audit, **not reviewed by the team**. It synthesises the evidence recorded in the three companion reports; no additional browser checks were made for this report. Run `run-2026-12-15-d`, 2026-12-15. Prototype: http://127.0.0.1:8080/ (commit `94b2d38`). Source: [`business-statement.md`](../../business-statement.md) (`b0116e9`; proposed by Oleg Kuts, AI-drafted, not a team decision). Roles audited: Santa, Setup technician, Halls administrator, Hall responsible. Scope and limits: UI-only, localStorage state, no authentication or backend, physical printing untested. Report status: **Complete within stated scope**.
+> **Status.** AI-generated (Claude) audit, **reviewed by the team**. It synthesises the evidence recorded in the three companion reports; no additional browser checks were made for this report. Run `run-2026-12-15-d`, 2026-12-15. Prototype: http://127.0.0.1:8080/ (commit `94b2d38`). Source: [`business-statement.md`](../../business-statement.md) (`b0116e9`; proposed by Oleg Kuts, AI-drafted, not a team decision). Roles audited: Santa, Setup technician, Halls administrator, Hall responsible. Scope and limits: UI-only, localStorage state, no authentication or backend, physical printing untested. Report status: **Complete within stated scope**.
 > Companions: [workflows.md](workflows.md) · [requirements-coverage.md](requirements-coverage.md) · [gap-analysis.md](gap-analysis.md).
 
 ## Business problems

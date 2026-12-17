@@ -1,6 +1,6 @@
 # E3 test cases: board change, STOP card and bells
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E3 stories](../stories/E3-board-change-stop-card-and-bells.md), FR-CHG-01 to 08, FR-VIS-01 to 03, RULE-02, RULE-03, ST-02, EC-01 to 03. Writing a revision at a role-less station (FR-VIS-05) is in [E4](E4-test-cases.md) TC-031.
 

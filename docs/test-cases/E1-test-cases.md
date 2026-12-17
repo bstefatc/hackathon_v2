@@ -1,6 +1,6 @@
 # E1 test cases: factory structure and station tiles
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E1 stories](../stories/E1-factory-structure-and-station-tiles.md), FR-ORG-01 to 05, FR-VIS-04, IN-01. Register maintenance (US-1.5, G-05) is NOT READY; its create-card and create-station risk sits in [E2](E2-test-cases.md) TC-010.
 

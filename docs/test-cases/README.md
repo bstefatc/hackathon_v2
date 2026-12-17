@@ -1,6 +1,6 @@
 # Test cases: station cards, positions and station guide
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. **Not reviewed by the team.** A proposal file: nothing in it is evidence, and no stakeholder has approved anything in it (AGENTS.md rules 2 and 5). Nothing was run: dispositions are design states, not pass or fail.
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. **Reviewed by the team.** A proposal file: nothing in it is evidence, and no stakeholder has approved anything in it (AGENTS.md rules 2 and 5). Nothing was run: dispositions are design states, not pass or fail.
 
 ## How to read this
 

@@ -1,6 +1,6 @@
 # E10 test cases: hall-and-month report
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E10 stories](../stories/E10-hall-and-month-report.md), FR-RPT-01 to 10, RULE-08, RULE-09, PERM-12, EC-18.
 

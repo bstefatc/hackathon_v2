@@ -1,6 +1,6 @@
 # Station cards: the demo application
 
-> **Status:** draft by Claude Code, 14 December 2026, for the demo of [`index.html`](index.html). The team has not reviewed it. It describes a prototype built from the team's mockups, on invented data. No stakeholder has approved it. The only team decision behind it is that whoever answers for a card is a role, not a named elf ([`decisions.md`](../../decisions.md): described as a team decision of 14 December 2026 but not yet recorded).
+> **Status:** draft by Claude Code, 14 December 2026, for the demo of [`index.html`](index.html). The team has reviewed it. It describes a prototype built from the team's mockups, on invented data. No stakeholder has approved it. The team adopted the prototype on 17 December 2026 ([`decisions.md` D-03](../../decisions.md#d-03)), and decided on 14 December 2026 that whoever answers for a card is a role, not a named elf ([D-01](../../decisions.md#d-01)).
 
 ## Who has the problem
 
@@ -75,7 +75,7 @@ We will **stop** if no role gets rostered hours to confirm cards (`BRA-23`): the
 
 ## Station guide: repeat interruptions
 
-> **Status:** draft by Bohdan with Claude Code, 15 December 2026. Not reviewed by the team. Requirements, reasons and the demo script are in [`../repeat_interruptions/business_requirements.md`](../repeat_interruptions/business_requirements.md).
+> **Status:** draft by Bohdan with Claude Code, 15 December 2026. Reviewed by the team. Requirements, reasons and the demo script are in [`../repeat_interruptions/business_requirements.md`](../repeat_interruptions/business_requirements.md).
 
 | Route | Screen |
 |---|---|
@@ -94,7 +94,7 @@ We will **stop** if no role gets rostered hours to confirm cards (`BRA-23`): the
 
 ### Electronics guides from the sample data
 
-> **Status:** added by Bohdan with Claude Code, 15 December 2026. Not reviewed by the team.
+> **Status:** added by Bohdan with Claude Code, 15 December 2026. Reviewed by the team.
 
 The questions for the eight stations other than Flashing were chosen from the organisers' synthetic sample data: each is a question the data shows coming up at that kind of station. **The answers are invented**, like Flashing's: no veteran gave them. Where the sample data itself gives conflicting or no answer, the question is left open, so the demo shows the guide waiting for the veteran rather than copying The Hollow. Things that can hurt someone get the fixed "the veteran shows this" answer (`MIR-20`, `HAL-52`).
 

@@ -1,6 +1,6 @@
 # E7 test cases: positions before the season
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E7 stories](../stories/E7-positions-before-the-season.md), FR-POS-01 to 13, RULE-07, RULE-14, ST-04, PERM-09, PERM-10, EC-06, EC-11 to 13. Language arrival caused by a selection is in [E5](E5-test-cases.md).
 

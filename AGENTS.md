@@ -2,7 +2,7 @@
 
 Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North Pole Enterprises (NPE). The team interviews simulated stakeholders in a web chat, then submits a business statement and a technical solution overview, then demos a working solution. This file tells an agent or a teammate where things are and how to change them.
 
-**No solution has been chosen.** The team has merged its evidence, formulated the problems and profiled the stakeholders. The two Gate 1 documents in `docs/` are Bench Guide v3.2, proposed by Oleg Kuts on 14 December 2026 and drafted by an AI agent; the team has not reviewed them. The prototype in `docs/prototype/` is a draft built from the team's mockups, also not reviewed. No team decision is recorded yet ([`docs/decisions.md`](docs/decisions.md)).
+**The team has chosen its solution** ([`docs/decisions.md`](docs/decisions.md), 17 December 2026). The team has merged its evidence, formulated the problems and profiled the stakeholders. The two Gate 1 documents in `docs/` are Bench Guide v3.2, proposed by Oleg Kuts on 14 December 2026 and drafted by an AI agent; the team has reviewed them and adopted them (D-02). The prototype in `docs/prototype/` is a draft built from the team's mockups, also reviewed by the team and adopted with its Gate 1 pack (D-03). The requirements baseline `docs/requirements.md` is adopted too (D-04).
 
 ## Where things are
 
@@ -15,7 +15,7 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | [`app/`](app/README.md) | The Station Cards app. `app/tests/` is its separate QA suite. | Yes. |
 | [`docs/stories/`](docs/stories/README.md) | User stories `US-X.Y` by epic, with their readiness, from [`docs/requirements.md`](docs/requirements.md). | Yes. |
 | [`docs/project-conventions.md`](docs/project-conventions.md) | Stack, run contract and rules for every feature of `app/`. | Yes. |
-| [`docs/prototype/`](docs/prototype/README.md) | The station-cards demo app, its screen captures, data model, priority 1 business requirements, and the Gate 1 pack, rewritten on 15 December 2026 to match the prototype (unadopted). | Yes. |
+| [`docs/prototype/`](docs/prototype/README.md) | The station-cards demo app, its screen captures, data model, priority 1 business requirements, and the Gate 1 pack, rewritten on 15 December 2026 to match the prototype (adopted 17 December 2026, D-03). | Yes. |
 | [`docs/organisers/`](docs/organisers/) | The organisers' welcome page (with the chat's "How this chat works" guide), company context and Challenge F brief, verbatim as captured on 10 December 2026. Cited as `welcome`, `company §n`, `brief §n`. Restored on 16 December 2026 from Git `09446be:sources/organisers/`. | No. |
 | `docs/transcripts/` | Interview sessions run with the `stakeholder-interview` skill from 16 December 2026 on: `session-NN.md`, each holding the verbatim transcript, the challenges found and the next plan. The skill reads only these files, `docs/organisers/` and the challenge PDF, not `docs/knowledge/`. Older transcripts are in Git at `09446be`, under `sources/transcripts/`. | Add only. Never edit a saved transcript. |
 | [`docs/sample_data/`](docs/sample_data/) | The organisers' synthetic sample datasets, counted in the `DAT` findings. | No. |

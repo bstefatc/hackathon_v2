@@ -1,6 +1,6 @@
 # E5 test cases: station languages and translation
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E5 stories](../stories/E5-station-languages-and-translation.md), FR-LNG-01 to 10, RULE-04 to 06, VAL-03, EC-04, EC-05, EC-20. Selecting an elf (the trigger) is in [E7](E7-test-cases.md).
 

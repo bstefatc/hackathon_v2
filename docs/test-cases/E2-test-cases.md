@@ -1,6 +1,6 @@
 # E2 test cases: card lifecycle, print and history
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E2 stories](../stories/E2-card-lifecycle-print-and-history.md), FR-CARD-01 to 10, ST-01, RULE-16.
 

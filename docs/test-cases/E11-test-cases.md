@@ -1,6 +1,6 @@
 # E11 test cases: login, roles and go-live gates
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E11 stories](../stories/E11-login-roles-and-go-live-gates.md), FR-AUTH-01 to 06, §8 permissions. The go-live gates and non-functional checks (NFR-01 to 15) are in [non-functional-test-cases.md](non-functional-test-cases.md); the Works Council gate for real answers is [E6](E6-test-cases.md) TC-051.
 
