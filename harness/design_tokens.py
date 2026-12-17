@@ -11,8 +11,8 @@ Where the prototype declares a property twice, the later rule wins, as it does i
 into `app/frontend/src/styles/tokens.css`; `harness/verify.py` runs `check` as its "design tokens" suite.
 
 Both commands are skipped, with exit 0, when there is no prototype, and when an app exists that has its
-own theme: neither `output/spec/tokens.json` nor `app/frontend/src/styles/tokens.css` is there. Once
-`tokens.json` exists, `check` enforces it.
+own theme: neither `output/spec/tokens.json` nor `app/frontend/src/styles/tokens.css` is there. Otherwise
+`check` enforces `tokens.json`, or the prototype's own values while `tokens.json` does not exist.
 
 Exit codes: 0 done / every token present / skipped, 1 check found gaps, 2 cannot run. Prints one status line.
 """
@@ -103,9 +103,10 @@ def check():
     reason = skip_reason()
     if reason:
         return "skipped", [reason]
-    if not os.path.exists(TOKENS_JSON):
-        return "skipped", ["output/spec/tokens.json not found: run `python3 harness/design_tokens.py extract`"]
-    tokens = json.load(open(TOKENS_JSON, encoding="utf-8"))["tokens"]
+    if os.path.exists(TOKENS_JSON):
+        tokens = json.load(open(TOKENS_JSON, encoding="utf-8"))["tokens"]
+    else:
+        tokens = prototype_tokens()
     declared = {}
     for path in glob.glob(os.path.join(APP_SRC, "**", "*.css"), recursive=True):
         for name, value in css_declarations(open(path, encoding="utf-8").read()):
@@ -119,7 +120,8 @@ def check():
     if missing:
         lines.append("not declared in a :root rule under app/frontend/src/: " + ", ".join(missing))
     lines += wrong
-    lines.append("copy output/spec/tokens.css verbatim to app/frontend/src/styles/tokens.css")
+    lines.append("copy output/spec/tokens.css (written by `design_tokens.py extract`) verbatim to "
+                 "app/frontend/src/styles/tokens.css")
     return "failed", lines
 
 

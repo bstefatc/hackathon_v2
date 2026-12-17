@@ -61,9 +61,10 @@ class DesignTokensContract(unittest.TestCase):
         self.ws.write(APP_TOKENS, self.ws.read(TOKENS_CSS).replace("#222", "#333"))
         self.assertIn("--ink is #333 in the app, #222 in the prototype", self.assertRun("check", 1, "FAILED | ").out)
 
-    def test_app_that_adopted_the_tokens_is_extracted_again(self):
+    def test_app_that_adopted_the_tokens_is_checked_and_extracted_again(self):
         self.prototype()
         self.ws.write(APP_TOKENS, ":root { --ink: #111; --paper: #fff; }")
+        self.assertIn("--ink is #111 in the app, #222 in the prototype", self.assertRun("check", 1, "FAILED | ").out)
         self.assertRun("extract", 0, "2 tokens written")
         self.assertRun("check", 1, "FAILED | ")
 

@@ -91,6 +91,21 @@ class VerifyContract(unittest.TestCase):
         self.assertNotRegex(self.report, r"R1-|SG-")
         self.assertIn("IDs covered 2/3 | required missing: none", result.out)
 
+    def test_an_id_inside_another_tag_is_not_credited(self):
+        self.ws.backend_tests("""
+            @pytest.mark.req("US-1.2.3", "SG-NFR-01", "R1-FR-ORG-01")
+            def test_other_tags():
+                pass
+
+            @pytest.mark.parametrize("case", ["US-3.1-santa", "elf-US-3.2", "7-US-3.3"])
+            def test_story_in_a_parameter(case):
+                pass
+        """)
+        self.ws.vitest(("US-1.2.3: x", "passed"), ("SG-NFR-02 y", "passed"), ("[US-2.1] and US-2.2.", "passed"))
+        self.assertGreen(self.verify())
+        self.assertEqual([row[0] for row in self.coverage_rows()], ["US-2.1", "US-2.2", "US-3.1", "US-3.2", "US-3.3"])
+        self.assertIn("\nLegacy/untagged passing tests: 3\n", self.report)
+
     def test_failing_legacy_backend_test_is_red(self):
         self.ws.backend_tests("""
             @pytest.mark.req("R1-01")
@@ -167,6 +182,19 @@ class VerifyContract(unittest.TestCase):
                         "backend dependencies not pinned with ==: pytest>=8, httpx==0.*, anyio>=4;",
                         "frontend dependencies not pinned to an exact version: vite@^6.0.7"):
             self.assertIn(problem, self.report)
+
+    def test_python_range_is_not_a_pin(self):
+        self.ws.write("app/backend/.python-version", ">=3.11\n")
+        self.assertRed(self.verify())
+        self.assertIn("no pinned Python version", self.report)
+
+    def test_dependencies_under_a_commented_table_header_are_read(self):
+        self.ws.pyproject('"pytest>=8", "ruff==0.8.4"')
+        path = "app/backend/pyproject.toml"
+        self.ws.write(path, self.ws.read(path).replace("[dependency-groups]", "[dependency-groups]  # tools"))
+        self.assertRed(self.verify())
+        self.assertIn("backend dependencies not pinned with ==: pytest>=8", self.report)
+        self.assertEqual(self.suite_status("backend ruff"), "passed")
 
     # --- smoke -----------------------------------------------------------------------------
 

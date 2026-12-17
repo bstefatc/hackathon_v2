@@ -9,7 +9,8 @@ runs and still fails the gate, but it has no row in a coverage table. Stdlib onl
 import re
 
 ID = r"(?:US-\d+\.\d+|FR-[A-Z]{2,5}-\d{2}|NFR-\d{2})"
-ID_RE = re.compile(r"\b" + ID + r"\b")
+# A whole ID only: not the US-1.2 of `US-1.2.3`, nor the NFR-01 of `SG-NFR-01` or `R1-NFR-01`.
+ID_RE = re.compile(r"\b(?<![A-Z]-)(?<![A-Z]\d-)" + ID + r"(?!\w|\.\d)")
 
 
 def id_key(i):

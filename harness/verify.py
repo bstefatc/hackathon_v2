@@ -45,7 +45,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from req_ids import ID, ID_RE, id_key  # noqa: E402
+from req_ids import ID_RE, id_key  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HARNESS = os.path.join(ROOT, "harness")
@@ -83,7 +83,7 @@ def spec_ids():
     spec = os.path.join(ROOT, "output", "spec", "requirements.md")
     if not os.path.exists(spec):
         return set()
-    return set(re.findall(r"^#+\s*(" + ID + r")\b", open(spec, encoding="utf-8").read(), re.M))
+    return set(re.findall(r"^#+\s*(" + ID_RE.pattern + ")", open(spec, encoding="utf-8").read(), re.M))
 
 
 def suite(name, status, tests=None, note=""):
@@ -103,7 +103,7 @@ def array_items(text, key):
 
 
 def toml_table(text, name):
-    m = re.search(r"^\[%s\]\s*$(.*?)(?=^\[|\Z)" % re.escape(name), text, re.M | re.S)
+    m = re.search(r"^\[%s\][ \t]*(?:#[^\n]*)?$(.*?)(?=^\[|\Z)" % re.escape(name), text, re.M | re.S)
     return m.group(1) if m else ""
 
 
@@ -140,8 +140,8 @@ def run_pins():
     else:
         pv = os.path.join(BACKEND, ".python-version")
         version = open(pv).read().strip() if os.path.exists(pv) else ""
-        if not (re.search(r"\d+\.\d+", version)
-                or re.search(r"^requires-python\s*=\s*[\"']\s*==", toml_table(text, "project"), re.M)):
+        if not (re.search(r"^(?:[a-z]+[-@]?|==)?\d+\.\d+[\w.+-]*\s*$", version, re.M)  # 3.12, 3.12.4, cpython-3.12
+                or re.search(r"^requires-python\s*=\s*[\"']\s*==\s*\d+\.\d+", toml_table(text, "project"), re.M)):
             problems.append("no pinned Python version: app/backend/.python-version holds none and "
                             "requires-python in pyproject.toml is not an == version")
         loose = [d for d in backend_dependencies(text) if not pinned(d)]
