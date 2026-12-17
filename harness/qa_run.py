@@ -47,9 +47,10 @@ def check_interrupted():
         raise Stop(128 + signals[0], "interrupted")
 
 
-def missing_packages():
-    if not shutil.which("uv"):
-        return "`uv` is not on PATH (python3 harness/preflight.py checks the toolchain)"
+def missing_prerequisite():
+    for tool in ("uv", "node", "npm", "lsof"):
+        if not shutil.which(tool):
+            return "`{}` is not on PATH (python3 harness/preflight.py checks the toolchain)".format(tool)
     if not os.path.exists(PLAYWRIGHT):
         return "Playwright is not installed: run `npm ci` in the repo root, then `npx playwright install chromium`"
     if not os.path.isdir(os.path.join(FRONTEND, "node_modules")):
@@ -57,15 +58,10 @@ def missing_packages():
     return None
 
 
-def free_ports(count):
-    """Ports nothing listens on. All are held open before any is released, so they differ."""
-    socks = [socket.socket() for _ in range(count)]
-    for sock in socks:
+def free_port():
+    with socket.socket() as sock:
         sock.bind((HOST, 0))
-    ports = [sock.getsockname()[1] for sock in socks]
-    for sock in socks:
-        sock.close()
-    return ports
+        return sock.getsockname()[1]
 
 
 def healthy(port):
@@ -77,6 +73,12 @@ def healthy(port):
         return False
     finally:
         conn.close()
+
+
+def listens(proc, port):
+    """True when a process of proc's group holds the port: another app answering there must not pass for ours."""
+    return subprocess.run(["lsof", "-nP", "-t", "-a", "-g", str(proc.pid), "-iTCP:{}".format(port), "-sTCP:LISTEN"],
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
 
 
 def stop_group(proc):
@@ -114,29 +116,29 @@ class App:
         while proc.poll() is None:
             check_interrupted()
             time.sleep(0.1)
+        del self.procs["seed"]  # it has ended, and its process ID may be given to somebody else
         if proc.returncode != 0:
             raise Stop(2, "seeding the database failed (exit {}):\n{}".format(proc.returncode, self.log_tail("seed")))
 
-    def serve(self, name, cmd, cwd, env, port):
-        """Start a server and wait until GET /api/health answers through it."""
-        proc = self.spawn(name, cmd, cwd, env)
+    def serve(self, name, cmd, cwd, env):
+        """Start a server on a free port, wait until GET /api/health answers through it, and return its URL."""
+        port = free_port()
+        proc = self.spawn(name, cmd + ["--host", HOST, "--port", str(port)], cwd, env)
         deadline = time.time() + START_TIMEOUT
-        while not healthy(port):
+        while not (healthy(port) and listens(proc, port)):
             check_interrupted()
             if proc.poll() is not None or time.time() > deadline:
                 raise Stop(2, "the {} did not start (exit {}):\n{}".format(name, proc.returncode, self.log_tail(name)))
             time.sleep(0.2)
+        return "http://{}:{}".format(HOST, port)
 
     def start(self):
         """Seed and start both servers; returns the frontend's URL."""
-        api_port, web_port = free_ports(2)
         env = dict(os.environ, APP_DB_PATH=os.path.join(self.tmp, "qa.db"))
         self.seed(env)
-        self.serve("API", ["uv", "run", "uvicorn", "server.main:app", "--host", HOST, "--port", str(api_port),
-                           "--workers", "1"], BACKEND, env, api_port)
-        self.serve("frontend", ["npm", "run", "dev", "--", "--host", HOST, "--port", str(web_port), "--strictPort"],
-                   FRONTEND, dict(os.environ, E2E_API_URL="http://{}:{}".format(HOST, api_port)), web_port)
-        return "http://{}:{}".format(HOST, web_port)
+        api = self.serve("API", ["uv", "run", "uvicorn", "server.main:app", "--workers", "1"], BACKEND, env)
+        return self.serve("frontend", ["npm", "run", "dev", "--", "--strictPort"], FRONTEND,
+                          dict(os.environ, E2E_API_URL=api))
 
     def close(self):
         for proc in reversed(list(self.procs.values())):
@@ -164,7 +166,7 @@ def run_playwright(args, url):
 
 
 def main(args):
-    problem = missing_packages()
+    problem = missing_prerequisite()
     if problem:
         print("qa_run: " + problem, file=sys.stderr)
         return 2

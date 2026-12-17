@@ -90,29 +90,43 @@ open({trace!r}, "w").close()
 
 # Stand-ins for the local QA run. Each appends what it was given to the file $QA_TRACE, one JSON object a line.
 QA_NOTE = '''
-import json, os, sys, time, urllib.request
+import json, os, signal, subprocess, sys, time, urllib.request
 def note(who, **facts):
     with open(os.environ["QA_TRACE"], "a") as fh:
         fh.write(json.dumps(dict(facts, who=who, pid=os.getpid())) + "\\n")
+def misbehave(who):
+    does = json.load(open("stand-ins-do")).get(who) if os.path.exists("stand-ins-do") else None
+    if does == "fail":
+        sys.exit(who + " stand-in: cannot start")
+    if does == "hang":
+        time.sleep(60)
+    if does == "ignore SIGTERM":
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    if does == "lose the port" and not os.environ.get("STRANGER"):
+        # A process of somebody else listens on the port and answers; this one finds that out a little later.
+        subprocess.Popen([sys.executable, "-m", "server.main"] + sys.argv[1:], start_new_session=True,
+                         env=dict(os.environ, STRANGER="1"))
+        time.sleep(3)
+        sys.exit(who + " stand-in: address already in use")
 '''
 
 QA_SEED = QA_NOTE + '''
 note("seed", db=os.environ["APP_DB_PATH"])
+misbehave("seed")
 open(os.environ["APP_DB_PATH"], "w").write("seeded")
-sys.exit("seed stand-in: cannot seed" if os.path.exists("seed-fails") else 0)
 '''
 
 QA_API = QA_NOTE + '''
-note("api", db=os.environ["APP_DB_PATH"], holds=open(os.environ["APP_DB_PATH"]).read(), port=int(sys.argv[1]))
-if os.path.exists("api-fails"):
-    sys.exit("api stand-in: cannot start")
+note("stranger" if os.environ.get("STRANGER") else "api", db=os.environ["APP_DB_PATH"],
+     holds=open(os.environ["APP_DB_PATH"]).read(), port=int(sys.argv[1]))
+misbehave("api")
 ''' + SERVER
 
 # The frontend dev server: proxies /api to E2E_API_URL, as app/frontend/vite.config.ts does.
 QA_VITE = QA_NOTE + '''
 from http.server import BaseHTTPRequestHandler, HTTPServer
 host, port = (sys.argv[sys.argv.index(flag) + 1] for flag in ("--host", "--port"))
-note("web", args=sys.argv[1:], api=os.environ["E2E_API_URL"], port=int(port))
+note("web", api=os.environ["E2E_API_URL"], port=int(port))
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -271,3 +285,7 @@ class Workspace:
 
     def playwright_does(self, exit=0, sleep=0):
         self.write("playwright-does", {"exit": exit, "sleep": sleep})
+
+    def backend_does(self, **does):
+        """Make the seed or the API stand-in misbehave: "fail", "hang", "ignore SIGTERM" or "lose the port"."""
+        self.write("app/backend/stand-ins-do", does)

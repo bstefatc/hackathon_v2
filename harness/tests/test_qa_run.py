@@ -8,7 +8,6 @@ they import.
 import json
 import os
 import re
-import shutil
 import signal
 import subprocess
 import sys
@@ -21,12 +20,6 @@ from workspace import HARNESS, Workspace  # noqa: E402
 REPO = os.path.dirname(HARNESS)
 
 
-def node_strips_types():
-    """Node 22.6 and later can load the .ts config files as they are."""
-    out = subprocess.run(["node", "--version"], stdout=subprocess.PIPE, text=True).stdout
-    return tuple(int(n) for n in re.findall(r"\d+", out)[:2]) >= (22, 6)
-
-
 def running(pid):
     try:
         os.kill(pid, 0)
@@ -35,7 +28,6 @@ def running(pid):
         return False
 
 
-@unittest.skipUnless(node_strips_types(), "loading a .ts config needs Node 22.6+")
 class ConfigFiles(unittest.TestCase):
     def setUp(self):
         self.ws = Workspace()
@@ -45,17 +37,17 @@ class ConfigFiles(unittest.TestCase):
                               ("@vitejs/plugin-react", "export default () => ({});")):
             self.ws.write("node_modules/{}/package.json".format(package), {"type": "module", "exports": "./index.js"})
             self.ws.write("node_modules/{}/index.js".format(package), code)
-        self.ws.write("package.json", {"type": "module"})
 
     def load(self, rel, **variables):
         """The config the file exports when the variables are set, and QA_BASE_URL and E2E_API_URL are not."""
-        shutil.copy(os.path.join(REPO, rel), self.ws.root)
+        with open(os.path.join(REPO, rel), encoding="utf-8") as fh:
+            code = re.sub(r"(\w+): string(?=[,)])", r"\1", fh.read())  # Node 20 cannot read type annotations
+        self.ws.write("config.mjs", code)
         env = {k: v for k, v in os.environ.items() if k not in ("QA_BASE_URL", "E2E_API_URL")}
-        code = ("globalThis.__dirname = process.cwd(); "
-                "console.log(JSON.stringify((await import('./{}')).default))".format(os.path.basename(rel)))
-        proc = subprocess.run(["node", "--no-warnings", "--experimental-strip-types", "--input-type=module", "-e", code],
-                              cwd=self.ws.root, env=dict(env, **variables), stdout=subprocess.PIPE,
-                              stderr=subprocess.PIPE, text=True)
+        show = ("globalThis.__dirname = process.cwd(); "
+                "console.log(JSON.stringify((await import('./config.mjs')).default))")
+        proc = subprocess.run(["node", "--input-type=module", "-e", show], cwd=self.ws.root, env=dict(env, **variables),
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
@@ -92,6 +84,7 @@ class LocalQaRun(unittest.TestCase):
         self.assertEqual(seen["api"]["holds"], "seeded")
         self.assertEqual(seen["web"]["api"], "http://127.0.0.1:{}".format(seen["api"]["port"]))
         self.assertEqual(seen["playwright"]["base"], "http://127.0.0.1:{}".format(seen["web"]["port"]))
+        self.assertFalse({seen["api"]["port"], seen["web"]["port"]} & {8000, 5173}, "the ports of the dev servers")
         self.assertEqual(seen["playwright"]["health"], {"status": "ok"})
         self.assertEqual(seen["playwright"]["cwd"], self.ws.root)
         self.assertEqual(seen["playwright"]["html"], "never", "a served HTML report would keep the servers running")
@@ -130,29 +123,59 @@ class LocalQaRun(unittest.TestCase):
             self.assertEqual(result.code, code, result)
             self.assert_torn_down()
 
-    def test_an_interrupted_run_is_torn_down(self):
+    def interrupt(self, sent, when):
+        """Start a run, send it the signal once the named stand-in has started, and return its exit code."""
+        if self.ws.exists("trace"):
+            self.ws.remove("trace")
+        proc = subprocess.Popen([sys.executable, "harness/qa_run.py"], cwd=self.ws.root,
+                                env=self.ws.environ(self.env), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        deadline = time.time() + 60
+        while time.time() < deadline and not (self.ws.exists("trace") and when in self.trace()):
+            time.sleep(0.1)
+        proc.send_signal(sent)
+        return proc.wait(timeout=60)
+
+    def test_a_run_interrupted_while_playwright_runs_is_torn_down(self):
         self.ws.playwright_does(sleep=60)
         for sent, code in ((signal.SIGINT, 130), (signal.SIGTERM, 143), (signal.SIGHUP, 129)):
-            if self.ws.exists("trace"):
-                self.ws.remove("trace")
-            proc = subprocess.Popen([sys.executable, "harness/qa_run.py"], cwd=self.ws.root,
-                                    env=self.ws.environ(self.env), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            deadline = time.time() + 60
-            while time.time() < deadline and not (self.ws.exists("trace") and "playwright" in self.trace()):
-                time.sleep(0.1)
-            proc.send_signal(sent)
-            self.assertEqual(proc.wait(timeout=60), code)
+            self.assertEqual(self.interrupt(sent, when="playwright"), code)
             self.assert_torn_down()
 
-    def test_an_app_that_does_not_start_is_exit_2_with_its_output(self):
-        for fault, message in (("seed-fails", "seed stand-in: cannot seed"), ("api-fails", "api stand-in: cannot start")):
-            self.ws.write("app/backend/" + fault, "")
-            result = self.ws.run("qa_run.py", env=self.env)
-            self.ws.remove("app/backend/" + fault)
-            self.assertEqual(result.code, 2, result)
-            self.assertIn(message, result.err)
+    def test_a_run_interrupted_while_the_app_starts_is_torn_down(self):
+        for who in ("seed", "api"):
+            self.ws.backend_does(**{who: "hang"})
+            self.assertEqual(self.interrupt(signal.SIGTERM, when=who), 143)
             self.assertNotIn("playwright", self.trace())
             self.assert_torn_down()
+
+    def test_a_server_that_ignores_sigterm_is_killed(self):
+        self.ws.backend_does(api="ignore SIGTERM")
+        result = self.ws.run("qa_run.py", env=self.env)
+        self.assertEqual(result.code, 0, result)
+        self.assert_torn_down()
+
+    def test_an_app_that_does_not_start_is_exit_2_with_its_output(self):
+        for who in ("seed", "api"):
+            self.ws.backend_does(**{who: "fail"})
+            result = self.ws.run("qa_run.py", env=self.env)
+            self.assertEqual(result.code, 2, result)
+            self.assertIn(who + " stand-in: cannot start", result.err)
+            self.assertNotIn("playwright", self.trace())
+            self.assert_torn_down()
+
+    def test_a_stranger_answering_on_the_port_is_not_taken_for_the_app(self):
+        self.ws.backend_does(api="lose the port")
+        result = self.ws.run("qa_run.py", env=self.env)
+        os.kill(self.trace()["stranger"]["pid"], signal.SIGKILL)
+        self.assertEqual(result.code, 2, result)
+        self.assertIn("address already in use", result.err)
+        self.assertNotIn("playwright", self.trace())
+
+    def test_a_missing_tool_is_exit_2(self):
+        result = self.ws.run("qa_run.py", env=dict(self.env, PATH=self.ws.path("bin")))  # holds uv only
+        self.assertEqual(result.code, 2, result)
+        self.assertIn("is not on PATH", result.err)
+        self.assertFalse(self.ws.exists("trace"), "nothing may start")
 
     def test_missing_packages_are_exit_2_with_the_command_to_run(self):
         for rel, command in (("node_modules", "`npm ci`"), ("app/frontend/node_modules", "`npm ci` in app/frontend")):
