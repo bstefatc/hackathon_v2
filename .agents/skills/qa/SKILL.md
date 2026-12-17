@@ -33,8 +33,8 @@ product code (the rest of `app/`): QA is the signal, and a defect it finds is fi
 | `test-designer` | `.agents/skills/qa/roles/test-designer.md` | `standard` |
 | `playwright-generator` | `.agents/skills/qa/roles/playwright-generator.md` | `standard` |
 
-`standard` is the default coding model: Sonnet 5.5 or equivalent. If your harness cannot choose a model per
-subagent, the role inherits the session's model.
+`standard` is the default coding model: Sonnet 5.5 or equivalent, at `high` effort. Set both explicitly on every
+dispatch. What your harness cannot set per subagent, the role inherits from the session.
 
 Spawn one fresh subagent, synchronously, and wait for its report. Point it at its role file and add a short
 brief: the targets, the preferences, and what its files cannot tell it. It gets paths, not pasted content,

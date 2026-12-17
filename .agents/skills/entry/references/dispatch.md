@@ -11,15 +11,16 @@ your history. You coordinate and rule; the gate scripts decide.
 Spawn one subagent, synchronously, and wait for its report before the next step. Point it at
 its role file, `.agents/skills/entry/roles/<role>.md`, and add the brief below.
 
-The role file's `tier` names the model strength. Map it to what your harness offers:
+The role file's `tier` names the model strength and the reasoning effort. Map both to what your
+harness offers, and set both explicitly on every dispatch:
 
-| Tier | Roles | Model |
-| --- | --- | --- |
-| `fast` | `docs` | the fastest and cheapest: Haiku 5.5, Flash, mini |
-| `standard` | `spec`, `builder`, `reviewer` | the default coding model: Sonnet 5.5 or equivalent |
-| `strong` | `planner`, `builder-escalation` | the strongest reasoning model: Opus 5.5, Pro or equivalent |
+| Tier | Roles | Model | Effort |
+| --- | --- | --- | --- |
+| `fast` | `docs` | the fastest and cheapest: Haiku 5.5, Luna or equivalent | `medium`; Luna `xhigh` |
+| `standard` | `spec`, `builder`, `reviewer` | the default coding model: Sonnet 5.5 or equivalent | `high` |
+| `strong` | `planner`, `builder-escalation` | the strongest reasoning model: Opus 5.5, Pro or equivalent | `medium` |
 
-If your harness cannot choose a model per subagent, every role inherits the session's model.
+What your harness cannot set per subagent, the role inherits from the session.
 
 **Without subagents**, run the roles inline, one after another in the same phase and slice order:
 
@@ -43,7 +44,7 @@ Four things, as short lines:
 3. What those files cannot know: the `D-<n>` made since they were written that bind this work.
 4. Your ruling on any ambiguity you noticed in its inputs, as a `D-<n>`.
 
-The brief carries facts, not advice: the role chooses its own solution and effort. Name a file
+The brief carries facts, not advice: the role chooses its own solution. Name a file
 instead of pasting from it. Whatever you paste, and whatever a subagent prints back, stays in
 your context and is re-read on every later turn.
 
