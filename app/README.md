@@ -4,7 +4,7 @@ A demo web app for North Pole Enterprises workshops: digital station cards that 
 
 ## Quick start
 
-Needs Python 3.11+ with `uv`, and Node with `npm`. Clone the repo and set up both projects:
+Needs Python 3.12 with `uv`, and Node 20+ with `npm`. Clone the repo and set up both projects:
 
 ```bash
 cd app/backend && uv sync
@@ -153,7 +153,7 @@ rm app/backend/station_cards.db
 cd app/backend && uv run python -m server.seed
 ```
 
-**Missing toolchain:** See `HARNESS.md` for preflight checks (Python 3.11+, Node 18+, uv and npm).
+**Missing toolchain:** See [Prerequisites in `HARNESS.md`](../HARNESS.md#prerequisites) (Python 3.12, Node 20+, uv and npm) and its preflight check.
 
 **A role missing or picking the wrong landing:** Seed again (the seed creates all roles). Roles are picked from the role list at `/api/roles`.
 

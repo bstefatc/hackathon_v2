@@ -11,6 +11,10 @@ Candy Cane Crew's repo for Challenge F, "Elf onboarding and knowledge", at North
 | [`docs/business-statement.md`](docs/business-statement.md), [`docs/technical-solution-overview.md`](docs/technical-solution-overview.md) | The two Gate 1 documents due Monday 14 December 2026, 18:00 Kyiv. Current drafts: Bench Guide v3.2. | Yes. When the team decides, record the decision in `docs/decisions.md` and replace the status line of both documents. |
 | [`docs/decisions.md`](docs/decisions.md) | Decisions the team has made, each with its date. | Yes, to record a decision the team made. |
 | [`docs/knowledge/`](docs/knowledge/README.md) | What the team knows: the findings table, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. | Yes, by the rules in its README. |
+| [`HARNESS.md`](HARNESS.md) | Overview of the development harness: `/entry`, `/qa`, `/archive`, their gates, prerequisites and measured results. | Yes. |
+| [`app/`](app/README.md) | The Station Cards app. `app/tests/` is its separate QA suite. | Yes. |
+| [`docs/stories/`](docs/stories/README.md) | User stories `US-X.Y` by epic, with their readiness, from [`docs/requirements.md`](docs/requirements.md). | Yes. |
+| [`docs/project-conventions.md`](docs/project-conventions.md) | Stack, run contract and rules for every feature of `app/`. | Yes. |
 | [`docs/prototype/`](docs/prototype/README.md) | The station-cards demo app, its screen captures, data model, priority 1 business requirements, and the Gate 1 pack, rewritten on 15 December 2026 to match the prototype (unadopted). | Yes. |
 | [`docs/organisers/`](docs/organisers/) | The organisers' welcome page (with the chat's "How this chat works" guide), company context and Challenge F brief, verbatim as captured on 10 December 2026. Cited as `welcome`, `company §n`, `brief §n`. Restored on 16 December 2026 from Git `09446be:sources/organisers/`. | No. |
 | `docs/transcripts/` | Interview sessions run with the `stakeholder-interview` skill from 16 December 2026 on: `session-NN.md`, each holding the verbatim transcript, the challenges found and the next plan. The skill reads only these files, `docs/organisers/` and the challenge PDF, not `docs/knowledge/`. Older transcripts are in Git at `09446be`, under `sources/transcripts/`. | Add only. Never edit a saved transcript. |
@@ -28,6 +32,7 @@ Removed from the tree on 14 December 2026 and kept in Git at commit `09446be`: `
 | Check whether an idea is allowed | [`docs/knowledge/constraints.md`](docs/knowledge/constraints.md): who must approve what, and the conditions each person stated. |
 | Quote a number | [`docs/knowledge/numbers.md`](docs/knowledge/numbers.md): what each figure counts and who disputes it. |
 | Work on the Gate 1 documents | [`docs/business-statement.md`](docs/business-statement.md) and [`docs/technical-solution-overview.md`](docs/technical-solution-overview.md). |
+| Build a story into `app/`, or test it | [`HARNESS.md`](HARNESS.md), then the story in [`docs/stories/`](docs/stories/README.md). |
 | Work on the demo | [`docs/prototype/README.md`](docs/prototype/README.md), then [`docs/prototype/app/README.md`](docs/prototype/app/README.md). |
 | Prepare a live-chat question | [`docs/knowledge/open-questions.md`](docs/knowledge/open-questions.md). The interviewing guide is in Git: `git show 09446be:process/interviewing.md`. |
 | Record a new answer | The checklist in [`docs/knowledge/README.md`](docs/knowledge/README.md#changing-this-folder). |

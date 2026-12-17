@@ -8,7 +8,23 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 - **Problems: formulated.** Fifteen problems, `P-01` to `P-15`, each with how strong its evidence is. [Problems](docs/knowledge/problems.md)
 - **Stakeholders: profiled.** One profile per person, and a list of the people nobody has heard. [Profiles](docs/knowledge/stakeholders/README.md)
 - **Gate 1 documents: Bench Guide v3.2.** The business statement and technical solution overview in `docs/` were proposed by Oleg Kuts on 14 December 2026 and drafted by an AI agent. The team has not reviewed them; they are not a team decision.
-- **Prototype: Картки станцій (station cards).** A one-file working app built from the team's mockups of 14 December 2026, with screen captures, a data model and priority 1 requirements. Draft, not reviewed by the team, invented data. [Prototype](docs/prototype/README.md)
+- **Requirements and stories: drafted.** A requirements baseline and 87 user stories in 11 epics, each with its readiness; none of it reviewed by the team. [Requirements](docs/requirements.md), [stories](docs/stories/README.md)
+- **Station Cards app: working.** A FastAPI and React demo with invented data, with its own tests and a separate QA suite. [How to run it](app/README.md)
+- **Prototype: Картки станцій (station cards).** A one-file draft built from the team's mockups of 14 December 2026, with screen captures and a data model. Not reviewed by the team, invented data. [Prototype](docs/prototype/README.md)
+
+## From interview to app
+
+`stakeholder-interview -> requirements -> stories -> /entry -> /qa -> app`
+
+[HARNESS.md](HARNESS.md) explains `/entry` and `/qa`: how AI agents build and test a story, what checks them, and measured results.
+
+| Step | Done with | Result |
+| --- | --- | --- |
+| Interview | [`stakeholder-interview`](.claude/skills/stakeholder-interview/SKILL.md) | Transcripts and challenges. The interviews held so far are in [`docs/knowledge/`](docs/knowledge/README.md). |
+| Requirements | drafted from the knowledge base | [`docs/requirements.md`](docs/requirements.md) |
+| Stories | [`requirements-to-stories`](.claude/skills/requirements-to-stories/SKILL.md) | [`docs/stories/`](docs/stories/README.md) |
+| Build | [`/entry`](.agents/skills/entry/SKILL.md) | Code and dev tests in [`app/`](app/README.md) |
+| QA | [`/qa`](.agents/skills/qa/SKILL.md) | [`docs/test-cases/`](docs/test-cases/README.md) and Playwright tests in [`app/tests/`](app/tests/) |
 
 ## What we deliver
 
@@ -23,7 +39,7 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 | [`docs/technical-solution-overview.md`](docs/technical-solution-overview.md) | Gate 1 technical solution overview draft (Bench Guide v3.2). |
 | [`docs/appendices.md`](docs/appendices.md) | Appendices to both Gate 1 documents: where each figure comes from, blocking open questions, and every cited finding. |
 | [`docs/knowledge/`](docs/knowledge/README.md) | Findings, sessions, problems, open questions, constraints, numbers, glossary, stakeholder profiles. No solutions. |
-| [`docs/prototype/`](docs/prototype/README.md) | The station-cards demo app ([`docs/prototype/app/index.html`](docs/prototype/app/index.html)), screen captures, data model (`docs/prototype/domain-schema.sql`, `docs/prototype/domain-schema.png`), priority 1 business requirements, and the unadopted 10 December Gate 1 pack. |
+| [`docs/prototype/`](docs/prototype/README.md) | The station-cards demo app ([`docs/prototype/app/index.html`](docs/prototype/app/index.html)), screen captures, data model (`docs/prototype/domain-schema.sql`, `docs/prototype/domain-schema.png`), and the unadopted Gate 1 pack, rewritten on 15 December 2026. |
 | [`docs/sample_data/`](docs/sample_data/) | The organisers' synthetic sample datasets (CSV), counted in the `DAT` findings. |
 
 Earlier folders (`sources/` (in Git at `09446be`), `proposals/` (in Git at `09446be`), `process/` (in Git at `09446be`), `gate-1/` (in Git at `09446be`), `gate-1-candidates/` (in Git at `09446be`) and the older prototypes) were removed from the tree and remain in Git history.
