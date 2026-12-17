@@ -56,9 +56,9 @@ role. It holds what is true of every feature. What a feature does is in
 ## 3. Cross-cutting invariants
 
 - **Session by role, no password.** The user picks a role; there are no accounts and no names.
-  The API returns an opaque random token and stores it with the role only. The client sends
-  `Authorization: Bearer <token>`. The server reads the role from the session row and decides
-  what it may see and do; the interface only mirrors that. `DELETE /api/session` logs out.
+  The API returns an opaque random token and stores it with the role only (`FR-AUTH-04`). The
+  client sends `Authorization: Bearer <token>`. The server reads the role from the session row and
+  decides what it may see and do; the interface only mirrors that. `DELETE /api/session` logs out.
 - **Privacy guardrail.** NPE's Works Council agreement says nothing may track or rank an
   individual elf's productivity (company §6), and any use of data that could identify or assess one
   needs the Council and Elf People (brief §8). In code:
@@ -75,7 +75,7 @@ role. It holds what is true of every feature. What a feature does is in
   `Z`. Read the time only through the injectable clock (`server/clock.py`), so tests can freeze it.
 - **Writes.** Every state change runs inside `serialized_write()` (`server/db.py`): one
   process-wide lock around one `BEGIN IMMEDIATE` transaction. Everything that must change together
-  changes in that one transaction. Derived counts are computed on read, never stored.
+  changes in that one transaction.
 - **Rules live in the backend** domain layer, `server/domain/`. The frontend mirrors them for
   convenience and is never the only check.
 - **Translation is simulated** from a fixed table in the repo. No translation service or model is
@@ -91,12 +91,11 @@ role. It holds what is true of every feature. What a feature does is in
 
 A story that seems to need one of these is a question for the team, not a feature to build:
 
-- links to ElfHR, FORGE, LISTA, StockKeeper, Compass or any other core system;
-- external services at run time, hosted fonts included (the app uses system fonts);
-- counting or measuring returners;
+- links to ElfHR, FORGE, LISTA, StockKeeper, Compass or any other core system (`NFR-02`);
+- external services at run time, hosted fonts included: the app uses system fonts (`NFR-03`);
+- counting or measuring returners (`FR-RPT-10`);
 - real sign-in, accounts or passwords;
-- a night view;
-- notifications outside the app.
+- a night view.
 
 ## 5. Input caveats and documentation
 

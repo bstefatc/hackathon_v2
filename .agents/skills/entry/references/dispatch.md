@@ -89,6 +89,10 @@ The report is a claim, and the gate is the evidence.
 
 - **Red `spec`, `plan` or `deliver` gate:** dispatch the same role with the gaps the gate
   printed, at most twice. **Malformed review file:** once.
+- **A `deliver` gap in `output/test-report.md`** (not green, or no passing test for a target) is not
+  the `docs` role's to fix. If blocked work causes it, log the gate as red with that reason and
+  close the run. Otherwise the report is stale: run `verify.py` with every target not skipped, then
+  the gate again.
 - **Fix attempt 1, `builder`:** the failing input, which is `output/test-report.md`, or the review
   file with **every** open High and Medium ID in one brief. Low findings are reported, not
   fixed.

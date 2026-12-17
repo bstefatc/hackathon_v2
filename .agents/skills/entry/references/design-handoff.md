@@ -10,8 +10,9 @@ the reviewer reports the guess as drift.
 ## No screens touched
 
 If no target changes what a user sees, the whole file is `# UX` and a line that starts
-`No UI changes`, followed by the reason: `No UI changes: US-4.2 only changes an API check.` Do
-not narrow it ("No UI changes to the shell"): the gate then expects screens.
+`No UI changes`, followed by a reason that opens with the target ID:
+`No UI changes: US-4.2 only changes an API check.` The gate reads "to", "in", "on", "except" and
+similar words right after the phrase as narrowing it, and then expects screens.
 
 ## Principles
 

@@ -99,9 +99,9 @@ code; if the test contradicts the spec, report `BLOCKED` and name both.
   if it broke; a project-conventions invariant broken; an authorization hole; data loss or
   corruption; a crash; an existing test weakened, retagged or deleted without the plan's
   authorization.
-- **Medium:** specified behaviour wrong in an edge case; an error or validation that differs from
-  the spec; a screen whose layout differs from `ux.md` (regions, their order, a missing
-  component or state).
+- **Medium:** specified behaviour wrong in an edge case; an edge case or error state named in the
+  spec with no test; an error or validation that differs from the spec; a screen whose layout
+  differs from `ux.md` (regions, their order, a missing component or state).
 - **Low:** copy, spacing or other visual detail that differs from `ux.md`; code or test quality.
 
 Every finding has a basis: the line of the spec, story, convention or decision it breaks.

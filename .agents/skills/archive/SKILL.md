@@ -14,10 +14,11 @@ no undo, so the user decides after seeing what moves. Run everything from the re
    `output/` exists, say there is nothing to archive and stop. `run-*/` folders are older archives
    in the root, which the script also files under `runs/`.
 2. **Show the plan.** Tell the user:
-   - which of `app/`, `output/` and `run-*/` exist and will move, each in full, with its installed
-     packages and local database;
-   - the destination, `runs/run-<timestamp>/`, with the time you just read. The script takes
+   - which of `app/` and `output/` exist and will move, each in full, with the installed packages and
+     local database;
+   - their destination, `runs/run-<timestamp>/`, with the time you just read. The script takes
      its own timestamp when it runs, so the last digits will differ;
+   - any `run-*/` folder you found: it moves to `runs/` under its own name;
    - that `runs/` is ignored by git: tracked files will show as deleted, and uncommitted changes,
      which you list, will exist only in the snapshot;
    - that an empty `output/` is created, so the traceability ledger and the decisions log start over.
@@ -28,4 +29,5 @@ no undo, so the user decides after seeing what moves. Run everything from the re
 5. **Report** the path it printed, and how to restore: move each directory back from it, after removing
    the new empty `output/`.
 
-Done when the printed destination exists and holds each directory from step 2.
+Done when the printed destination exists and holds `app/` and `output/`, whichever step 1 found, and
+no `run-*/` folder is left in the root.
