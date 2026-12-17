@@ -38,15 +38,15 @@ class ConfigFiles(unittest.TestCase):
             self.ws.write("node_modules/{}/package.json".format(package), {"type": "module", "exports": "./index.js"})
             self.ws.write("node_modules/{}/index.js".format(package), code)
 
-    def load(self, rel, **variables):
-        """The config the file exports when the variables are set, and QA_BASE_URL and E2E_API_URL are not."""
+    def load(self, rel, show="config", **variables):
+        """`show`, a JavaScript expression over the file's `config`, with only the given variables of the two set."""
         with open(os.path.join(REPO, rel), encoding="utf-8") as fh:
             code = re.sub(r"(\w+): string(?=[,)])", r"\1", fh.read())  # Node 20 cannot read type annotations
         self.ws.write("config.mjs", code)
         env = {k: v for k, v in os.environ.items() if k not in ("QA_BASE_URL", "E2E_API_URL")}
-        show = ("globalThis.__dirname = process.cwd(); "
-                "console.log(JSON.stringify((await import('./config.mjs')).default))")
-        proc = subprocess.run(["node", "--input-type=module", "-e", show], cwd=self.ws.root, env=dict(env, **variables),
+        script = ("globalThis.__dirname = process.cwd(); const config = (await import('./config.mjs')).default; "
+                  "console.log(JSON.stringify({}))".format(show))
+        proc = subprocess.run(["node", "--input-type=module", "-e", script], cwd=self.ws.root, env=dict(env, **variables),
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
@@ -55,6 +55,17 @@ class ConfigFiles(unittest.TestCase):
         self.assertEqual(self.load("playwright.config.ts")["use"]["baseURL"], "https://santa-hall.onrender.com/")
         self.assertEqual(self.load("playwright.config.ts", QA_BASE_URL="http://127.0.0.1:4321")["use"]["baseURL"],
                          "http://127.0.0.1:4321")
+
+    def test_every_spec_runs_once_and_the_ones_that_write_for_good_run_last(self):
+        specs = sorted(os.path.join(folder, name) for folder, _, names in os.walk(os.path.join(REPO, "app/tests/specs"))
+                       for name in names)
+        runs = self.load("playwright.config.ts", "config.projects.map((p) => {}.filter((file) => "
+                         "(!p.testMatch || p.testMatch.test(file)) && !p.testIgnore?.test(file)))".format(json.dumps(specs)))
+        order = [spec for project in runs for spec in project]
+        self.assertEqual(sorted(order), specs)
+        writes = [spec.endswith("-writes.spec.ts") for spec in order]
+        self.assertIn(True, writes)
+        self.assertEqual(writes, sorted(writes), "a spec that reads the seeded data runs after one that changes it")
 
     def test_the_dev_proxy_targets_port_8000_unless_e2e_api_url_is_set(self):
         default = self.load("app/frontend/vite.config.ts")["server"]

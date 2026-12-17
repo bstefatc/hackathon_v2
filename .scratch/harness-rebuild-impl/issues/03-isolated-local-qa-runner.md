@@ -4,13 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** resolved
+**Status:** claimed
 
 - [x] Root Playwright configuration reads `baseURL` from `QA_BASE_URL` and falls back to the deployed Render demo URL when unset, preserving existing read-only remote/CI behavior.
 - [x] Frontend dev server API proxy reads `E2E_API_URL` and falls back to local port `8000` so normal local frontend development remains completely unchanged.
 - [x] A standalone local QA runner script (exposed as `test:qa:local` in root package scripts and completely separate from the dev verification smoke DB) seeds a fresh temporary SQLite database, launches backend and frontend servers on free local ports with `E2E_API_URL` wired to the backend port, runs Playwright from repo root with `QA_BASE_URL` pointing to the frontend port and any pass-through arguments, and terminates both processes and deletes the temporary database on normal or failing exit.
 - [x] Automated CLI tests verify free-port startup, environment variable wiring, temporary database isolation (never modifying the working developer database), exit-code propagation, and clean teardown.
-- [x] Running `npm run test:qa:local` against the untouched Station Cards application executes cleanly without leaving orphaned server processes or modifying the existing local database.
+- [ ] Running `npm run test:qa:local` against the untouched Station Cards application executes cleanly without leaving orphaned server processes or modifying the existing local database.
 
 ## Comments
 

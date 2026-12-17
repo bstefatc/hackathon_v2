@@ -33,10 +33,18 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
 
-  /* Configure projects for major browsers */
+  /* Projects run in this order. All specs share one database, and many expect the seeded data, so a spec that changes
+     data for good is named *-writes.spec.ts and runs after the rest. Not a `dependencies` link: with one, running a
+     single writing spec would first run every other spec. */
   projects: [
     {
       name: 'chromium',
+      testIgnore: /-writes\.spec\.ts$/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'chromium-writes',
+      testMatch: /-writes\.spec\.ts$/,
       use: { ...devices['Desktop Chrome'] },
     },
 
