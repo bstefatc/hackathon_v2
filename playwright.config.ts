@@ -33,9 +33,10 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
 
-  /* Projects run in this order. All specs share one database, and many expect the seeded data, so a spec that changes
-     data for good is named *-writes.spec.ts and runs after the rest. Not a `dependencies` link: with one, running a
-     single writing spec would first run every other spec. */
+  /* With one worker, projects run in this order. All specs share one database, and many expect the seeded data, so
+     name a new file that changes data for good *-writes.spec.ts: it then runs after the rest.
+     ui/e5-station-languages.spec.ts changes data for good too, but only at stations of its own. Not a `dependencies`
+     link: with one, running a single writing spec would first run every other spec. */
   projects: [
     {
       name: 'chromium',
