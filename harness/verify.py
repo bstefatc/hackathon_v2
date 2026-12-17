@@ -1,26 +1,34 @@
-"""Run every app suite, map passing tests to REQ IDs, and overwrite output/test-report.md.
+"""Run every dev suite of the app, map passing tests to IDs, and overwrite output/test-report.md.
 
-Replaces the tester agent. Stdlib only, Python 3.9-safe (runs under the system python3).
+Stdlib only, Python 3.9-safe (runs under the system python3).
 
     python3 harness/verify.py                         # full run; exit 0 = green
-    python3 harness/verify.py --slice S1 --ids FR-ORG-01,FR-ORG-04
+    python3 harness/verify.py --slice S1 --ids US-1.1,US-1.2
+
+IDs are story or requirement IDs (harness/req_ids.py). Tests without one (untagged, or tagged with
+an older scheme) run and gate like any other; the report only counts them.
 
 Suites, in order:
-- pins: app/backend/.python-version holds the pinned Python, pyproject.toml pins every dependency
-  with `==` and has a uv.lock; package.json pins every dependency to an exact version and has a
-  package-lock.json (Constitution, Stack: "Pin every dependency version").
-- backend ruff (`uv run ruff check .`) and backend pytest (with harness/req_plugin.py).
-- frontend ESLint (`npm run lint`), frontend Vitest (JSON reporter), frontend production build.
+- pins: a Python version is pinned (app/backend/.python-version, or `requires-python = "==..."`),
+  pyproject.toml pins every dependency with `==`, package.json pins every dependency to an exact
+  version, and uv.lock and package-lock.json exist.
+- backend ruff (`uv run ruff check .`; skipped when pyproject.toml does not declare ruff) and
+  backend pytest (with harness/req_plugin.py).
+- frontend ESLint (`npm run lint`; skipped when package.json has no `lint` script), frontend Vitest
+  (JSON reporter), frontend production build.
 - design tokens: every token in output/spec/tokens.json is declared with its value in a :root rule
-  under app/frontend/src/ (harness/design_tokens.py; skipped while tokens.json does not exist).
-- smoke: seed a fresh SQLite file, start uvicorn on a free local port, call GET /api/health,
-  GET /api/roles and POST /api/session, check that app/frontend/dist/index.html exists.
+  under app/frontend/src/ (harness/design_tokens.py, which says when this is skipped).
+- smoke: seed a fresh SQLite file, start uvicorn on a free local port, call GET /api/health, check
+  that app/frontend/dist/index.html exists. When GET /api/roles answers 200, also POST /api/session
+  with the first role; when it answers 404, the app has no role picker and both are skipped.
 - e2e Playwright: against that same server, `npx playwright test` in app/frontend with
-  E2E_API_URL, E2E_WEB_PORT and E2E_SCREENS_DIR set (Constitution, Run contract); the screen
-  checks save their screenshots to output/screens/, which is emptied first. Then the server stops.
-Green = every suite passes and every --ids ID has at least one passing tagged test (pytest,
-Vitest or Playwright). Exit codes: 0 green, 1 red, 2 cannot run (bad arguments, no app/).
-Prints one status line; the details are in the report.
+  E2E_API_URL, E2E_WEB_PORT and E2E_SCREENS_DIR set; the screen checks save their screenshots to
+  output/screens/, which is emptied first. Skipped when app/frontend/ has no playwright.config.*.
+  Then the server stops.
+The standalone QA Playwright suite (playwright.config.ts at the repo root) is not run here.
+Green = every suite passes or is skipped, and every --ids ID has at least one passing tagged test
+(pytest, Vitest or Playwright). Exit codes: 0 green, 1 red, 2 cannot run (bad arguments, no app/).
+Prints one status line; the details, including why a suite was skipped, are in the report.
 """
 import argparse
 import glob
@@ -36,30 +44,20 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from req_ids import ID, ID_RE, id_key  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HARNESS = os.path.join(ROOT, "harness")
 BACKEND = os.path.join(ROOT, "app", "backend")
 FRONTEND = os.path.join(ROOT, "app", "frontend")
 REPORT = os.path.join(ROOT, "output", "test-report.md")
 SCREENS = os.path.join(ROOT, "output", "screens")
-PYTHON = "3.12"  # Constitution, Stack; harness/preflight.py checks the same version
-# A REQ ID is a functional (`FR-ORG-01`) or non-functional (`NFR-01`) requirement row of
-# docs/requirements.md (Constitution, Inputs).
-ID = r"(?:FR-[A-Z]{2,5}-\d{2}|NFR-\d{2})"
-ID_RE = re.compile(r"\b" + ID + r"\b")
-# The run's inputs (Constitution, Inputs), relative to INPUT_ROOT. HARNESS_INPUT overrides the root.
+# The run's inputs, relative to INPUT_ROOT. HARNESS_INPUT overrides the root.
 INPUT_ROOT = os.environ.get("HARNESS_INPUT", os.path.join(ROOT, "docs"))
 REQUIREMENT_FILES = ("requirements.md",)
 INPUT_PATHS = REQUIREMENT_FILES + ("prototype", "stories")  # prototype/ holds app/ and screens/; stories/ holds the epic stories
 PROTOTYPE = os.path.join(INPUT_ROOT, "prototype")
-
-
-def id_key(i):
-    """Sort REQ IDs: FR before NFR, then by area, then by number."""
-    parts = i.split("-")
-    return (parts[0] != "FR", parts[1] if len(parts) == 3 else "", int(parts[-1]))
-
-
 TIMEOUT = 900
 SMOKE_START_TIMEOUT = 60
 
@@ -80,28 +78,27 @@ def tail(text, lines=25):
     return "\n".join((text or "").strip().splitlines()[-lines:])
 
 
-def known_ids():
-    """IDs defined as table rows (`| FR-ORG-01 |`) in docs/requirements.md, plus the spec's `## ID` headings."""
-    ids = set()
-    for rel in REQUIREMENT_FILES:
-        path = os.path.join(INPUT_ROOT, rel)
-        if os.path.exists(path):
-            ids.update(re.findall(r"^\|\s*(" + ID + r")\s*\|", open(path, encoding="utf-8").read(), re.M))
+def spec_ids():
+    """IDs of the active working spec: the `## <ID>` headings of output/spec/requirements.md."""
     spec = os.path.join(ROOT, "output", "spec", "requirements.md")
-    if os.path.exists(spec):
-        ids.update(re.findall(r"^#+\s*(" + ID + r")\b", open(spec, encoding="utf-8").read(), re.M))
-    return ids
+    if not os.path.exists(spec):
+        return set()
+    return set(re.findall(r"^#+\s*(" + ID + r")\b", open(spec, encoding="utf-8").read(), re.M))
 
 
 def suite(name, status, tests=None, note=""):
     return {"name": name, "status": status, "tests": tests or [], "note": note}
 
 
+TOML_STRING = r"\"[^\"\n]*\"|'[^'\n]*'"
+TOML_ITEM = r"#[^\n]*|\{[^}]*\}|" + TOML_STRING  # a comment, an inline table or a string
+
+
 def array_items(text, key):
-    """Quoted strings of a TOML array `key = [ ... ]` (good enough for pyproject dependency lists)."""
+    """Strings of a TOML array `key = [ ... ]` (good enough for pyproject dependency lists)."""
     items = []
-    for m in re.finditer(r"^\s*%s\s*=\s*\[(.*?)\]" % re.escape(key), text, re.M | re.S):
-        items += re.findall(r"[\"']([^\"']+)[\"']", m.group(1))
+    for m in re.finditer(r"^\s*%s\s*=\s*\[((?:%s|[\s,])*)\]" % (re.escape(key), TOML_ITEM), text, re.M):
+        items += [i[1:-1] for i in re.findall(TOML_ITEM, m.group(1)) if i[0] in "\"'"]
     return items
 
 
@@ -110,69 +107,78 @@ def toml_table(text, name):
     return m.group(1) if m else ""
 
 
+def backend_dependencies(text):
+    """Every requirement string of pyproject.toml: runtime, extras, dependency groups and uv dev dependencies."""
+    deps = array_items(toml_table(text, "project"), "dependencies")
+    for name in ("project.optional-dependencies", "dependency-groups"):
+        table = toml_table(text, name)
+        for group in re.findall(r"^\s*([\w.-]+)\s*=\s*\[", table, re.M):
+            deps += array_items(table, group)
+    return deps + array_items(toml_table(text, "tool.uv"), "dev-dependencies")
+
+
+def pinned(requirement):
+    """True for `name==1.2.3`, with or without extras and an environment marker; False for ranges and `==1.*`."""
+    return bool(re.search(r"==\s*[\w.+!-]+$", requirement.split(";")[0].strip()))
+
+
+def read_pyproject():
+    path = os.path.join(BACKEND, "pyproject.toml")
+    return open(path, encoding="utf-8").read() if os.path.exists(path) else None
+
+
+def read_package():
+    path = os.path.join(FRONTEND, "package.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+
+
 def run_pins():
-    name = "pins"
     problems = []
-    pv = os.path.join(BACKEND, ".python-version")
-    if not os.path.exists(pv):
-        problems.append("app/backend/.python-version missing (must hold {})".format(PYTHON))
-    elif not open(pv).read().strip().startswith(PYTHON):
-        problems.append("app/backend/.python-version is {!r}, not {}".format(open(pv).read().strip(), PYTHON))
-    pp = os.path.join(BACKEND, "pyproject.toml")
-    if not os.path.exists(pp):
+    text = read_pyproject()
+    if text is None:
         problems.append("app/backend/pyproject.toml missing")
     else:
-        text = open(pp, encoding="utf-8").read()
-        project = toml_table(text, "project")
-        rp = re.search(r"^requires-python\s*=\s*[\"']([^\"']+)", project, re.M)
-        if not rp or not rp.group(1).replace(" ", "").startswith("=={}".format(PYTHON)):
-            problems.append("requires-python must be \"=={}.*\", found {!r}".format(PYTHON, rp.group(1) if rp else None))
-        groups = toml_table(text, "dependency-groups")
-        deps = array_items(project, "dependencies")
-        for group in re.findall(r"^\s*([\w-]+)\s*=\s*\[", groups, re.M):
-            deps += array_items(groups, group)
-        deps += array_items(toml_table(text, "tool.uv"), "dev-dependencies")
-        loose = [d for d in deps if "==" not in d]
+        pv = os.path.join(BACKEND, ".python-version")
+        version = open(pv).read().strip() if os.path.exists(pv) else ""
+        if not (re.search(r"\d+\.\d+", version)
+                or re.search(r"^requires-python\s*=\s*[\"']\s*==", toml_table(text, "project"), re.M)):
+            problems.append("no pinned Python version: app/backend/.python-version holds none and "
+                            "requires-python in pyproject.toml is not an == version")
+        loose = [d for d in backend_dependencies(text) if not pinned(d)]
         if loose:
             problems.append("backend dependencies not pinned with ==: " + ", ".join(loose))
-        if not any(re.match(r"ruff\b", d) for d in deps):
-            problems.append("ruff is not a pinned backend dev dependency")
         if not os.path.exists(os.path.join(BACKEND, "uv.lock")):
             problems.append("app/backend/uv.lock missing")
-    pj = os.path.join(FRONTEND, "package.json")
-    if not os.path.exists(pj):
+    pkg = read_package()
+    if pkg is None:
         problems.append("app/frontend/package.json missing")
     else:
-        pkg = json.load(open(pj, encoding="utf-8"))
         loose = ["{}@{}".format(k, v) for sect in ("dependencies", "devDependencies")
                  for k, v in (pkg.get(sect) or {}).items() if not re.fullmatch(r"\d+\.\d+\.\d+(-[\w.]+)?", v)]
         if loose:
             problems.append("frontend dependencies not pinned to an exact version: " + ", ".join(loose))
-        scripts = pkg.get("scripts") or {}
-        for script in ("lint", "build"):
-            if script not in scripts:
-                problems.append("package.json has no `{}` script".format(script))
-        dev = pkg.get("devDependencies") or {}
-        for tool in ("eslint", "@playwright/test"):
-            if tool not in dev:
-                problems.append("{} is not a frontend devDependency".format(tool))
         if not os.path.exists(os.path.join(FRONTEND, "package-lock.json")):
             problems.append("app/frontend/package-lock.json missing")
-    return suite(name, "failed" if problems else "passed", note="\n".join(problems))
+    return suite("pins", "failed" if problems else "passed", note="\n".join(problems))
 
 
 def run_ruff():
     name = "backend ruff"
     if not os.path.isdir(BACKEND):
         return suite(name, "missing", note="app/backend/ not found")
+    if not any(re.match(r"ruff(?![\w.-])", d, re.I) for d in backend_dependencies(read_pyproject() or "")):
+        return suite(name, "skipped", note="app/backend/pyproject.toml does not declare ruff")
     code, text = run(["uv", "run", "ruff", "check", "."], BACKEND)
     return suite(name, "passed" if code == 0 else "failed",
                  note="" if code == 0 else "uv run ruff check . exit {}:\n{}".format(code, tail(text, 40)))
 
 
 def run_eslint():
+    name = "frontend ESLint"
+    if "lint" not in ((read_package() or {}).get("scripts") or {}):
+        return suite(name, "skipped", note="app/frontend/package.json has no `lint` script")
     code, text = run(["npm", "run", "lint"], FRONTEND)
-    return suite("frontend ESLint", "passed" if code == 0 else "failed",
+    return suite(name, "passed" if code == 0 else "failed",
                  note="" if code == 0 else "npm run lint exit {}:\n{}".format(code, tail(text, 40)))
 
 
@@ -269,16 +275,20 @@ def free_port():
 
 
 def smoke_steps(base):
-    """Yield (step, ok, detail) against a running server; stop at the first failure."""
+    """Yield (step, result, detail) against a running server, result being ok, FAIL or skip; stop at the first FAIL."""
     status, _ = http("GET", base + "/api/health")
-    yield "GET /api/health", status == 200, "status {}".format(status)
+    yield "GET /api/health", "ok" if status == 200 else "FAIL", "status {}".format(status)
     status, roles = http("GET", base + "/api/roles")
+    if status == 404:
+        yield "GET /api/roles, POST /api/session", "skip", "GET /api/roles answered 404: the app has no role picker"
+        return
     ok = status == 200 and isinstance(roles, list) and bool(roles) and isinstance(roles[0], dict) and "id" in roles[0]
-    yield "GET /api/roles", ok, "status {}, {}".format(
+    yield "GET /api/roles", "ok" if ok else "FAIL", "status {}, {}".format(
         status, "{} roles".format(len(roles)) if isinstance(roles, list) else "not a JSON list")
     status, session = http("POST", base + "/api/session", {"role_id": roles[0]["id"]})
-    yield "POST /api/session", status == 200 and isinstance(session, dict) and bool(session.get("token")), \
-        "status {}, {}".format(status, "token present" if isinstance(session, dict) and session.get("token") else "no token")
+    token = isinstance(session, dict) and bool(session.get("token"))
+    yield "POST /api/session", "ok" if status == 200 and token else "FAIL", "status {}, {}".format(
+        status, "token present" if token else "no token")
 
 
 def playwright_tests(report):
@@ -311,11 +321,13 @@ def playwright_tests(report):
     return tests
 
 
+def e2e_configured():
+    return bool(glob.glob(os.path.join(FRONTEND, "playwright.config.*")))
+
+
 def run_e2e(tmp, base):
     """Playwright screen checks against the running API; screenshots go to output/screens/."""
     name = "e2e Playwright"
-    if not any(os.path.exists(os.path.join(FRONTEND, f)) for f in ("playwright.config.ts", "playwright.config.js")):
-        return suite(name, "failed", note="app/frontend/playwright.config.ts not found (Constitution, Run contract)")
     os.makedirs(SCREENS, exist_ok=True)
     for old in glob.glob(os.path.join(SCREENS, "*.png")):
         os.remove(old)
@@ -345,27 +357,29 @@ def run_e2e(tmp, base):
 def run_server_suites(tmp):
     """Seed a fresh database, start one API server, run the smoke steps and then Playwright against it."""
     name = "smoke"
-    e2e_skipped = suite("e2e Playwright", "failed", note="not run: the smoke check failed")
+    if e2e_configured():
+        e2e = suite("e2e Playwright", "failed", note="not run: the smoke check failed")
+    else:
+        e2e = suite("e2e Playwright", "skipped", note="app/frontend/ has no playwright.config.*")
     if not os.path.isdir(BACKEND):
-        return [suite(name, "missing", note="app/backend/ not found"), e2e_skipped]
+        return [suite(name, "missing", note="app/backend/ not found"), e2e]
     env = dict(os.environ, APP_DB_PATH=os.path.join(tmp, "smoke.db"))
     lines = []
     code, text = run(["uv", "run", "python", "-m", "server.seed"], BACKEND, env)
     lines.append("{} uv run python -m server.seed: exit {}".format("ok  " if code == 0 else "FAIL", code))
     if code != 0:
-        return [suite(name, "failed", note="\n".join(lines) + "\n" + tail(text)), e2e_skipped]
+        return [suite(name, "failed", note="\n".join(lines) + "\n" + tail(text)), e2e]
     port = free_port()
     base = "http://127.0.0.1:{}".format(port)
     log_path = os.path.join(tmp, "uvicorn.log")
     dist = os.path.join(FRONTEND, "dist", "index.html")
-    e2e = e2e_skipped
     with open(log_path, "w") as log:
         try:
             proc = subprocess.Popen(["uv", "run", "uvicorn", "server.main:app", "--host", "127.0.0.1",
                                      "--port", str(port), "--workers", "1"],
                                     cwd=BACKEND, env=env, stdout=log, stderr=subprocess.STDOUT)
         except FileNotFoundError as exc:
-            return [suite(name, "failed", note=str(exc)), e2e_skipped]
+            return [suite(name, "failed", note=str(exc)), e2e]
         try:
             deadline = time.time() + SMOKE_START_TIMEOUT
             while time.time() < deadline and proc.poll() is None and http("GET", base + "/api/health")[0] == 0:
@@ -374,13 +388,13 @@ def run_server_suites(tmp):
                 lines.append("FAIL uvicorn server.main:app did not answer within {}s".format(SMOKE_START_TIMEOUT))
             else:
                 lines.append("ok   uvicorn server.main:app started on port {}".format(port))
-                for step, ok, detail in smoke_steps(base):
-                    lines.append("{} {}: {}".format("ok  " if ok else "FAIL", step, detail))
-                    if not ok:
+                for step, result, detail in smoke_steps(base):
+                    lines.append("{:<4} {}: {}".format(result, step, detail))
+                    if result == "FAIL":
                         break
             lines.append("{} app/frontend/dist/index.html {}".format(
                 "ok  " if os.path.exists(dist) else "FAIL", "exists" if os.path.exists(dist) else "missing"))
-            if not any(l.startswith("FAIL") for l in lines):
+            if e2e_configured() and not any(l.startswith("FAIL") for l in lines):
                 e2e = run_e2e(tmp, base)
         except (KeyError, IndexError, TypeError) as exc:
             lines.append("FAIL unexpected response shape: {!r}".format(exc))
@@ -394,7 +408,9 @@ def run_server_suites(tmp):
     failed = any(l.startswith("FAIL") for l in lines)
     if failed:
         lines += ["", "uvicorn log (tail):", tail(open(log_path).read())]
-    return [suite(name, "failed" if failed else "passed", note="\n".join(lines) if failed else ""), e2e]
+    smoke = suite(name, "failed" if failed else "passed", note="\n".join(lines) if failed else "")
+    smoke["skips"] = [l[len("skip"):].strip() for l in lines if l.startswith("skip")]
+    return [smoke, e2e]
 
 
 def frontend_suites(tmp):
@@ -430,7 +446,7 @@ def coverage(suites):
     return cov
 
 
-def write_report(suites, cov, ids, required, missing_required, green, args):
+def write_report(suites, cov, active, required, missing_required, green, args):
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lines = ["# Test report", "",
              "status: **{}**".format("green" if green else "red"),
@@ -449,25 +465,30 @@ def write_report(suites, cov, ids, required, missing_required, green, args):
 
     lines += ["", "## Failures", ""]
     fails = [(s, t) for s in suites for t in s["tests"] if t["outcome"] == "failed"]
-    notes = [s for s in suites if s["note"]]
+    notes = [s for s in suites if s["note"] and s["status"] != "skipped"]
     if not fails and not notes:
         lines.append("None.")
     for s in notes:
         lines += ["### {} ({})".format(s["name"], s["status"]), "", "```text", s["note"], "```", ""]
     for s, t in fails:
         lines += ["### {}".format(t["id"]), "",
-                  "suite: {} | IDs: {}".format(s["name"], ", ".join(t["reqs"]) or "untagged"), "",
+                  "suite: {} | IDs: {}".format(s["name"], ", ".join(t["reqs"]) or "legacy/untagged"), "",
                   "```text", tail(t["message"], 30) or "(no message)", "```", ""]
 
-    lines += ["", "## Coverage by REQ ID (passing tagged tests)", "",
+    skips = [(s["name"], s["note"]) for s in suites if s["status"] == "skipped"]
+    skips += [(s["name"], step) for s in suites for step in s.get("skips", [])]
+    lines += ["", "## Skipped", ""]
+    lines += ["- {}: {}".format(name, why) for name, why in skips] or ["None."]
+
+    lines += ["", "## Coverage by ID (passing tagged tests)", "",
               "| ID | pytest | Vitest | Playwright | Failing | Test files |", "| --- | ---: | ---: | ---: | ---: | --- |"]
-    for rid in sorted(ids | set(cov), key=id_key):
+    for rid in sorted(active, key=id_key):
         c = cov.get(rid, {"passed": {}, "failed": 0, "files": set()})
         lines.append("| {} | {} | {} | {} | {} | {} |".format(
             rid, c["passed"].get("backend pytest", 0), c["passed"].get("frontend Vitest", 0),
             c["passed"].get("e2e Playwright", 0), c["failed"], ", ".join(sorted(c["files"])) or "**none**"))
-    untagged = sum(1 for s in suites for t in s["tests"] if not t["reqs"] and t["outcome"] != "failed")
-    lines += ["", "Untagged tests: {}.".format(untagged)]
+    untagged = sum(1 for s in suites for t in s["tests"] if not t["reqs"] and t["outcome"] == "passed")
+    lines += ["", "Legacy/untagged passing tests: {}".format(untagged)]
     shots = [f for s in suites for f in s.get("screens", [])]
     lines += ["", "## Screens", "",
               "Saved by the Playwright screen checks to `output/screens/` (the reviewer compares them with "
@@ -481,13 +502,14 @@ def write_report(suites, cov, ids, required, missing_required, green, args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slice", help="slice name, recorded in the report")
-    ap.add_argument("--ids", default="", help="comma-separated REQ IDs that must each have a passing test")
+    ap.add_argument("--ids", default="", help="comma-separated story or requirement IDs that must each have a passing test")
     args = ap.parse_args()
-    required = sorted({i.strip() for i in args.ids.split(",") if i.strip()})
-    bad = [i for i in required if not ID_RE.fullmatch(i)]
+    required = {i.strip() for i in args.ids.split(",") if i.strip()}
+    bad = sorted(i for i in required if not ID_RE.fullmatch(i))
     if bad:
         print("verify: ERROR | bad IDs: {}".format(", ".join(bad)))
         return 2
+    required = sorted(required, key=id_key)
     if not os.path.isdir(os.path.join(ROOT, "app")):
         print("verify: ERROR | app/ not found")
         return 2
@@ -499,15 +521,15 @@ def main():
     cov = coverage(suites)
     missing_required = [i for i in required if not cov.get(i, {}).get("passed")]
     green = all(s["status"] in ("passed", "skipped") for s in suites) and not missing_required
-    write_report(suites, cov, known_ids(), required, missing_required, green, args)
+    active = set(required) | set(cov) | spec_ids()
+    write_report(suites, cov, active, required, missing_required, green, args)
 
     parts = []
     for s in suites:
         c = counts(s)
         parts.append("{} {}/{}".format(s["name"], c["passed"], c["passed"] + c["failed"])
                      if s["tests"] else "{} {}".format(s["name"], s["status"]))
-    ids = known_ids()
-    parts.append("IDs covered {}/{}".format(sum(1 for i in ids if cov.get(i, {}).get("passed")), len(ids)))
+    parts.append("IDs covered {}/{}".format(sum(1 for i in active if cov.get(i, {}).get("passed")), len(active)))
     if required:
         parts.append("required missing: {}".format(", ".join(missing_required) or "none"))
     print("verify: {} | {} | output/test-report.md".format("GREEN" if green else "RED", " | ".join(parts)))

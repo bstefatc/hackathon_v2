@@ -7,10 +7,14 @@ Stdlib only, Python 3.9-safe (runs under the system python3).
 
 The tokens are the CSS custom properties declared in the `:root` rules of `docs/prototype/app/index.html`.
 Where the prototype declares a property twice, the later rule wins, as it does in the browser.
-`extract` runs at the start of the spec step; the skeleton slice copies `tokens.css` verbatim into
-`app/frontend/src/styles/tokens.css`; `harness/verify.py` runs `check` as its "design tokens" suite.
+`extract` runs at the start of the spec step; the first slice of a new app copies `tokens.css` verbatim
+into `app/frontend/src/styles/tokens.css`; `harness/verify.py` runs `check` as its "design tokens" suite.
 
-Exit codes: 0 done / every token present, 1 check found gaps, 2 cannot run. Prints one status line.
+Both commands are skipped, with exit 0, when there is no prototype, and when an app exists that has its
+own theme: neither `output/spec/tokens.json` nor `app/frontend/src/styles/tokens.css` is there. Once
+`tokens.json` exists, `check` enforces it.
+
+Exit codes: 0 done / every token present / skipped, 1 check found gaps, 2 cannot run. Prints one status line.
 """
 import glob
 import json
@@ -26,7 +30,9 @@ PROTOTYPE = os.path.join(PROTOTYPE_DIR, "app", "index.html")
 SPEC_DIR = os.path.join(ROOT, "output", "spec")
 TOKENS_JSON = os.path.join(SPEC_DIR, "tokens.json")
 TOKENS_CSS = os.path.join(SPEC_DIR, "tokens.css")
-APP_SRC = os.path.join(ROOT, "app", "frontend", "src")
+APP = os.path.join(ROOT, "app")
+APP_SRC = os.path.join(APP, "frontend", "src")
+APP_TOKENS_CSS = os.path.join(APP_SRC, "styles", "tokens.css")
 ROOT_RULE = re.compile(r":root\s*\{([^}]*)\}")
 DECL = re.compile(r"(--[A-Za-z0-9_-]+)\s*:\s*([^;}]*)")
 
@@ -47,9 +53,20 @@ def css_declarations(text):
     return out
 
 
-def prototype_tokens():
+def app_has_files():
+    return any(not f.startswith(".") for _, _, files in os.walk(APP) for f in files)
+
+
+def skip_reason():
+    """Why tokens don't apply to this repository, or None when they do."""
     if not os.path.exists(PROTOTYPE):
-        return None
+        return "no prototype ({} not found)".format(os.path.relpath(PROTOTYPE, ROOT))
+    if app_has_files() and not os.path.exists(TOKENS_JSON) and not os.path.exists(APP_TOKENS_CSS):
+        return "app/ has its own theme and has not adopted the prototype's tokens"
+    return None
+
+
+def prototype_tokens():
     tokens = {}
     for name, value in css_declarations(open(PROTOTYPE, encoding="utf-8").read()):
         tokens[name] = value  # a later :root rule overrides an earlier one
@@ -57,10 +74,11 @@ def prototype_tokens():
 
 
 def cmd_extract():
+    reason = skip_reason()
+    if reason:
+        print("design_tokens: SKIPPED | " + reason)
+        return 0
     tokens = prototype_tokens()
-    if tokens is None:
-        print("design_tokens: cannot run: {} not found".format(PROTOTYPE))
-        return 2
     if not tokens:
         print("design_tokens: cannot run: no :root custom properties in {}".format(PROTOTYPE))
         return 2
@@ -81,7 +99,10 @@ def cmd_extract():
 
 
 def check():
-    """Return (status, lines): status is passed, failed or skipped (no tokens.json yet)."""
+    """Return (status, lines): status is passed, failed or skipped."""
+    reason = skip_reason()
+    if reason:
+        return "skipped", [reason]
     if not os.path.exists(TOKENS_JSON):
         return "skipped", ["output/spec/tokens.json not found: run `python3 harness/design_tokens.py extract`"]
     tokens = json.load(open(TOKENS_JSON, encoding="utf-8"))["tokens"]
@@ -98,7 +119,7 @@ def check():
     if missing:
         lines.append("not declared in a :root rule under app/frontend/src/: " + ", ".join(missing))
     lines += wrong
-    lines.append("copy output/spec/tokens.css verbatim to app/frontend/src/styles/tokens.css (Constitution, Run contract)")
+    lines.append("copy output/spec/tokens.css verbatim to app/frontend/src/styles/tokens.css")
     return "failed", lines
 
 

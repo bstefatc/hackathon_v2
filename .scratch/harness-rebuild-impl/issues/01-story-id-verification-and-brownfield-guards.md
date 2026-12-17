@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] One shared ID matcher and numeric sorter supports Story IDs (`US-X.Y` sorted by epic and story), functional requirement IDs (`FR-*`), and non-functional requirement IDs (`NFR-*`) without crashing on dotted story numbers.
 - [ ] The pytest requirement plugin filters marker arguments through the shared ID matcher so legacy `R1-*`/`SG-*` markers never leak into active test-report tables, while every legacy backend and frontend dev test still executes and fails the run if broken.

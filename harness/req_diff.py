@@ -29,7 +29,8 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from verify import ID, ID_RE, INPUT_PATHS, INPUT_ROOT, REQUIREMENT_FILES, id_key  # noqa: E402  (one place names the inputs)
+from req_ids import ID, ID_RE, id_key  # noqa: E402
+from verify import INPUT_PATHS, INPUT_ROOT, REQUIREMENT_FILES  # noqa: E402  (one place names the inputs)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT = os.path.join(ROOT, "output")
