@@ -2,7 +2,7 @@
 
 Each Workspace is a temp directory with a copy of harness/*.py and, on request, a minimal app that
 honours the run contract. The scripts run as subprocesses, so the tests see what an agent sees: exit
-code, stdout and written files. Real python, npm, npx and pytest run; what stands in is the world
+code, stdout, stderr and written files. Real python, npm, npx and pytest run; what stands in is the world
 outside the harness: `uv` (a shim that hands pytest to the real uv), the API server (stdlib HTTP)
 and the `vitest` and `playwright` binaries, which write the JSON those tools' reporters write.
 """
@@ -101,10 +101,10 @@ dev = [{dev}]
 
 class Result:
     def __init__(self, proc):
-        self.code, self.out = proc.returncode, proc.stdout
+        self.code, self.out, self.err = proc.returncode, proc.stdout, proc.stderr
 
     def __repr__(self):
-        return "exit {}\n{}".format(self.code, self.out)
+        return "exit {}\n{}{}".format(self.code, self.out, self.err)
 
 
 class Workspace:
@@ -139,12 +139,14 @@ class Workspace:
     def remove(self, rel):
         os.remove(self.path(rel))
 
-    def run(self, script, *args):
-        """Run harness/<script> the way an agent does, from the repo root."""
+    def run(self, script, *args, env=None):
+        """Run harness/<script> the way an agent does, from the repo root; env adds or replaces variables."""
+        extra = env or {}
         env = {k: v for k, v in os.environ.items() if not k.startswith(("HARNESS_", "REQ_PLUGIN", "PYTEST_"))}
         env["PATH"] = self.path("bin") + os.pathsep + env["PATH"]
+        env.update(extra)
         return Result(subprocess.run([sys.executable, "harness/" + script] + list(args), cwd=self.root, env=env,
-                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=300))
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=300))
 
     # --- the app fixture -------------------------------------------------------------------
 

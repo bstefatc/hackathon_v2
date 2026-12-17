@@ -53,10 +53,8 @@ BACKEND = os.path.join(ROOT, "app", "backend")
 FRONTEND = os.path.join(ROOT, "app", "frontend")
 REPORT = os.path.join(ROOT, "output", "test-report.md")
 SCREENS = os.path.join(ROOT, "output", "screens")
-# The run's inputs, relative to INPUT_ROOT. HARNESS_INPUT overrides the root.
+# Where the run's inputs are; HARNESS_INPUT overrides it.
 INPUT_ROOT = os.environ.get("HARNESS_INPUT", os.path.join(ROOT, "docs"))
-REQUIREMENT_FILES = ("requirements.md",)
-INPUT_PATHS = REQUIREMENT_FILES + ("prototype", "stories")  # prototype/ holds app/ and screens/; stories/ holds the epic stories
 PROTOTYPE = os.path.join(INPUT_ROOT, "prototype")
 TIMEOUT = 900
 SMOKE_START_TIMEOUT = 60

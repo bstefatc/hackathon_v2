@@ -1,8 +1,16 @@
 """Check the toolchain and ports before a run starts.
 
-Stdlib only, Python 3.9-safe (runs under the system python3). Called by /entry's init step:
-prints the environment as Markdown on stdout (the orchestrator saves it as output/logs/env.md,
-which agents read instead of probing), problems on stderr. Exit 1 on a hard failure.
+Stdlib only, Python 3.9-safe (runs under the system python3).
+
+    python3 harness/preflight.py
+
+It checks what the app and its tests need: uv, Node 20+, npm and lsof on PATH, Python 3.12 for uv,
+Playwright Chromium, and that the default ports are free. The environment goes to stdout as Markdown
+(/entry saves it as output/logs/env.md, which agents read instead of probing), problems to stderr.
+A missing Python or Chromium can be downloaded when it is needed, so it is a warning; anything else
+is a failure.
+
+Exit codes: 0 ready (warnings included), 1 something is missing, too old or in the way.
 The `Started:` line it prints is the run's start time, which harness/budget.py reads at close.
 """
 import glob
@@ -14,8 +22,7 @@ import subprocess
 import sys
 import time
 
-TESTED_CLAUDE = "2.1.283"
-PYTHON = "3.12"        # the app's pinned Python (Constitution, Stack); app/backend/.python-version holds it
+PYTHON = "3.12"        # app/backend/.python-version pins the same
 PORTS = (8000, 5173)   # API and Vite dev server
 
 
@@ -43,7 +50,7 @@ def port_busy(port):
 def main():
     errors, warnings, rows = [], [], []
 
-    for tool in ("claude", "uv", "node", "npm", "lsof"):
+    for tool in ("uv", "node", "npm", "lsof"):
         path = shutil.which(tool)
         if not path:
             errors.append("`{}` not found on PATH".format(tool))
@@ -54,9 +61,7 @@ def main():
         if tool == "node":
             m = re.search(r"v(\d+)", ver)
             if not m or int(m.group(1)) < 20:
-                errors.append("Node {} found; Node 20+ is required (tested: 24 LTS)".format(ver or "?"))
-        if tool == "claude" and TESTED_CLAUDE not in ver:
-            warnings.append("Claude Code {} found; the harness was tested on {}".format(ver or "?", TESTED_CLAUDE))
+                errors.append("Node {} found; Node 20+ is required".format(ver or "?"))
 
     if shutil.which("uv"):
         py = version(["uv", "python", "find", PYTHON])
@@ -73,8 +78,8 @@ def main():
     if chromium:
         rows.append(("Playwright Chromium", ", ".join(os.path.basename(c) for c in chromium), browsers))
     else:
-        warnings.append("no Playwright Chromium in {}; the skeleton slice runs "
-                        "`npx playwright install chromium` (needs network)".format(browsers))
+        warnings.append("no Playwright Chromium in {}; before any browser test, "
+                        "run `npx playwright install chromium` (needs network)".format(browsers))
         rows.append(("Playwright Chromium", "not installed yet", browsers))
 
     for port in PORTS:

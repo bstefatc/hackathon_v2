@@ -4,7 +4,7 @@
 
 **Blocked by:** 01: Story-ID verification runner, brownfield guards, and CLI contract tests
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] Legacy requirement-diffing and all `--change` flags and greenfield first-slice `"skeleton"` requirements are removed from the phase-gates runner.
 - [ ] Phase gates (`spec`, `plan`, `deliver`) accept `--ids` and automatically fall back to the per-run active targets list when `--ids` is omitted.
