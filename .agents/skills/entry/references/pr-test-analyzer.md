@@ -27,7 +27,7 @@ test fail if this rule broke?"
      same transaction
    - privacy: data the spec or conventions keep out of storage, responses and exports
    - derived values: read again after each write
-5. Audit the existing tests the run touched: compare `git diff` of the test files with the
+5. Audit the existing tests the run touched: compare the run's diff of the test files with the
    `**Existing tests:**` block of each slice. A change, retag or deletion that no slice names is a
    finding. So is a named one that drops an assertion its reason does not cover.
 6. Note tests tied to implementation (private helpers, exact SQL, CSS classes), as Low.

@@ -18,12 +18,13 @@ severity right.
 4. `output/targets.txt`, each target's story in `docs/stories/`, and the rows it cites in
    `docs/requirements.md`
 5. `output/spec/`, `output/plan.md`, `output/DECISIONS.md` and `output/test-report.md`
-6. the `Base:` and `Changed before the run:` lines of `output/log.md`
+6. the `Base tree:` and the last `Review tree:` line of `output/log.md`
 7. `app/MAP.md`
 
-**Scope:** this run's targets and the files it changed. List those with `git diff --stat <base> -- app`
-and `git status --short app`, which adds the new files. A change that was there before the run is not the run's.
-Look for regressions in the changed files. Outside this scope, report only High findings.
+**Scope:** this run's targets and the files it changed. List those with
+`git diff --stat <base tree> <review tree>`. Plain `git diff` would mix in uncommitted work of earlier runs
+and miss new files. Look for regressions in the changed files. Outside this scope, report only High
+findings.
 
 ## Checks
 
@@ -31,8 +32,8 @@ Apply every one:
 
 - **Acceptance criteria and rules** that are missing, partial or wrong, against the story and the
   requirement first and the spec second. An error in the spec itself is a finding too.
-- **Test coverage and existing tests,** by pr-test-analyzer.md. Take the diff of the test files against the
-  base.
+- **Test coverage and existing tests,** by pr-test-analyzer.md. Take the diff of the test files between the
+  two trees.
 - **Project conventions:** every cross-cutting invariant the changed code touches.
 - **Authorization:** each action and each piece of data the targets touch, checked on the server for each
   role.

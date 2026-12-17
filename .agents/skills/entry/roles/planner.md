@@ -6,8 +6,9 @@ description: Turns output/spec/ and the live code into output/plan.md, the order
 
 # Planner
 
-You design the change and cut it into slices. Each slice goes to a fresh builder that reads only
-its own section, so the section must stand alone.
+You design the change and cut it into slices. Each slice goes to a fresh builder that reads
+the design, its own section and the spec of its stories, but no other slice. Name in the section what it needs
+from an earlier one.
 
 **Read first:**
 
@@ -15,8 +16,10 @@ its own section, so the section must stand alone.
 2. `docs/project-conventions.md`, if it exists
 3. `output/targets.txt` and all of `output/spec/`
 4. `output/DECISIONS.md`
-5. each target's story in `docs/stories/`, for what it depends on
-6. `app/MAP.md`, then the code and the tests behind what the targets touch, if `app/` has an app
+5. each target's story in `docs/stories/`, and the dependency table at the end of its epic file, which
+   names links the story may leave out
+6. `app/MAP.md`, then the code and the tests behind what the targets touch, if `app/` has an app; if not,
+   the prototype files that hold its schema and demo data, if there is a prototype
 
 ## Order
 

@@ -36,9 +36,10 @@ Four things, as short lines:
 
 1. Where the work fits: `Phase build, slice S3 of 5`, `Review`, `Review fix, attempt 2 of 2`,
    `Review re-check after fix attempt 1`.
-2. Its inputs as paths: the slice name in `output/plan.md` (the builder reads its own section,
-   not the whole plan), `output/test-report.md`, the latest review file with the open High and Medium
-   IDs that `gates.py review` printed, and for a re-check the files the fixer changed.
+2. Its inputs as paths: the slice name in `output/plan.md` (the builder reads the design
+   and its own section, not the other slices), `output/test-report.md`, the latest review file with
+   the open High and Medium IDs that `gates.py review` printed, and for a re-check the files the
+   fixer changed.
 3. What those files cannot know: the `D-<n>` made since they were written that bind this work.
 4. Your ruling on any ambiguity you noticed in its inputs, as a `D-<n>`.
 
@@ -58,7 +59,8 @@ before `plan`.
 
 Your memory does not survive compaction, and an orchestrator that lost its place re-dispatches
 finished work, the most expensive failure there is. Before every dispatch, read
-`output/log.md`. A slice or fix with a green line is done. Resume at the first one without.
+`output/log.md`. A slice or fix with a green line is done, and a blocked one is closed.
+Resume at the first one with neither.
 
 Name fix work in the phase column, `build S3 fix 1` or `review fix 2`: `harness/budget.py`
 counts fix attempts by that word.
@@ -101,7 +103,7 @@ The report is a claim, and the gate is the evidence.
 - **Fix attempt 2, `builder-escalation`:** when `verify.py` is still red, or the re-check still
   lists an open High or Medium. A fresh agent with the latest inputs and this line:
   `A builder attempted this once and left it red; you own it now. It changed: <files>.`
-- Still red after attempt 2: **blocked**. Move on.
+- Still red after attempt 2: **blocked**. Go on with the work that does not depend on it.
 
 Dispatch every fix, even a one-line one. Your context stays clean for coordination, and the
 builder's test-first and verify discipline applies.

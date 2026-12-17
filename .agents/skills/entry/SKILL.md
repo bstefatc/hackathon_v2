@@ -60,9 +60,12 @@ Change nothing in this step. A request that fails a check ends here, with the re
    - Write the targets to `output/targets.txt`, one ID per line.
    - Write what preflight printed to stdout to `output/logs/env.md`, whole: `harness/budget.py` needs its
      `Started:` line.
-   - Start `output/log.md` with `# Log`, then `Base: <git rev-parse HEAD>`, then
-     `Changed before the run: <what git status --short app lists, or none>`. The reviewer
-     separates this run's changes by them.
+   - Start `output/log.md` with `# Log`, then `Base tree: <hash>`. The hash is a **snapshot** of `app/` with
+     its uncommitted and new files, which leaves the user's git index alone:
+
+     ```sh
+     GIT_INDEX_FILE="$(mktemp -u)" sh -c 'if [ -d app ]; then git add -A app; fi && git write-tree'
+     ```
    - Start `output/REPORT.md`: the targets, the table below with a row for each of the five phases, and
      the headings `## Decisions`, `## Known issues` and `## Budget`.
 
@@ -125,12 +128,14 @@ done when it has a green line below the last green `plan` line of `output/log.md
 1. Dispatch `builder` with the slice.
 2. Gate: `python3 harness/verify.py --slice <S> --ids <the IDs on its Stories line, comma-separated>`.
 3. Red: spend the fix attempts (dispatch.md), with the same gate after each. Still red: log the slice
-   as blocked and take the next one.
+   as blocked and take the next one that does not build on it. Log each slice you pass over for that reason
+   as `build S3 | orchestrator | blocked | needs S2`.
 
 ## 6. review
 
 1. Run `python3 harness/verify.py --ids <every target not skipped>`, so that the reviewer reads a
-   fresh report.
+   fresh report. Then take the snapshot of step 2 again and log it as `Review tree: <hash>`: the reviewer
+   compares it with the base tree.
 2. Dispatch `reviewer` with the file to write: `output/review-<k>.md`, with the next free `<k>` from 1.
 3. Gate: `python3 harness/gates.py review <file>`. Exit 0 with a green verify run ends the review.
    Exit 1 printed the open High and Medium IDs. Exit 2 is a malformed file (dispatch.md, **Attempts**).
@@ -159,4 +164,4 @@ Runs after every review, with blocked work too.
    Low ones open, your rulings, and the line `budget.py` printed. The changes are uncommitted, for
    them to review.
 
-Done when that summary is printed and every phase of the request has its gate's line in `output/log.md`.
+Done when that summary is printed and every phase that ran has its gate's line in `output/log.md`.

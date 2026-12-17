@@ -120,7 +120,8 @@ Every finding has a basis: the line of the spec, story, convention or decision i
   `BLOCKED` with the question; a reviewer reports a finding.
 - **Readers:** `## Active` only, rows scoped `global` or to this run's targets.
 - **Superseding:** move the old row to `## Superseded` with `superseded by D-<m>` or
-  `resolved in US-X.Y`. An ID is never reused or deleted.
+  `resolved in US-X.Y`. An ID is never reused or deleted: a new one is one above the highest in this file
+  and in `git grep --untracked -hwoE 'D-[0-9]+' -- app`, because the code cites decisions of earlier runs.
 
 ## Run outputs
 
