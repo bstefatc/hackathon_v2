@@ -1,6 +1,6 @@
 # E9 test cases: station guide
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E9 stories](../stories/E9-station-guide.md), FR-SG-01 to 17, RULE-10, RULE-11, RULE-15, ST-03, VAL-11 to 13, PERM-11, EC-19. Guide counts in the report are in [E10](E10-test-cases.md).
 

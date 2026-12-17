@@ -1,4 +1,4 @@
-> **Status.** Moved on 14 December 2026, at a teammate's request, by an AI agent (Claude) out of the [business statement](business-statement.md) (Appendices A–C) and the [technical solution overview](technical-solution-overview.md) (its former §8 Sources, merged into Appendix C). Content unchanged apart from the merge. Not reviewed by Oleg or the team.
+> **Status.** Moved on 14 December 2026, at a teammate's request, by an AI agent (Claude) out of the [business statement](business-statement.md) (Appendices A–C) and the [technical solution overview](technical-solution-overview.md) (its former §8 Sources, merged into Appendix C). Content unchanged apart from the merge. Reviewed by the team. Adopted with the Gate 1 documents on 17 December 2026 ([`decisions.md` D-02](decisions.md#d-02)).
 
 # Bench Guide v3.2 · Appendices
 

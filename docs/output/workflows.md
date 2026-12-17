@@ -1,6 +1,6 @@
 # Workflows: Station Cards prototype ("Картки станцій")
 
-> **Status.** Written by an AI agent (Claude), acting as business analyst and QA, on 15 December 2026. Not reviewed by the team. It records what the prototype at `http://127.0.0.1:8080/` did when driven in a browser with Playwright, compared against [`business-statement.md`](../business-statement.md) (Bench Guide v3.2). The served page is byte-identical to [`prototype/app/index.html`](../prototype/app/index.html). Nothing in the prototype was changed.
+> **Status.** Written by an AI agent (Claude), acting as business analyst and QA, on 15 December 2026. Reviewed by the team. It records what the prototype at `http://127.0.0.1:8080/` did when driven in a browser with Playwright, compared against [`business-statement.md`](../business-statement.md) (Bench Guide v3.2). The served page is byte-identical to [`prototype/app/index.html`](../prototype/app/index.html). Nothing in the prototype was changed.
 
 ## How to read this document
 

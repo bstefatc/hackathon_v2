@@ -1,6 +1,6 @@
 # Journey test cases
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** the workflow summaries W-01 to W-04 (`docs/requirements.md` §6). Each journey crosses epics and runs frontend against backend. Existing frontend tests mock the API and existing backend tests use `TestClient`, so nothing proves the two agree on the contract; that is the failure these cases catch. W-05 (January review) and W-06 (near miss) are covered at the API layer in [E9](E9-test-cases.md) and [E8](E8-test-cases.md).
 

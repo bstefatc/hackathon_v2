@@ -1,6 +1,6 @@
 # E8 test cases: anonymous near-miss notes
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E8 stories](../stories/E8-anonymous-near-miss-notes.md), FR-NM-01 to 04, RULE-12, VAL-05, PERM-06, PERM-07, EC-17. Note counts in the report are in [E10](E10-test-cases.md).
 

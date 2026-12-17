@@ -1,6 +1,6 @@
 # Workflow documentation — Station-cards prototype vs Bench Guide v3.2 business statement
 
-> **Status.** AI-generated audit (Claude), not reviewed by the team. Run `run-2026-12-15-d`. Companion reports: [requirements-coverage.md](requirements-coverage.md) · [gap-analysis.md](gap-analysis.md) · [problem-to-workflow-coverage.md](problem-to-workflow-coverage.md).
+> **Status.** AI-generated audit (Claude), reviewed by the team. Run `run-2026-12-15-d`. Companion reports: [requirements-coverage.md](requirements-coverage.md) · [gap-analysis.md](gap-analysis.md) · [problem-to-workflow-coverage.md](problem-to-workflow-coverage.md).
 
 ## Audit metadata and scope
 

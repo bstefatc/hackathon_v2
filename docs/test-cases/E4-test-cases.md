@@ -1,6 +1,6 @@
 # E4 test cases: new revision, print and replace
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E4 stories](../stories/E4-new-revision-print-and-replace.md), FR-UPD-01 to 06, FR-VIS-05, RULE-01, VAL-04, ST-01. The per-language step count (FR-LNG-06, VAL-03) is in [E5](E5-test-cases.md) TC-035.
 

@@ -1,6 +1,6 @@
 # Use case diagrams
 
-> **Status: DRAFT by Claude Code at Bohdan's request, 16 December 2026. Not reviewed by the team.** Drawn from the actors in [`requirements.md` §2](../../requirements.md#2-actors-and-responsibilities), the permission table in [§8](../../requirements.md#8-permissions) and what the [prototype](../app/index.html) lets each login do. A proposal file: no stakeholder approved any of these use cases (AGENTS.md rules 2 and 5).
+> **Status: DRAFT by Claude Code at Bohdan's request, 16 December 2026. Reviewed by the team.** Drawn from the actors in [`requirements.md` §2](../../requirements.md#2-actors-and-responsibilities), the permission table in [§8](../../requirements.md#8-permissions) and what the [prototype](../app/index.html) lets each login do. A proposal file: no stakeholder approved any of these use cases (AGENTS.md rules 2 and 5).
 
 Each diagram shows one login role. A solid green box is the station cards app; a dashed box is work done on paper at the station, with no screen. Amber use cases are built in the prototype for that role, though the requirements give them to the station's responsible role, which nobody logs in as (DQ-02).
 

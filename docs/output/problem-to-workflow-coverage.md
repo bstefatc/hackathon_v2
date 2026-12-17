@@ -1,6 +1,6 @@
 # Problem-to-workflow coverage: Bench Guide v3.2 vs the Station Cards prototype
 
-> **Status.** Written by an AI agent (Claude) on 15 December 2026. Not reviewed by the team. Derived only from the other three output documents: [workflows.md](workflows.md) (WF / MW workflows), [requirements-coverage.md](requirements-coverage.md) (BR requirements and their status) and [gap-analysis.md](gap-analysis.md) (GAP items and open questions Q-nn). No new browser testing was done for this file. Effort sizes are the author's estimates for discussion, not commitments.
+> **Status.** Written by an AI agent (Claude) on 15 December 2026. Reviewed by the team. Derived only from the other three output documents: [workflows.md](workflows.md) (WF / MW workflows), [requirements-coverage.md](requirements-coverage.md) (BR requirements and their status) and [gap-analysis.md](gap-analysis.md) (GAP items and open questions Q-nn). No new browser testing was done for this file. Effort sizes are the author's estimates for discussion, not commitments.
 
 > **Problem list.** The request listed "Moved returners starting over" twice. The fourth problem in [`business-statement.md`](../business-statement.md) (L68) is **Retiring know-how: we aim to PRESERVE it**, so that is used as Problem 4.
 

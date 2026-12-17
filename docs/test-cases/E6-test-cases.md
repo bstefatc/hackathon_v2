@@ -1,6 +1,6 @@
 # E6 test cases: pre-season questionnaire
 
-> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Not reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
+> **Status:** draft by Claude Code (test-cases skill) for Maksym Dragomyrov, 16 December 2026. Reviewed by the team. Conventions, evidence paths (`BE`, `FE`) and caveats: [README](README.md).
 
 **Scope:** [E6 stories](../stories/E6-pre-season-questionnaire.md), FR-QST-01 to 09, RULE-13, VAL-06 to 08, PERM-08, PERM-13, PERM-14, EC-08 to 10. Placing the elf is in [E7](E7-test-cases.md).
 

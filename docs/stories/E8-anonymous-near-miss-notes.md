@@ -1,6 +1,6 @@
 # E8 — Anonymous near-miss notes
 
-> **Status:** draft by Claude Code (requirements-to-stories skill), 16 December 2026. **Not reviewed by the team.** Built only from [the baseline](../../requirements.md), an unreviewed draft no team decision adopts. A proposal file: nothing in it is evidence, and no stakeholder has approved anything in it (AGENTS.md rules 2 and 5). How to read it, gaps G-01 to G-08 and cross-epic dependencies: [README](README.md).
+> **Status:** draft by Claude Code (requirements-to-stories skill), 16 December 2026. **Reviewed by the team.** Built only from [the baseline](../../requirements.md), a team-reviewed baseline adopted on 17 December 2026 ([`decisions.md` D-04](../decisions.md#d-04)). A proposal file: nothing in it is evidence, and no stakeholder has approved anything in it (AGENTS.md rules 2 and 5). How to read it, gaps G-01 to G-08 and cross-epic dependencies: [README](README.md).
 
 **Epic status:** Draft · **Owner (PO):** TBC · **Capability:** CAP-06 · **Objectives:** OBJ-02 (supports OBJ-06)
 

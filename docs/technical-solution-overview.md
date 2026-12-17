@@ -1,4 +1,4 @@
-> **Status.** Proposed by Oleg Kuts on 14 December 2026; v3.2 drafted by AI agent (Gemini Neon) from the author's decisions in a structured Q&A session. Not reviewed by the team. Not a team decision.
+> **Status.** Proposed by Oleg Kuts on 14 December 2026; v3.2 drafted by AI agent (Gemini Neon) from the author's decisions in a structured Q&A session. Reviewed by the team. Adopted by the team on 17 December 2026 ([`decisions.md` D-02](decisions.md#d-02)).
 > On 14 December 2026, at a teammate's request, an AI agent (Claude) brought this document in line with the points added to the [business statement](business-statement.md) from the 10 December pack: revision-seen re-verification, bench card-session hours, the spoken returner welcome, and tally-fed card steps. It then removed the inline citations: this overview now cites one source, [appendices.md](appendices.md). Not yet reviewed by Oleg or the team.
 
 # Technical Solution Overview — Bench Guide v3.2

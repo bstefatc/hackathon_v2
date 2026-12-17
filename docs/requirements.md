@@ -1,6 +1,6 @@
 # Station cards, positions and station guide: requirements
 
-> **Status:** drafted by Maksym Dragomyrov, 16 December 2026. **Updated the same day:** finding IDs linked to their rows; suggested solutions with their rationale (section 14); delivery status per requirement (section 15); next steps (section 16); new sample-data observations (section 17). No source file, finding or team decision changed since the first draft, so no requirement or status in sections 1–12 changed. Not reviewed by the team; nothing in it is approved by NPE.
+> **Status:** drafted by Maksym Dragomyrov, 16 December 2026. **Updated the same day:** finding IDs linked to their rows; suggested solutions with their rationale (section 14); delivery status per requirement (section 15); next steps (section 16); new sample-data observations (section 17). No source file, finding or team decision changed since the first draft, so no requirement or status in sections 1–12 changed. Reviewed by the team; nothing in it is approved by NPE.
 
 **Inputs, and only these:** the stakeholder profiles in [`docs/knowledge/stakeholders/`](knowledge/stakeholders/README.md) with the finding rows they cite (`docs/knowledge/findings.csv`), the organisers' sample data in [`docs/sample_data/`](sample_data/) (counted in the `DAT` rows), and two team requirement files (`R1-nn`, `SG-nn`) that have since been removed from the repository. Where those requirements gave stakeholder findings as their reason, the findings are cited here instead. Business statements, the technical overview and the Gate 1 pack were not read.
 
@@ -518,7 +518,7 @@ No cancel or reopen transition exists in any source (EC-02, DQ-35).
 
 ## 14. Proposed solutions
 
-**Agreed: none.** `docs/decisions.md` records no team decision. The removed `R1` file described "whoever answers for a card is a role" as a team decision of 14 December 2026, but it is not recorded there, so it does not count yet (AGENTS rule 7).
+**Agreed.** [`decisions.md`](decisions.md) records: whoever answers for a card is a role, not a named elf (D-01, 14 December 2026); this file is the adopted requirements baseline (D-04, 17 December 2026). The team adopted Bench Guide v3.2 (D-02) and the prototype with its Gate 1 pack (D-03) the same day. None of this is approval by NPE.
 
 **Suggested.** Only options that a source or the team's prototype already puts forward, with the reason given. A row marked *this file* is a suggestion made here, with no source behind it. None is approved by NPE.
 

@@ -1,6 +1,6 @@
 # Gap analysis: Station Cards prototype vs Bench Guide v3.2
 
-> **Status.** Written by an AI agent (Claude), acting as business analyst and QA, on 15 December 2026. Not reviewed by the team. Findings come from browser sessions ([workflows.md](workflows.md)) traced to requirements ([requirements-coverage.md](requirements-coverage.md)). Recommendations are proposals for the team, not decisions; none is endorsed by a stakeholder.
+> **Status.** Written by an AI agent (Claude), acting as business analyst and QA, on 15 December 2026. Reviewed by the team. Findings come from browser sessions ([workflows.md](workflows.md)) traced to requirements ([requirements-coverage.md](requirements-coverage.md)). Recommendations are proposals for the team, not decisions; none is endorsed by a stakeholder.
 
 ## Priority scale
 

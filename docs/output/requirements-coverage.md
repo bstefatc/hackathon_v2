@@ -1,6 +1,6 @@
 # Requirements coverage: Bench Guide v3.2 vs the Station Cards prototype
 
-> **Status.** Written by an AI agent (Claude), acting as business analyst and QA, on 15 December 2026. Not reviewed by the team. Requirements are taken from [`business-statement.md`](../business-statement.md) (Bench Guide v3.2, itself unreviewed); evidence comes from browser sessions recorded in [workflows.md](workflows.md). Gap IDs (`GAP-nn`) are in [gap-analysis.md](gap-analysis.md).
+> **Status.** Written by an AI agent (Claude), acting as business analyst and QA, on 15 December 2026. Reviewed by the team. Requirements are taken from [`business-statement.md`](../business-statement.md) (Bench Guide v3.2, itself reviewed by the team); evidence comes from browser sessions recorded in [workflows.md](workflows.md). Gap IDs (`GAP-nn`) are in [gap-analysis.md](gap-analysis.md).
 
 ## Method
 
