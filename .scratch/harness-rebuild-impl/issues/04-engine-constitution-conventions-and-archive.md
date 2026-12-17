@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] The engine constitution contains strictly domain-agnostic harness rules (3-layer input model, phase/gate lifecycle, vocabulary, precedence hierarchy, severity definitions, codebase map handoff, ID tagging via the shared matcher, and subagent dispatch/status-line protocol) with zero NPE domain terms or feature-specific business rules.
 - [ ] The NPE project conventions document (<= ~150 lines, without duplicating full dependency manifests) covers all five project blocks: stack & version pinning, run contract & smoke endpoints, cross-cutting engineering & NPE invariants (including role-picker Bearer session without passwords, Works Council privacy guardrail forbidding individual elf tracking or ranking, API error envelope, UTC + injectable clock, serialized SQLite writes, simulated translation, browser print CSS, offline deterministic seed), project out-of-scope rules, and input caveats plus the `Demo roles` app-README requirement.
