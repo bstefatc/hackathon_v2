@@ -42,6 +42,6 @@ Define the exact input and execution contract for story-driven `/entry`:
 
 ### 5. Re-run contract for edited stories
 
-- **`spec`** reads the target story from `docs/stories/`, any existing sections for it in `output/spec/`, and current `app/` behavior, updating/replacing only the target story's sections in place without disturbing unrelated stories.
+- **`spec`** reads the target story from `docs/stories/`, `docs/project-conventions.md`, active decisions in `output/DECISIONS.md`, and live `app/` behavior, writing a fresh per-run working spec in `output/spec/{requirements.md,domain.md,ux.md}` scoped to the current targets *(refined from in-place patching by Ticket 07)*.
 - **`plan`** must include an explicit `**Existing tests:**` field on every brownfield slice (`None` or the exact `file + test name + reason` list of existing tests authorized to change, retag, or delete).
 - **Enforcement:** `harness/gates.py plan` checks the structural presence/format of `**Existing tests:**`; `review` checks compliance by comparing the `git diff` of modified existing tests against `plan.md` (no AST test-diffing script in `verify.py`).
