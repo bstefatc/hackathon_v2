@@ -4,7 +4,7 @@
 
 **Blocked by:** 07: Isolated proof-of-life control run (US-10.6) across /entry and /qa
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] Root harness facade document contains the 7 required sections (preserving `## Prerequisites` and `## Budget` headings): Overview & 3-Layer Separation, Architecture & Workflow (Mermaid diagram + compact roles/gates table), `Prerequisites`, Commands & Quick Reference, Artifacts & Guardrails, `Budget`, and Verified Metrics (live intact-app baseline + real `control-run/us-10-6` metrics and branch/commit reference, with zero legacy Run 1/Run 2 metrics).
 - [ ] All five broken cross-repo references to the harness facade resolve cleanly (app README with toolchain versions updated to Python 3.12 and Node 20+, bundled documentation reference guide, budget reporter docstring, and engine constitution immutability rule).
