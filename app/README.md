@@ -4,7 +4,7 @@ A demo web app for North Pole Enterprises workshops: digital station cards that 
 
 ## Quick start
 
-Needs Python 3.12 with `uv`, and Node 20+ with `npm`. Clone the repo and set up both projects:
+Needs Python 3.12 with `uv`, and Node 20+ with `npm` (Node 26 needs [one setting](../HARNESS.md#prerequisites)). Clone the repo and set up both projects:
 
 ```bash
 cd app/backend && uv sync

@@ -20,7 +20,7 @@ Candy Cane Crew's work on **Challenge F, "Elf onboarding and knowledge"**, in th
 
 | Step | Done with | Result |
 | --- | --- | --- |
-| Interview | [`stakeholder-interview`](.claude/skills/stakeholder-interview/SKILL.md) | Transcripts and challenges. The interviews held so far are in [`docs/knowledge/`](docs/knowledge/README.md). |
+| Interview | [`stakeholder-interview`](.claude/skills/stakeholder-interview/SKILL.md) | Transcripts and challenges. Findings from the interviews held so far are in [`docs/knowledge/`](docs/knowledge/README.md). |
 | Requirements | drafted from the knowledge base | [`docs/requirements.md`](docs/requirements.md) |
 | Stories | [`requirements-to-stories`](.claude/skills/requirements-to-stories/SKILL.md) | [`docs/stories/`](docs/stories/README.md) |
 | Build | [`/entry`](.agents/skills/entry/SKILL.md) | Code and dev tests in [`app/`](app/README.md) |
