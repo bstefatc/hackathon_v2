@@ -4,7 +4,7 @@
 
 **Blocked by:** 05: Cross-harness /entry orchestrator, six vendor-agnostic roles, and legacy entry/output cleanup; 06: Standalone cross-harness QA skills (/qa, /test-cases, /playwright-tests) and legacy QA cleanup
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] Control run executes strictly in an isolated git worktree and branch (`control-run/us-10-6`), leaving the main harness-rebuild branch's existing application code completely untouched.
 - [ ] `/entry US-10.6` completes end-to-end with preflight, all four phase gates (`spec`, `plan`, `review`, `deliver`), and `verify --ids US-10.6` exiting `0`.
