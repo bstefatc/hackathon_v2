@@ -15,13 +15,16 @@ output/spec/requirements.md says `Status: skipped`.
 spec: every target has a `## <ID>` section, with acceptance criteria and edge cases unless its
       Status is skipped or removed; a skipped target cites a D-n listed under `## Active` in
       output/DECISIONS.md; domain.md and ux.md are not empty; ux.md has a `## Screen: <name>`
-      section or a line that starts with `No UI changes`. When it has screens and
+      section or a line that starts with `No UI changes` and does not narrow it (`to the shell`,
+      `except ...`). When it has screens and
       output/spec/tokens.json exists, its `## Tokens` section names every token.
 plan: at least one `### S<k>` slice; every slice has a `**Stories:**` line with its IDs (`**IDs:**`
       and `**REQ IDs:**` also work), a `**Tests ...:**` block and an `**Existing tests:**` block, which is
-      `None` or one `- <test file>::<test name> — <reason>` line per existing test it may change,
-      retag or delete; every target that is not skipped is on a slice's Stories line and in that
-      slice's tests; every ux.md screen has a row, under the same name, in a `| Screen |` table.
+      `None` alone or one `- <test file>::<test name> — <reason>` line per existing test it may
+      change, retag or delete (a quoted title may follow the file without `::`); every target that
+      is not skipped is on a slice's Stories line and in that slice's tests. A block may be divided
+      by suite: `**Tests:**`, then `**Backend:**`, `**Frontend:**`. Every ux.md screen has a row,
+      under the same name, in a `| Screen |` table.
 review: the first line is `open: H=<n> M=<n> L=<n>` and matches the `F-<k>` finding headings under the
       High, Medium and Low headings (## or ###); every such finding has a Basis line.
       Exit 0: no open High or Medium. Exit 1: prints the open High and Medium IDs to fix.
@@ -29,8 +32,9 @@ deliver: app/README.md has a `##` heading for each of quick start, tests, config
       architecture, api and troubleshooting; output/traceability.md has exactly one row per target in
       `| Story | Requirements | Implementation | Dev Tests | QA Tests | Status | Notes |`, with
       Requirements filled in and Status done, partial, missing, blocked or skipped; REPORT.md has no
-      `pending` table row; output/test-report.md is green and has a passing test for every target that
-      is not skipped, so a green report of an earlier run does not pass.
+      table row whose Status (any cell, in a table without that column) is pending;
+      output/test-report.md is green and has a passing test for every target that is not skipped,
+      so a green report of an earlier run does not pass.
 Exit codes: 0 green, 1 red (gaps listed; for review: findings to fix), 2 cannot run (no targets, a
 bad ID, bad arguments) or, for review, a malformed file. Prints one status line.
 """
@@ -126,8 +130,9 @@ def spec_sections():
 
 
 def status_of(body):
-    """The section's `Status:`, at the start of a line or in bold within one."""
-    m = re.search(r"(?:^[ \t>*-]*|\*\*)Status:[\s*`]*(\w+)", body, re.M | re.I)
+    """The word after `Status:` in any markup; one that opens a line or is bold wins over one in running text."""
+    m = (re.search(r"(?:^[ \t>*_-]*|\*\*)Status(?::[*_]*|[*_]+:)[\s*_`]*([A-Za-z]+)", body, re.M | re.I)
+         or re.search(r"\bStatus:\s*([A-Za-z]+)", body))
     return m.group(1).lower() if m else ""
 
 
@@ -143,12 +148,16 @@ def active_decisions():
     return set(re.findall(r"^[\s|*`#-]*D-(\d+)\b", active, re.M))
 
 
+NO_UI = re.compile(r"^[\s#>*_-]*No UI changes\b(?![ \t*_`,;:(—–-]*"
+                   r"(?:to|on|in(?! this)|except|but|other|beyond|besides|apart|outside)\b)", re.M | re.I)
+
+
 def ux_gaps():
     ux = read_doc(UX)
     if not (ux or "").strip():
         return [UX + " is missing or empty"]
     if not re.search(r"^##\s+Screen:", ux, re.M):
-        if re.search(r"^[\s#>*_-]*No UI changes\b", ux, re.M | re.I):
+        if NO_UI.search(ux):
             return []  # nothing to draw, so no tokens to list either
         return [UX + " has no `## Screen:` section and no `No UI changes` line"]
     tokens = read(TOKENS)
@@ -190,30 +199,52 @@ def gate_spec(args):
 
 # --- plan ----------------------------------------------------------------------------------
 
-EXISTING_TESTS = "**Existing tests:** is neither `None` nor a list of `- <test file>::<test name> — <reason>` lines"
-NO_CHANGES = re.compile(r"None\s*(?:$|[.,;:(—–-])", re.I | re.M)
-# The file ends in an extension; `::` or a space comes before the test name, a spaced dash before the reason.
-AUTHORIZED_CHANGE = re.compile(r"[^\s:]+\.\w+(?:\s*::\s*|\s+)(?![—–-]\s)\S.*?\s[—–-]\s+\S")
+EXISTING_TESTS = "**Existing tests:** is neither `None` alone nor a list of `- <test file>::<test name> — <reason>` lines"
+# A test file, a test in it, then a spaced dash and the reason. A pytest name starts with `test_` or `Test`; a Vitest
+# title follows `::` or `>`, or is quoted. So "any test that fails" and `test_*` name no test.
+AUTHORIZED_CHANGE = re.compile(r"""(?: `?[^\s:`]+\.py`?\s*(?:::)?\s*`?(?![^\s`]*\*)(?:test_|Test[A-Z])
+                                     | `?[^\s:`]+\.(?!py\b)\w+`?(?:\s*(?:::|>)\s*(?![*—–-])\S | \s+["“'`]\w[^"”'`]*["”'`]) )
+                                   .*?\s[—–-]\s+\S""", re.X)
+SUITE = re.compile(r"(?:back-?end|front-?end|unit|integration|e2e|screen checks|pytest|vitest|playwright)\b")
 
 
 def slices(plan):
-    """[(name, [(label, text)])] of the `### S<k>` headings; a field is a line that starts with `**Label:**`."""
+    """[(name, [(label, text)])] of the `### S<k>` headings; a field is a line that starts with `**Label:**`.
+
+    When the Stories line is a bullet, the other fields are bullets at the margin too. A suite name right after a
+    `**Tests:**` or `**Existing tests:**` line that has nothing under it divides that block: its text gets the
+    block's label, and so do the suites after it. Anywhere else a suite name is a field, such as build steps.
+    """
     out = []
     for m in re.finditer(r"^###\s+(S\d+)\b.*$", plan, re.M):
         end = re.search(r"^#{1,3}\s", plan[m.end():], re.M)
         body = plan[m.end():m.end() + end.start()] if end else plan[m.end():]
-        parts = re.split(r"^\*\*([^*\n]+)\*\*:?", body, flags=re.M)
-        fields = [(label.strip().rstrip(":").lower(), text) for label, text in zip(parts[1::2], parts[2::2])]
+        bullet = r"[-*][ \t]+" if re.search(r"^[-*][ \t]+\*\*(?:Stories|IDs|REQ IDs)\b", body, re.M | re.I) else ""
+        parts = re.split(r"^" + bullet + r"\*\*([^*\n]+)\*\*:?", body, flags=re.M)
+        fields, divided = [], None
+        for label, text in zip(parts[1::2], parts[2::2]):
+            label = label.strip().rstrip(":").lower()
+            if not SUITE.match(label):
+                divided = None
+            elif not divided and fields and "tests" in fields[-1][0] and not fields[-1][1].strip():
+                divided = fields.pop()[0]
+            if divided:
+                label, text = divided, re.sub(r"\A[ \t]*(?:`[^`\n]*`|\([^)\n]*\))?:?[ \t]*$", "", text, flags=re.M)
+            fields.append((label, text))
         out.append((m.group(1), fields))
     return out
 
 
 def authorizes(text):
-    """True for `None`, or for a list whose every item names a test file, a test and a reason."""
+    """True for `None` alone, or for a list whose every item names a test file, a test and a reason."""
+    text = re.sub(r"\n[ \t]*(?:-{3,}|\*{3,}|_{3,})\s*$", "", text)  # a rule between slices
     intro, *items = re.split(r"^[ \t]*(?:[-*]|\d+\.)[ \t]+", text, flags=re.M)
     if not items:
-        return bool(NO_CHANGES.match(intro.strip(" \t\n`")))
-    return not intro.strip() and all(AUTHORIZED_CHANGE.match(re.sub(r"[`\"]|\*\*", "", " ".join(i.split()))) for i in items)
+        return bool(re.fullmatch(r"None\.?", intro.strip(" \t\n`"), re.I))
+    # A paragraph after an item is outside the list, so it would authorize something the list does not name.
+    return not intro.strip() and all(
+        not re.search(r"\n[ \t]*\n", i.strip()) and AUTHORIZED_CHANGE.match(" ".join(i.replace("**", "").split()))
+        for i in items)
 
 
 def screen_name(text):
@@ -249,21 +280,21 @@ def gate_plan(args):
         gaps.append("no `### S<k>` slices")
     in_slice, in_test = set(), set()
     for name, fields in found:
-        stories, tests, existing = set(), None, None
+        stories, tests, existing = set(), None, []
         for label, text in fields:
             if label in ("stories", "ids", "req ids"):
                 stories |= set(ID_RE.findall(text.partition("\n")[0]))
             elif re.match(r"(?:new )?tests\b", label):
                 tests = (tests or "") + text
             elif label == "existing tests":
-                existing = text
+                existing.append(text)
         if not stories:
             gaps.append(name + " has no **Stories:** line with an ID")
         if tests is None:
             gaps.append(name + " has no **Tests:** block")
-        if existing is None:
+        if not existing:
             gaps.append(name + " has no **Existing tests:** block")
-        elif not authorizes(existing):
+        elif not all(authorizes(text) for text in existing):
             gaps.append("{} {}".format(name, EXISTING_TESTS))
         in_slice |= stories
         in_test |= stories & set(ID_RE.findall(tests or ""))
@@ -368,7 +399,17 @@ def trace_gaps(trace, ids):
 
 
 def report_gaps(report):
-    pending = [cells[0] for cells in table_rows(report) if any(re.search(r"\bpending\b", c, re.I) for c in cells)]
+    """Rows whose status is pending; a table without a status, state or result column is checked in every cell."""
+    pending, columns = [], None
+    for line in report.splitlines():
+        if not line.lstrip().startswith("|"):
+            columns = None  # the table, if any, ended
+            continue
+        cells = table_rows(line)[0]
+        if columns is None:
+            columns = [k for k, c in enumerate(cells) if re.search(r"\b(?:status|state|result)\b", c, re.I)]
+        if any(re.search(r"\bpending\b", c, re.I) for k, c in enumerate(cells) if k in columns or not columns):
+            pending.append(cells[0])
     return ["{} rows still pending: {}".format(REPORT, ", ".join(pending))] if pending else []
 
 

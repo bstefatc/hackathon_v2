@@ -130,6 +130,15 @@ class SpecGate(GateContract):
         self.ws.write(DECISIONS, "## Active\nD-2 | US-1.2 | Q | C | R\n")
         self.assertRed("US-1.2 is skipped without a decision from `## Active` in output/DECISIONS.md (cites none)")
 
+    def test_skipped_is_seen_however_the_status_is_marked_up(self):
+        for status in ("**Status**: skipped", "**Priority:** Must. Status: skipped", "**Status:** _skipped_", "- status: `skipped`",
+                       "The API answers Status: 404.\n\n**Status:** skipped"):
+            self.spec(US_1_2=BUILT.replace("**Status:** built", "") + "\n" + status + "\n", US_1_10=BUILT)
+            self.assertRed("US-1.2 is skipped without a decision from `## Active` in output/DECISIONS.md (cites none)")
+        self.spec(US_1_2=BUILT + "\nA card with Status: skipped stays hidden.\n",
+                  US_1_10="\nThe card page shows `Status: current`.\n\n**Requirement:** Print it. **Status:** removed\n")
+        self.assertGreen()
+
     # --- domain, UX and tokens -------------------------------------------------------------
 
     def test_domain_and_ux_must_say_something(self):
@@ -138,9 +147,12 @@ class SpecGate(GateContract):
         self.assertRed("output/spec/domain.md is missing or empty; output/spec/ux.md is missing or empty")
 
     def test_ux_without_screens_must_declare_no_ui_changes(self):
-        self.ws.write(UX, "# UX\n\nThe API answers faster.\n")
-        self.assertRed("output/spec/ux.md has no `## Screen:` section and no `No UI changes` line")
-        for line in ("No UI changes", "**No UI changes.** Backend only.", "## No UI changes"):
+        for text in ("The API answers faster.", "No UI changes to the shell. The Report page gains a hall filter.",
+                     "No UI changes, except a new Report page.", "**No UI changes** in the shell; a new Report page."):
+            self.ws.write(UX, "# UX\n\n{}\n".format(text))
+            self.assertRed("output/spec/ux.md has no `## Screen:` section and no `No UI changes` line")
+        for line in ("No UI changes", "**No UI changes.** Backend only.", "## No UI changes", "No UI changes — backend only.",
+                     "No UI changes for US-1.2.", "No UI changes in this run: it only filters a response to santa."):
             self.ws.write(UX, "# UX\n\n{}\n".format(line))
             self.assertGreen()
 
@@ -220,18 +232,30 @@ class PlanGate(GateContract):
         self.assertRed("S2 has no **Stories:** line with an ID")
 
     def test_existing_tests_block_is_none_or_a_list_of_authorized_changes(self):
-        for good in ("None.", "none (new files only)", "None\n\nThe list stays as it is.",
+        for good in ("None.", "\nnone\n\n---",
                      "\n- `tests/test_halls.py::test_order` — US-1.2: fixed order",
                      '\n- `src/Halls.test.tsx` "US-1.2: lists halls - all", "SG-02: empty" — delete, replaced\n  by the new list',
+                     "\n**Backend:**\n- `tests/test_a.py::test_a` — retag\n\n**Frontend** (`src`):\n- `src/A.test.tsx`::`lists` — drop\n\n---",
+                     "\n**Backend:** None\n**Frontend:**\n- `src/A.test.tsx > Halls > lists halls` — retag",
+                     "None\n**Backend:**\n- add routers/report.py", "\n- `tests/test_a.py::test_a` — retag\n**Backend:**\n- add a router",
+                     "\n- `tests/test_a.py` test_a — retag\n- tests/test_a.py::TestHalls::test_b and tests/test_b.py::test_c — drop",
                      "\n* tests/test_a.py :: test_a - retag\n* tests/test_b.py :: test_b – drop\n"):
             self.existing_tests(good)
             self.assertGreen()
         for bad in ("", "TBD", "Update what breaks.", "None of them except test_order",
+                    "None (new files only)", "None - but update whatever breaks",
+                    "None, except `tests/test_a.py::test_a` which now returns 200", "None.\n\nChange `tests/test_a.py::test_a`.",
+                    "\n- `tests/test_a.py::test_a` — reason\n\nUpdate the rest as needed.",
+                    "\n- `tests/test_a.py` any test that fails — update as needed", "\n- `tests/test_a.py` (whole file) — rewritten",
+                    "\n- `tests/test_a.py::*` — rewritten",
+                    "\n- `tests/test_a.py::test_*` — rewritten", "\n- `tests/test_a.py::any test that fails` — update",
+                    "\n**Backend:**\n- whatever breaks", "\n**Backend:**\n- `tests/test_a.py::test_a` — retag\n**Frontend:** as needed",
+                    "None\n- **Frontend:** `src/Halls.test.tsx`", '\n- `src/A.test.tsx` "lists halls - all"',
                     "None\n- `tests/test_halls.py::test_order` — reason", "\n- `tests/test_halls.py` — all of it changes",
                     "\n- `tests/test_halls.py::test_order`", "\n- test_order — reason",
                     "\n- `tests/test_a.py::test_a` — reason\n- and others"):
             self.existing_tests(bad)
-            self.assertRed("S1 **Existing tests:** is neither `None` nor a list of "
+            self.assertRed("S1 **Existing tests:** is neither `None` alone nor a list of "
                            "`- <test file>::<test name> — <reason>` lines")
 
     def test_a_target_needs_a_test_in_the_slice_that_builds_it(self):
@@ -250,6 +274,27 @@ class PlanGate(GateContract):
         body = SLICE.format(name="S1", title="Halls", ids="US-1.2, US-1.10").replace("- `test_halls` (US-1.2, US-1.10)", "- `test_halls` (US-1.2)")
         self.plan(body + '**New tests (frontend)** `Halls.test.tsx`:\n- "US-1.10: empty hall"\n')
         self.assertGreen()
+
+    def test_a_suite_subheading_does_not_end_the_tests_block(self):
+        good = SLICE.format(name="S1", title="Halls", ids="US-1.2, US-1.10")
+        for heading in ("**Backend**", "**Backend:**", "**Frontend (Vitest)** `Halls.test.tsx`:", "**Backend** — `a.py`, `b.py`"):
+            self.plan(good.replace("- `test_halls`", heading + "\n- `test_halls`"))
+            self.assertGreen()
+        self.plan(good.replace("- `test_halls`", "- **Playwright:** `US-1.2: screen Halls`\n- **Vitest:**"))
+        self.assertGreen()
+        for build in ("**Build:**\n- the list", "- `test_list`\n\n**Backend:**\n- the endpoint"):
+            self.plan(good.replace("- `test_halls`", build))
+            self.assertRed("no test in its own slice names US-1.2, US-1.10")
+
+    def test_the_fields_of_a_slice_may_be_bullets(self):
+        fields = ("\n### S1 Halls\n\n- **Stories:** US-1.2, US-1.10\n- **Tests:**\n  - **US-1.2** `test_halls`\n{}"
+                  "- **Existing tests:**{}\n- **Build:** the list, US-1.10\n")
+        self.plan(fields.format("  - **US-1.10** `test_empty`\n", " None"))
+        self.assertGreen()
+        self.plan(fields.format("  - **US-1.10** `test_empty`\n", "\n  - `tests/test_a.py::test_a` — retag"))
+        self.assertGreen()
+        self.plan(fields.format("", " None"))
+        self.assertRed("no test in its own slice names US-1.10")
 
     def test_a_skipped_target_needs_no_slice(self):
         self.spec(US_1_2=BUILT, US_1_10="\n**Status:** skipped (D-1).\n")
@@ -362,6 +407,9 @@ class DeliverGate(GateContract):
     def test_pending_rows_are_red(self):
         self.ws.write(REPORT, "| Phase | Status |\n| --- | --- |\n| review | *pending* |\n| deliver | pending |\n")
         self.assertRed("output/REPORT.md rows still pending: review, deliver")
+        self.ws.write(REPORT, "| Finding | Status | Note |\n| --- | --- | --- |\n| F-3 | fixed | pending requests count once |\n"
+                              "| F-4 | still pending | |\n### Checks\n| Check | Suite |\n| --- | --- |\n| smoke | pending |\n")
+        self.assertRed("output/REPORT.md rows still pending: F-4, smoke")
 
     def test_the_last_verify_run_must_be_green(self):
         self.verify_report("red", "| US-1.2 | 1 | 0 | 0 | 0 | a.py |", "| US-1.10 | 0 | 0 | 1 | 0 | b.ts |")

@@ -17,10 +17,12 @@ TOOL = '#!{python}\nprint({answer!r})\n'
 
 
 def listening(port):
-    """True when something on this machine already answers on the port."""
-    with socket.socket() as sock:
-        sock.settimeout(0.3)
-        return sock.connect_ex(("127.0.0.1", port)) == 0
+    """True when something on this machine already answers on the port, over IPv4 or IPv6."""
+    try:
+        socket.create_connection(("localhost", port), timeout=0.3).close()  # tries every address of localhost
+        return True
+    except OSError:
+        return False
 
 
 class PreflightContract(unittest.TestCase):
