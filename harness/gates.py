@@ -3,28 +3,40 @@
 Stdlib only, Python 3.9-safe (runs under the system python3). The orchestrator runs these instead
 of judging a gate by reading; it still reads a DONE_WITH_CONCERNS report before the gate.
 
-    python3 harness/gates.py spec [--change N]     # spec phase (step 2, C2)
-    python3 harness/gates.py plan [--change N]     # plan phase (step 3, C3)
-    python3 harness/gates.py review FILE           # a review or re-check file (step 5, C5)
-    python3 harness/gates.py deliver [--change N]  # deliver phase (step 6, C6)
+    python3 harness/gates.py spec [--ids US-1.1,US-1.2]
+    python3 harness/gates.py plan [--ids ...]
+    python3 harness/gates.py review FILE              # a review or re-check file
+    python3 harness/gates.py deliver [--ids ...]
 
-spec: `req_diff.py check-spec` passes; every skipped section names a D-n that DECISIONS.md holds;
-      domain.md exists; ux.md has a Tokens section naming every token in output/spec/tokens.json
-      and at least one `## Screen:` section. With --change: the change file ends with `## Impact`,
-      which names every ID the change file lists, and each of those IDs' sections has `**Change:** N`.
-plan: every `### S<k>` (or, with --change, `### C<N>.<k>`) slice has a `**REQ IDs:**` line and a
-      tests list; every ID that must be built (not skipped or removed; with --change, every Impact
-      ID) is in a slice's REQ IDs and in that slice's tests; the first full-run slice is the
-      skeleton; every ux.md `## Screen:` section has a row in a `| Screen |` table.
+The targets are the stories (or requirement IDs, harness/req_ids.py) of this run: --ids, or without
+it output/targets.txt, one ID per line. A target is skipped when its section in
+output/spec/requirements.md says `Status: skipped`.
+
+spec: every target has a `## <ID>` section, with acceptance criteria and edge cases unless its
+      Status is skipped or removed; a skipped target cites a D-n listed under `## Active` in
+      output/DECISIONS.md; domain.md and ux.md are not empty; ux.md has a `## Screen: <name>`
+      section or a line that starts with `No UI changes` and does not narrow it (`to the shell`,
+      `except ...`). When it has screens and
+      output/spec/tokens.json exists, its `## Tokens` section names every token.
+plan: at least one `### S<k>` slice; every slice has a `**Stories:**` line with its IDs (`**IDs:**`
+      and `**REQ IDs:**` also work), a `**Tests ...:**` block and an `**Existing tests:**` block, which is
+      `None` alone or one `- <test file>::<test name> — <reason>` line per existing test it may
+      change, retag or delete (a quoted title may follow the file without `::`); every target that
+      is not skipped is on a slice's Stories line and in that slice's tests. A block may be divided
+      by suite: `**Tests:**`, then `**Backend:**`, `**Frontend:**`. Every ux.md screen has a row,
+      under the same name, in a `| Screen |` table.
 review: the first line is `open: H=<n> M=<n> L=<n>` and matches the `F-<k>` finding headings under the
       High, Medium and Low headings (## or ###); every such finding has a Basis line.
       Exit 0: no open High or Medium. Exit 1: prints the open High and Medium IDs to fix.
-deliver: app/README.md has the documentation skill's sections; traceability.md gives every current
-      REQ ID one status out of done / partial / missing / blocked / skipped; REPORT.md exists with no
-      `pending` row (with --change: a `## Change N` section); the last verify run is green.
-
-Exit codes: 0 green, 1 red (gaps listed; for review: findings to fix), 2 cannot run or, for
-review, a malformed file. Prints one status line.
+deliver: app/README.md has a `##` heading for each of quick start, tests, configuration,
+      architecture, api and troubleshooting; output/traceability.md has exactly one row per target in
+      `| Story | Requirements | Implementation | Dev Tests | QA Tests | Status | Notes |`, with
+      Requirements filled in and Status done, partial, missing, blocked or skipped; REPORT.md has no
+      table row whose Status (any cell, in a table without that column) is pending;
+      output/test-report.md is green and has a passing test for every target that is not skipped,
+      so a green report of an earlier run does not pass.
+Exit codes: 0 green, 1 red (gaps listed; for review: findings to fix), 2 cannot run (no targets, a
+bad ID, bad arguments) or, for review, a malformed file. Prints one status line.
 """
 import argparse
 import json
@@ -33,19 +45,36 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import req_diff  # noqa: E402
+from req_ids import ID_RE, id_key  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "output")
-SPEC_DIR = os.path.join(OUT, "spec")
-ID_RE = req_diff.ID_RE
-README_SECTIONS = ("quick start", "demo roles", "tests", "configuration", "architecture", "api", "troubleshooting")
-STATUSES = ("done", "partial", "missing", "blocked", "skipped")
+TARGETS = "output/targets.txt"
+SPEC = "output/spec/requirements.md"
+DOMAIN = "output/spec/domain.md"
+UX = "output/spec/ux.md"
+TOKENS = "output/spec/tokens.json"
+PLAN = "output/plan.md"
+README = "app/README.md"
+TRACE = "output/traceability.md"
+REPORT = "output/REPORT.md"
+TEST_REPORT = "output/test-report.md"
+DECISIONS = "output/DECISIONS.md"
 
 
 def read(rel):
+    """Text of a file, None when it is missing; a relative path is taken from the repo root."""
     path = os.path.join(ROOT, rel)
-    return open(path, encoding="utf-8").read() if os.path.exists(path) else None
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def read_doc(rel):
+    """read(), with the `#` lines inside code fences indented, so that only real headings look like headings."""
+    text = read(rel)
+    return text and re.sub(r"^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1", lambda m: re.sub(r"^#", " #", m.group(0), flags=re.M),
+                           text, flags=re.M | re.S)
 
 
 def section(text, heading_re):
@@ -59,10 +88,6 @@ def section(text, heading_re):
     return rest[:end.start()] if end else rest
 
 
-def id_sort(ids):
-    return sorted(ids, key=req_diff.id_key)
-
-
 def finish(name, gaps, ok_note):
     if gaps:
         print("gates: {} RED: {}".format(name, "; ".join(gaps)))
@@ -71,165 +96,220 @@ def finish(name, gaps, ok_note):
     return 0
 
 
+class CannotRun(Exception):
+    pass
+
+
+def targets(args):
+    """This run's target IDs in sorted order: --ids when given, else output/targets.txt."""
+    if args.ids is not None:
+        source, text = "--ids", args.ids.replace(",", "\n")
+    else:
+        source, text = TARGETS, read(TARGETS)
+        if text is None:
+            raise CannotRun("no --ids and no " + TARGETS)
+    ids = {line.strip() for line in text.splitlines() if line.strip()}
+    bad = sorted(i for i in ids if not ID_RE.fullmatch(i))
+    if bad:
+        raise CannotRun("bad IDs in {}: {}".format(source, ", ".join(bad)))
+    if not ids:
+        raise CannotRun("no IDs in " + source)
+    return sorted(ids, key=id_key)
+
+
+def spec_sections():
+    """{ID: body} of the `## <ID>` sections of the working spec; None when there is no spec."""
+    text = read_doc(SPEC)
+    if text is None:
+        return None
+    out = {}
+    for m in re.finditer(r"^##[ \t]+(" + ID_RE.pattern + r").*$", text, re.M):
+        end = re.search(r"^#{1,2}\s", text[m.end():], re.M)
+        out[m.group(1)] = text[m.end():m.end() + end.start()] if end else text[m.end():]
+    return out
+
+
 def status_of(body):
-    m = re.search(r"Status:\**\s*(\w+)", body)
+    """The word after `Status:` in any markup; one that opens a line or is bold wins over one in running text."""
+    m = (re.search(r"(?:^[ \t>*_-]*|\*\*)Status(?::[*_]*|[*_]+:)[\s*_`]*([A-Za-z]+)", body, re.M | re.I)
+         or re.search(r"\bStatus:\s*([A-Za-z]+)", body))
     return m.group(1).lower() if m else ""
 
 
-def change_ids(n):
-    """IDs listed in the change file (added, changed, removed), and the IDs its Impact section names."""
-    text = read("output/changes/change-{}.md".format(n))
-    if text is None:
-        return None, None
-    head, _, impact = text.partition("\n## Impact")
-    listed = set(re.findall(r"^###\s+(" + req_diff.ID + r")\b", head, re.M))
-    return listed, (set(ID_RE.findall(impact)) if impact else None)
+def skipped(spec):
+    return {i for i, body in (spec or {}).items() if status_of(body) == "skipped"}
 
 
 # --- spec ----------------------------------------------------------------------------------
 
-def gate_spec(args):
-    if not os.path.exists(req_diff.SPEC):
-        print("gates: spec RED: output/spec/requirements.md not found")
-        return 1
-    ids, spec, gaps = req_diff.spec_gaps()
-    decisions = read("output/DECISIONS.md") or ""
-    for i, body in sorted(spec.items()):
-        if status_of(body) == "skipped":
-            dn = re.findall(r"\bD-(\d+)\b", body)
-            if not dn:
-                gaps.append(i + " skipped without a D-n")
-            for n in dn:
-                if not re.search(r"^[\s|*-]*D-%s\b" % n, decisions, re.M):
-                    gaps.append("{} cites D-{}, which DECISIONS.md does not hold".format(i, n))
-    if not (read("output/spec/domain.md") or "").strip():
-        gaps.append("domain.md missing or empty")
-    ux = read("output/spec/ux.md")
+def active_decisions():
+    """Numbers of the D-n rows under `## Active`; a row may be plain text, a bullet or a table row."""
+    active = section(read_doc(DECISIONS) or "", r"^##\s+Active\b.*$") or ""
+    return set(re.findall(r"^[\s|*`#-]*D-(\d+)\b", active, re.M))
+
+
+NO_UI = re.compile(r"^[\s#>*_-]*No UI changes\b(?![ \t*_`,;:(—–-]*"
+                   r"(?:to|on|in(?! this)|except|but|other|beyond|besides|apart|outside)\b)", re.M | re.I)
+
+
+def ux_gaps():
+    ux = read_doc(UX)
     if not (ux or "").strip():
-        gaps.append("ux.md missing or empty")
-    else:
-        tokens_section = section(ux, r"^##\s+Tokens\b.*$")
-        if tokens_section is None:
-            gaps.append("ux.md has no `## Tokens` section")
-        tokens = read("output/spec/tokens.json")
-        if tokens and tokens_section is not None:
-            absent = [t for t in json.loads(tokens)["tokens"] if t not in tokens_section]
-            if absent:
-                gaps.append("ux.md Tokens leaves out prototype tokens: " + ", ".join(absent))
-        if not re.search(r"^##\s+Screen:", ux, re.M):
-            gaps.append("ux.md has no `## Screen:` sections")
-    if args.change:
-        listed, impact = change_ids(args.change)
-        if listed is None:
-            gaps.append("output/changes/change-{}.md not found".format(args.change))
-        elif impact is None:
-            gaps.append("change file has no `## Impact` section")
-        else:
-            missing = listed - impact
-            if missing:
-                gaps.append("Impact leaves out " + ", ".join(id_sort(missing)))
-            unmarked = [i for i in id_sort(impact & set(spec))
-                        if not re.search(r"\*\*Change:\*\*\s*%s\b" % args.change, spec[i])]
-            if unmarked:
-                gaps.append("no `**Change:** {}` line in ".format(args.change) + ", ".join(unmarked))
-    return finish("spec", gaps, "{} REQ IDs have sections; domain.md and ux.md complete".format(len(ids)))
+        return [UX + " is missing or empty"]
+    if not re.search(r"^##\s+Screen:", ux, re.M):
+        if NO_UI.search(ux):
+            return []  # nothing to draw, so no tokens to list either
+        return [UX + " has no `## Screen:` section and no `No UI changes` line"]
+    tokens = read(TOKENS)
+    if tokens is None:
+        return []
+    try:
+        names = list(json.loads(tokens)["tokens"])
+    except (ValueError, KeyError, TypeError):
+        raise CannotRun(TOKENS + " is not what design_tokens.py writes")
+    listed = section(ux, r"^##\s+Tokens\b.*$")
+    if listed is None:
+        return [UX + " has no `## Tokens` section"]
+    absent = [t for t in names if not re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(t), listed)]
+    return ["{} `## Tokens` leaves out {}".format(UX, ", ".join(absent))] if absent else []
+
+
+def gate_spec(args):
+    ids, spec, gaps = targets(args), spec_sections(), []
+    if spec is None:
+        gaps.append(SPEC + " not found")
+    active = active_decisions()
+    for i in ids if spec is not None else ():
+        body = spec.get(i)
+        if body is None:
+            gaps.append(i + " has no section")
+        elif status_of(body) == "skipped":
+            cited = re.findall(r"\bD-(\d+)\b", body)
+            if not active & set(cited):
+                gaps.append("{} is skipped without a decision from `## Active` in {} (cites {})".format(
+                    i, DECISIONS, ", ".join("D-" + n for n in cited) or "none"))
+        elif status_of(body) != "removed":
+            gaps += ["{} has no {}".format(i, what) for what, word in
+                     (("acceptance criteria", "acceptance"), ("edge cases", "edge case")) if word not in body.lower()]
+    if not (read(DOMAIN) or "").strip():
+        gaps.append(DOMAIN + " is missing or empty")
+    gaps += ux_gaps()
+    return finish("spec", gaps, "{} targets have sections; domain.md and ux.md complete".format(len(ids)))
 
 
 # --- plan ----------------------------------------------------------------------------------
 
-def slices(text, pattern):
-    """{name: (title, body)} for `### <name> <title>` headings whose name matches pattern."""
-    out = {}
-    heads = list(re.finditer(r"^###\s+(%s)\b(.*)$" % pattern, text, re.M))
-    for k, m in enumerate(heads):
-        end = heads[k + 1].start() if k + 1 < len(heads) else len(text)
-        body = text[m.end():end]
-        stop = re.search(r"^#{1,3}\s", body, re.M)
-        out[m.group(1)] = (m.group(2).strip(), body[:stop.start()] if stop else body)
+EXISTING_TESTS = "**Existing tests:** is neither `None` alone nor a list of `- <test file>::<test name> — <reason>` lines"
+# A test file, a test in it, then a spaced dash and the reason. A pytest name starts with `test_` or `Test`; a Vitest
+# title follows `::` or `>`, or is quoted. So "any test that fails" and `test_*` name no test.
+AUTHORIZED_CHANGE = re.compile(r"""(?: `?[^\s:`]+\.py`?\s*(?:::)?\s*`?(?![^\s`]*\*)(?:test_|Test[A-Z])
+                                     | `?[^\s:`]+\.(?!py\b)\w+`?(?:\s*(?:::|>)\s*(?![*—–-])\S | \s+["“'`]\w[^"”'`]*["”'`]) )
+                                   .*?\s[—–-]\s+\S""", re.X)
+SUITE = re.compile(r"(?:back-?end|front-?end|unit|integration|e2e|screen checks|pytest|vitest|playwright)\b")
+
+
+def slices(plan):
+    """[(name, [(label, text)])] of the `### S<k>` headings; a field is a line that starts with `**Label:**`.
+
+    When the Stories line is a bullet, the other fields are bullets at the margin too. A suite name right after a
+    `**Tests:**` or `**Existing tests:**` line that has nothing under it divides that block: its text gets the
+    block's label, and so do the suites after it. Anywhere else a suite name is a field, such as build steps.
+    """
+    out = []
+    for m in re.finditer(r"^###\s+(S\d+)\b.*$", plan, re.M):
+        end = re.search(r"^#{1,3}\s", plan[m.end():], re.M)
+        body = plan[m.end():m.end() + end.start()] if end else plan[m.end():]
+        bullet = r"[-*][ \t]+" if re.search(r"^[-*][ \t]+\*\*(?:Stories|IDs|REQ IDs)\b", body, re.M | re.I) else ""
+        parts = re.split(r"^" + bullet + r"\*\*([^*\n]+)\*\*:?", body, flags=re.M)
+        fields, divided = [], None
+        for label, text in zip(parts[1::2], parts[2::2]):
+            label = label.strip().rstrip(":").lower()
+            if not SUITE.match(label):
+                divided = None
+            elif not divided and fields and "tests" in fields[-1][0] and not fields[-1][1].strip():
+                divided = fields.pop()[0]
+            if divided:
+                label, text = divided, re.sub(r"\A[ \t]*(?:`[^`\n]*`|\([^)\n]*\))?:?[ \t]*$", "", text, flags=re.M)
+            fields.append((label, text))
+        out.append((m.group(1), fields))
     return out
 
 
-def slice_parts(body):
-    """(IDs on the REQ IDs line, text of the tests lists) of one slice."""
-    req = re.search(r"^\*\*REQ IDs:\*\*(.*)$", body, re.M)
-    tests = re.search(r"^\*\*(?:New )?[Tt]ests\b", body, re.M)
-    return (set(ID_RE.findall(req.group(1))) if req else None,
-            body[tests.start():] if tests else None)
+def authorizes(text):
+    """True for `None` alone, or for a list whose every item names a test file, a test and a reason."""
+    text = re.sub(r"\n[ \t]*(?:-{3,}|\*{3,}|_{3,})\s*$", "", text)  # a rule between slices
+    intro, *items = re.split(r"^[ \t]*(?:[-*]|\d+\.)[ \t]+", text, flags=re.M)
+    if not items:
+        return bool(re.fullmatch(r"None\.?", intro.strip(" \t\n`"), re.I))
+    # A paragraph after an item is outside the list, so it would authorize something the list does not name.
+    return not intro.strip() and all(
+        not re.search(r"\n[ \t]*\n", i.strip()) and AUTHORIZED_CHANGE.match(" ".join(i.replace("**", "").split()))
+        for i in items)
+
+
+def screen_name(text):
+    """`Halls` for `**Halls** (`/halls`; santa)`."""
+    return re.sub(r"[*`]", "", text).partition("(")[0].strip().lower()
 
 
 def ux_screens():
-    """Names of the `## Screen: <name> (...)` sections; screens that are not built have none."""
-    return re.findall(r"^##\s+Screen:\s*([^(\n]+?)\s*(?:\(|$)", read("output/spec/ux.md") or "", re.M)
+    return [s.partition("(")[0].strip() for s in re.findall(r"^##\s+Screen:(.*)$", read_doc(UX) or "", re.M)]
 
 
 def screen_rows(plan):
-    """First-column cells of every table whose header starts with `| Screen |`."""
-    rows, in_table = [], False
+    """First-column names of every table whose header starts with `| Screen |`."""
+    rows, in_table = set(), False
     for line in plan.splitlines():
         if re.match(r"^\|\s*Screen\s*\|", line, re.I):
             in_table = True
-            continue
-        if in_table and line.startswith("|"):
-            cell = line.strip("|").split("|")[0].strip()
-            if cell and not set(cell) <= set("-: "):
-                rows.append(cell.lower())
+        elif in_table and line.startswith("|"):
+            rows.add(screen_name(line.split("|")[1]))
         else:
             in_table = False
     return rows
 
 
 def gate_plan(args):
-    plan = read("output/plan.md")
-    if plan is None:
-        print("gates: plan RED: output/plan.md not found")
-        return 1
-    if not os.path.exists(req_diff.SPEC):
-        print("gates: plan RED: output/spec/requirements.md not found")
-        return 1
-    spec = req_diff.spec_sections()
-    gaps = []
-    if args.change:
-        body = section(plan, r"^##\s+Change %s\b.*$" % args.change)
-        if body is None:
-            print("gates: plan RED: no `## Change {}` section in plan.md".format(args.change))
-            return 1
-        found = slices("\n" + body, r"C%s\.\d+" % args.change)
-        _, impact = change_ids(args.change)
-        if not impact:
-            gaps.append("change file has no Impact IDs")
-        required = set(impact or ())
-    else:
-        found = slices(plan, r"S\d+")
-        required = {i for i, b in spec.items() if status_of(b) not in ("skipped", "removed")}
-        if found:
-            first_name = sorted(found, key=lambda s: int(s[1:]))[0]
-            if "skeleton" not in found[first_name][0].lower():
-                gaps.append("first slice {} is not the skeleton".format(first_name))
+    ids, plan, spec = targets(args), read_doc(PLAN), spec_sections()
+    for rel, text in ((PLAN, plan), (SPEC, spec)):
+        if text is None:
+            return finish("plan", [rel + " not found"], "")
+    required = [i for i in ids if i not in skipped(spec)]
+    found, gaps = slices(plan), []
     if not found:
-        gaps.append("no slices")
-    covered_slice, covered_test = set(), set()
-    for name, (_, body) in found.items():
-        req, tests = slice_parts(body)
-        if req is None:
-            gaps.append(name + " has no **REQ IDs:** line")
-            continue
+        gaps.append("no `### S<k>` slices")
+    in_slice, in_test = set(), set()
+    for name, fields in found:
+        stories, tests, existing = set(), None, []
+        for label, text in fields:
+            if label in ("stories", "ids", "req ids"):
+                stories |= set(ID_RE.findall(text.partition("\n")[0]))
+            elif re.match(r"(?:new )?tests\b", label):
+                tests = (tests or "") + text
+            elif label == "existing tests":
+                existing.append(text)
+        if not stories:
+            gaps.append(name + " has no **Stories:** line with an ID")
         if tests is None:
-            gaps.append(name + " has no tests list")
-            continue
-        covered_slice |= req
-        covered_test |= req & set(ID_RE.findall(tests))
-    no_slice = required - covered_slice
-    no_test = (required & covered_slice) - covered_test
+            gaps.append(name + " has no **Tests:** block")
+        if not existing:
+            gaps.append(name + " has no **Existing tests:** block")
+        elif not all(authorizes(text) for text in existing):
+            gaps.append("{} {}".format(name, EXISTING_TESTS))
+        in_slice |= stories
+        in_test |= stories & set(ID_RE.findall(tests or ""))
+    no_slice = [i for i in required if i not in in_slice]
+    no_test = [i for i in required if i in in_slice and i not in in_test]
     if no_slice:
-        gaps.append("no slice for " + ", ".join(id_sort(no_slice)))
+        gaps.append("no slice for " + ", ".join(no_slice))
     if no_test:
-        gaps.append("no planned test names " + ", ".join(id_sort(no_test)))
-    rows = screen_rows(plan)
-    unchecked = [s for s in ux_screens() if not any(s.lower() in r for r in rows)]
+        gaps.append("no test in its own slice names " + ", ".join(no_test))
+    rows, screens = screen_rows(plan), ux_screens()
+    unchecked = [s for s in screens if screen_name(s) not in rows]
     if unchecked:
-        gaps.append("no screen-check row for " + ", ".join(unchecked))
-    return finish("plan", gaps, "{} slices; {} IDs mapped to a slice and a test; {} screens checked".format(
-        len(found), len(required), len(ux_screens())))
+        gaps.append("no `| Screen |` table row for " + ", ".join(unchecked))
+    return finish("plan", gaps, "{} slices; {} targets mapped to a slice and a test; {} screens checked".format(
+        len(found), len(required), len(screens)))
 
 
 # --- review --------------------------------------------------------------------------------
@@ -277,66 +357,98 @@ def gate_review(args):
 
 # --- deliver -------------------------------------------------------------------------------
 
+README_SECTIONS = ("quick start", "tests", "configuration", "architecture", "api", "troubleshooting")
+TRACE_COLUMNS = ("Story", "Requirements", "Implementation", "Dev Tests", "QA Tests", "Status", "Notes")
+STATUSES = ("done", "partial", "missing", "blocked", "skipped")
+
+
+def table_rows(text):
+    """Cells of every table line, without links, bold and code marks; an escaped `\\|` stays inside its cell."""
+    return [[re.sub(r"\[([^\]]*)\]\([^)]*\)|[*`]", r"\1", c).strip() for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+            for line in text.splitlines() if line.lstrip().startswith("|")]
+
+
+def readme_gaps(readme):
+    heads = [h.lower() for h in re.findall(r"^##\s+(.+)$", readme, re.M)]
+    absent = [s for s in README_SECTIONS if not any(re.search(r"\b%s\b" % s, h) for h in heads)]
+    return ["{} has no section for {}".format(README, ", ".join(absent))] if absent else []
+
+
+def trace_gaps(trace, ids):
+    """One valid row per target; rows of other stories and of older ID schemes are not checked."""
+    rows, gaps = {}, []
+    for cells in table_rows(trace):
+        rows.setdefault(cells[0] if cells else "", []).append(cells)
+    missing = [i for i in ids if i not in rows]
+    if missing:
+        gaps.append("no row in {} for {}".format(TRACE, ", ".join(missing)))
+    for i in ids:
+        if i not in rows:
+            continue
+        row = dict(zip(TRACE_COLUMNS, rows[i][0]))
+        if len(rows[i]) > 1:
+            gaps.append("{}: {} has {} rows".format(TRACE, i, len(rows[i])))
+        elif len(rows[i][0]) != len(TRACE_COLUMNS):
+            gaps.append("{}: {} has {} cells, not {}".format(TRACE, i, len(rows[i][0]), len(TRACE_COLUMNS)))
+        else:
+            if row["Status"].lower() not in STATUSES:
+                gaps.append("{}: {} has status `{}`, not {}".format(TRACE, i, row["Status"], "/".join(STATUSES)))
+            if not row["Requirements"].strip("—–- "):
+                gaps.append("{}: {} has no Requirements".format(TRACE, i))
+    return gaps
+
+
+def report_gaps(report):
+    """Rows whose status is pending; a table without a status, state or result column is checked in every cell."""
+    pending, columns = [], None
+    for line in report.splitlines():
+        if not line.lstrip().startswith("|"):
+            columns = None  # the table, if any, ended
+            continue
+        cells = table_rows(line)[0]
+        if columns is None:
+            columns = [k for k, c in enumerate(cells) if re.search(r"\b(?:status|state|result)\b", c, re.I)]
+        if any(re.search(r"\bpending\b", c, re.I) for k, c in enumerate(cells) if k in columns or not columns):
+            pending.append(cells[0])
+    return ["{} rows still pending: {}".format(REPORT, ", ".join(pending))] if pending else []
+
+
+def coverage_gaps(tests, required):
+    """The report of the last verify run is green and covers this run's targets, not an earlier run's."""
+    status = re.search(r"^status: \*\*(\w+)\*\*", tests, re.M)
+    if not status or status.group(1) != "green":
+        return [TEST_REPORT + " is not green"]
+    passing = {cells[0] for cells in table_rows(section(tests, r"^## Coverage by ID\b.*$") or "")
+               if any(c.isdigit() and int(c) for c in cells[1:4])}  # pytest, Vitest, Playwright
+    untested = [i for i in required if i not in passing]
+    return ["no passing test in {} for {}".format(TEST_REPORT, ", ".join(untested))] if untested else []
+
+
 def gate_deliver(args):
-    gaps = []
-    readme = read("app/README.md")
-    if readme is None:
-        gaps.append("app/README.md not found")
-    else:
-        heads = [h.lower() for h in re.findall(r"^##\s+(.+)$", readme, re.M)]
-        absent = [s for s in README_SECTIONS if not any(s in h for h in heads)]
-        if absent:
-            gaps.append("README has no section for " + ", ".join(absent))
-    trace = read("output/traceability.md")
-    if trace is None:
-        gaps.append("output/traceability.md not found")
-    else:
-        current = set(req_diff.read_inputs(req_diff.Disk())["rows"])
-        rows = {}
-        for line in trace.splitlines():
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if line.startswith("|") and cells and ID_RE.fullmatch(cells[0]):
-                rows.setdefault(cells[0], []).append([c.lower() for c in cells[1:]])
-        missing = current - set(rows)
-        if missing:
-            gaps.append("traceability has no row for " + ", ".join(id_sort(missing)))
-        bad = [i for i in id_sort(set(rows) & current)
-               if sum(1 for c in rows[i][0] if c in STATUSES) != 1]
-        if bad:
-            gaps.append("no single status cell (done/partial/missing/blocked/skipped) for " + ", ".join(bad))
-        dup = [i for i in id_sort(rows) if len(rows[i]) > 1]
-        if dup:
-            gaps.append("more than one row for " + ", ".join(dup))
-    report = read("output/REPORT.md")
-    if report is None:
-        gaps.append("output/REPORT.md not found")
-    else:
-        pending = [l.split("|")[1].strip() for l in report.splitlines()
-                   if l.startswith("|") and re.search(r"\bpending\b", l, re.I) and l.count("|") > 2]
-        if pending:
-            gaps.append("REPORT.md rows still pending: " + ", ".join(pending))
-        if args.change and not re.search(r"^##\s+Change %s\b" % args.change, report, re.M):
-            gaps.append("REPORT.md has no `## Change {}` section".format(args.change))
-    test_report = read("output/test-report.md") or ""
-    if "status: **green**" not in test_report:
-        gaps.append("the last verify run (output/test-report.md) is not green")
-    return finish("deliver", gaps, "README sections, traceability for every REQ ID, final report, verify green")
+    ids, gaps = targets(args), []
+    built = [i for i in ids if i not in skipped(spec_sections())]
+    for rel, check in ((README, readme_gaps), (TRACE, lambda text: trace_gaps(text, ids)), (REPORT, report_gaps),
+                       (TEST_REPORT, lambda text: coverage_gaps(text, built))):
+        text = read_doc(rel)
+        gaps += [rel + " not found"] if text is None else check(text)
+    return finish("deliver", gaps, "README sections, {} traceability rows, final report, verify green".format(len(ids)))
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd")
     for name in ("spec", "plan", "deliver"):
-        sub.add_parser(name).add_argument("--change", type=int, metavar="N")
+        sub.add_parser(name).add_argument("--ids", metavar="CSV", help="this run's targets; default: output/targets.txt")
     sub.add_parser("review").add_argument("file")
     args = p.parse_args()
     if not args.cmd:
         p.print_help()
         return 2
-    if not os.path.isdir(req_diff.INPUT_ROOT):
-        print("gates: cannot run: input folder {} not found (set HARNESS_INPUT)".format(req_diff.INPUT_ROOT))
+    try:
+        return {"spec": gate_spec, "plan": gate_plan, "review": gate_review, "deliver": gate_deliver}[args.cmd](args)
+    except CannotRun as exc:
+        print("gates: {} cannot run: {}".format(args.cmd, exc))
         return 2
-    return {"spec": gate_spec, "plan": gate_plan, "review": gate_review, "deliver": gate_deliver}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Archive"
+  short_description: "Archive app and output after you confirm"
+policy:
+  allow_implicit_invocation: false

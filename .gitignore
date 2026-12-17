@@ -23,3 +23,6 @@ bot_credentials.md
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Snapshots made by /archive (harness/clean.py)
+/runs/

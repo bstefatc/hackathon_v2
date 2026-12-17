@@ -1,13 +1,14 @@
-"""pytest plugin for harness/verify.py: records every test's outcome and REQ IDs as JSON.
+"""pytest plugin for harness/verify.py: records every test's outcome and IDs as JSON.
 
 Loaded with `-p req_plugin` (harness/ on PYTHONPATH). Writes to $REQ_PLUGIN_OUT.
-REQ IDs come from @pytest.mark.req("FR-ORG-01") markers and any FR-XXX-nn/NFR-nn in the test id.
+IDs (harness/req_ids.py) come from @pytest.mark.req("US-1.1") markers and from the test id. A marker
+argument that is no such ID, such as "R1-01", is left out; the test is recorded all the same.
 """
 import json
 import os
-import re
 
-ID_RE = re.compile(r"\b(?:FR-[A-Z]{2,5}-\d{2}|NFR-\d{2})\b")  # as harness/verify.py
+from req_ids import ID_RE
+
 _tests = {}
 
 
@@ -16,14 +17,15 @@ def _entry(nodeid):
 
 
 def pytest_configure(config):
-    config.addinivalue_line("markers", "req(id): requirement id")
+    config.addinivalue_line("markers", "req(id): story or requirement id")
 
 
 def pytest_collection_finish(session):
     for item in session.items:
         reqs = set(ID_RE.findall(item.nodeid))
         for mark in item.iter_markers("req"):
-            reqs.update(str(a) for a in mark.args)
+            for arg in mark.args:
+                reqs.update(ID_RE.findall(str(arg)))
         _entry(item.nodeid)["reqs"] = sorted(reqs)
 
 

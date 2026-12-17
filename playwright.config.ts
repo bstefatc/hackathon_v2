@@ -25,17 +25,27 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://santa-hall.onrender.com/',
+    /* Base URL to use in actions like `await page.goto('')`. The default is the shared deployed demo, where
+       the cases that write for good skip themselves; `npm run test:qa:local` sets QA_BASE_URL to a throwaway local app. */
+    baseURL: process.env.QA_BASE_URL || 'https://santa-hall.onrender.com/',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   },
 
-  /* Configure projects for major browsers */
+  /* With one worker, projects run in this order. All specs share one database, and many expect the seeded data, so
+     name a new file that changes data for good *-writes.spec.ts: it then runs after the rest.
+     ui/e5-station-languages.spec.ts changes data for good too, but only at stations of its own. Not a `dependencies`
+     link: with one, running a single writing spec would first run every other spec. */
   projects: [
     {
       name: 'chromium',
+      testIgnore: /-writes\.spec\.ts$/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'chromium-writes',
+      testMatch: /-writes\.spec\.ts$/,
       use: { ...devices['Desktop Chrome'] },
     },
 
