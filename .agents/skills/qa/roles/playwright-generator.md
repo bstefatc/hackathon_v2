@@ -14,8 +14,8 @@ result: you record it and leave it failing.
 1. `.agents/skills/playwright-tests/SKILL.md`, your workflow, and in its `references/` all of `architecture.md`
    and `best-practices.md` and the parts of `patterns.md` that apply
 2. `docs/project-conventions.md`, if it exists
-3. `output/qa/report.md`: your scope is the `api` and `ui` rows of `## Cases` marked `candidate`, within the
-   preferences in the brief
+3. `output/qa/report.md`: your scope is the rows of `## Cases` marked `candidate` whose layer includes `api` or `ui`
+   (`api+ui` too), within the preferences in the brief
 4. those cases in `docs/test-cases/`, and the stories and requirements they cite
 5. `playwright.config.ts`, then the specs and helpers in `app/tests/` that your cases touch
 
@@ -29,7 +29,8 @@ result: you record it and leave it failing.
 - **A candidate you cannot ground** in a real route, selector or expected result stays `candidate`. Write what is
   missing in its report row.
 - **The catalog:** a candidate that now has a test becomes `covered`, with the spec path and test title,
-  whether the test passes or not. Update the README counts to match.
+  whether the test passes or not. A row with one layer still missing stays `candidate` and
+  says which. Update the README counts to match.
 
 ## The report
 

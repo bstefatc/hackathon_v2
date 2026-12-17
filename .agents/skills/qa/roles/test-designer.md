@@ -24,8 +24,10 @@ those IDs before you add any.
 
 - **Destination:** the catalog files in `docs/test-cases/`, unless the brief names another. Case-format.md says how to
   update them and their README.
-- **Story label.** `READY`: design normally. `READY, caveat (<IDs>)`: a case whose expected result depends on one
-  of those IDs is `blocked` by it; the rest proceed. `NOT READY (<IDs>)`: the story gets at least one
+- **Story label.** `READY`: design normally, and judge each existing `blocked` row of the story again. The story's
+  acceptance criteria are the oracle: the row stays `blocked` only if they too leave the expected result open, and then
+  it names the ID that does. `READY, caveat (<IDs>)`: a case whose expected result depends on one
+  of those IDs is `blocked` by it; the rest are treated as `READY`. `NOT READY (<IDs>)`: the story gets at least one
   `blocked` row that names it and what it waits for, and no candidates. An existing candidate that rests on it becomes
   `blocked` too. Cases already `covered` stay as they are.
 - **An existing Playwright test that asserts what a story has overruled** is out of date. Revise its case
@@ -41,5 +43,5 @@ not, and its `## Open questions`.
 - every `covered` row of the scope rests on an assertion you read;
 - the README counts match the catalog rows.
 
-Return the changed paths, the counts by disposition and the `api` and `ui` candidates. The last line is `DONE`,
-`DONE_WITH_CONCERNS: <concerns>` or `BLOCKED: <cause>`.
+Return the changed paths, the counts by disposition and the candidates whose layer includes `api` or `ui`.
+The last line is `DONE`, `DONE_WITH_CONCERNS: <concerns>` or `BLOCKED: <cause>`.
