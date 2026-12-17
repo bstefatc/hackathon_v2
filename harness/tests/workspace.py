@@ -3,8 +3,9 @@
 Each Workspace is a temp directory with a copy of harness/*.py and, on request, a minimal app that
 honours the run contract. The scripts run as subprocesses, so the tests see what an agent sees: exit
 code, stdout, stderr and written files. Real python, npm, npx and pytest run; what stands in is the world
-outside the harness: `uv` (a shim that hands pytest to the real uv), the API server (stdlib HTTP)
-and the `vitest` and `playwright` binaries, which write the JSON those tools' reporters write.
+outside the harness: `uv` (a shim that hands pytest to the real uv), the API and frontend dev servers
+(stdlib HTTP) and the `vitest` and `playwright` binaries, which write the JSON those tools' reporters
+write.
 """
 import glob
 import json
@@ -87,6 +88,54 @@ QA_PLAYWRIGHT = '''#!{python}
 open({trace!r}, "w").close()
 '''
 
+# Stand-ins for the local QA run. Each appends what it was given to the file $QA_TRACE, one JSON object a line.
+QA_NOTE = '''
+import json, os, sys, time, urllib.request
+def note(who, **facts):
+    with open(os.environ["QA_TRACE"], "a") as fh:
+        fh.write(json.dumps(dict(facts, who=who, pid=os.getpid())) + "\\n")
+'''
+
+QA_SEED = QA_NOTE + '''
+note("seed", db=os.environ["APP_DB_PATH"])
+open(os.environ["APP_DB_PATH"], "w").write("seeded")
+sys.exit("seed stand-in: cannot seed" if os.path.exists("seed-fails") else 0)
+'''
+
+QA_API = QA_NOTE + '''
+note("api", db=os.environ["APP_DB_PATH"], holds=open(os.environ["APP_DB_PATH"]).read(), port=int(sys.argv[1]))
+if os.path.exists("api-fails"):
+    sys.exit("api stand-in: cannot start")
+''' + SERVER
+
+# The frontend dev server: proxies /api to E2E_API_URL, as app/frontend/vite.config.ts does.
+QA_VITE = QA_NOTE + '''
+from http.server import BaseHTTPRequestHandler, HTTPServer
+host, port = (sys.argv[sys.argv.index(flag) + 1] for flag in ("--host", "--port"))
+note("web", args=sys.argv[1:], api=os.environ["E2E_API_URL"], port=int(port))
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(urllib.request.urlopen(os.environ["E2E_API_URL"] + self.path).read()
+                         if self.path.startswith("/api") else b"<html></html>")
+    def log_message(self, *args):
+        pass
+
+HTTPServer((host, int(port)), Handler).serve_forever()
+'''
+
+# The root Playwright: reads the API through QA_BASE_URL, then sleeps and exits as the file playwright-does says.
+QA_LOCAL_PLAYWRIGHT = QA_NOTE + '''
+base = os.environ["QA_BASE_URL"]
+note("playwright", args=sys.argv[1:], cwd=os.getcwd(), base=base, html=os.environ.get("PLAYWRIGHT_HTML_OPEN"),
+     health=json.load(urllib.request.urlopen(base + "/api/health")))
+does = json.load(open("playwright-does"))
+time.sleep(does["sleep"])
+sys.exit(does["exit"])
+'''
+
 PYPROJECT = '''
 [project]
 name = "fixture"
@@ -139,14 +188,17 @@ class Workspace:
     def remove(self, rel):
         os.remove(self.path(rel))
 
-    def run(self, script, *args, env=None):
-        """Run harness/<script> the way an agent does, from the repo root; env adds or replaces variables."""
-        extra = env or {}
+    def environ(self, extra=None):
+        """This process's environment with bin/ first on PATH and no harness settings; extra adds or replaces."""
         env = {k: v for k, v in os.environ.items() if not k.startswith(("HARNESS_", "REQ_PLUGIN", "PYTEST_"))}
         env["PATH"] = self.path("bin") + os.pathsep + env["PATH"]
-        env.update(extra)
-        return Result(subprocess.run([sys.executable, "harness/" + script] + list(args), cwd=self.root, env=env,
-                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=300))
+        return dict(env, **(extra or {}))
+
+    def run(self, script, *args, env=None):
+        """Run harness/<script> the way an agent does, from the repo root; env adds or replaces variables."""
+        return Result(subprocess.run([sys.executable, "harness/" + script] + list(args), cwd=self.root,
+                                     env=self.environ(env), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                     timeout=300))
 
     # --- the app fixture -------------------------------------------------------------------
 
@@ -206,3 +258,16 @@ class Workspace:
     def add_dev_playwright(self):
         self.write("app/frontend/playwright.config.ts", 'export default { testDir: "e2e" };\n')
         self.write_bin("app/frontend/node_modules/.bin/playwright", PLAYWRIGHT)
+
+    def add_local_qa(self):
+        """What harness/qa_run.py starts: the seed, the API, the frontend dev server and the root Playwright."""
+        self.write("app/backend/server/seed.py", QA_SEED)
+        self.write("app/backend/server/main.py", QA_API)
+        self.package(scripts={"dev": "vite"})
+        for rel, code in (("app/frontend/node_modules/.bin/vite", QA_VITE),
+                          ("node_modules/.bin/playwright", QA_LOCAL_PLAYWRIGHT)):
+            self.write_bin(rel, "#!{python}\n{code}", code=code)
+        self.playwright_does()
+
+    def playwright_does(self, exit=0, sleep=0):
+        self.write("playwright-does", {"exit": exit, "sleep": sleep})

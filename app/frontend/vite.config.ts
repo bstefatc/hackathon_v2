@@ -2,7 +2,7 @@ import path from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-const api = { "/api": "http://127.0.0.1:8000" };
+const api = { "/api": process.env.E2E_API_URL || "http://127.0.0.1:8000" };
 
 // Radix Dialog's development-only warning text links to its docs (D-96). Nothing fetches it, but R1-35 greps the
 // build for hosts, so the scheme is dropped from that string.

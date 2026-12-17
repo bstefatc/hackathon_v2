@@ -6,7 +6,9 @@
   "directories": {
     "doc": "docs"
   },
-  "scripts": {},
+  "scripts": {
+    "test:qa:local": "python3 harness/qa_run.py"
+  },
   "repository": {
     "type": "git",
     "url": "https://gitlab.sombrainc.com/ai-hackathon-v2/ai-hackathon-v2-team-4.git"
